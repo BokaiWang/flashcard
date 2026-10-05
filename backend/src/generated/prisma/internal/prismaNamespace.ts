@@ -608,7 +608,6 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const DeckScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  level: 'level',
   createdAt: 'createdAt'
 } as const
 
@@ -619,11 +618,12 @@ export const FlashcardScalarFieldEnum = {
   id: 'id',
   word: 'word',
   pronunciation: 'pronunciation',
-  meaningEn: 'meaningEn',
-  meaningZh: 'meaningZh',
+  meaning: 'meaning',
   wordType: 'wordType',
   pitchAccent: 'pitchAccent',
   example: 'example',
+  learningState: 'learningState',
+  cloze: 'cloze',
   deckId: 'deckId'
 } as const
 
@@ -699,6 +699,20 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'LearningState'
+ */
+export type EnumLearningStateFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LearningState'>
+    
+
+
+/**
+ * Reference to a field of type 'LearningState[]'
+ */
+export type ListEnumLearningStateFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LearningState[]'>
     
 
 

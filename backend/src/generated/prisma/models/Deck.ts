@@ -27,21 +27,18 @@ export type AggregateDeck = {
 export type DeckMinAggregateOutputType = {
   id: string | null
   name: string | null
-  level: string | null
   createdAt: Date | null
 }
 
 export type DeckMaxAggregateOutputType = {
   id: string | null
   name: string | null
-  level: string | null
   createdAt: Date | null
 }
 
 export type DeckCountAggregateOutputType = {
   id: number
   name: number
-  level: number
   createdAt: number
   _all: number
 }
@@ -50,21 +47,18 @@ export type DeckCountAggregateOutputType = {
 export type DeckMinAggregateInputType = {
   id?: true
   name?: true
-  level?: true
   createdAt?: true
 }
 
 export type DeckMaxAggregateInputType = {
   id?: true
   name?: true
-  level?: true
   createdAt?: true
 }
 
 export type DeckCountAggregateInputType = {
   id?: true
   name?: true
-  level?: true
   createdAt?: true
   _all?: true
 }
@@ -144,7 +138,6 @@ export type DeckGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type DeckGroupByOutputType = {
   id: string
   name: string
-  level: string
   createdAt: Date
   _count: DeckCountAggregateOutputType | null
   _min: DeckMinAggregateOutputType | null
@@ -172,17 +165,15 @@ export type DeckWhereInput = {
   NOT?: Prisma.DeckWhereInput | Prisma.DeckWhereInput[]
   id?: Prisma.StringFilter<"Deck"> | string
   name?: Prisma.StringFilter<"Deck"> | string
-  level?: Prisma.StringFilter<"Deck"> | string
   createdAt?: Prisma.DateTimeFilter<"Deck"> | Date | string
-  cards?: Prisma.FlashcardListRelationFilter
+  flashcards?: Prisma.FlashcardListRelationFilter
 }
 
 export type DeckOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  level?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  cards?: Prisma.FlashcardOrderByRelationAggregateInput
+  flashcards?: Prisma.FlashcardOrderByRelationAggregateInput
 }
 
 export type DeckWhereUniqueInput = Prisma.AtLeast<{
@@ -191,15 +182,13 @@ export type DeckWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.DeckWhereInput[]
   NOT?: Prisma.DeckWhereInput | Prisma.DeckWhereInput[]
   name?: Prisma.StringFilter<"Deck"> | string
-  level?: Prisma.StringFilter<"Deck"> | string
   createdAt?: Prisma.DateTimeFilter<"Deck"> | Date | string
-  cards?: Prisma.FlashcardListRelationFilter
+  flashcards?: Prisma.FlashcardListRelationFilter
 }, "id">
 
 export type DeckOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  level?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.DeckCountOrderByAggregateInput
   _max?: Prisma.DeckMaxOrderByAggregateInput
@@ -212,81 +201,70 @@ export type DeckScalarWhereWithAggregatesInput = {
   NOT?: Prisma.DeckScalarWhereWithAggregatesInput | Prisma.DeckScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Deck"> | string
   name?: Prisma.StringWithAggregatesFilter<"Deck"> | string
-  level?: Prisma.StringWithAggregatesFilter<"Deck"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Deck"> | Date | string
 }
 
 export type DeckCreateInput = {
   id: string
   name: string
-  level: string
   createdAt?: Date | string
-  cards?: Prisma.FlashcardCreateNestedManyWithoutDeckInput
+  flashcards?: Prisma.FlashcardCreateNestedManyWithoutDeckInput
 }
 
 export type DeckUncheckedCreateInput = {
   id: string
   name: string
-  level: string
   createdAt?: Date | string
-  cards?: Prisma.FlashcardUncheckedCreateNestedManyWithoutDeckInput
+  flashcards?: Prisma.FlashcardUncheckedCreateNestedManyWithoutDeckInput
 }
 
 export type DeckUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  level?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  cards?: Prisma.FlashcardUpdateManyWithoutDeckNestedInput
+  flashcards?: Prisma.FlashcardUpdateManyWithoutDeckNestedInput
 }
 
 export type DeckUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  level?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  cards?: Prisma.FlashcardUncheckedUpdateManyWithoutDeckNestedInput
+  flashcards?: Prisma.FlashcardUncheckedUpdateManyWithoutDeckNestedInput
 }
 
 export type DeckCreateManyInput = {
   id: string
   name: string
-  level: string
   createdAt?: Date | string
 }
 
 export type DeckUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  level?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type DeckUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  level?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type DeckCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  level?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type DeckMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  level?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type DeckMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  level?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -303,61 +281,57 @@ export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
-export type DeckCreateNestedOneWithoutCardsInput = {
-  create?: Prisma.XOR<Prisma.DeckCreateWithoutCardsInput, Prisma.DeckUncheckedCreateWithoutCardsInput>
-  connectOrCreate?: Prisma.DeckCreateOrConnectWithoutCardsInput
+export type DeckCreateNestedOneWithoutFlashcardsInput = {
+  create?: Prisma.XOR<Prisma.DeckCreateWithoutFlashcardsInput, Prisma.DeckUncheckedCreateWithoutFlashcardsInput>
+  connectOrCreate?: Prisma.DeckCreateOrConnectWithoutFlashcardsInput
   connect?: Prisma.DeckWhereUniqueInput
 }
 
-export type DeckUpdateOneRequiredWithoutCardsNestedInput = {
-  create?: Prisma.XOR<Prisma.DeckCreateWithoutCardsInput, Prisma.DeckUncheckedCreateWithoutCardsInput>
-  connectOrCreate?: Prisma.DeckCreateOrConnectWithoutCardsInput
-  upsert?: Prisma.DeckUpsertWithoutCardsInput
+export type DeckUpdateOneRequiredWithoutFlashcardsNestedInput = {
+  create?: Prisma.XOR<Prisma.DeckCreateWithoutFlashcardsInput, Prisma.DeckUncheckedCreateWithoutFlashcardsInput>
+  connectOrCreate?: Prisma.DeckCreateOrConnectWithoutFlashcardsInput
+  upsert?: Prisma.DeckUpsertWithoutFlashcardsInput
   connect?: Prisma.DeckWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.DeckUpdateToOneWithWhereWithoutCardsInput, Prisma.DeckUpdateWithoutCardsInput>, Prisma.DeckUncheckedUpdateWithoutCardsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DeckUpdateToOneWithWhereWithoutFlashcardsInput, Prisma.DeckUpdateWithoutFlashcardsInput>, Prisma.DeckUncheckedUpdateWithoutFlashcardsInput>
 }
 
-export type DeckCreateWithoutCardsInput = {
+export type DeckCreateWithoutFlashcardsInput = {
   id: string
   name: string
-  level: string
   createdAt?: Date | string
 }
 
-export type DeckUncheckedCreateWithoutCardsInput = {
+export type DeckUncheckedCreateWithoutFlashcardsInput = {
   id: string
   name: string
-  level: string
   createdAt?: Date | string
 }
 
-export type DeckCreateOrConnectWithoutCardsInput = {
+export type DeckCreateOrConnectWithoutFlashcardsInput = {
   where: Prisma.DeckWhereUniqueInput
-  create: Prisma.XOR<Prisma.DeckCreateWithoutCardsInput, Prisma.DeckUncheckedCreateWithoutCardsInput>
+  create: Prisma.XOR<Prisma.DeckCreateWithoutFlashcardsInput, Prisma.DeckUncheckedCreateWithoutFlashcardsInput>
 }
 
-export type DeckUpsertWithoutCardsInput = {
-  update: Prisma.XOR<Prisma.DeckUpdateWithoutCardsInput, Prisma.DeckUncheckedUpdateWithoutCardsInput>
-  create: Prisma.XOR<Prisma.DeckCreateWithoutCardsInput, Prisma.DeckUncheckedCreateWithoutCardsInput>
+export type DeckUpsertWithoutFlashcardsInput = {
+  update: Prisma.XOR<Prisma.DeckUpdateWithoutFlashcardsInput, Prisma.DeckUncheckedUpdateWithoutFlashcardsInput>
+  create: Prisma.XOR<Prisma.DeckCreateWithoutFlashcardsInput, Prisma.DeckUncheckedCreateWithoutFlashcardsInput>
   where?: Prisma.DeckWhereInput
 }
 
-export type DeckUpdateToOneWithWhereWithoutCardsInput = {
+export type DeckUpdateToOneWithWhereWithoutFlashcardsInput = {
   where?: Prisma.DeckWhereInput
-  data: Prisma.XOR<Prisma.DeckUpdateWithoutCardsInput, Prisma.DeckUncheckedUpdateWithoutCardsInput>
+  data: Prisma.XOR<Prisma.DeckUpdateWithoutFlashcardsInput, Prisma.DeckUncheckedUpdateWithoutFlashcardsInput>
 }
 
-export type DeckUpdateWithoutCardsInput = {
+export type DeckUpdateWithoutFlashcardsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  level?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type DeckUncheckedUpdateWithoutCardsInput = {
+export type DeckUncheckedUpdateWithoutFlashcardsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  level?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -367,11 +341,11 @@ export type DeckUncheckedUpdateWithoutCardsInput = {
  */
 
 export type DeckCountOutputType = {
-  cards: number
+  flashcards: number
 }
 
 export type DeckCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  cards?: boolean | DeckCountOutputTypeCountCardsArgs
+  flashcards?: boolean | DeckCountOutputTypeCountFlashcardsArgs
 }
 
 /**
@@ -387,7 +361,7 @@ export type DeckCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
 /**
  * DeckCountOutputType without action
  */
-export type DeckCountOutputTypeCountCardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type DeckCountOutputTypeCountFlashcardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.FlashcardWhereInput
 }
 
@@ -395,36 +369,32 @@ export type DeckCountOutputTypeCountCardsArgs<ExtArgs extends runtime.Types.Exte
 export type DeckSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
-  level?: boolean
   createdAt?: boolean
-  cards?: boolean | Prisma.Deck$cardsArgs<ExtArgs>
+  flashcards?: boolean | Prisma.Deck$flashcardsArgs<ExtArgs>
   _count?: boolean | Prisma.DeckCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["deck"]>
 
 export type DeckSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
-  level?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["deck"]>
 
 export type DeckSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
-  level?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["deck"]>
 
 export type DeckSelectScalar = {
   id?: boolean
   name?: boolean
-  level?: boolean
   createdAt?: boolean
 }
 
-export type DeckOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "level" | "createdAt", ExtArgs["result"]["deck"]>
+export type DeckOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "createdAt", ExtArgs["result"]["deck"]>
 export type DeckInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  cards?: boolean | Prisma.Deck$cardsArgs<ExtArgs>
+  flashcards?: boolean | Prisma.Deck$flashcardsArgs<ExtArgs>
   _count?: boolean | Prisma.DeckCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type DeckIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -433,12 +403,11 @@ export type DeckIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $DeckPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Deck"
   objects: {
-    cards: Prisma.$FlashcardPayload<ExtArgs>[]
+    flashcards: Prisma.$FlashcardPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
-    level: string
     createdAt: Date
   }, ExtArgs["result"]["deck"]>
   composites: {}
@@ -834,7 +803,7 @@ readonly fields: DeckFieldRefs;
  */
 export interface Prisma__DeckClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  cards<T extends Prisma.Deck$cardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Deck$cardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FlashcardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  flashcards<T extends Prisma.Deck$flashcardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Deck$flashcardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FlashcardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -866,7 +835,6 @@ export interface Prisma__DeckClient<T, Null = never, ExtArgs extends runtime.Typ
 export interface DeckFieldRefs {
   readonly id: Prisma.FieldRef<"Deck", 'String'>
   readonly name: Prisma.FieldRef<"Deck", 'String'>
-  readonly level: Prisma.FieldRef<"Deck", 'String'>
   readonly createdAt: Prisma.FieldRef<"Deck", 'DateTime'>
 }
     
@@ -1261,9 +1229,9 @@ export type DeckDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
- * Deck.cards
+ * Deck.flashcards
  */
-export type Deck$cardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Deck$flashcardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Flashcard
    */

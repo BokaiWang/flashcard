@@ -13,22 +13,28 @@ datasource db {
 }
 
 model Deck {
-  id        String      @id
-  name      String
-  level     String
-  cards     Flashcard[]
-  createdAt DateTime    @default(now())
+  id         String      @id
+  name       String
+  flashcards Flashcard[]
+  createdAt  DateTime    @default(now())
+}
+
+enum LearningState {
+  NEW
+  NOT_FAMILIAR
+  MASTERED
 }
 
 model Flashcard {
-  id            Int     @id @default(autoincrement())
+  id            String        @id @default(cuid())
   word          String
   pronunciation String
-  meaningEn     String
-  meaningZh     String
+  meaning       String
   wordType      String
   pitchAccent   Int?
   example       String?
+  learningState LearningState @default(NEW)
+  cloze         String
 
   deckId String
   deck   Deck   @relation(fields: [deckId], references: [id])
