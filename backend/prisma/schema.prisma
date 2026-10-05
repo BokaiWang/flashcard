@@ -1,0 +1,35 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Deck {
+  id        String      @id
+  name      String
+  level     String
+  cards     Flashcard[]
+  createdAt DateTime    @default(now())
+}
+
+model Flashcard {
+  id            Int     @id @default(autoincrement())
+  word          String
+  pronunciation String
+  meaningEn     String
+  meaningZh     String
+  wordType      String
+  pitchAccent   Int?
+  example       String?
+
+  deckId String
+  deck   Deck   @relation(fields: [deckId], references: [id])
+}

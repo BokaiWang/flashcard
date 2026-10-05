@@ -1,9 +1,12 @@
 import { Injectable } from '@nestjs/common';
+import { DatabaseService } from '../database/database.service.js';
 
 @Injectable()
 export class DecksService {
-  findAllDecks() {
-    return "I'm going to return all the decks";
+  constructor(private readonly databaseService: DatabaseService) {}
+
+  async findAllDecks() {
+    return "I'm going to return all decks";
   }
   findOneDeck() {
     return "I'm going to return one deck";
