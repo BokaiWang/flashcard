@@ -178,13 +178,13 @@ export type DeckOrderByWithRelationInput = {
 
 export type DeckWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  name?: string
   AND?: Prisma.DeckWhereInput | Prisma.DeckWhereInput[]
   OR?: Prisma.DeckWhereInput[]
   NOT?: Prisma.DeckWhereInput | Prisma.DeckWhereInput[]
-  name?: Prisma.StringFilter<"Deck"> | string
   createdAt?: Prisma.DateTimeFilter<"Deck"> | Date | string
   flashcards?: Prisma.FlashcardListRelationFilter
-}, "id">
+}, "id" | "name">
 
 export type DeckOrderByWithAggregationInput = {
   id?: Prisma.SortOrder

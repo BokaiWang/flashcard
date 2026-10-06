@@ -6,12 +6,12 @@ import {
   Param,
   Patch,
   Post,
+  UsePipes,
+  ValidationPipe,
 } from '@nestjs/common';
 import { DecksService } from './decks.service.js';
-import {
-  type DeckCreateInput,
-  type DeckUpdateInput,
-} from '../generated/prisma/models/Deck.js';
+import { CreateDeckDto } from './dto/createDeck.dto.js';
+import { UpdateDeckDto } from './dto/updateDeck.dto.js';
 
 @Controller('decks')
 export class DecksController {
@@ -28,12 +28,14 @@ export class DecksController {
   }
 
   @Post()
-  create(@Body() createDeckDto: DeckCreateInput) {
+  @UsePipes(ValidationPipe)
+  create(@Body() createDeckDto: CreateDeckDto) {
     return this.decksService.createDeck(createDeckDto);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateDeckDto: DeckUpdateInput) {
+  @UsePipes(ValidationPipe)
+  update(@Param('id') id: string, @Body() updateDeckDto: UpdateDeckDto) {
     return this.decksService.updateDeck(id, updateDeckDto);
   }
 
