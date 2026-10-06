@@ -1,26 +1,33 @@
 import { Injectable } from '@nestjs/common';
 import { DatabaseService } from '../database/database.service.js';
+import {
+  type DeckCreateInput,
+  type DeckUpdateInput,
+} from '../generated/prisma/models/Deck.js';
 
 @Injectable()
 export class DecksService {
   constructor(private readonly databaseService: DatabaseService) {}
 
   async findAllDecks() {
-    return "I'm going to return all decks";
+    return this.databaseService.deck.findMany();
   }
-  findOneDeck() {
-    return "I'm going to return one deck";
-  }
-
-  createDeck() {
-    return "I'm going to create one deck";
+  async findOneDeck(id: string) {
+    return this.databaseService.deck.findUnique({ where: { id } });
   }
 
-  updateDeck() {
-    return "I'm going to update one deck";
+  async createDeck(createDeckDto: DeckCreateInput) {
+    return this.databaseService.deck.create({ data: createDeckDto });
   }
 
-  deleteDeck() {
-    return "I'm going to delete one deck";
+  async updateDeck(id: string, updateDeckDto: DeckUpdateInput) {
+    return this.databaseService.deck.update({
+      where: { id },
+      data: updateDeckDto,
+    });
+  }
+
+  async deleteDeck(id: string) {
+    return this.databaseService.deck.delete({ where: { id } });
   }
 }

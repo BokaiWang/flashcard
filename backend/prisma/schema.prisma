@@ -13,7 +13,7 @@ datasource db {
 }
 
 model Deck {
-  id         String      @id
+  id         String      @id @default(cuid())
   name       String
   flashcards Flashcard[]
   createdAt  DateTime    @default(now())

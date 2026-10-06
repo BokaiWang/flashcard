@@ -205,14 +205,14 @@ export type DeckScalarWhereWithAggregatesInput = {
 }
 
 export type DeckCreateInput = {
-  id: string
+  id?: string
   name: string
   createdAt?: Date | string
   flashcards?: Prisma.FlashcardCreateNestedManyWithoutDeckInput
 }
 
 export type DeckUncheckedCreateInput = {
-  id: string
+  id?: string
   name: string
   createdAt?: Date | string
   flashcards?: Prisma.FlashcardUncheckedCreateNestedManyWithoutDeckInput
@@ -233,7 +233,7 @@ export type DeckUncheckedUpdateInput = {
 }
 
 export type DeckCreateManyInput = {
-  id: string
+  id?: string
   name: string
   createdAt?: Date | string
 }
@@ -296,13 +296,13 @@ export type DeckUpdateOneRequiredWithoutFlashcardsNestedInput = {
 }
 
 export type DeckCreateWithoutFlashcardsInput = {
-  id: string
+  id?: string
   name: string
   createdAt?: Date | string
 }
 
 export type DeckUncheckedCreateWithoutFlashcardsInput = {
-  id: string
+  id?: string
   name: string
   createdAt?: Date | string
 }

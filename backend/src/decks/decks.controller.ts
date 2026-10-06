@@ -1,5 +1,17 @@
-import { Controller, Delete, Get, Patch, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+} from '@nestjs/common';
 import { DecksService } from './decks.service.js';
+import {
+  type DeckCreateInput,
+  type DeckUpdateInput,
+} from '../generated/prisma/models/Deck.js';
 
 @Controller('decks')
 export class DecksController {
@@ -11,22 +23,22 @@ export class DecksController {
   }
 
   @Get(':id')
-  findOne() {
-    return this.decksService.findOneDeck();
+  findOne(@Param('id') id: string) {
+    return this.decksService.findOneDeck(id);
   }
 
   @Post()
-  create() {
-    return this.decksService.createDeck();
+  create(@Body() createDeckDto: DeckCreateInput) {
+    return this.decksService.createDeck(createDeckDto);
   }
 
   @Patch(':id')
-  update() {
-    return this.decksService.updateDeck();
+  update(@Param('id') id: string, @Body() updateDeckDto: DeckUpdateInput) {
+    return this.decksService.updateDeck(id, updateDeckDto);
   }
 
   @Delete(':id')
-  delete() {
-    return this.decksService.deleteDeck();
+  delete(@Param('id') id: string) {
+    return this.decksService.deleteDeck(id);
   }
 }
