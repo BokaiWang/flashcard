@@ -10,8 +10,8 @@ import {
   ValidationPipe,
 } from '@nestjs/common';
 import { DecksService } from './decks.service.js';
-import { CreateDeckDto } from './dto/createDeck.dto.js';
-import { UpdateDeckDto } from './dto/updateDeck.dto.js';
+import { CreateDeckDto } from './dto/create-deck.dto.js';
+import { UpdateDeckDto } from './dto/update-deck.dto.js';
 
 @Controller('decks')
 export class DecksController {
