@@ -16,8 +16,7 @@ export type FlashcardType = {
   // Japanese-specific
   wordType: WordType;
   pitchAccent: number; // 0, 1, 2, 3...
-  example?: string;
-  learningState: LearningState | null;
+  example: string;
   cloze: string;
   choices?: string[];
 
