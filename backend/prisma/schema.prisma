@@ -43,8 +43,8 @@ model Flashcard {
   meaning       String
   wordType      String
   pitchAccent   Int?
-  example       String?
-  cloze         String
+  example       String
+  cloze         String?
 
   ownerId             String? // null means system-provided
   owner               User?               @relation(fields: [ownerId], references: [id])

@@ -51,8 +51,11 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
+  User: 'User',
   Deck: 'Deck',
-  Flashcard: 'Flashcard'
+  Flashcard: 'Flashcard',
+  DeckFlashcard: 'DeckFlashcard',
+  FlashcardProgress: 'FlashcardProgress'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -71,10 +74,24 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+export const UserScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
 export const DeckScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  ownerId: 'ownerId'
 } as const
 
 export type DeckScalarFieldEnum = (typeof DeckScalarFieldEnum)[keyof typeof DeckScalarFieldEnum]
@@ -88,12 +105,35 @@ export const FlashcardScalarFieldEnum = {
   wordType: 'wordType',
   pitchAccent: 'pitchAccent',
   example: 'example',
-  learningState: 'learningState',
   cloze: 'cloze',
-  deckId: 'deckId'
+  ownerId: 'ownerId'
 } as const
 
 export type FlashcardScalarFieldEnum = (typeof FlashcardScalarFieldEnum)[keyof typeof FlashcardScalarFieldEnum]
+
+
+export const DeckFlashcardScalarFieldEnum = {
+  flashcardId: 'flashcardId',
+  deckId: 'deckId'
+} as const
+
+export type DeckFlashcardScalarFieldEnum = (typeof DeckFlashcardScalarFieldEnum)[keyof typeof DeckFlashcardScalarFieldEnum]
+
+
+export const FlashcardProgressScalarFieldEnum = {
+  learningState: 'learningState',
+  incorrect: 'incorrect',
+  correct: 'correct',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  lastReviewedAt: 'lastReviewedAt',
+  nextReviewAt: 'nextReviewAt',
+  interval: 'interval',
+  userId: 'userId',
+  flashcardId: 'flashcardId'
+} as const
+
+export type FlashcardProgressScalarFieldEnum = (typeof FlashcardProgressScalarFieldEnum)[keyof typeof FlashcardProgressScalarFieldEnum]
 
 
 export const SortOrder = {

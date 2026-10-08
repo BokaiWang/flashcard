@@ -8,6 +8,9 @@
  *
  * 🟢 You can import this file directly.
  */
+export type * from './models/User.js'
 export type * from './models/Deck.js'
 export type * from './models/Flashcard.js'
+export type * from './models/DeckFlashcard.js'
+export type * from './models/FlashcardProgress.js'
 export type * from './commonInputTypes.js'

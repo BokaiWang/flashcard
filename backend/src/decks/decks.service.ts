@@ -14,10 +14,19 @@ import { Prisma } from '../generated/prisma/client.js';
 export class DecksService {
   constructor(private readonly databaseService: DatabaseService) {}
 
-  async findAllDecks() {
-    return this.databaseService.deck.findMany();
+  async findAllDecks(userId: string) {
+    // Get system-owned and user's decks
+    return this.databaseService.deck.findMany({
+      where: {
+        OR: [
+          { ownerId: null },
+          ...(userId !== 'guest' ? [{ ownerId: userId }] : []),
+        ],
+      },
+    });
   }
 
+  // Probably not needed
   async findOneDeck(id: string) {
     const deck = await this.databaseService.deck.findUnique({
       where: { id },

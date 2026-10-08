@@ -42,9 +42,8 @@ export type FlashcardMinAggregateOutputType = {
   wordType: string | null
   pitchAccent: number | null
   example: string | null
-  learningState: $Enums.LearningState | null
   cloze: string | null
-  deckId: string | null
+  ownerId: string | null
 }
 
 export type FlashcardMaxAggregateOutputType = {
@@ -55,9 +54,8 @@ export type FlashcardMaxAggregateOutputType = {
   wordType: string | null
   pitchAccent: number | null
   example: string | null
-  learningState: $Enums.LearningState | null
   cloze: string | null
-  deckId: string | null
+  ownerId: string | null
 }
 
 export type FlashcardCountAggregateOutputType = {
@@ -68,9 +66,8 @@ export type FlashcardCountAggregateOutputType = {
   wordType: number
   pitchAccent: number
   example: number
-  learningState: number
   cloze: number
-  deckId: number
+  ownerId: number
   _all: number
 }
 
@@ -91,9 +88,8 @@ export type FlashcardMinAggregateInputType = {
   wordType?: true
   pitchAccent?: true
   example?: true
-  learningState?: true
   cloze?: true
-  deckId?: true
+  ownerId?: true
 }
 
 export type FlashcardMaxAggregateInputType = {
@@ -104,9 +100,8 @@ export type FlashcardMaxAggregateInputType = {
   wordType?: true
   pitchAccent?: true
   example?: true
-  learningState?: true
   cloze?: true
-  deckId?: true
+  ownerId?: true
 }
 
 export type FlashcardCountAggregateInputType = {
@@ -117,9 +112,8 @@ export type FlashcardCountAggregateInputType = {
   wordType?: true
   pitchAccent?: true
   example?: true
-  learningState?: true
   cloze?: true
-  deckId?: true
+  ownerId?: true
   _all?: true
 }
 
@@ -216,10 +210,9 @@ export type FlashcardGroupByOutputType = {
   meaning: string
   wordType: string
   pitchAccent: number | null
-  example: string | null
-  learningState: $Enums.LearningState
-  cloze: string
-  deckId: string
+  example: string
+  cloze: string | null
+  ownerId: string | null
   _count: FlashcardCountAggregateOutputType | null
   _avg: FlashcardAvgAggregateOutputType | null
   _sum: FlashcardSumAggregateOutputType | null
@@ -252,11 +245,12 @@ export type FlashcardWhereInput = {
   meaning?: Prisma.StringFilter<"Flashcard"> | string
   wordType?: Prisma.StringFilter<"Flashcard"> | string
   pitchAccent?: Prisma.IntNullableFilter<"Flashcard"> | number | null
-  example?: Prisma.StringNullableFilter<"Flashcard"> | string | null
-  learningState?: Prisma.EnumLearningStateFilter<"Flashcard"> | $Enums.LearningState
-  cloze?: Prisma.StringFilter<"Flashcard"> | string
-  deckId?: Prisma.StringFilter<"Flashcard"> | string
-  deck?: Prisma.XOR<Prisma.DeckScalarRelationFilter, Prisma.DeckWhereInput>
+  example?: Prisma.StringFilter<"Flashcard"> | string
+  cloze?: Prisma.StringNullableFilter<"Flashcard"> | string | null
+  ownerId?: Prisma.StringNullableFilter<"Flashcard"> | string | null
+  owner?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  decks?: Prisma.DeckFlashcardListRelationFilter
+  flashcardProgresses?: Prisma.FlashcardProgressListRelationFilter
 }
 
 export type FlashcardOrderByWithRelationInput = {
@@ -266,11 +260,12 @@ export type FlashcardOrderByWithRelationInput = {
   meaning?: Prisma.SortOrder
   wordType?: Prisma.SortOrder
   pitchAccent?: Prisma.SortOrderInput | Prisma.SortOrder
-  example?: Prisma.SortOrderInput | Prisma.SortOrder
-  learningState?: Prisma.SortOrder
-  cloze?: Prisma.SortOrder
-  deckId?: Prisma.SortOrder
-  deck?: Prisma.DeckOrderByWithRelationInput
+  example?: Prisma.SortOrder
+  cloze?: Prisma.SortOrderInput | Prisma.SortOrder
+  ownerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  owner?: Prisma.UserOrderByWithRelationInput
+  decks?: Prisma.DeckFlashcardOrderByRelationAggregateInput
+  flashcardProgresses?: Prisma.FlashcardProgressOrderByRelationAggregateInput
 }
 
 export type FlashcardWhereUniqueInput = Prisma.AtLeast<{
@@ -283,11 +278,12 @@ export type FlashcardWhereUniqueInput = Prisma.AtLeast<{
   meaning?: Prisma.StringFilter<"Flashcard"> | string
   wordType?: Prisma.StringFilter<"Flashcard"> | string
   pitchAccent?: Prisma.IntNullableFilter<"Flashcard"> | number | null
-  example?: Prisma.StringNullableFilter<"Flashcard"> | string | null
-  learningState?: Prisma.EnumLearningStateFilter<"Flashcard"> | $Enums.LearningState
-  cloze?: Prisma.StringFilter<"Flashcard"> | string
-  deckId?: Prisma.StringFilter<"Flashcard"> | string
-  deck?: Prisma.XOR<Prisma.DeckScalarRelationFilter, Prisma.DeckWhereInput>
+  example?: Prisma.StringFilter<"Flashcard"> | string
+  cloze?: Prisma.StringNullableFilter<"Flashcard"> | string | null
+  ownerId?: Prisma.StringNullableFilter<"Flashcard"> | string | null
+  owner?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  decks?: Prisma.DeckFlashcardListRelationFilter
+  flashcardProgresses?: Prisma.FlashcardProgressListRelationFilter
 }, "id">
 
 export type FlashcardOrderByWithAggregationInput = {
@@ -297,10 +293,9 @@ export type FlashcardOrderByWithAggregationInput = {
   meaning?: Prisma.SortOrder
   wordType?: Prisma.SortOrder
   pitchAccent?: Prisma.SortOrderInput | Prisma.SortOrder
-  example?: Prisma.SortOrderInput | Prisma.SortOrder
-  learningState?: Prisma.SortOrder
-  cloze?: Prisma.SortOrder
-  deckId?: Prisma.SortOrder
+  example?: Prisma.SortOrder
+  cloze?: Prisma.SortOrderInput | Prisma.SortOrder
+  ownerId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.FlashcardCountOrderByAggregateInput
   _avg?: Prisma.FlashcardAvgOrderByAggregateInput
   _max?: Prisma.FlashcardMaxOrderByAggregateInput
@@ -318,10 +313,9 @@ export type FlashcardScalarWhereWithAggregatesInput = {
   meaning?: Prisma.StringWithAggregatesFilter<"Flashcard"> | string
   wordType?: Prisma.StringWithAggregatesFilter<"Flashcard"> | string
   pitchAccent?: Prisma.IntNullableWithAggregatesFilter<"Flashcard"> | number | null
-  example?: Prisma.StringNullableWithAggregatesFilter<"Flashcard"> | string | null
-  learningState?: Prisma.EnumLearningStateWithAggregatesFilter<"Flashcard"> | $Enums.LearningState
-  cloze?: Prisma.StringWithAggregatesFilter<"Flashcard"> | string
-  deckId?: Prisma.StringWithAggregatesFilter<"Flashcard"> | string
+  example?: Prisma.StringWithAggregatesFilter<"Flashcard"> | string
+  cloze?: Prisma.StringNullableWithAggregatesFilter<"Flashcard"> | string | null
+  ownerId?: Prisma.StringNullableWithAggregatesFilter<"Flashcard"> | string | null
 }
 
 export type FlashcardCreateInput = {
@@ -331,10 +325,11 @@ export type FlashcardCreateInput = {
   meaning: string
   wordType: string
   pitchAccent?: number | null
-  example?: string | null
-  learningState?: $Enums.LearningState
-  cloze: string
-  deck: Prisma.DeckCreateNestedOneWithoutFlashcardsInput
+  example: string
+  cloze?: string | null
+  owner?: Prisma.UserCreateNestedOneWithoutFlashcardsInput
+  decks?: Prisma.DeckFlashcardCreateNestedManyWithoutFlashcardInput
+  flashcardProgresses?: Prisma.FlashcardProgressCreateNestedManyWithoutFlashcardInput
 }
 
 export type FlashcardUncheckedCreateInput = {
@@ -344,10 +339,11 @@ export type FlashcardUncheckedCreateInput = {
   meaning: string
   wordType: string
   pitchAccent?: number | null
-  example?: string | null
-  learningState?: $Enums.LearningState
-  cloze: string
-  deckId: string
+  example: string
+  cloze?: string | null
+  ownerId?: string | null
+  decks?: Prisma.DeckFlashcardUncheckedCreateNestedManyWithoutFlashcardInput
+  flashcardProgresses?: Prisma.FlashcardProgressUncheckedCreateNestedManyWithoutFlashcardInput
 }
 
 export type FlashcardUpdateInput = {
@@ -357,10 +353,11 @@ export type FlashcardUpdateInput = {
   meaning?: Prisma.StringFieldUpdateOperationsInput | string
   wordType?: Prisma.StringFieldUpdateOperationsInput | string
   pitchAccent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningState?: Prisma.EnumLearningStateFieldUpdateOperationsInput | $Enums.LearningState
-  cloze?: Prisma.StringFieldUpdateOperationsInput | string
-  deck?: Prisma.DeckUpdateOneRequiredWithoutFlashcardsNestedInput
+  example?: Prisma.StringFieldUpdateOperationsInput | string
+  cloze?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  owner?: Prisma.UserUpdateOneWithoutFlashcardsNestedInput
+  decks?: Prisma.DeckFlashcardUpdateManyWithoutFlashcardNestedInput
+  flashcardProgresses?: Prisma.FlashcardProgressUpdateManyWithoutFlashcardNestedInput
 }
 
 export type FlashcardUncheckedUpdateInput = {
@@ -370,10 +367,11 @@ export type FlashcardUncheckedUpdateInput = {
   meaning?: Prisma.StringFieldUpdateOperationsInput | string
   wordType?: Prisma.StringFieldUpdateOperationsInput | string
   pitchAccent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningState?: Prisma.EnumLearningStateFieldUpdateOperationsInput | $Enums.LearningState
-  cloze?: Prisma.StringFieldUpdateOperationsInput | string
-  deckId?: Prisma.StringFieldUpdateOperationsInput | string
+  example?: Prisma.StringFieldUpdateOperationsInput | string
+  cloze?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decks?: Prisma.DeckFlashcardUncheckedUpdateManyWithoutFlashcardNestedInput
+  flashcardProgresses?: Prisma.FlashcardProgressUncheckedUpdateManyWithoutFlashcardNestedInput
 }
 
 export type FlashcardCreateManyInput = {
@@ -383,10 +381,9 @@ export type FlashcardCreateManyInput = {
   meaning: string
   wordType: string
   pitchAccent?: number | null
-  example?: string | null
-  learningState?: $Enums.LearningState
-  cloze: string
-  deckId: string
+  example: string
+  cloze?: string | null
+  ownerId?: string | null
 }
 
 export type FlashcardUpdateManyMutationInput = {
@@ -396,9 +393,8 @@ export type FlashcardUpdateManyMutationInput = {
   meaning?: Prisma.StringFieldUpdateOperationsInput | string
   wordType?: Prisma.StringFieldUpdateOperationsInput | string
   pitchAccent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningState?: Prisma.EnumLearningStateFieldUpdateOperationsInput | $Enums.LearningState
-  cloze?: Prisma.StringFieldUpdateOperationsInput | string
+  example?: Prisma.StringFieldUpdateOperationsInput | string
+  cloze?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type FlashcardUncheckedUpdateManyInput = {
@@ -408,10 +404,9 @@ export type FlashcardUncheckedUpdateManyInput = {
   meaning?: Prisma.StringFieldUpdateOperationsInput | string
   wordType?: Prisma.StringFieldUpdateOperationsInput | string
   pitchAccent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningState?: Prisma.EnumLearningStateFieldUpdateOperationsInput | $Enums.LearningState
-  cloze?: Prisma.StringFieldUpdateOperationsInput | string
-  deckId?: Prisma.StringFieldUpdateOperationsInput | string
+  example?: Prisma.StringFieldUpdateOperationsInput | string
+  cloze?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type FlashcardListRelationFilter = {
@@ -432,9 +427,8 @@ export type FlashcardCountOrderByAggregateInput = {
   wordType?: Prisma.SortOrder
   pitchAccent?: Prisma.SortOrder
   example?: Prisma.SortOrder
-  learningState?: Prisma.SortOrder
   cloze?: Prisma.SortOrder
-  deckId?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrder
 }
 
 export type FlashcardAvgOrderByAggregateInput = {
@@ -449,9 +443,8 @@ export type FlashcardMaxOrderByAggregateInput = {
   wordType?: Prisma.SortOrder
   pitchAccent?: Prisma.SortOrder
   example?: Prisma.SortOrder
-  learningState?: Prisma.SortOrder
   cloze?: Prisma.SortOrder
-  deckId?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrder
 }
 
 export type FlashcardMinOrderByAggregateInput = {
@@ -462,54 +455,58 @@ export type FlashcardMinOrderByAggregateInput = {
   wordType?: Prisma.SortOrder
   pitchAccent?: Prisma.SortOrder
   example?: Prisma.SortOrder
-  learningState?: Prisma.SortOrder
   cloze?: Prisma.SortOrder
-  deckId?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrder
 }
 
 export type FlashcardSumOrderByAggregateInput = {
   pitchAccent?: Prisma.SortOrder
 }
 
-export type FlashcardCreateNestedManyWithoutDeckInput = {
-  create?: Prisma.XOR<Prisma.FlashcardCreateWithoutDeckInput, Prisma.FlashcardUncheckedCreateWithoutDeckInput> | Prisma.FlashcardCreateWithoutDeckInput[] | Prisma.FlashcardUncheckedCreateWithoutDeckInput[]
-  connectOrCreate?: Prisma.FlashcardCreateOrConnectWithoutDeckInput | Prisma.FlashcardCreateOrConnectWithoutDeckInput[]
-  createMany?: Prisma.FlashcardCreateManyDeckInputEnvelope
+export type FlashcardScalarRelationFilter = {
+  is?: Prisma.FlashcardWhereInput
+  isNot?: Prisma.FlashcardWhereInput
+}
+
+export type FlashcardCreateNestedManyWithoutOwnerInput = {
+  create?: Prisma.XOR<Prisma.FlashcardCreateWithoutOwnerInput, Prisma.FlashcardUncheckedCreateWithoutOwnerInput> | Prisma.FlashcardCreateWithoutOwnerInput[] | Prisma.FlashcardUncheckedCreateWithoutOwnerInput[]
+  connectOrCreate?: Prisma.FlashcardCreateOrConnectWithoutOwnerInput | Prisma.FlashcardCreateOrConnectWithoutOwnerInput[]
+  createMany?: Prisma.FlashcardCreateManyOwnerInputEnvelope
   connect?: Prisma.FlashcardWhereUniqueInput | Prisma.FlashcardWhereUniqueInput[]
 }
 
-export type FlashcardUncheckedCreateNestedManyWithoutDeckInput = {
-  create?: Prisma.XOR<Prisma.FlashcardCreateWithoutDeckInput, Prisma.FlashcardUncheckedCreateWithoutDeckInput> | Prisma.FlashcardCreateWithoutDeckInput[] | Prisma.FlashcardUncheckedCreateWithoutDeckInput[]
-  connectOrCreate?: Prisma.FlashcardCreateOrConnectWithoutDeckInput | Prisma.FlashcardCreateOrConnectWithoutDeckInput[]
-  createMany?: Prisma.FlashcardCreateManyDeckInputEnvelope
+export type FlashcardUncheckedCreateNestedManyWithoutOwnerInput = {
+  create?: Prisma.XOR<Prisma.FlashcardCreateWithoutOwnerInput, Prisma.FlashcardUncheckedCreateWithoutOwnerInput> | Prisma.FlashcardCreateWithoutOwnerInput[] | Prisma.FlashcardUncheckedCreateWithoutOwnerInput[]
+  connectOrCreate?: Prisma.FlashcardCreateOrConnectWithoutOwnerInput | Prisma.FlashcardCreateOrConnectWithoutOwnerInput[]
+  createMany?: Prisma.FlashcardCreateManyOwnerInputEnvelope
   connect?: Prisma.FlashcardWhereUniqueInput | Prisma.FlashcardWhereUniqueInput[]
 }
 
-export type FlashcardUpdateManyWithoutDeckNestedInput = {
-  create?: Prisma.XOR<Prisma.FlashcardCreateWithoutDeckInput, Prisma.FlashcardUncheckedCreateWithoutDeckInput> | Prisma.FlashcardCreateWithoutDeckInput[] | Prisma.FlashcardUncheckedCreateWithoutDeckInput[]
-  connectOrCreate?: Prisma.FlashcardCreateOrConnectWithoutDeckInput | Prisma.FlashcardCreateOrConnectWithoutDeckInput[]
-  upsert?: Prisma.FlashcardUpsertWithWhereUniqueWithoutDeckInput | Prisma.FlashcardUpsertWithWhereUniqueWithoutDeckInput[]
-  createMany?: Prisma.FlashcardCreateManyDeckInputEnvelope
+export type FlashcardUpdateManyWithoutOwnerNestedInput = {
+  create?: Prisma.XOR<Prisma.FlashcardCreateWithoutOwnerInput, Prisma.FlashcardUncheckedCreateWithoutOwnerInput> | Prisma.FlashcardCreateWithoutOwnerInput[] | Prisma.FlashcardUncheckedCreateWithoutOwnerInput[]
+  connectOrCreate?: Prisma.FlashcardCreateOrConnectWithoutOwnerInput | Prisma.FlashcardCreateOrConnectWithoutOwnerInput[]
+  upsert?: Prisma.FlashcardUpsertWithWhereUniqueWithoutOwnerInput | Prisma.FlashcardUpsertWithWhereUniqueWithoutOwnerInput[]
+  createMany?: Prisma.FlashcardCreateManyOwnerInputEnvelope
   set?: Prisma.FlashcardWhereUniqueInput | Prisma.FlashcardWhereUniqueInput[]
   disconnect?: Prisma.FlashcardWhereUniqueInput | Prisma.FlashcardWhereUniqueInput[]
   delete?: Prisma.FlashcardWhereUniqueInput | Prisma.FlashcardWhereUniqueInput[]
   connect?: Prisma.FlashcardWhereUniqueInput | Prisma.FlashcardWhereUniqueInput[]
-  update?: Prisma.FlashcardUpdateWithWhereUniqueWithoutDeckInput | Prisma.FlashcardUpdateWithWhereUniqueWithoutDeckInput[]
-  updateMany?: Prisma.FlashcardUpdateManyWithWhereWithoutDeckInput | Prisma.FlashcardUpdateManyWithWhereWithoutDeckInput[]
+  update?: Prisma.FlashcardUpdateWithWhereUniqueWithoutOwnerInput | Prisma.FlashcardUpdateWithWhereUniqueWithoutOwnerInput[]
+  updateMany?: Prisma.FlashcardUpdateManyWithWhereWithoutOwnerInput | Prisma.FlashcardUpdateManyWithWhereWithoutOwnerInput[]
   deleteMany?: Prisma.FlashcardScalarWhereInput | Prisma.FlashcardScalarWhereInput[]
 }
 
-export type FlashcardUncheckedUpdateManyWithoutDeckNestedInput = {
-  create?: Prisma.XOR<Prisma.FlashcardCreateWithoutDeckInput, Prisma.FlashcardUncheckedCreateWithoutDeckInput> | Prisma.FlashcardCreateWithoutDeckInput[] | Prisma.FlashcardUncheckedCreateWithoutDeckInput[]
-  connectOrCreate?: Prisma.FlashcardCreateOrConnectWithoutDeckInput | Prisma.FlashcardCreateOrConnectWithoutDeckInput[]
-  upsert?: Prisma.FlashcardUpsertWithWhereUniqueWithoutDeckInput | Prisma.FlashcardUpsertWithWhereUniqueWithoutDeckInput[]
-  createMany?: Prisma.FlashcardCreateManyDeckInputEnvelope
+export type FlashcardUncheckedUpdateManyWithoutOwnerNestedInput = {
+  create?: Prisma.XOR<Prisma.FlashcardCreateWithoutOwnerInput, Prisma.FlashcardUncheckedCreateWithoutOwnerInput> | Prisma.FlashcardCreateWithoutOwnerInput[] | Prisma.FlashcardUncheckedCreateWithoutOwnerInput[]
+  connectOrCreate?: Prisma.FlashcardCreateOrConnectWithoutOwnerInput | Prisma.FlashcardCreateOrConnectWithoutOwnerInput[]
+  upsert?: Prisma.FlashcardUpsertWithWhereUniqueWithoutOwnerInput | Prisma.FlashcardUpsertWithWhereUniqueWithoutOwnerInput[]
+  createMany?: Prisma.FlashcardCreateManyOwnerInputEnvelope
   set?: Prisma.FlashcardWhereUniqueInput | Prisma.FlashcardWhereUniqueInput[]
   disconnect?: Prisma.FlashcardWhereUniqueInput | Prisma.FlashcardWhereUniqueInput[]
   delete?: Prisma.FlashcardWhereUniqueInput | Prisma.FlashcardWhereUniqueInput[]
   connect?: Prisma.FlashcardWhereUniqueInput | Prisma.FlashcardWhereUniqueInput[]
-  update?: Prisma.FlashcardUpdateWithWhereUniqueWithoutDeckInput | Prisma.FlashcardUpdateWithWhereUniqueWithoutDeckInput[]
-  updateMany?: Prisma.FlashcardUpdateManyWithWhereWithoutDeckInput | Prisma.FlashcardUpdateManyWithWhereWithoutDeckInput[]
+  update?: Prisma.FlashcardUpdateWithWhereUniqueWithoutOwnerInput | Prisma.FlashcardUpdateWithWhereUniqueWithoutOwnerInput[]
+  updateMany?: Prisma.FlashcardUpdateManyWithWhereWithoutOwnerInput | Prisma.FlashcardUpdateManyWithWhereWithoutOwnerInput[]
   deleteMany?: Prisma.FlashcardScalarWhereInput | Prisma.FlashcardScalarWhereInput[]
 }
 
@@ -521,62 +518,84 @@ export type NullableIntFieldUpdateOperationsInput = {
   divide?: number
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
+export type FlashcardCreateNestedOneWithoutDecksInput = {
+  create?: Prisma.XOR<Prisma.FlashcardCreateWithoutDecksInput, Prisma.FlashcardUncheckedCreateWithoutDecksInput>
+  connectOrCreate?: Prisma.FlashcardCreateOrConnectWithoutDecksInput
+  connect?: Prisma.FlashcardWhereUniqueInput
 }
 
-export type EnumLearningStateFieldUpdateOperationsInput = {
-  set?: $Enums.LearningState
+export type FlashcardUpdateOneRequiredWithoutDecksNestedInput = {
+  create?: Prisma.XOR<Prisma.FlashcardCreateWithoutDecksInput, Prisma.FlashcardUncheckedCreateWithoutDecksInput>
+  connectOrCreate?: Prisma.FlashcardCreateOrConnectWithoutDecksInput
+  upsert?: Prisma.FlashcardUpsertWithoutDecksInput
+  connect?: Prisma.FlashcardWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FlashcardUpdateToOneWithWhereWithoutDecksInput, Prisma.FlashcardUpdateWithoutDecksInput>, Prisma.FlashcardUncheckedUpdateWithoutDecksInput>
 }
 
-export type FlashcardCreateWithoutDeckInput = {
+export type FlashcardCreateNestedOneWithoutFlashcardProgressesInput = {
+  create?: Prisma.XOR<Prisma.FlashcardCreateWithoutFlashcardProgressesInput, Prisma.FlashcardUncheckedCreateWithoutFlashcardProgressesInput>
+  connectOrCreate?: Prisma.FlashcardCreateOrConnectWithoutFlashcardProgressesInput
+  connect?: Prisma.FlashcardWhereUniqueInput
+}
+
+export type FlashcardUpdateOneRequiredWithoutFlashcardProgressesNestedInput = {
+  create?: Prisma.XOR<Prisma.FlashcardCreateWithoutFlashcardProgressesInput, Prisma.FlashcardUncheckedCreateWithoutFlashcardProgressesInput>
+  connectOrCreate?: Prisma.FlashcardCreateOrConnectWithoutFlashcardProgressesInput
+  upsert?: Prisma.FlashcardUpsertWithoutFlashcardProgressesInput
+  connect?: Prisma.FlashcardWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FlashcardUpdateToOneWithWhereWithoutFlashcardProgressesInput, Prisma.FlashcardUpdateWithoutFlashcardProgressesInput>, Prisma.FlashcardUncheckedUpdateWithoutFlashcardProgressesInput>
+}
+
+export type FlashcardCreateWithoutOwnerInput = {
   id?: string
   word: string
   pronunciation: string
   meaning: string
   wordType: string
   pitchAccent?: number | null
-  example?: string | null
-  learningState?: $Enums.LearningState
-  cloze: string
+  example: string
+  cloze?: string | null
+  decks?: Prisma.DeckFlashcardCreateNestedManyWithoutFlashcardInput
+  flashcardProgresses?: Prisma.FlashcardProgressCreateNestedManyWithoutFlashcardInput
 }
 
-export type FlashcardUncheckedCreateWithoutDeckInput = {
+export type FlashcardUncheckedCreateWithoutOwnerInput = {
   id?: string
   word: string
   pronunciation: string
   meaning: string
   wordType: string
   pitchAccent?: number | null
-  example?: string | null
-  learningState?: $Enums.LearningState
-  cloze: string
+  example: string
+  cloze?: string | null
+  decks?: Prisma.DeckFlashcardUncheckedCreateNestedManyWithoutFlashcardInput
+  flashcardProgresses?: Prisma.FlashcardProgressUncheckedCreateNestedManyWithoutFlashcardInput
 }
 
-export type FlashcardCreateOrConnectWithoutDeckInput = {
+export type FlashcardCreateOrConnectWithoutOwnerInput = {
   where: Prisma.FlashcardWhereUniqueInput
-  create: Prisma.XOR<Prisma.FlashcardCreateWithoutDeckInput, Prisma.FlashcardUncheckedCreateWithoutDeckInput>
+  create: Prisma.XOR<Prisma.FlashcardCreateWithoutOwnerInput, Prisma.FlashcardUncheckedCreateWithoutOwnerInput>
 }
 
-export type FlashcardCreateManyDeckInputEnvelope = {
-  data: Prisma.FlashcardCreateManyDeckInput | Prisma.FlashcardCreateManyDeckInput[]
+export type FlashcardCreateManyOwnerInputEnvelope = {
+  data: Prisma.FlashcardCreateManyOwnerInput | Prisma.FlashcardCreateManyOwnerInput[]
   skipDuplicates?: boolean
 }
 
-export type FlashcardUpsertWithWhereUniqueWithoutDeckInput = {
+export type FlashcardUpsertWithWhereUniqueWithoutOwnerInput = {
   where: Prisma.FlashcardWhereUniqueInput
-  update: Prisma.XOR<Prisma.FlashcardUpdateWithoutDeckInput, Prisma.FlashcardUncheckedUpdateWithoutDeckInput>
-  create: Prisma.XOR<Prisma.FlashcardCreateWithoutDeckInput, Prisma.FlashcardUncheckedCreateWithoutDeckInput>
+  update: Prisma.XOR<Prisma.FlashcardUpdateWithoutOwnerInput, Prisma.FlashcardUncheckedUpdateWithoutOwnerInput>
+  create: Prisma.XOR<Prisma.FlashcardCreateWithoutOwnerInput, Prisma.FlashcardUncheckedCreateWithoutOwnerInput>
 }
 
-export type FlashcardUpdateWithWhereUniqueWithoutDeckInput = {
+export type FlashcardUpdateWithWhereUniqueWithoutOwnerInput = {
   where: Prisma.FlashcardWhereUniqueInput
-  data: Prisma.XOR<Prisma.FlashcardUpdateWithoutDeckInput, Prisma.FlashcardUncheckedUpdateWithoutDeckInput>
+  data: Prisma.XOR<Prisma.FlashcardUpdateWithoutOwnerInput, Prisma.FlashcardUncheckedUpdateWithoutOwnerInput>
 }
 
-export type FlashcardUpdateManyWithWhereWithoutDeckInput = {
+export type FlashcardUpdateManyWithWhereWithoutOwnerInput = {
   where: Prisma.FlashcardScalarWhereInput
-  data: Prisma.XOR<Prisma.FlashcardUpdateManyMutationInput, Prisma.FlashcardUncheckedUpdateManyWithoutDeckInput>
+  data: Prisma.XOR<Prisma.FlashcardUpdateManyMutationInput, Prisma.FlashcardUncheckedUpdateManyWithoutOwnerInput>
 }
 
 export type FlashcardScalarWhereInput = {
@@ -589,60 +608,233 @@ export type FlashcardScalarWhereInput = {
   meaning?: Prisma.StringFilter<"Flashcard"> | string
   wordType?: Prisma.StringFilter<"Flashcard"> | string
   pitchAccent?: Prisma.IntNullableFilter<"Flashcard"> | number | null
-  example?: Prisma.StringNullableFilter<"Flashcard"> | string | null
-  learningState?: Prisma.EnumLearningStateFilter<"Flashcard"> | $Enums.LearningState
-  cloze?: Prisma.StringFilter<"Flashcard"> | string
-  deckId?: Prisma.StringFilter<"Flashcard"> | string
+  example?: Prisma.StringFilter<"Flashcard"> | string
+  cloze?: Prisma.StringNullableFilter<"Flashcard"> | string | null
+  ownerId?: Prisma.StringNullableFilter<"Flashcard"> | string | null
 }
 
-export type FlashcardCreateManyDeckInput = {
+export type FlashcardCreateWithoutDecksInput = {
   id?: string
   word: string
   pronunciation: string
   meaning: string
   wordType: string
   pitchAccent?: number | null
-  example?: string | null
-  learningState?: $Enums.LearningState
-  cloze: string
+  example: string
+  cloze?: string | null
+  owner?: Prisma.UserCreateNestedOneWithoutFlashcardsInput
+  flashcardProgresses?: Prisma.FlashcardProgressCreateNestedManyWithoutFlashcardInput
 }
 
-export type FlashcardUpdateWithoutDeckInput = {
+export type FlashcardUncheckedCreateWithoutDecksInput = {
+  id?: string
+  word: string
+  pronunciation: string
+  meaning: string
+  wordType: string
+  pitchAccent?: number | null
+  example: string
+  cloze?: string | null
+  ownerId?: string | null
+  flashcardProgresses?: Prisma.FlashcardProgressUncheckedCreateNestedManyWithoutFlashcardInput
+}
+
+export type FlashcardCreateOrConnectWithoutDecksInput = {
+  where: Prisma.FlashcardWhereUniqueInput
+  create: Prisma.XOR<Prisma.FlashcardCreateWithoutDecksInput, Prisma.FlashcardUncheckedCreateWithoutDecksInput>
+}
+
+export type FlashcardUpsertWithoutDecksInput = {
+  update: Prisma.XOR<Prisma.FlashcardUpdateWithoutDecksInput, Prisma.FlashcardUncheckedUpdateWithoutDecksInput>
+  create: Prisma.XOR<Prisma.FlashcardCreateWithoutDecksInput, Prisma.FlashcardUncheckedCreateWithoutDecksInput>
+  where?: Prisma.FlashcardWhereInput
+}
+
+export type FlashcardUpdateToOneWithWhereWithoutDecksInput = {
+  where?: Prisma.FlashcardWhereInput
+  data: Prisma.XOR<Prisma.FlashcardUpdateWithoutDecksInput, Prisma.FlashcardUncheckedUpdateWithoutDecksInput>
+}
+
+export type FlashcardUpdateWithoutDecksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   word?: Prisma.StringFieldUpdateOperationsInput | string
   pronunciation?: Prisma.StringFieldUpdateOperationsInput | string
   meaning?: Prisma.StringFieldUpdateOperationsInput | string
   wordType?: Prisma.StringFieldUpdateOperationsInput | string
   pitchAccent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningState?: Prisma.EnumLearningStateFieldUpdateOperationsInput | $Enums.LearningState
-  cloze?: Prisma.StringFieldUpdateOperationsInput | string
+  example?: Prisma.StringFieldUpdateOperationsInput | string
+  cloze?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  owner?: Prisma.UserUpdateOneWithoutFlashcardsNestedInput
+  flashcardProgresses?: Prisma.FlashcardProgressUpdateManyWithoutFlashcardNestedInput
 }
 
-export type FlashcardUncheckedUpdateWithoutDeckInput = {
+export type FlashcardUncheckedUpdateWithoutDecksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   word?: Prisma.StringFieldUpdateOperationsInput | string
   pronunciation?: Prisma.StringFieldUpdateOperationsInput | string
   meaning?: Prisma.StringFieldUpdateOperationsInput | string
   wordType?: Prisma.StringFieldUpdateOperationsInput | string
   pitchAccent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningState?: Prisma.EnumLearningStateFieldUpdateOperationsInput | $Enums.LearningState
-  cloze?: Prisma.StringFieldUpdateOperationsInput | string
+  example?: Prisma.StringFieldUpdateOperationsInput | string
+  cloze?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  flashcardProgresses?: Prisma.FlashcardProgressUncheckedUpdateManyWithoutFlashcardNestedInput
 }
 
-export type FlashcardUncheckedUpdateManyWithoutDeckInput = {
+export type FlashcardCreateWithoutFlashcardProgressesInput = {
+  id?: string
+  word: string
+  pronunciation: string
+  meaning: string
+  wordType: string
+  pitchAccent?: number | null
+  example: string
+  cloze?: string | null
+  owner?: Prisma.UserCreateNestedOneWithoutFlashcardsInput
+  decks?: Prisma.DeckFlashcardCreateNestedManyWithoutFlashcardInput
+}
+
+export type FlashcardUncheckedCreateWithoutFlashcardProgressesInput = {
+  id?: string
+  word: string
+  pronunciation: string
+  meaning: string
+  wordType: string
+  pitchAccent?: number | null
+  example: string
+  cloze?: string | null
+  ownerId?: string | null
+  decks?: Prisma.DeckFlashcardUncheckedCreateNestedManyWithoutFlashcardInput
+}
+
+export type FlashcardCreateOrConnectWithoutFlashcardProgressesInput = {
+  where: Prisma.FlashcardWhereUniqueInput
+  create: Prisma.XOR<Prisma.FlashcardCreateWithoutFlashcardProgressesInput, Prisma.FlashcardUncheckedCreateWithoutFlashcardProgressesInput>
+}
+
+export type FlashcardUpsertWithoutFlashcardProgressesInput = {
+  update: Prisma.XOR<Prisma.FlashcardUpdateWithoutFlashcardProgressesInput, Prisma.FlashcardUncheckedUpdateWithoutFlashcardProgressesInput>
+  create: Prisma.XOR<Prisma.FlashcardCreateWithoutFlashcardProgressesInput, Prisma.FlashcardUncheckedCreateWithoutFlashcardProgressesInput>
+  where?: Prisma.FlashcardWhereInput
+}
+
+export type FlashcardUpdateToOneWithWhereWithoutFlashcardProgressesInput = {
+  where?: Prisma.FlashcardWhereInput
+  data: Prisma.XOR<Prisma.FlashcardUpdateWithoutFlashcardProgressesInput, Prisma.FlashcardUncheckedUpdateWithoutFlashcardProgressesInput>
+}
+
+export type FlashcardUpdateWithoutFlashcardProgressesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   word?: Prisma.StringFieldUpdateOperationsInput | string
   pronunciation?: Prisma.StringFieldUpdateOperationsInput | string
   meaning?: Prisma.StringFieldUpdateOperationsInput | string
   wordType?: Prisma.StringFieldUpdateOperationsInput | string
   pitchAccent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  example?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningState?: Prisma.EnumLearningStateFieldUpdateOperationsInput | $Enums.LearningState
-  cloze?: Prisma.StringFieldUpdateOperationsInput | string
+  example?: Prisma.StringFieldUpdateOperationsInput | string
+  cloze?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  owner?: Prisma.UserUpdateOneWithoutFlashcardsNestedInput
+  decks?: Prisma.DeckFlashcardUpdateManyWithoutFlashcardNestedInput
 }
 
+export type FlashcardUncheckedUpdateWithoutFlashcardProgressesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  word?: Prisma.StringFieldUpdateOperationsInput | string
+  pronunciation?: Prisma.StringFieldUpdateOperationsInput | string
+  meaning?: Prisma.StringFieldUpdateOperationsInput | string
+  wordType?: Prisma.StringFieldUpdateOperationsInput | string
+  pitchAccent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  example?: Prisma.StringFieldUpdateOperationsInput | string
+  cloze?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decks?: Prisma.DeckFlashcardUncheckedUpdateManyWithoutFlashcardNestedInput
+}
+
+export type FlashcardCreateManyOwnerInput = {
+  id?: string
+  word: string
+  pronunciation: string
+  meaning: string
+  wordType: string
+  pitchAccent?: number | null
+  example: string
+  cloze?: string | null
+}
+
+export type FlashcardUpdateWithoutOwnerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  word?: Prisma.StringFieldUpdateOperationsInput | string
+  pronunciation?: Prisma.StringFieldUpdateOperationsInput | string
+  meaning?: Prisma.StringFieldUpdateOperationsInput | string
+  wordType?: Prisma.StringFieldUpdateOperationsInput | string
+  pitchAccent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  example?: Prisma.StringFieldUpdateOperationsInput | string
+  cloze?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decks?: Prisma.DeckFlashcardUpdateManyWithoutFlashcardNestedInput
+  flashcardProgresses?: Prisma.FlashcardProgressUpdateManyWithoutFlashcardNestedInput
+}
+
+export type FlashcardUncheckedUpdateWithoutOwnerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  word?: Prisma.StringFieldUpdateOperationsInput | string
+  pronunciation?: Prisma.StringFieldUpdateOperationsInput | string
+  meaning?: Prisma.StringFieldUpdateOperationsInput | string
+  wordType?: Prisma.StringFieldUpdateOperationsInput | string
+  pitchAccent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  example?: Prisma.StringFieldUpdateOperationsInput | string
+  cloze?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decks?: Prisma.DeckFlashcardUncheckedUpdateManyWithoutFlashcardNestedInput
+  flashcardProgresses?: Prisma.FlashcardProgressUncheckedUpdateManyWithoutFlashcardNestedInput
+}
+
+export type FlashcardUncheckedUpdateManyWithoutOwnerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  word?: Prisma.StringFieldUpdateOperationsInput | string
+  pronunciation?: Prisma.StringFieldUpdateOperationsInput | string
+  meaning?: Prisma.StringFieldUpdateOperationsInput | string
+  wordType?: Prisma.StringFieldUpdateOperationsInput | string
+  pitchAccent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  example?: Prisma.StringFieldUpdateOperationsInput | string
+  cloze?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+
+/**
+ * Count Type FlashcardCountOutputType
+ */
+
+export type FlashcardCountOutputType = {
+  decks: number
+  flashcardProgresses: number
+}
+
+export type FlashcardCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  decks?: boolean | FlashcardCountOutputTypeCountDecksArgs
+  flashcardProgresses?: boolean | FlashcardCountOutputTypeCountFlashcardProgressesArgs
+}
+
+/**
+ * FlashcardCountOutputType without action
+ */
+export type FlashcardCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FlashcardCountOutputType
+   */
+  select?: Prisma.FlashcardCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * FlashcardCountOutputType without action
+ */
+export type FlashcardCountOutputTypeCountDecksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DeckFlashcardWhereInput
+}
+
+/**
+ * FlashcardCountOutputType without action
+ */
+export type FlashcardCountOutputTypeCountFlashcardProgressesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FlashcardProgressWhereInput
+}
 
 
 export type FlashcardSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -653,10 +845,12 @@ export type FlashcardSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   wordType?: boolean
   pitchAccent?: boolean
   example?: boolean
-  learningState?: boolean
   cloze?: boolean
-  deckId?: boolean
-  deck?: boolean | Prisma.DeckDefaultArgs<ExtArgs>
+  ownerId?: boolean
+  owner?: boolean | Prisma.Flashcard$ownerArgs<ExtArgs>
+  decks?: boolean | Prisma.Flashcard$decksArgs<ExtArgs>
+  flashcardProgresses?: boolean | Prisma.Flashcard$flashcardProgressesArgs<ExtArgs>
+  _count?: boolean | Prisma.FlashcardCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["flashcard"]>
 
 export type FlashcardSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -667,10 +861,9 @@ export type FlashcardSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   wordType?: boolean
   pitchAccent?: boolean
   example?: boolean
-  learningState?: boolean
   cloze?: boolean
-  deckId?: boolean
-  deck?: boolean | Prisma.DeckDefaultArgs<ExtArgs>
+  ownerId?: boolean
+  owner?: boolean | Prisma.Flashcard$ownerArgs<ExtArgs>
 }, ExtArgs["result"]["flashcard"]>
 
 export type FlashcardSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -681,10 +874,9 @@ export type FlashcardSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   wordType?: boolean
   pitchAccent?: boolean
   example?: boolean
-  learningState?: boolean
   cloze?: boolean
-  deckId?: boolean
-  deck?: boolean | Prisma.DeckDefaultArgs<ExtArgs>
+  ownerId?: boolean
+  owner?: boolean | Prisma.Flashcard$ownerArgs<ExtArgs>
 }, ExtArgs["result"]["flashcard"]>
 
 export type FlashcardSelectScalar = {
@@ -695,26 +887,30 @@ export type FlashcardSelectScalar = {
   wordType?: boolean
   pitchAccent?: boolean
   example?: boolean
-  learningState?: boolean
   cloze?: boolean
-  deckId?: boolean
+  ownerId?: boolean
 }
 
-export type FlashcardOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "word" | "pronunciation" | "meaning" | "wordType" | "pitchAccent" | "example" | "learningState" | "cloze" | "deckId", ExtArgs["result"]["flashcard"]>
+export type FlashcardOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "word" | "pronunciation" | "meaning" | "wordType" | "pitchAccent" | "example" | "cloze" | "ownerId", ExtArgs["result"]["flashcard"]>
 export type FlashcardInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  deck?: boolean | Prisma.DeckDefaultArgs<ExtArgs>
+  owner?: boolean | Prisma.Flashcard$ownerArgs<ExtArgs>
+  decks?: boolean | Prisma.Flashcard$decksArgs<ExtArgs>
+  flashcardProgresses?: boolean | Prisma.Flashcard$flashcardProgressesArgs<ExtArgs>
+  _count?: boolean | Prisma.FlashcardCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type FlashcardIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  deck?: boolean | Prisma.DeckDefaultArgs<ExtArgs>
+  owner?: boolean | Prisma.Flashcard$ownerArgs<ExtArgs>
 }
 export type FlashcardIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  deck?: boolean | Prisma.DeckDefaultArgs<ExtArgs>
+  owner?: boolean | Prisma.Flashcard$ownerArgs<ExtArgs>
 }
 
 export type $FlashcardPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Flashcard"
   objects: {
-    deck: Prisma.$DeckPayload<ExtArgs>
+    owner: Prisma.$UserPayload<ExtArgs> | null
+    decks: Prisma.$DeckFlashcardPayload<ExtArgs>[]
+    flashcardProgresses: Prisma.$FlashcardProgressPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -723,10 +919,9 @@ export type $FlashcardPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     meaning: string
     wordType: string
     pitchAccent: number | null
-    example: string | null
-    learningState: $Enums.LearningState
-    cloze: string
-    deckId: string
+    example: string
+    cloze: string | null
+    ownerId: string | null
   }, ExtArgs["result"]["flashcard"]>
   composites: {}
 }
@@ -1121,7 +1316,9 @@ readonly fields: FlashcardFieldRefs;
  */
 export interface Prisma__FlashcardClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  deck<T extends Prisma.DeckDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DeckDefaultArgs<ExtArgs>>): Prisma.Prisma__DeckClient<runtime.Types.Result.GetResult<Prisma.$DeckPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  owner<T extends Prisma.Flashcard$ownerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Flashcard$ownerArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  decks<T extends Prisma.Flashcard$decksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Flashcard$decksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DeckFlashcardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  flashcardProgresses<T extends Prisma.Flashcard$flashcardProgressesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Flashcard$flashcardProgressesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FlashcardProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1158,9 +1355,8 @@ export interface FlashcardFieldRefs {
   readonly wordType: Prisma.FieldRef<"Flashcard", 'String'>
   readonly pitchAccent: Prisma.FieldRef<"Flashcard", 'Int'>
   readonly example: Prisma.FieldRef<"Flashcard", 'String'>
-  readonly learningState: Prisma.FieldRef<"Flashcard", 'LearningState'>
   readonly cloze: Prisma.FieldRef<"Flashcard", 'String'>
-  readonly deckId: Prisma.FieldRef<"Flashcard", 'String'>
+  readonly ownerId: Prisma.FieldRef<"Flashcard", 'String'>
 }
     
 
@@ -1559,6 +1755,73 @@ export type FlashcardDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Limit how many Flashcards to delete.
    */
   limit?: number
+}
+
+/**
+ * Flashcard.owner
+ */
+export type Flashcard$ownerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * Flashcard.decks
+ */
+export type Flashcard$decksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DeckFlashcard
+   */
+  select?: Prisma.DeckFlashcardSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DeckFlashcard
+   */
+  omit?: Prisma.DeckFlashcardOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DeckFlashcardInclude<ExtArgs> | null
+  where?: Prisma.DeckFlashcardWhereInput
+  orderBy?: Prisma.DeckFlashcardOrderByWithRelationInput | Prisma.DeckFlashcardOrderByWithRelationInput[]
+  cursor?: Prisma.DeckFlashcardWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DeckFlashcardScalarFieldEnum | Prisma.DeckFlashcardScalarFieldEnum[]
+}
+
+/**
+ * Flashcard.flashcardProgresses
+ */
+export type Flashcard$flashcardProgressesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FlashcardProgress
+   */
+  select?: Prisma.FlashcardProgressSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FlashcardProgress
+   */
+  omit?: Prisma.FlashcardProgressOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FlashcardProgressInclude<ExtArgs> | null
+  where?: Prisma.FlashcardProgressWhereInput
+  orderBy?: Prisma.FlashcardProgressOrderByWithRelationInput | Prisma.FlashcardProgressOrderByWithRelationInput[]
+  cursor?: Prisma.FlashcardProgressWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FlashcardProgressScalarFieldEnum | Prisma.FlashcardProgressScalarFieldEnum[]
 }
 
 /**

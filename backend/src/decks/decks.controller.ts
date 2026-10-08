@@ -6,6 +6,7 @@ import {
   Param,
   Patch,
   Post,
+  Query,
   UsePipes,
   ValidationPipe,
 } from '@nestjs/common';
@@ -18,8 +19,8 @@ export class DecksController {
   constructor(private readonly decksService: DecksService) {}
 
   @Get()
-  findAll() {
-    return this.decksService.findAllDecks();
+  findAll(@Query('userId') userId: string) {
+    return this.decksService.findAllDecks(userId);
   }
 
   @Get(':id')

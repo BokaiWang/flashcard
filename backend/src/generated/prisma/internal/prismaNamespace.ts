@@ -397,8 +397,11 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 
 export const ModelName = {
+  User: 'User',
   Deck: 'Deck',
-  Flashcard: 'Flashcard'
+  Flashcard: 'Flashcard',
+  DeckFlashcard: 'DeckFlashcard',
+  FlashcardProgress: 'FlashcardProgress'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -414,10 +417,84 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "deck" | "flashcard"
+    modelProps: "user" | "deck" | "flashcard" | "deckFlashcard" | "flashcardProgress"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
+    User: {
+      payload: Prisma.$UserPayload<ExtArgs>
+      fields: Prisma.UserFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UserFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UserFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPayload>
+        }
+        findFirst: {
+          args: Prisma.UserFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UserFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPayload>
+        }
+        findMany: {
+          args: Prisma.UserFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPayload>[]
+        }
+        create: {
+          args: Prisma.UserCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPayload>
+        }
+        createMany: {
+          args: Prisma.UserCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.UserCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPayload>[]
+        }
+        delete: {
+          args: Prisma.UserDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPayload>
+        }
+        update: {
+          args: Prisma.UserUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPayload>
+        }
+        deleteMany: {
+          args: Prisma.UserDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UserUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.UserUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPayload>[]
+        }
+        upsert: {
+          args: Prisma.UserUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPayload>
+        }
+        aggregate: {
+          args: Prisma.UserAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUser>
+        }
+        groupBy: {
+          args: Prisma.UserGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UserCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserCountAggregateOutputType> | number
+        }
+      }
+    }
     Deck: {
       payload: Prisma.$DeckPayload<ExtArgs>
       fields: Prisma.DeckFieldRefs
@@ -566,6 +643,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    DeckFlashcard: {
+      payload: Prisma.$DeckFlashcardPayload<ExtArgs>
+      fields: Prisma.DeckFlashcardFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DeckFlashcardFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeckFlashcardPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DeckFlashcardFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeckFlashcardPayload>
+        }
+        findFirst: {
+          args: Prisma.DeckFlashcardFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeckFlashcardPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DeckFlashcardFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeckFlashcardPayload>
+        }
+        findMany: {
+          args: Prisma.DeckFlashcardFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeckFlashcardPayload>[]
+        }
+        create: {
+          args: Prisma.DeckFlashcardCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeckFlashcardPayload>
+        }
+        createMany: {
+          args: Prisma.DeckFlashcardCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DeckFlashcardCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeckFlashcardPayload>[]
+        }
+        delete: {
+          args: Prisma.DeckFlashcardDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeckFlashcardPayload>
+        }
+        update: {
+          args: Prisma.DeckFlashcardUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeckFlashcardPayload>
+        }
+        deleteMany: {
+          args: Prisma.DeckFlashcardDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DeckFlashcardUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DeckFlashcardUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeckFlashcardPayload>[]
+        }
+        upsert: {
+          args: Prisma.DeckFlashcardUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeckFlashcardPayload>
+        }
+        aggregate: {
+          args: Prisma.DeckFlashcardAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDeckFlashcard>
+        }
+        groupBy: {
+          args: Prisma.DeckFlashcardGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DeckFlashcardGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DeckFlashcardCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DeckFlashcardCountAggregateOutputType> | number
+        }
+      }
+    }
+    FlashcardProgress: {
+      payload: Prisma.$FlashcardProgressPayload<ExtArgs>
+      fields: Prisma.FlashcardProgressFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FlashcardProgressFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlashcardProgressPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FlashcardProgressFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlashcardProgressPayload>
+        }
+        findFirst: {
+          args: Prisma.FlashcardProgressFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlashcardProgressPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FlashcardProgressFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlashcardProgressPayload>
+        }
+        findMany: {
+          args: Prisma.FlashcardProgressFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlashcardProgressPayload>[]
+        }
+        create: {
+          args: Prisma.FlashcardProgressCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlashcardProgressPayload>
+        }
+        createMany: {
+          args: Prisma.FlashcardProgressCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FlashcardProgressCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlashcardProgressPayload>[]
+        }
+        delete: {
+          args: Prisma.FlashcardProgressDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlashcardProgressPayload>
+        }
+        update: {
+          args: Prisma.FlashcardProgressUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlashcardProgressPayload>
+        }
+        deleteMany: {
+          args: Prisma.FlashcardProgressDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FlashcardProgressUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FlashcardProgressUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlashcardProgressPayload>[]
+        }
+        upsert: {
+          args: Prisma.FlashcardProgressUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlashcardProgressPayload>
+        }
+        aggregate: {
+          args: Prisma.FlashcardProgressAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFlashcardProgress>
+        }
+        groupBy: {
+          args: Prisma.FlashcardProgressGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FlashcardProgressGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FlashcardProgressCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FlashcardProgressCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -605,10 +830,24 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+export const UserScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
 export const DeckScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  ownerId: 'ownerId'
 } as const
 
 export type DeckScalarFieldEnum = (typeof DeckScalarFieldEnum)[keyof typeof DeckScalarFieldEnum]
@@ -622,12 +861,35 @@ export const FlashcardScalarFieldEnum = {
   wordType: 'wordType',
   pitchAccent: 'pitchAccent',
   example: 'example',
-  learningState: 'learningState',
   cloze: 'cloze',
-  deckId: 'deckId'
+  ownerId: 'ownerId'
 } as const
 
 export type FlashcardScalarFieldEnum = (typeof FlashcardScalarFieldEnum)[keyof typeof FlashcardScalarFieldEnum]
+
+
+export const DeckFlashcardScalarFieldEnum = {
+  flashcardId: 'flashcardId',
+  deckId: 'deckId'
+} as const
+
+export type DeckFlashcardScalarFieldEnum = (typeof DeckFlashcardScalarFieldEnum)[keyof typeof DeckFlashcardScalarFieldEnum]
+
+
+export const FlashcardProgressScalarFieldEnum = {
+  learningState: 'learningState',
+  incorrect: 'incorrect',
+  correct: 'correct',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  lastReviewedAt: 'lastReviewedAt',
+  nextReviewAt: 'nextReviewAt',
+  interval: 'interval',
+  userId: 'userId',
+  flashcardId: 'flashcardId'
+} as const
+
+export type FlashcardProgressScalarFieldEnum = (typeof FlashcardProgressScalarFieldEnum)[keyof typeof FlashcardProgressScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -880,8 +1142,11 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
  */
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
+  user?: Prisma.UserOmit
   deck?: Prisma.DeckOmit
   flashcard?: Prisma.FlashcardOmit
+  deckFlashcard?: Prisma.DeckFlashcardOmit
+  flashcardProgress?: Prisma.FlashcardProgressOmit
 }
 
 /* Types for Logging */

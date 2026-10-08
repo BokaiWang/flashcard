@@ -18,6 +18,11 @@ export { Prisma }
 export * as $Enums from './enums.js'
 export * from './enums.js';
 /**
+ * Model User
+ * 
+ */
+export type User = Prisma.UserModel
+/**
  * Model Deck
  * 
  */
@@ -27,3 +32,13 @@ export type Deck = Prisma.DeckModel
  * 
  */
 export type Flashcard = Prisma.FlashcardModel
+/**
+ * Model DeckFlashcard
+ * 
+ */
+export type DeckFlashcard = Prisma.DeckFlashcardModel
+/**
+ * Model FlashcardProgress
+ * 
+ */
+export type FlashcardProgress = Prisma.FlashcardProgressModel
