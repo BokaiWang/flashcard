@@ -12,6 +12,15 @@ async function main() {
   await prisma.deck.deleteMany();
   await prisma.flashcard.deleteMany();
 
+  // create users
+  await prisma.user.create({
+    data: {
+      id: 'guest',
+      email: 'guest@gmail.com',
+      firstName: 'John',
+      lastName: 'Doe',
+    },
+  });
   // create decks
   await prisma.deck.createMany({
     data: Object.values(JapaneseDecks).map(({ id, name }) => {
@@ -27,11 +36,19 @@ async function main() {
     }),
   });
 
+  // create n5 flashcards and n5 deck relationship
   await prisma.deckFlashcard.createMany({
     data: n5Flashcards.map(({ id }) => ({
       flashcardId: id,
       deckId: JapaneseDecks.N5.id,
     })),
+  });
+
+  // create flashcard progress entries
+  await prisma.flashcardProgress.createMany({
+    data: n5Flashcards
+      .filter(({ id }) => +id <= 10)
+      .map(({ id }) => ({ flashcardId: id, userId: 'guest' })),
   });
 }
 

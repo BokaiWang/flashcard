@@ -338,8 +338,8 @@ export type FlashcardProgressScalarWhereWithAggregatesInput = {
 
 export type FlashcardProgressCreateInput = {
   learningState?: $Enums.LearningState
-  incorrect: number
-  correct: number
+  incorrect?: number
+  correct?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   lastReviewedAt?: Date | string | null
@@ -351,8 +351,8 @@ export type FlashcardProgressCreateInput = {
 
 export type FlashcardProgressUncheckedCreateInput = {
   learningState?: $Enums.LearningState
-  incorrect: number
-  correct: number
+  incorrect?: number
+  correct?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   lastReviewedAt?: Date | string | null
@@ -390,8 +390,8 @@ export type FlashcardProgressUncheckedUpdateInput = {
 
 export type FlashcardProgressCreateManyInput = {
   learningState?: $Enums.LearningState
-  incorrect: number
-  correct: number
+  incorrect?: number
+  correct?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   lastReviewedAt?: Date | string | null
@@ -593,8 +593,8 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
 
 export type FlashcardProgressCreateWithoutUserInput = {
   learningState?: $Enums.LearningState
-  incorrect: number
-  correct: number
+  incorrect?: number
+  correct?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   lastReviewedAt?: Date | string | null
@@ -605,8 +605,8 @@ export type FlashcardProgressCreateWithoutUserInput = {
 
 export type FlashcardProgressUncheckedCreateWithoutUserInput = {
   learningState?: $Enums.LearningState
-  incorrect: number
-  correct: number
+  incorrect?: number
+  correct?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   lastReviewedAt?: Date | string | null
@@ -659,8 +659,8 @@ export type FlashcardProgressScalarWhereInput = {
 
 export type FlashcardProgressCreateWithoutFlashcardInput = {
   learningState?: $Enums.LearningState
-  incorrect: number
-  correct: number
+  incorrect?: number
+  correct?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   lastReviewedAt?: Date | string | null
@@ -671,8 +671,8 @@ export type FlashcardProgressCreateWithoutFlashcardInput = {
 
 export type FlashcardProgressUncheckedCreateWithoutFlashcardInput = {
   learningState?: $Enums.LearningState
-  incorrect: number
-  correct: number
+  incorrect?: number
+  correct?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   lastReviewedAt?: Date | string | null
@@ -709,8 +709,8 @@ export type FlashcardProgressUpdateManyWithWhereWithoutFlashcardInput = {
 
 export type FlashcardProgressCreateManyUserInput = {
   learningState?: $Enums.LearningState
-  incorrect: number
-  correct: number
+  incorrect?: number
+  correct?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   lastReviewedAt?: Date | string | null
@@ -757,8 +757,8 @@ export type FlashcardProgressUncheckedUpdateManyWithoutUserInput = {
 
 export type FlashcardProgressCreateManyFlashcardInput = {
   learningState?: $Enums.LearningState
-  incorrect: number
-  correct: number
+  incorrect?: number
+  correct?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   lastReviewedAt?: Date | string | null

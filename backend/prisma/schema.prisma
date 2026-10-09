@@ -54,17 +54,17 @@ model Flashcard {
 
 model DeckFlashcard {
   flashcardId String
-  flashcard   Flashcard @relation(fields: [flashcardId], references: [id])
+  flashcard   Flashcard @relation(fields: [flashcardId], references: [id], onDelete: Cascade)
   deckId      String
-  deck        Deck      @relation(fields: [deckId], references: [id])
+  deck        Deck      @relation(fields: [deckId], references: [id], onDelete: Cascade)
 
   @@id([deckId, flashcardId])
 }
 
 model FlashcardProgress {
   learningState  LearningState @default(NEW)
-  incorrect      Int
-  correct        Int
+  incorrect      Int           @default(0)
+  correct        Int           @default(0)
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
   lastReviewedAt DateTime?
