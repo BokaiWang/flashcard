@@ -7,3 +7,8 @@ export const fetchDecks = async (userId: string) => {
   });
   return response.data;
 };
+
+export const fetchDeckDetails = async (deckId: string) => {
+  const response = await axiosInstance.get<DeckType>(`/decks/${deckId}`);
+  return response.data;
+};

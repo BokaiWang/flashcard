@@ -26,16 +26,25 @@ export class DecksService {
     });
   }
 
-  // Probably not needed
-  async findOneDeck(id: string) {
+  async findOneDeck(deckId: string) {
     const deck = await this.databaseService.deck.findUnique({
-      where: { id },
+      where: { id: deckId },
+      include: {
+        flashcards: {
+          include: {
+            flashcard: true,
+          },
+        },
+      },
     });
     if (!deck) {
-      throw new NotFoundException(`Deck with ${id} cannot be found`);
+      throw new NotFoundException(`Deck with ${deckId} cannot be found`);
     }
 
-    return deck;
+    return {
+      ...deck,
+      flashcards: deck.flashcards.map((card) => card.flashcard),
+    };
   }
 
   async createDeck(createDeckDto: DeckCreateInput) {
