@@ -16,7 +16,7 @@ import {
 } from "@/selector/studySettings.selectors";
 
 const NoTestCard = () => {
-  const { deckName } = useStudySettings(
+  const { deckId } = useStudySettings(
     useShallow(studySettingsPropertySelector),
   );
   const { resetStudySettings } = useStudySettings(
@@ -30,7 +30,7 @@ const NoTestCard = () => {
   return (
     <Card className="bg-amber-100 dark:bg-slate-950 flex flex-col w-full h-full">
       <CardHeader>
-        <CardTitle className="text-2xl m-auto">{deckName}</CardTitle>
+        <CardTitle className="text-2xl m-auto">{deckId}</CardTitle>
       </CardHeader>
       <CardContent className="text-4xl flex flex-col justify-center items-center gap-5 h-full mb-20">
         <div className="flex flex-col gap-3 justify-center items-center w-full py-6">

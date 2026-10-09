@@ -21,8 +21,17 @@ async function main() {
   // create n5 flashcards
   await prisma.flashcard.createMany({
     data: Object.values(n5Flashcards).map(({ learningState, ...card }) => {
-      return card;
+      return {
+        ...card,
+      };
     }),
+  });
+
+  await prisma.deckFlashcard.createMany({
+    data: n5Flashcards.map(({ id }) => ({
+      flashcardId: id,
+      deckId: JapaneseDecks.N5.id,
+    })),
   });
 }
 

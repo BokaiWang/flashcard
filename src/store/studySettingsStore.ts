@@ -2,14 +2,14 @@ import type { Mode } from "@/types";
 import { create } from "zustand";
 
 export type StudySettingsState = {
-  deckName: string;
+  deckId: string;
   wordNumber: number | "custom";
   customWordNumber: number;
   mode: Mode | "";
 };
 
 export type StudySettingsActions = {
-  setDeckName: (value: string) => void;
+  setDeckId: (value: string) => void;
   setWordNumber: (value: number | "custom") => void;
   setCustomWordNumber: (value: number) => void;
   setMode: (value: Mode | "") => void;
@@ -18,11 +18,11 @@ export type StudySettingsActions = {
 
 const useStudySettings = create<StudySettingsState & StudySettingsActions>()(
   (set, _, store) => ({
-    deckName: "",
+    deckId: "",
     wordNumber: 0,
     customWordNumber: 0,
     mode: "",
-    setDeckName: (deckName) => set(() => ({ deckName })),
+    setDeckId: (deckId) => set(() => ({ deckId })),
     setWordNumber: (wordNumber) => set(() => ({ wordNumber })),
     setCustomWordNumber: (customWordNumber) =>
       set(() => ({ customWordNumber })),

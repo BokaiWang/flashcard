@@ -4,24 +4,80 @@ import {
   FlashcardUpdateInput,
 } from '../generated/prisma/models.js';
 import { DatabaseService } from '../database/database.service.js';
+import sampleSize from 'lodash/sampleSize.js';
+import { LearningState } from '../types.js';
 @Injectable()
 export class FlashcardsService {
   constructor(private readonly databaseService: DatabaseService) {}
-  async findAllFlashcards(deckId: string, userId: string) {
+  async findAllFlashcards({
+    deckId,
+    userId,
+    count,
+    mode,
+  }: {
+    deckId: string;
+    userId: string;
+    count: number;
+    mode: 'REVIEW' | 'NEW' | 'MIXED' | 'TEST';
+  }) {
     let flashcards: FlashcardCreateInput[] = [];
+
+    const ownerId = userId === 'guest' ? null : userId;
+    const getFlashcardProgressesQueryBasedOnMode = () => {
+      switch (mode) {
+        case 'NEW': {
+          return {
+            OR: [
+              {
+                flashcardProgresses: {
+                  none: {
+                    userId,
+                  },
+                },
+              },
+              {
+                flashcardProgresses: {
+                  some: {
+                    userId,
+                    learningState: LearningState.NEW,
+                  },
+                },
+              },
+            ],
+          };
+        }
+        case 'REVIEW':
+        case 'TEST': {
+          return {
+            flashcardProgresses: {
+              some: {
+                userId,
+                learningState: {
+                  in: [LearningState.NOT_FAMILIAR, LearningState.MASTERED],
+                },
+              },
+            },
+          };
+        }
+        case 'MIXED': {
+          return {};
+        }
+      }
+    };
 
     flashcards = await this.databaseService.flashcard.findMany({
       where: {
-        ownerId: userId === 'guest' ? null : userId,
+        ownerId,
         decks: {
           some: {
             deckId,
           },
         },
+        ...getFlashcardProgressesQueryBasedOnMode(),
       },
     });
-
-    return flashcards;
+    console.log({ flashcards });
+    return sampleSize(flashcards, count);
   }
 
   async findOneFlashcard(flashcardId: string) {

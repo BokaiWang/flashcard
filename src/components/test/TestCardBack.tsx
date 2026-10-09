@@ -26,13 +26,13 @@ const FlashcardBack: FC<PropsWithChildren<Props>> = ({
   flipCard,
   isLastCard,
 }) => {
-  const { deckName } = useStudySettings(
+  const { deckId } = useStudySettings(
     useShallow(studySettingsPropertySelector),
   );
   return (
     <Card className="bg-amber-100 dark:bg-slate-950 absolute backface-hidden rotate-y-180 w-full h-full">
       <CardHeader>
-        <CardTitle className="text-2xl m-auto">{deckName}</CardTitle>
+        <CardTitle className="text-2xl m-auto">{deckId}</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col justify-center items-center gap-5 h-full text-2xl">
         <div className="flex flex-col gap-3 justify-center items-center border-y w-full py-6">

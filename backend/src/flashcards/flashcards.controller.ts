@@ -4,6 +4,7 @@ import {
   Delete,
   Get,
   Param,
+  ParseIntPipe,
   Patch,
   Post,
   Query,
@@ -17,8 +18,18 @@ export class FlashcardsController {
   constructor(private readonly flashcardsService: FlashcardsService) {}
 
   @Get()
-  findAll(@Query('userId') userId: string, @Query('deckId') deckId: string) {
-    return this.flashcardsService.findAllFlashcards(userId, deckId);
+  findAll(
+    @Query('userId') userId: string,
+    @Query('deckId') deckId: string,
+    @Query('count', ParseIntPipe) count: number,
+    @Query('mode') mode: 'REVIEW' | 'NEW' | 'MIXED' | 'TEST',
+  ) {
+    return this.flashcardsService.findAllFlashcards({
+      userId,
+      deckId,
+      count,
+      mode,
+    });
   }
 
   @Get(':id')

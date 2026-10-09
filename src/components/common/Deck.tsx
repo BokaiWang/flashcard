@@ -23,7 +23,7 @@ import NoReviewCard from "../study/NoReviewCard";
 
 const Deck: FC = () => {
   const { state: locationState } = useLocation();
-  const { deckName, wordNumber, customWordNumber, mode } = useStudySettings(
+  const { deckId, wordNumber, customWordNumber, mode } = useStudySettings(
     useShallow(studySettingsPropertySelector),
   );
 
@@ -50,11 +50,11 @@ const Deck: FC = () => {
   const studyCardIndex = useStudyCardsStore((state) => state.studyCardIndex);
 
   const selectedDeck = useMemo(() => {
-    if (isEmpty(historyDecks[deckName])) {
-      return JapaneseDecks[deckName];
+    if (isEmpty(historyDecks[deckId])) {
+      return JapaneseDecks[deckId];
     }
-    return historyDecks[deckName];
-  }, [deckName]);
+    return historyDecks[deckId];
+  }, [deckId]);
 
   const { flashcards } = selectedDeck;
 
@@ -94,7 +94,7 @@ const Deck: FC = () => {
 
   const goNext = () => {
     const cardId = studyCards[studyCardIndex].id;
-    updateCardLastReviewedAt(deckName, cardId);
+    updateCardLastReviewedAt(deckId, cardId);
 
     if (isLastCard) {
       navigate(Router.learningResultPage);
@@ -109,7 +109,7 @@ const Deck: FC = () => {
 
   const onAnswerLearningState = (answer: LearningState) => {
     const cardId = studyCards[studyCardIndex].id;
-    updateCardLearningState(deckName, cardId, answer);
+    updateCardLearningState(deckId, cardId, answer);
     if (!isLastCard) {
       updateStudyCardIndex(studyCardIndex + 1);
     } else {
@@ -118,10 +118,10 @@ const Deck: FC = () => {
   };
 
   useEffect(() => {
-    if (isEmpty(historyDecks[deckName])) {
+    if (isEmpty(historyDecks[deckId])) {
       addNewDeck(selectedDeck);
     }
-  }, [historyDecks, deckName, selectedDeck]);
+  }, [historyDecks, deckId, selectedDeck]);
 
   if (mode !== Mode.TEST) {
     if (isEmpty(studyCards)) {

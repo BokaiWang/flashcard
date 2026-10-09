@@ -3,8 +3,30 @@ import Deck from "@/components/common/Deck";
 import { Progress } from "@/components/ui/progress";
 import useStudyCardsStore from "@/store/studyCardsStore";
 import { isEmpty } from "@/helpers";
+import { useQuery } from "@tanstack/react-query";
+import { fetchFlashcards } from "@/apiServices/flashcard.services";
+import useStudySettings from "@/store/studySettingsStore";
+import { useShallow } from "zustand/shallow";
+import { studySettingsPropertySelector } from "@/selector/studySettings.selectors";
+import type { Mode } from "@/types";
 
 const LearningPage = () => {
+  const { deckId, wordNumber, customWordNumber, mode } = useStudySettings(
+    useShallow(studySettingsPropertySelector),
+  );
+
+  const numberToUse = wordNumber === "custom" ? customWordNumber : wordNumber;
+
+  const {
+    isPending,
+    error,
+    data: decks,
+    isFetching,
+  } = useQuery({
+    queryKey: ["flashcards", "guest", deckId, numberToUse, mode],
+    queryFn: () => fetchFlashcards("guest", deckId, numberToUse, mode as Mode),
+  });
+
   const studyCardIndex = useStudyCardsStore((state) => state.studyCardIndex);
   const studyCards = useStudyCardsStore((state) => state.studyCards);
   const total = studyCards.length;

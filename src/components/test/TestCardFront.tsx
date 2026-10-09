@@ -19,7 +19,7 @@ const FlashcardFront: FC<PropsWithChildren<Props>> = ({
   flashcard,
   flipCard,
 }) => {
-  const { deckName } = useStudySettings(
+  const { deckId } = useStudySettings(
     useShallow(studySettingsPropertySelector),
   );
   const { updateChoices } = useTestSession(
@@ -34,7 +34,7 @@ const FlashcardFront: FC<PropsWithChildren<Props>> = ({
   return (
     <Card className="bg-amber-100 dark:bg-slate-950 absolute backface-hidden w-full h-full">
       <CardHeader>
-        <CardTitle className="text-2xl m-auto">{deckName}</CardTitle>
+        <CardTitle className="text-2xl m-auto">{deckId}</CardTitle>
       </CardHeader>
       <CardContent className="text-4xl flex flex-col justify-center items-center gap-8 h-full mb-20">
         <div className="flex flex-col gap-3 w-full items-start">

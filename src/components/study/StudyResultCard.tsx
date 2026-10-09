@@ -33,7 +33,7 @@ const chartConfig = {
 } satisfies ChartConfig;
 
 const StudyResultCard = () => {
-  const { deckName } = useStudySettings(
+  const { deckId } = useStudySettings(
     useShallow(studySettingsPropertySelector),
   );
   const { resetStudySettings } = useStudySettings(
@@ -46,8 +46,8 @@ const StudyResultCard = () => {
 
   const navigate = useNavigate();
   const selectedDeck = useMemo(() => {
-    return historyDecks[deckName];
-  }, [deckName]);
+    return historyDecks[deckId];
+  }, [deckId]);
 
   const studyResult = useMemo(
     () =>
@@ -109,7 +109,7 @@ const StudyResultCard = () => {
         <CardTitle className="text-3xl text-center">Congratulations!</CardTitle>
         <CardDescription>
           You've completed this session! This is what you've learned so far in
-          this {deckName} deck.
+          this {deckId} deck.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex-1 pb-0 bg-des">

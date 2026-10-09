@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import HomePage from "./pages/HomePage";
 import LearningPage from "./pages/LearningPage";
 import TestResultPage from "./pages/TestResultPage";
@@ -10,6 +11,8 @@ import { useEffect } from "react";
 import useLearningHistory from "./store/learningHistoryStore";
 import { useShallow } from "zustand/shallow";
 import { learningHistoryPropertySelector } from "./selector/learningHistory.selectors";
+
+const queryClient = new QueryClient();
 
 function App() {
   const { theme } = useLearningHistory(
@@ -23,37 +26,39 @@ function App() {
     }
   }, [theme]);
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<Layout />}>
-          <Route
-            index
-            element={
-              <Navigate
-                to={removeRoutePrefixForwardSlash(Router.homePage)}
-                replace
-              />
-            }
-          />
-          <Route
-            path={removeRoutePrefixForwardSlash(Router.homePage)}
-            element={<HomePage />}
-          />
-          <Route
-            path={removeRoutePrefixForwardSlash(Router.learningPage)}
-            element={<LearningPage />}
-          />
-          <Route
-            path={removeRoutePrefixForwardSlash(Router.learningResultPage)}
-            element={<LearningResultPage />}
-          />
-          <Route
-            path={removeRoutePrefixForwardSlash(Router.testResultPage)}
-            element={<TestResultPage />}
-          />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <QueryClientProvider client={queryClient}>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route
+              index
+              element={
+                <Navigate
+                  to={removeRoutePrefixForwardSlash(Router.homePage)}
+                  replace
+                />
+              }
+            />
+            <Route
+              path={removeRoutePrefixForwardSlash(Router.homePage)}
+              element={<HomePage />}
+            />
+            <Route
+              path={removeRoutePrefixForwardSlash(Router.learningPage)}
+              element={<LearningPage />}
+            />
+            <Route
+              path={removeRoutePrefixForwardSlash(Router.learningResultPage)}
+              element={<LearningResultPage />}
+            />
+            <Route
+              path={removeRoutePrefixForwardSlash(Router.testResultPage)}
+              element={<TestResultPage />}
+            />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </QueryClientProvider>
   );
 }
 

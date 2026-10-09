@@ -13,11 +13,11 @@ export type LearningHistoryState = {
 export type LearningHistoryActions = {
   addNewDeck: (newDeck: DeckType) => void;
   updateCardLearningState: (
-    deckName: string,
+    deckId: string,
     cardId: string,
     learningState: LearningState,
   ) => void;
-  updateCardLastReviewedAt: (deckName: string, cardId: string) => void;
+  updateCardLastReviewedAt: (deckId: string, cardId: string) => void;
   updateLastUsedCards: (lastUsedCards: FlashcardType[]) => void;
   updateTheme: (theme: "DARK" | "LIGHT") => void;
 };

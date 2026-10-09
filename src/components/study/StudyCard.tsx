@@ -27,14 +27,14 @@ const StudyCard: FC<PropsWithChildren<Props>> = ({
   goNext,
   goPrevious,
 }) => {
-  const { deckName } = useStudySettings(
+  const { deckId } = useStudySettings(
     useShallow(studySettingsPropertySelector),
   );
 
   return (
     <Card className="bg-amber-100 dark:bg-slate-950 flex flex-col w-full h-full gap-3">
       <CardHeader>
-        <CardTitle className="text-2xl text-center">{deckName}</CardTitle>
+        <CardTitle className="text-2xl text-center">{deckId}</CardTitle>
       </CardHeader>
       <CardContent className="text-2xl flex flex-col justify-between items-center gap-1 h-full m-0!">
         <div className="flex flex-col gap-2 justify-center items-center w-full mt-2">

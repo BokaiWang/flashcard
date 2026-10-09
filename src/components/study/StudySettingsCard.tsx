@@ -1,10 +1,5 @@
-import {
-  JapaneseDeckOptions,
-  WordNumberOptions,
-  ModeOptions,
-} from "@/data/japaneseDecks";
+import { WordNumberOptions, ModeOptions } from "@/data/japaneseDecks";
 import InputComponent from "../common/InputComponent";
-
 import { Button } from "../ui/button";
 import {
   Card,
@@ -24,23 +19,37 @@ import {
   studySettingsPropertySelector,
 } from "@/selector/studySettings.selectors";
 import SelectComponent from "../common/SelectComponent";
+import useDecks from "@/hooks/useDecks";
+import { Spinner } from "../ui/spinner";
 
 const StudySettingsCard = () => {
   const navigate = useNavigate();
+  const { isPending, error, data: decks, isFetching } = useDecks("guest");
 
-  const { deckName, wordNumber, customWordNumber, mode } = useStudySettings(
+  const { deckId, wordNumber, customWordNumber, mode } = useStudySettings(
     useShallow(studySettingsPropertySelector),
   );
 
-  const { setDeckName, setWordNumber, setCustomWordNumber, setMode } =
+  const { setDeckId, setWordNumber, setCustomWordNumber, setMode } =
     useStudySettings(useShallow(studySettingsActionSelector));
 
+  if (isFetching || isPending || error) {
+    return <Spinner className="size-8" />;
+  }
+
+  const deckOptions =
+    decks?.map(({ name, id }) => ({
+      title: name,
+      value: id,
+    })) ?? [];
+
   const shouldDisableGoButton =
-    isEmpty(deckName) ||
+    isEmpty(deckId) ||
     (isEmpty(wordNumber) && isEmpty(customWordNumber)) ||
     isEmpty(mode);
 
   const onStart = () => navigate("/learning");
+
   return (
     <Card className="bg-amber-100 dark:bg-slate-950 flex flex-col w-full h-full">
       <CardHeader>
@@ -49,8 +58,8 @@ const StudySettingsCard = () => {
       <CardContent className="flex flex-col gap-3 mt-10">
         <div>
           <SelectComponent
-            onSelect={(value: string) => setDeckName(value)}
-            options={JapaneseDeckOptions}
+            onSelect={(value: string) => setDeckId(value)}
+            options={deckOptions}
             placeholder={"Select a deck"}
             label={"Select a deck"}
           />
