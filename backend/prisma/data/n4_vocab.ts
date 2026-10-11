@@ -9,7 +9,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '今朝は寝坊してしまった。',
-    learningState: null,
+    
     cloze: '今朝は___てしまった。',
   },
   {
@@ -20,7 +20,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: '父はもう家に戻った。',
-    learningState: null,
+    
     cloze: '父はもう家に___った。',
   },
   {
@@ -31,7 +31,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '本を元の場所に戻してください。',
-    learningState: null,
+    
     cloze: '本を元の場所に___してください。',
   },
   {
@@ -42,7 +42,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '部屋を片付ける。',
-    learningState: null,
+    
     cloze: '部屋を___。',
   },
   {
@@ -53,7 +53,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: '服が乾いた。',
-    learningState: null,
+    
     cloze: '服が___いた。',
   },
   {
@@ -64,7 +64,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '髪を乾かす。',
-    learningState: null,
+    
     cloze: '髪を___。',
   },
   {
@@ -75,7 +75,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 3,
     example: '時計が壊れた。',
-    learningState: null,
+    
     cloze: '時計が___た。',
   },
   {
@@ -86,7 +86,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: 'おもちゃを壊した。',
-    learningState: null,
+    
     cloze: 'おもちゃを___した。',
   },
   {
@@ -97,7 +97,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 2,
     example: '服が濡れた。',
-    learningState: null,
+    
     cloze: '服が___た。',
   },
   {
@@ -108,7 +108,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '床を濡らした。',
-    learningState: null,
+    
     cloze: '床を___した。',
   },
 
@@ -120,7 +120,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 3,
     example: '木が倒れた。',
-    learningState: null,
+    
     cloze: '木が___た。',
   },
   {
@@ -131,7 +131,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '敵を倒した。',
-    learningState: null,
+    
     cloze: '敵を___した。',
   },
   {
@@ -142,7 +142,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 2,
     example: 'ガラスが割れた。',
-    learningState: null,
+    
     cloze: 'ガラスが___た。',
   },
   {
@@ -153,7 +153,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '皿を割った。',
-    learningState: null,
+    
     cloze: '皿を___った。',
   },
   {
@@ -164,7 +164,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 0,
     example: '靴が汚れた。',
-    learningState: null,
+    
     cloze: '靴が___た。',
   },
   {
@@ -175,7 +175,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '服を汚した。',
-    learningState: null,
+    
     cloze: '服を___した。',
   },
 
@@ -187,7 +187,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '荷物を預けた。',
-    learningState: null,
+    
     cloze: '荷物を___た。',
   },
   {
@@ -198,7 +198,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: '荷物が届いた。',
-    learningState: null,
+    
     cloze: '荷物が___いた。',
   },
   {
@@ -209,7 +209,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '書類を届ける。',
-    learningState: null,
+    
     cloze: '書類を___。',
   },
   {
@@ -220,7 +220,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 1,
     example: '足を踏んだ。',
-    learningState: null,
+    
     cloze: '足を___だ。',
   },
 
@@ -232,7 +232,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '少し我慢してください。',
-    learningState: null,
+    
     cloze: '少し___してください。',
   },
   {
@@ -243,7 +243,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '遠慮しないでください。',
-    learningState: null,
+    
     cloze: '___しないでください。',
   },
   {
@@ -254,7 +254,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: '料理を工夫する。',
-    learningState: null,
+    
     cloze: '料理を___。',
   },
   {
@@ -265,7 +265,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '試験で失敗した。',
-    learningState: null,
+    
     cloze: '試験で___した。',
   },
 
@@ -277,7 +277,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 2,
     example: '今日は眠い。',
-    learningState: null,
+    
     cloze: '今日は___。',
   },
   {
@@ -288,7 +288,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 3,
     example: '細かい説明。',
-    learningState: null,
+    
     cloze: '___説明。',
   },
   {
@@ -299,7 +299,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 2,
     example: '薬が苦い。',
-    learningState: null,
+    
     cloze: '薬が___。',
   },
   {
@@ -310,7 +310,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 0,
     example: 'ケーキが甘い。',
-    learningState: null,
+    
     cloze: 'ケーキが___。',
   },
 
@@ -322,7 +322,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: 'ここは安全だ。',
-    learningState: null,
+    
     cloze: 'ここは___だ。',
   },
   {
@@ -333,7 +333,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '危険な場所。',
-    learningState: null,
+    
     cloze: '___な場所。',
   },
 
@@ -345,7 +345,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '途中で止まった。',
-    learningState: null,
+    
     cloze: '___で止まった。',
   },
   {
@@ -356,7 +356,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '将来を考える。',
-    learningState: null,
+    
     cloze: '___を考える。',
   },
   {
@@ -367,7 +367,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '毎日の習慣。',
-    learningState: null,
+    
     cloze: '毎日の___。',
   },
   {
@@ -378,7 +378,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '連絡してください。',
-    learningState: null,
+    
     cloze: '___してください。',
   },
 
@@ -390,7 +390,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 2,
     example: 'やはり難しい。',
-    learningState: null,
+    
     cloze: '___難しい。',
   },
   {
@@ -401,7 +401,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: '安いし、しかも美味しい。',
-    learningState: null,
+    
     cloze: '安いし、___美味しい。',
   },
   {
@@ -412,7 +412,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: 'とうとう終わった。',
-    learningState: null,
+    
     cloze: '___終わった。',
   },
   {
@@ -423,7 +423,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: 'かなり難しい。',
-    learningState: null,
+    
     cloze: '___難しい。',
   },
   {
@@ -434,7 +434,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: 'なかなか来ない。',
-    learningState: null,
+    
     cloze: '___来ない。',
   },
   {
@@ -445,7 +445,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: 'まず説明する。',
-    learningState: null,
+    
     cloze: '___説明する。',
   },
 
@@ -457,7 +457,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '予定を確認する。',
-    learningState: null,
+    
     cloze: '___を確認する。',
   },
   {
@@ -468,7 +468,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '事故が起きた。',
-    learningState: null,
+    
     cloze: '___が起きた。',
   },
   {
@@ -479,7 +479,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '約束を守る。',
-    learningState: null,
+    
     cloze: '___を守る。',
   },
   {
@@ -490,7 +490,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '受付で待つ。',
-    learningState: null,
+    
     cloze: '___で待つ。',
   },
   {
@@ -501,7 +501,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '車を運転する。',
-    learningState: null,
+    
     cloze: '車を___する。',
   },
 
@@ -513,7 +513,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '留守にする。',
-    learningState: null,
+    
     cloze: '___にする。',
   },
   {
@@ -524,7 +524,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 1,
     example: '急な用事。',
-    learningState: null,
+    
     cloze: '___な用事。',
   },
   {
@@ -535,7 +535,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '活動が盛んだ。',
-    learningState: null,
+    
     cloze: '活動が___だ。',
   },
   {
@@ -546,7 +546,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: 'いつか行きたい。',
-    learningState: null,
+    
     cloze: '___行きたい。',
   },
   {
@@ -557,7 +557,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: 'ずっと待っている。',
-    learningState: null,
+    
     cloze: '___待っている。',
   },
   {
@@ -568,7 +568,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: 'パソコンがやっと直った。',
-    learningState: null,
+    
     cloze: 'パソコンがやっと___った。',
   },
   {
@@ -579,7 +579,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '計画を改める必要がある。',
-    learningState: null,
+    
     cloze: '計画を___必要がある。',
   },
   {
@@ -590,7 +590,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: '風邪が治った。',
-    learningState: null,
+    
     cloze: '風邪が___った。',
   },
   {
@@ -601,7 +601,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '早く病気を治したい。',
-    learningState: null,
+    
     cloze: '早く病気を___たい。',
   },
   {
@@ -612,7 +612,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 2,
     example: '夜になると空気が冷える。',
-    learningState: null,
+    
     cloze: '夜になると空気が___。',
   },
   {
@@ -623,7 +623,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: 'ジュースを冷やしておく。',
-    learningState: null,
+    
     cloze: 'ジュースを___しておく。',
   },
   {
@@ -634,7 +634,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 4,
     example: 'スープが温まった。',
-    learningState: null,
+    
     cloze: 'スープが___った。',
   },
   {
@@ -645,7 +645,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '牛乳を温める。',
-    learningState: null,
+    
     cloze: '牛乳を___。',
   },
   {
@@ -656,7 +656,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '電車の前のほうが空いている。',
-    learningState: null,
+    
     cloze: '電車の前のほうが___いている。',
   },
   {
@@ -667,7 +667,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: 'ここを少し空けてください。',
-    learningState: null,
+    
     cloze: 'ここを少し___てください。',
   },
   {
@@ -678,7 +678,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: '店は六時に閉まる。',
-    learningState: null,
+    
     cloze: '店は六時に___。',
   },
   {
@@ -689,7 +689,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 2,
     example: '窓を閉めた。',
-    learningState: null,
+    
     cloze: '窓を___た。',
   },
   {
@@ -700,7 +700,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '店の前に人が並んでいる。',
-    learningState: null,
+    
     cloze: '店の前に人が___でいる。',
   },
   {
@@ -711,7 +711,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '机の上に皿を並べた。',
-    learningState: null,
+    
     cloze: '机の上に皿を___た。',
   },
   {
@@ -722,7 +722,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '学校に遅刻した。',
-    learningState: null,
+    
     cloze: '学校に___した。',
   },
   {
@@ -733,7 +733,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: '雨の日は道で滑りやすい。',
-    learningState: null,
+    
     cloze: '雨の日は道で___りやすい。',
   },
   {
@@ -744,7 +744,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '階段で転んだ。',
-    learningState: null,
+    
     cloze: '階段で___だ。',
   },
   {
@@ -755,7 +755,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: 'お湯が沸いた。',
-    learningState: null,
+    
     cloze: 'お湯が___いた。',
   },
   {
@@ -766,7 +766,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: 'お茶のためにお湯を沸かす。',
-    learningState: null,
+    
     cloze: 'お茶のためにお湯を___。',
   },
   {
@@ -777,7 +777,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 1,
     example: '宿題はもう済んだ。',
-    learningState: null,
+    
     cloze: '宿題はもう___だ。',
   },
   {
@@ -788,7 +788,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '昼ご飯を早く済ませた。',
-    learningState: null,
+    
     cloze: '昼ご飯を早く___た。',
   },
   {
@@ -799,7 +799,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '道で財布を拾った。',
-    learningState: null,
+    
     cloze: '道で財布を___った。',
   },
   {
@@ -810,7 +810,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 2,
     example: '木から葉が落ちた。',
-    learningState: null,
+    
     cloze: '木から葉が___た。',
   },
   {
@@ -821,7 +821,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '携帯を落とした。',
-    learningState: null,
+    
     cloze: '携帯を___した。',
   },
   {
@@ -832,7 +832,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '次の角を右に曲がる。',
-    learningState: null,
+    
     cloze: '次の角を右に___。',
   },
   {
@@ -843,7 +843,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: 'ひざを曲げてください。',
-    learningState: null,
+    
     cloze: 'ひざを___てください。',
   },
   {
@@ -854,7 +854,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 2,
     example: 'スープが冷めてしまった。',
-    learningState: null,
+    
     cloze: 'スープが___てしまった。',
   },
   {
@@ -865,7 +865,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '熱いお茶を少し冷ました。',
-    learningState: null,
+    
     cloze: '熱いお茶を少し___た。',
   },
   {
@@ -876,7 +876,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 2,
     example: 'パンがちょうど焼けた。',
-    learningState: null,
+    
     cloze: 'パンがちょうど___た。',
   },
   {
@@ -887,7 +887,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '魚を焼く。',
-    learningState: null,
+    
     cloze: '魚を___。',
   },
   {
@@ -898,7 +898,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '人の物を盗んではいけない。',
-    learningState: null,
+    
     cloze: '人の物を___ではいけない。',
   },
   {
@@ -909,7 +909,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: 'その帽子はあなたによく似合う。',
-    learningState: null,
+    
     cloze: 'その帽子はあなたによく___。',
   },
   {
@@ -920,7 +920,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: 'なくした鍵が見つかった。',
-    learningState: null,
+    
     cloze: 'なくした鍵が___った。',
   },
   {
@@ -931,7 +931,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: 'いい店を見つけた。',
-    learningState: null,
+    
     cloze: 'いい店を___た。',
   },
   {
@@ -942,7 +942,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 3,
     example: 'その手続きは面倒だ。',
-    learningState: null,
+    
     cloze: 'その手続きは___だ。',
   },
   {
@@ -953,7 +953,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '無駄な買い物をした。',
-    learningState: null,
+    
     cloze: '___な買い物をした。',
   },
   {
@@ -964,7 +964,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '今日は退屈だった。',
-    learningState: null,
+    
     cloze: '今日は___だった。',
   },
   {
@@ -975,7 +975,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '明日は都合が悪い。',
-    learningState: null,
+    
     cloze: '明日は___が悪い。',
   },
   {
@@ -986,7 +986,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 2,
     example: '入学の手続きをする。',
-    learningState: null,
+    
     cloze: '入学の___をする。',
   },
   {
@@ -997,7 +997,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '今日は体の具合がいい。',
-    learningState: null,
+    
     cloze: '今日は体の___がいい。',
   },
   {
@@ -1008,7 +1008,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '旅行の用意を始めた。',
-    learningState: null,
+    
     cloze: '旅行の___を始めた。',
   },
   {
@@ -1019,7 +1019,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '次は私の番だ。',
-    learningState: null,
+    
     cloze: '次は私の___だ。',
   },
   {
@@ -1030,7 +1030,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '別に困っていない。',
-    learningState: null,
+    
     cloze: '___困っていない。',
   },
   {
@@ -1041,7 +1041,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '偶然友だちに会った。',
-    learningState: null,
+    
     cloze: '___友だちに会った。',
   },
   {
@@ -1052,7 +1052,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: 'さっき電話があった。',
-    learningState: null,
+    
     cloze: '___電話があった。',
   },
   {
@@ -1063,7 +1063,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: 'この間、その映画を見た。',
-    learningState: null,
+    
     cloze: '___、その映画を見た。',
   },
   {
@@ -1074,7 +1074,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: 'その店にはしばしば行く。',
-    learningState: null,
+    
     cloze: 'その店には___行く。',
   },
   {
@@ -1085,7 +1085,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '特急に乗れば早く着く。',
-    learningState: null,
+    
     cloze: '___に乗れば早く着く。',
   },
   {
@@ -1096,7 +1096,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 1,
     example: '紙を半分に折った。',
-    learningState: null,
+    
     cloze: '紙を半分に___った。',
   },
   {
@@ -1107,7 +1107,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 0,
     example: '強い風で枝が折れた。',
-    learningState: null,
+    
     cloze: '強い風で枝が___た。',
   },
   {
@@ -1118,7 +1118,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: 'プレゼントを紙で包んだ。',
-    learningState: null,
+    
     cloze: 'プレゼントを紙で___んだ。',
   },
   {
@@ -1129,7 +1129,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 4,
     example: '町は霧に包まれていた。',
-    learningState: null,
+    
     cloze: '町は霧に___れていた。',
   },
   {
@@ -1140,7 +1140,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '眼鏡を外してください。',
-    learningState: null,
+    
     cloze: '眼鏡を___してください。',
   },
   {
@@ -1151,7 +1151,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 3,
     example: 'ボタンが外れた。',
-    learningState: null,
+    
     cloze: 'ボタンが___た。',
   },
   {
@@ -1162,7 +1162,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '熱いので触らないでください。',
-    learningState: null,
+    
     cloze: '熱いので___ないでください。',
   },
   {
@@ -1173,7 +1173,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '手伝ってもらって助かった。',
-    learningState: null,
+    
     cloze: '手伝ってもらって___った。',
   },
   {
@@ -1184,7 +1184,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '子どもが急に泣き出した。',
-    learningState: null,
+    
     cloze: '子どもが急に___き出した。',
   },
   {
@@ -1195,7 +1195,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '彼の話を聞いて笑った。',
-    learningState: null,
+    
     cloze: '彼の話を聞いて___った。',
   },
   {
@@ -1206,7 +1206,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: 'そんなことで怒らないで。',
-    learningState: null,
+    
     cloze: 'そんなことで___らないで。',
   },
   {
@@ -1217,7 +1217,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 4,
     example: '財布がなくて慌てた。',
-    learningState: null,
+    
     cloze: '財布がなくて___た。',
   },
   {
@@ -1228,7 +1228,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '転んで足を怪我した。',
-    learningState: null,
+    
     cloze: '転んで足を___した。',
   },
   {
@@ -1239,7 +1239,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: 'エアコンが故障した。',
-    learningState: null,
+    
     cloze: 'エアコンが___した。',
   },
   {
@@ -1250,7 +1250,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 3,
     example: '大きな音にびっくりした。',
-    learningState: null,
+    
     cloze: '大きな音に___した。',
   },
   {
@@ -1261,7 +1261,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 3,
     example: '試合に負けてがっかりした。',
-    learningState: null,
+    
     cloze: '試合に負けて___した。',
   },
   {
@@ -1272,7 +1272,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '夜道は用心したほうがいい。',
-    learningState: null,
+    
     cloze: '夜道は___したほうがいい。',
   },
   {
@@ -1283,7 +1283,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 2,
     example: '新しい生活に慣れた。',
-    learningState: null,
+    
     cloze: '新しい生活に___た。',
   },
   {
@@ -1294,7 +1294,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '体を寒さに慣らす。',
-    learningState: null,
+    
     cloze: '体を寒さに___。',
   },
   {
@@ -1305,7 +1305,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: 'とげを抜いた。',
-    learningState: null,
+    
     cloze: 'とげを___いた。',
   },
   {
@@ -1316,7 +1316,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 0,
     example: '髪の毛が抜けた。',
-    learningState: null,
+    
     cloze: '髪の毛が___た。',
   },
   {
@@ -1327,7 +1327,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '扇風機が回っている。',
-    learningState: null,
+    
     cloze: '扇風機が___っている。',
   },
   {
@@ -1338,7 +1338,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: 'ハンドルを右に回した。',
-    learningState: null,
+    
     cloze: 'ハンドルを右に___した。',
   },
   {
@@ -1349,7 +1349,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: 'この道をまっすぐ通る。',
-    learningState: null,
+    
     cloze: 'この道をまっすぐ___。',
   },
   {
@@ -1360,7 +1360,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '針に糸を通した。',
-    learningState: null,
+    
     cloze: '針に糸を___した。',
   },
   {
@@ -1371,7 +1371,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '鳥が空を飛んでいる。',
-    learningState: null,
+    
     cloze: '鳥が空を___んでいる。',
   },
   {
@@ -1382,7 +1382,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '紙飛行機を飛ばした。',
-    learningState: null,
+    
     cloze: '紙飛行機を___した。',
   },
   {
@@ -1393,7 +1393,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 0,
     example: 'お金が少し足りない。',
-    learningState: null,
+    
     cloze: 'お金が少し___ない。',
   },
   {
@@ -1404,7 +1404,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: 'スープに塩を足した。',
-    learningState: null,
+    
     cloze: 'スープに塩を___した。',
   },
   {
@@ -1415,7 +1415,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: '仕事がまだ残っている。',
-    learningState: null,
+    
     cloze: '仕事がまだ___っている。',
   },
   {
@@ -1426,7 +1426,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: 'メモを残しておいた。',
-    learningState: null,
+    
     cloze: 'メモを___しておいた。',
   },
   {
@@ -1437,7 +1437,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '部屋が散らかっている。',
-    learningState: null,
+    
     cloze: '部屋が___っている。',
   },
   {
@@ -1448,7 +1448,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '机の上を散らかした。',
-    learningState: null,
+    
     cloze: '机の上を___した。',
   },
   {
@@ -1459,7 +1459,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 4,
     example: '部屋がやっと片付いた。',
-    learningState: null,
+    
     cloze: '部屋がやっと___いた。',
   },
   {
@@ -1470,7 +1470,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '確実な方法を選ぼう。',
-    learningState: null,
+    
     cloze: '___な方法を選ぼう。',
   },
   {
@@ -1481,7 +1481,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 2,
     example: 'この町では車がないと不自由だ。',
-    learningState: null,
+    
     cloze: 'この町では車がないと___だ。',
   },
   {
@@ -1492,7 +1492,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '正式な名前を教えてください。',
-    learningState: null,
+    
     cloze: '___な名前を教えてください。',
   },
   {
@@ -1503,7 +1503,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '不思議な話だ。',
-    learningState: null,
+    
     cloze: '___な話だ。',
   },
   {
@@ -1514,7 +1514,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '旅行が今から楽しみだ。',
-    learningState: null,
+    
     cloze: '旅行が今から___だ。',
   },
   {
@@ -1525,7 +1525,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 3,
     example: '外がうるさくて眠れない。',
-    learningState: null,
+    
     cloze: '外が___くて眠れない。',
   },
   {
@@ -1536,7 +1536,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '山の景色が美しい。',
-    learningState: null,
+    
     cloze: '山の___が美しい。',
   },
   {
@@ -1547,7 +1547,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '場合によっては中止になる。',
-    learningState: null,
+    
     cloze: '___によっては中止になる。',
   },
   {
@@ -1558,7 +1558,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '話す機会が少ない。',
-    learningState: null,
+    
     cloze: '話す___が少ない。',
   },
   {
@@ -1569,7 +1569,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: '今日はずいぶん寒い。',
-    learningState: null,
+    
     cloze: '今日は___寒い。',
   },
   {
@@ -1580,7 +1580,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: 'なるべく早く来てください。',
-    learningState: null,
+    
     cloze: '___早く来てください。',
   },
   {
@@ -1591,7 +1591,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: 'できるだけ毎日復習する。',
-    learningState: null,
+    
     cloze: '___毎日復習する。',
   },
   {
@@ -1602,7 +1602,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: 'そろそろ出かけましょう。',
-    learningState: null,
+    
     cloze: '___出かけましょう。',
   },
   {
@@ -1613,7 +1613,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '彼は本気で怒っている。',
-    learningState: null,
+    
     cloze: '彼は___で怒っている。',
   },
   {
@@ -1624,7 +1624,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '今度一緒に食事しよう。',
-    learningState: null,
+    
     cloze: '___一緒に食事しよう。',
   },
   {
@@ -1635,7 +1635,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '今夜は星がきれいだ。',
-    learningState: null,
+    
     cloze: '___は星がきれいだ。',
   },
   {
@@ -1646,7 +1646,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '夕方から雨が降りそうだ。',
-    learningState: null,
+    
     cloze: '___から雨が降りそうだ。',
   },
   {
@@ -1657,7 +1657,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '急行に乗ると早く着く。',
-    learningState: null,
+    
     cloze: '___に乗ると早く着く。',
   },
   {
@@ -1668,7 +1668,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: 'ドアを強く引いた。',
-    learningState: null,
+    
     cloze: 'ドアを強く___いた。',
   },
   {
@@ -1679,7 +1679,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 0,
     example: 'そんなことは言いにくくて引けてしまう。',
-    learningState: null,
+    
     cloze: 'そんなことは言いにくくて___てしまう。',
   },
   {
@@ -1690,7 +1690,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '痛いところを押さえた。',
-    learningState: null,
+    
     cloze: '痛いところを___た。',
   },
   {
@@ -1701,7 +1701,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '家族を支えている。',
-    learningState: null,
+    
     cloze: '家族を___ている。',
   },
   {
@@ -1712,7 +1712,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '公園に花が広がっている。',
-    learningState: null,
+    
     cloze: '公園に花が___っている。',
   },
   {
@@ -1723,7 +1723,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '地図を広げた。',
-    learningState: null,
+    
     cloze: '地図を___た。',
   },
   {
@@ -1734,7 +1734,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: 'そのうわさはすぐに広まった。',
-    learningState: null,
+    
     cloze: 'そのうわさはすぐに___った。',
   },
   {
@@ -1745,7 +1745,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '日本の文化を海外に広めたい。',
-    learningState: null,
+    
     cloze: '日本の文化を海外に___たい。',
   },
   {
@@ -1756,7 +1756,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '風が強まった。',
-    learningState: null,
+    
     cloze: '風が___った。',
   },
   {
@@ -1767,7 +1767,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '警備を強める。',
-    learningState: null,
+    
     cloze: '警備を___。',
   },
   {
@@ -1778,7 +1778,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '雨が弱まってきた。',
-    learningState: null,
+    
     cloze: '雨が___ってきた。',
   },
   {
@@ -1789,7 +1789,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '音を弱めてください。',
-    learningState: null,
+    
     cloze: '音を___てください。',
   },
   {
@@ -1800,7 +1800,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '連体詞',
     pitchAccent: 0,
     example: '朝は決まった時間に起きる。',
-    learningState: null,
+    
     cloze: '朝は___時間に起きる。',
   },
   {
@@ -1811,7 +1811,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: '彼はクラスでとても目立つ。',
-    learningState: null,
+    
     cloze: '彼はクラスでとても___。',
   },
   {
@@ -1822,7 +1822,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '荷物を受け取った。',
-    learningState: null,
+    
     cloze: '荷物を___った。',
   },
   {
@@ -1833,7 +1833,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '意見を受け入れた。',
-    learningState: null,
+    
     cloze: '意見を___た。',
   },
   {
@@ -1844,7 +1844,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '試験に受かった。',
-    learningState: null,
+    
     cloze: '試験に___った。',
   },
   {
@@ -1855,7 +1855,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '少し落ち着いてください。',
-    learningState: null,
+    
     cloze: '少し___いてください。',
   },
   {
@@ -1866,7 +1866,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '気持ちを落ち着ける。',
-    learningState: null,
+    
     cloze: '気持ちを___。',
   },
   {
@@ -1877,7 +1877,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '計画が進んでいる。',
-    learningState: null,
+    
     cloze: '計画が___でいる。',
   },
   {
@@ -1888,7 +1888,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '仕事を進める。',
-    learningState: null,
+    
     cloze: '仕事を___。',
   },
   {
@@ -1899,7 +1899,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 4,
     example: '突然結果が現れた。',
-    learningState: null,
+    
     cloze: '突然結果が___た。',
   },
   {
@@ -1910,7 +1910,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '気持ちを言葉で表す。',
-    learningState: null,
+    
     cloze: '気持ちを言葉で___。',
   },
   {
@@ -1921,7 +1921,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 1,
     example: '確か昨日会った。',
-    learningState: null,
+    
     cloze: '___昨日会った。',
   },
   {
@@ -1932,7 +1932,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '大体わかった。',
-    learningState: null,
+    
     cloze: '___わかった。',
   },
   {
@@ -1943,7 +1943,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: 'それは当たり前のことだ。',
-    learningState: null,
+    
     cloze: 'それは___のことだ。',
   },
   {
@@ -1954,7 +1954,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '特別な日。',
-    learningState: null,
+    
     cloze: '___な日。',
   },
   {
@@ -1965,7 +1965,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 2,
     example: '一度行ってみたい。',
-    learningState: null,
+    
     cloze: '___行ってみたい。',
   },
   {
@@ -1976,7 +1976,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: '何度も練習した。',
-    learningState: null,
+    
     cloze: '___練習した。',
   },
   {
@@ -1987,7 +1987,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '途中で雨が降った。',
-    learningState: null,
+    
     cloze: '___雨が降った。',
   },
   {
@@ -1998,7 +1998,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '最初は簡単だった。',
-    learningState: null,
+    
     cloze: '___は簡単だった。',
   },
   {
@@ -2009,7 +2009,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '最後まで頑張った。',
-    learningState: null,
+    
     cloze: '___まで頑張った。',
   },
   {
@@ -2020,7 +2020,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '途中から参加した。',
-    learningState: null,
+    
     cloze: '___参加した。',
   },
   {
@@ -2031,7 +2031,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '彼の代わりに行く。',
-    learningState: null,
+    
     cloze: '彼の___行く。',
   },
   {
@@ -2042,7 +2042,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: 'そのまま待ってください。',
-    learningState: null,
+    
     cloze: '___待ってください。',
   },
   {
@@ -2053,7 +2053,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 3,
     example: 'しっかり勉強する。',
-    learningState: null,
+    
     cloze: '___勉強する。',
   },
   {
@@ -2064,7 +2064,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 3,
     example: 'はっきり言ってください。',
-    learningState: null,
+    
     cloze: '___言ってください。',
   },
   {
@@ -2075,7 +2075,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 3,
     example: 'ゆっくり歩く。',
-    learningState: null,
+    
     cloze: '___歩く。',
   },
   {
@@ -2086,7 +2086,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '必ずしも正しいとは限らない。',
-    learningState: null,
+    
     cloze: '___正しいとは限らない。',
   },
   {
@@ -2097,7 +2097,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '結局、彼は来なかった。',
-    learningState: null,
+    
     cloze: '___、彼は来なかった。',
   },
   {
@@ -2108,7 +2108,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 2,
     example: 'たとえ難しくても挑戦したい。',
-    learningState: null,
+    
     cloze: '___難しくても挑戦したい。',
   },
   {
@@ -2119,7 +2119,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '接続詞',
     pitchAccent: 0,
     example: '問題が起きた。そこで、会議を開いた。',
-    learningState: null,
+    
     cloze: '問題が起きた。___、会議を開いた。',
   },
   {
@@ -2130,7 +2130,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '接続詞',
     pitchAccent: 0,
     example: '雨だ。そのため、出かけない。',
-    learningState: null,
+    
     cloze: '雨だ。___、出かけない。',
   },
   {
@@ -2141,7 +2141,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: 'さらに努力が必要だ。',
-    learningState: null,
+    
     cloze: '___努力が必要だ。',
   },
   {
@@ -2152,7 +2152,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: '実は知らなかった。',
-    learningState: null,
+    
     cloze: '___知らなかった。',
   },
   {
@@ -2163,7 +2163,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '接続詞',
     pitchAccent: 0,
     example: '一方で問題もある。',
-    learningState: null,
+    
     cloze: '___で問題もある。',
   },
   {
@@ -2174,7 +2174,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: 'やがて春が来る。',
-    learningState: null,
+    
     cloze: '___春が来る。',
   },
   {
@@ -2185,7 +2185,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: 'ついに完成した。',
-    learningState: null,
+    
     cloze: '___完成した。',
   },
   {
@@ -2196,7 +2196,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: 'すでに終わっている。',
-    learningState: null,
+    
     cloze: '___終わっている。',
   },
   {
@@ -2207,7 +2207,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 2,
     example: 'まもなく電車が来る。',
-    learningState: null,
+    
     cloze: '___電車が来る。',
   },
   {
@@ -2218,7 +2218,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: '駅まで三十分掛かる。',
-    learningState: null,
+    
     cloze: '駅まで三十分___。',
   },
   {
@@ -2229,7 +2229,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 2,
     example: '壁に時計を掛けた。',
-    learningState: null,
+    
     cloze: '壁に時計を___た。',
   },
   {
@@ -2240,7 +2240,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '泥棒が警察に捕まった。',
-    learningState: null,
+    
     cloze: '泥棒が警察に___った。',
   },
   {
@@ -2251,7 +2251,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '子どもが虫を捕まえた。',
-    learningState: null,
+    
     cloze: '子どもが虫を___た。',
   },
   {
@@ -2262,7 +2262,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: 'この町で育った。',
-    learningState: null,
+    
     cloze: 'この町で___った。',
   },
   {
@@ -2273,7 +2273,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '母は花を大切に育てている。',
-    learningState: null,
+    
     cloze: '母は花を大切に___ている。',
   },
   {
@@ -2284,7 +2284,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '庭に木を植えた。',
-    learningState: null,
+    
     cloze: '庭に木を___た。',
   },
   {
@@ -2295,7 +2295,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '電話が鳴っている。',
-    learningState: null,
+    
     cloze: '電話が___っている。',
   },
   {
@@ -2306,7 +2306,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: 'ベルを鳴らしてください。',
-    learningState: null,
+    
     cloze: 'ベルを___してください。',
   },
   {
@@ -2317,7 +2317,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '後で折り返し電話します。',
-    learningState: null,
+    
     cloze: '後で___電話します。',
   },
   {
@@ -2328,7 +2328,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 1,
     example: '答えがすぐに返ってきた。',
-    learningState: null,
+    
     cloze: '答えがすぐに___ってきた。',
   },
   {
@@ -2339,7 +2339,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 1,
     example: '借りた本を返した。',
-    learningState: null,
+    
     cloze: '借りた本を___した。',
   },
   {
@@ -2350,7 +2350,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '友だちを映画に誘った。',
-    learningState: null,
+    
     cloze: '友だちを映画に___った。',
   },
   {
@@ -2361,7 +2361,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: 'その誘いを断った。',
-    learningState: null,
+    
     cloze: 'その誘いを___った。',
   },
   {
@@ -2372,7 +2372,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '先生に相談を頼んだ。',
-    learningState: null,
+    
     cloze: '先生に相談を___だ。',
   },
   {
@@ -2383,7 +2383,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '家族の健康を祈っている。',
-    learningState: null,
+    
     cloze: '家族の健康を___っている。',
   },
   {
@@ -2394,7 +2394,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '友だちの誕生日を祝った。',
-    learningState: null,
+    
     cloze: '友だちの誕生日を___った。',
   },
   {
@@ -2405,7 +2405,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '部屋を花で飾った。',
-    learningState: null,
+    
     cloze: '部屋を花で___った。',
   },
   {
@@ -2416,7 +2416,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: 'ドアを軽く叩いた。',
-    learningState: null,
+    
     cloze: 'ドアを軽く___いた。',
   },
   {
@@ -2427,7 +2427,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 1,
     example: 'よく噛んで食べてください。',
-    learningState: null,
+    
     cloze: 'よく___んで食べてください。',
   },
   {
@@ -2438,7 +2438,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: '教室で騒がないでください。',
-    learningState: null,
+    
     cloze: '教室で___ないでください。',
   },
   {
@@ -2449,7 +2449,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: '彼は急に黙った。',
-    learningState: null,
+    
     cloze: '彼は急に___った。',
   },
   {
@@ -2460,7 +2460,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '大きな音に驚いた。',
-    learningState: null,
+    
     cloze: '大きな音に___いた。',
   },
   {
@@ -2471,7 +2471,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '子どもたちはプレゼントを見て喜んだ。',
-    learningState: null,
+    
     cloze: '子どもたちはプレゼントを見て___んだ。',
   },
   {
@@ -2482,7 +2482,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: 'お金がなくて困っている。',
-    learningState: null,
+    
     cloze: 'お金がなくて___っている。',
   },
   {
@@ -2493,7 +2493,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 2,
     example: '暗い道は怖い。',
-    learningState: null,
+    
     cloze: '暗い道は___。',
   },
   {
@@ -2504,7 +2504,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 4,
     example: 'みんなの前で話すのは恥ずかしい。',
-    learningState: null,
+    
     cloze: 'みんなの前で話すのは___。',
   },
   {
@@ -2515,7 +2515,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 1,
     example: 'この場所はとても静かだ。',
-    learningState: null,
+    
     cloze: 'この場所はとても___だ。',
   },
   {
@@ -2526,7 +2526,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 1,
     example: '丁寧に説明してください。',
-    learningState: null,
+    
     cloze: '___に説明してください。',
   },
   {
@@ -2537,7 +2537,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 3,
     example: '詳しい説明をお願いします。',
-    learningState: null,
+    
     cloze: '___説明をお願いします。',
   },
   {
@@ -2548,7 +2548,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 3,
     example: '試合が中止になって残念だ。',
-    learningState: null,
+    
     cloze: '試合が中止になって___だ。',
   },
   {
@@ -2559,7 +2559,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 3,
     example: 'これは大事な書類だ。',
-    learningState: null,
+    
     cloze: 'これは___な書類だ。',
   },
   {
@@ -2570,7 +2570,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 1,
     example: '彼は日本語の勉強に熱心だ。',
-    learningState: null,
+    
     cloze: '彼は日本語の勉強に___だ。',
   },
   {
@@ -2581,7 +2581,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '適当な大きさの箱を選んだ。',
-    learningState: null,
+    
     cloze: '___な大きさの箱を選んだ。',
   },
   {
@@ -2592,7 +2592,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 2,
     example: '嫌な音が聞こえた。',
-    learningState: null,
+    
     cloze: '___な音が聞こえた。',
   },
   {
@@ -2603,7 +2603,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: 'それは冗談です。',
-    learningState: null,
+    
     cloze: 'それは___です。',
   },
   {
@@ -2614,7 +2614,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '結婚式の招待を受けた。',
-    learningState: null,
+    
     cloze: '結婚式の___を受けた。',
   },
   {
@@ -2625,7 +2625,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '先生に相談した。',
-    learningState: null,
+    
     cloze: '先生に___した。',
   },
   {
@@ -2636,7 +2636,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '内容を確認してください。',
-    learningState: null,
+    
     cloze: '内容を___してください。',
   },
   {
@@ -2647,7 +2647,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '私はその意見に賛成です。',
-    learningState: null,
+    
     cloze: '私はその意見に___です。',
   },
   {
@@ -2658,7 +2658,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '彼は計画に反対した。',
-    learningState: null,
+    
     cloze: '彼は計画に___した。',
   },
   {
@@ -2669,7 +2669,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: 'このサービスを利用する。',
-    learningState: null,
+    
     cloze: 'このサービスを___する。',
   },
   {
@@ -2680,7 +2680,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '会議に出席する。',
-    learningState: null,
+    
     cloze: '会議に___する。',
   },
   {
@@ -2691,7 +2691,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '今日は授業を欠席した。',
-    learningState: null,
+    
     cloze: '今日は授業を___した。',
   },
   {
@@ -2702,7 +2702,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '料金を払ってください。',
-    learningState: null,
+    
     cloze: '___を払ってください。',
   },
   {
@@ -2713,7 +2713,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '給料が上がった。',
-    learningState: null,
+    
     cloze: '___が上がった。',
   },
   {
@@ -2724,7 +2724,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '会場に早く着いた。',
-    learningState: null,
+    
     cloze: '___に早く着いた。',
   },
   {
@@ -2735,7 +2735,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 2,
     example: '窓口で切符を買った。',
-    learningState: null,
+    
     cloze: '___で切符を買った。',
   },
   {
@@ -2746,7 +2746,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '大学で講義を受けた。',
-    learningState: null,
+    
     cloze: '大学で___を受けた。',
   },
   {
@@ -2757,7 +2757,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '週末は家で休む。',
-    learningState: null,
+    
     cloze: '___は家で休む。',
   },
   {
@@ -2768,7 +2768,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '旅行中はホテルに泊まった。',
-    learningState: null,
+    
     cloze: '旅行中はホテルに___った。',
   },
   {
@@ -2779,7 +2779,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '友だちを家に泊めた。',
-    learningState: null,
+    
     cloze: '友だちを家に___た。',
   },
   {
@@ -2790,7 +2790,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '駅まで友だちを迎えに行く。',
-    learningState: null,
+    
     cloze: '駅まで友だちを___に行く。',
   },
   {
@@ -2801,7 +2801,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '駅で友だちを見送った。',
-    learningState: null,
+    
     cloze: '駅で友だちを___った。',
   },
   {
@@ -2812,7 +2812,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '橋を渡って学校へ行く。',
-    learningState: null,
+    
     cloze: '橋を___って学校へ行く。',
   },
   {
@@ -2823,7 +2823,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '先生に書類を渡した。',
-    learningState: null,
+    
     cloze: '先生に書類を___した。',
   },
   {
@@ -2834,7 +2834,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: '新しい部署に移った。',
-    learningState: null,
+    
     cloze: '新しい部署に___った。',
   },
   {
@@ -2845,7 +2845,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '机を窓の近くに移した。',
-    learningState: null,
+    
     cloze: '机を窓の近くに___した。',
   },
   {
@@ -2856,7 +2856,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: '写真に山が写っている。',
-    learningState: null,
+    
     cloze: '写真に山が___っている。',
   },
   {
@@ -2867,7 +2867,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '黒板の内容を写した。',
-    learningState: null,
+    
     cloze: '黒板の内容を___した。',
   },
   {
@@ -2878,7 +2878,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '傘を折り畳んだ。',
-    learningState: null,
+    
     cloze: '傘を___んだ。',
   },
   {
@@ -2889,7 +2889,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '考え方が片寄っている。',
-    learningState: null,
+    
     cloze: '考え方が___っている。',
   },
   {
@@ -2900,7 +2900,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '荷物を端に片寄せた。',
-    learningState: null,
+    
     cloze: '荷物を端に___た。',
   },
   {
@@ -2911,7 +2911,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 0,
     example: '地震で建物が揺れた。',
-    learningState: null,
+    
     cloze: '地震で建物が___た。',
   },
   {
@@ -2922,7 +2922,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '木を揺らした。',
-    learningState: null,
+    
     cloze: '木を___した。',
   },
   {
@@ -2933,7 +2933,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 3,
     example: '紙が破れた。',
-    learningState: null,
+    
     cloze: '紙が___た。',
   },
   {
@@ -2944,7 +2944,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '約束を破った。',
-    learningState: null,
+    
     cloze: '約束を___った。',
   },
   {
@@ -2955,7 +2955,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '水を汲んだ。',
-    learningState: null,
+    
     cloze: '水を___んだ。',
   },
   {
@@ -2966,7 +2966,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '船が沈んだ。',
-    learningState: null,
+    
     cloze: '船が___んだ。',
   },
   {
@@ -2977,7 +2977,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '石を水に沈めた。',
-    learningState: null,
+    
     cloze: '石を水に___た。',
   },
   {
@@ -2988,7 +2988,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '席が埋まった。',
-    learningState: null,
+    
     cloze: '席が___った。',
   },
   {
@@ -2999,7 +2999,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '穴を埋めた。',
-    learningState: null,
+    
     cloze: '穴を___た。',
   },
   {
@@ -3010,7 +3010,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 3,
     example: '水が流れている。',
-    learningState: null,
+    
     cloze: '水が___ている。',
   },
   {
@@ -3021,7 +3021,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '水を流した。',
-    learningState: null,
+    
     cloze: '水を___した。',
   },
   {
@@ -3032,7 +3032,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '服が湿った。',
-    learningState: null,
+    
     cloze: '服が___った。',
   },
   {
@@ -3043,7 +3043,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '手を握った。',
-    learningState: null,
+    
     cloze: '手を___った。',
   },
   {
@@ -3054,7 +3054,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 2,
     example: '気持ちを込めた。',
-    learningState: null,
+    
     cloze: '気持ちを___た。',
   },
   {
@@ -3065,7 +3065,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 2,
     example: '空が晴れた。',
-    learningState: null,
+    
     cloze: '空が___た。',
   },
   {
@@ -3076,7 +3076,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: '空が曇った。',
-    learningState: null,
+    
     cloze: '空が___った。',
   },
   {
@@ -3087,7 +3087,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: '水が濁った。',
-    learningState: null,
+    
     cloze: '水が___った。',
   },
   {
@@ -3098,7 +3098,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '答えを濁した。',
-    learningState: null,
+    
     cloze: '答えを___した。',
   },
   {
@@ -3109,7 +3109,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 3,
     example: '席から離れた。',
-    learningState: null,
+    
     cloze: '席から___た。',
   },
   {
@@ -3120,7 +3120,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '手を離した。',
-    learningState: null,
+    
     cloze: '手を___した。',
   },
   {
@@ -3131,7 +3131,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '帰りに店に寄った。',
-    learningState: null,
+    
     cloze: '帰りに店に___った。',
   },
   {
@@ -3142,7 +3142,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '椅子を寄せた。',
-    learningState: null,
+    
     cloze: '椅子を___た。',
   },
   {
@@ -3153,7 +3153,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: '道に迷った。',
-    learningState: null,
+    
     cloze: '道に___った。',
   },
   {
@@ -3164,7 +3164,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '人を迷わせる質問。',
-    learningState: null,
+    
     cloze: '人を___質問。',
   },
   {
@@ -3175,7 +3175,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '席を譲った。',
-    learningState: null,
+    
     cloze: '席を___った。',
   },
   {
@@ -3186,7 +3186,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '荷物を預かった。',
-    learningState: null,
+    
     cloze: '荷物を___った。',
   },
   {
@@ -3197,7 +3197,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 2,
     example: '先生が褒めた。',
-    learningState: null,
+    
     cloze: '先生が___た。',
   },
   {
@@ -3208,7 +3208,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '子どもを叱った。',
-    learningState: null,
+    
     cloze: '子どもを___った。',
   },
   {
@@ -3219,7 +3219,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '友だちを慰めた。',
-    learningState: null,
+    
     cloze: '友だちを___た。',
   },
   {
@@ -3230,7 +3230,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '話を疑った。',
-    learningState: null,
+    
     cloze: '話を___った。',
   },
   {
@@ -3241,7 +3241,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '手を差し出した。',
-    learningState: null,
+    
     cloze: '手を___した。',
   },
   {
@@ -3252,7 +3252,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '仕事を任せた。',
-    learningState: null,
+    
     cloze: '仕事を___た。',
   },
   {
@@ -3263,7 +3263,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '技術を身につけた。',
-    learningState: null,
+    
     cloze: '技術を___た。',
   },
   {
@@ -3274,7 +3274,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: 'いきなり雨が降った。',
-    learningState: null,
+    
     cloze: '___雨が降った。',
   },
   {
@@ -3285,7 +3285,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '別々に払う。',
-    learningState: null,
+    
     cloze: '___に払う。',
   },
   {
@@ -3296,7 +3296,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: 'だいぶ良くなった。',
-    learningState: null,
+    
     cloze: '___良くなった。',
   },
   {
@@ -3307,7 +3307,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: 'お互いに助け合う。',
-    learningState: null,
+    
     cloze: '___に助け合う。',
   },
   {
@@ -3318,7 +3318,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '先生がプリントを配った。',
-    learningState: null,
+    
     cloze: '先生がプリントを___った。',
   },
   {
@@ -3329,7 +3329,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 1,
     example: '友だちとチームを組んだ。',
-    learningState: null,
+    
     cloze: '友だちとチームを___んだ。',
   },
   {
@@ -3340,7 +3340,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '靴ひもをほどいた。',
-    learningState: null,
+    
     cloze: '靴ひもを___いた。',
   },
   {
@@ -3351,7 +3351,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '靴ひもを結んだ。',
-    learningState: null,
+    
     cloze: '靴ひもを___んだ。',
   },
   {
@@ -3362,7 +3362,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: '必要な物が全部揃った。',
-    learningState: null,
+    
     cloze: '必要な物が全部___った。',
   },
   {
@@ -3373,7 +3373,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '資料をきれいに揃えた。',
-    learningState: null,
+    
     cloze: '資料をきれいに___た。',
   },
   {
@@ -3384,7 +3384,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: 'みんなでテーブルを囲んだ。',
-    learningState: null,
+    
     cloze: 'みんなでテーブルを___んだ。',
   },
   {
@@ -3395,7 +3395,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 4,
     example: 'その村は山に囲まれている。',
-    learningState: null,
+    
     cloze: 'その村は山に___れている。',
   },
   {
@@ -3406,7 +3406,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '野菜を細かく刻んだ。',
-    learningState: null,
+    
     cloze: '野菜を細かく___んだ。',
   },
   {
@@ -3417,7 +3417,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '野菜を鍋で煮た。',
-    learningState: null,
+    
     cloze: '野菜を鍋で___た。',
   },
   {
@@ -3428,7 +3428,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '母がご飯を炊いた。',
-    learningState: null,
+    
     cloze: '母がご飯を___いた。',
   },
   {
@@ -3439,7 +3439,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 1,
     example: '野菜を蒸して食べる。',
-    learningState: null,
+    
     cloze: '野菜を___して食べる。',
   },
   {
@@ -3450,7 +3450,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '肉を冷凍しておく。',
-    learningState: null,
+    
     cloze: '肉を___しておく。',
   },
   {
@@ -3461,7 +3461,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '冷凍した魚を解凍した。',
-    learningState: null,
+    
     cloze: '冷凍した魚を___した。',
   },
   {
@@ -3472,7 +3472,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: 'ソースを水で薄めた。',
-    learningState: null,
+    
     cloze: 'ソースを水で___た。',
   },
   {
@@ -3483,7 +3483,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '味が少し薄まった。',
-    learningState: null,
+    
     cloze: '味が少し___った。',
   },
   {
@@ -3494,7 +3494,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '予定が重なってしまった。',
-    learningState: null,
+    
     cloze: '予定が___ってしまった。',
   },
   {
@@ -3505,7 +3505,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '皿を重ねて置いた。',
-    learningState: null,
+    
     cloze: '皿を___て置いた。',
   },
   {
@@ -3516,7 +3516,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: 'いい考えが浮かんだ。',
-    learningState: null,
+    
     cloze: 'いい考えが___んだ。',
   },
   {
@@ -3527,7 +3527,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '彼女は笑顔を浮かべた。',
-    learningState: null,
+    
     cloze: '彼女は笑顔を___た。',
   },
   {
@@ -3538,7 +3538,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 1,
     example: '太陽が強く照っている。',
-    learningState: null,
+    
     cloze: '太陽が強く___っている。',
   },
   {
@@ -3549,7 +3549,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: 'ライトが道を照らした。',
-    learningState: null,
+    
     cloze: 'ライトが道を___した。',
   },
   {
@@ -3560,7 +3560,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 2,
     example: '褒められて少し照れた。',
-    learningState: null,
+    
     cloze: '褒められて少し___た。',
   },
   {
@@ -3571,7 +3571,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 1,
     example: '船に乗るとすぐ酔う。',
-    learningState: null,
+    
     cloze: '船に乗るとすぐ___。',
   },
   {
@@ -3582,7 +3582,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '強い酒が彼を酔わせた。',
-    learningState: null,
+    
     cloze: '強い酒が彼を___た。',
   },
   {
@@ -3593,7 +3593,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '助数詞',
     pitchAccent: 1,
     example: '京都に二泊した。',
-    learningState: null,
+    
     cloze: '京都に二___した。',
   },
   {
@@ -3604,7 +3604,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '階段をゆっくり上った。',
-    learningState: null,
+    
     cloze: '___をゆっくり上った。',
   },
   {
@@ -3615,7 +3615,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 2,
     example: 'この坂はとても急だ。',
-    learningState: null,
+    
     cloze: 'この___はとても急だ。',
   },
   {
@@ -3626,7 +3626,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '交差点を右に曲がる。',
-    learningState: null,
+    
     cloze: '___を右に曲がる。',
   },
   {
@@ -3637,7 +3637,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '信号が青になった。',
-    learningState: null,
+    
     cloze: '___が青になった。',
   },
   {
@@ -3648,7 +3648,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '歩道を歩いてください。',
-    learningState: null,
+    
     cloze: '___を歩いてください。',
   },
   {
@@ -3659,7 +3659,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '車道に出ないでください。',
-    learningState: null,
+    
     cloze: '___に出ないでください。',
   },
   {
@@ -3670,7 +3670,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 5,
     example: '横断歩道を渡った。',
-    learningState: null,
+    
     cloze: '___を渡った。',
   },
   {
@@ -3681,7 +3681,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '踏切で電車を待った。',
-    learningState: null,
+    
     cloze: '___で電車を待った。',
   },
   {
@@ -3692,7 +3692,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '停留所でバスを待つ。',
-    learningState: null,
+    
     cloze: '___でバスを待つ。',
   },
   {
@@ -3703,7 +3703,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '片道の切符を買った。',
-    learningState: null,
+    
     cloze: '___の切符を買った。',
   },
   {
@@ -3714,7 +3714,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '往復で千円かかる。',
-    learningState: null,
+    
     cloze: '___で千円かかる。',
   },
   {
@@ -3725,7 +3725,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '終電に間に合った。',
-    learningState: null,
+    
     cloze: '___に間に合った。',
   },
   {
@@ -3736,7 +3736,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '始発で空港へ行く。',
-    learningState: null,
+    
     cloze: '___で空港へ行く。',
   },
   {
@@ -3747,7 +3747,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '電車は満員だった。',
-    learningState: null,
+    
     cloze: '電車は___だった。',
   },
   {
@@ -3758,7 +3758,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '空席を探した。',
-    learningState: null,
+    
     cloze: '___を探した。',
   },
   {
@@ -3769,7 +3769,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 2,
     example: '指定席を予約した。',
-    learningState: null,
+    
     cloze: '___を予約した。',
   },
   {
@@ -3780,7 +3780,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 2,
     example: '自由席に座った。',
-    learningState: null,
+    
     cloze: '___に座った。',
   },
   {
@@ -3791,7 +3791,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '改札の前で待っている。',
-    learningState: null,
+    
     cloze: '___の前で待っている。',
   },
   {
@@ -3802,7 +3802,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '乗車の前に切符を確認した。',
-    learningState: null,
+    
     cloze: '___の前に切符を確認した。',
   },
   {
@@ -3813,7 +3813,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '次の駅で下車してください。',
-    learningState: null,
+    
     cloze: '次の駅で___してください。',
   },
   {
@@ -3824,7 +3824,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '大阪経由で東京へ行く。',
-    learningState: null,
+    
     cloze: '大阪___で東京へ行く。',
   },
   {
@@ -3835,7 +3835,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: 'この電車は空港まで直通です。',
-    learningState: null,
+    
     cloze: 'この電車は空港まで___です。',
   },
   {
@@ -3846,7 +3846,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '道路が渋滞している。',
-    learningState: null,
+    
     cloze: '道路が___している。',
   },
   {
@@ -3857,7 +3857,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 2,
     example: '駅までの近道を教えてください。',
-    learningState: null,
+    
     cloze: '駅までの___を教えてください。',
   },
   {
@@ -3868,7 +3868,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 1,
     example: '荷物をトラックに積んだ。',
-    learningState: null,
+    
     cloze: '荷物をトラックに___んだ。',
   },
   {
@@ -3879,7 +3879,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: '雪が屋根に積もった。',
-    learningState: null,
+    
     cloze: '雪が屋根に___った。',
   },
   {
@@ -3890,7 +3890,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '体温を測った。',
-    learningState: null,
+    
     cloze: '体温を___った。',
   },
   {
@@ -3901,7 +3901,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '荷物の重さを量った。',
-    learningState: null,
+    
     cloze: '荷物の重さを___った。',
   },
   {
@@ -3912,7 +3912,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: 'タイミングを計った。',
-    learningState: null,
+    
     cloze: 'タイミングを___った。',
   },
   {
@@ -3923,7 +3923,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '腕を前に伸ばした。',
-    learningState: null,
+    
     cloze: '腕を前に___した。',
   },
   {
@@ -3934,7 +3934,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 2,
     example: '髪が早く伸びた。',
-    learningState: null,
+    
     cloze: '髪が早く___た。',
   },
   {
@@ -3945,7 +3945,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: 'セーターが縮んだ。',
-    learningState: null,
+    
     cloze: 'セーターが___んだ。',
   },
   {
@@ -3956,7 +3956,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '距離を縮めた。',
-    learningState: null,
+    
     cloze: '距離を___た。',
   },
   {
@@ -3967,7 +3967,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '角を右に曲がる。',
-    learningState: null,
+    
     cloze: '角を右に___。',
   },
   {
@@ -3978,7 +3978,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 4,
     example: 'ベンチに腰掛けた。',
-    learningState: null,
+    
     cloze: 'ベンチに___た。',
   },
   {
@@ -3989,7 +3989,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 4,
     example: '名前を呼ばれて立ち上がった。',
-    learningState: null,
+    
     cloze: '名前を呼ばれて___った。',
   },
   {
@@ -4000,7 +4000,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '子どもが道でしゃがんだ。',
-    learningState: null,
+    
     cloze: '子どもが道で___んだ。',
   },
   {
@@ -4011,7 +4011,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '彼は静かにうなずいた。',
-    learningState: null,
+    
     cloze: '彼は静かに___いた。',
   },
   {
@@ -4022,7 +4022,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: '水と油が混ざった。',
-    learningState: null,
+    
     cloze: '水と油が___った。',
   },
   {
@@ -4033,7 +4033,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 2,
     example: '材料をよく混ぜた。',
-    learningState: null,
+    
     cloze: '材料をよく___た。',
   },
   {
@@ -4044,7 +4044,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '石につまずいて転びそうになった。',
-    learningState: null,
+    
     cloze: '石に___いて転びそうになった。',
   },
   {
@@ -4055,7 +4055,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: 'ボールが転がった。',
-    learningState: null,
+    
     cloze: 'ボールが___った。',
   },
   {
@@ -4066,7 +4066,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: 'ボールを転がした。',
-    learningState: null,
+    
     cloze: 'ボールを___した。',
   },
   {
@@ -4077,7 +4077,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 1,
     example: 'ボールを強く蹴った。',
-    learningState: null,
+    
     cloze: 'ボールを強く___った。',
   },
   {
@@ -4088,7 +4088,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 1,
     example: 'ボールを強く蹴った。',
-    learningState: null,
+    
     cloze: 'ボールを強く___った。',
   },
   {
@@ -4099,7 +4099,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: 'ロープを引っ張った。',
-    learningState: null,
+    
     cloze: 'ロープを___った。',
   },
   {
@@ -4110,7 +4110,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '荷物を箱に押し込んだ。',
-    learningState: null,
+    
     cloze: '荷物を箱に___んだ。',
   },
   {
@@ -4121,7 +4121,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '引き出しから書類を引き出した。',
-    learningState: null,
+    
     cloze: '引き出しから書類を___した。',
   },
   {
@@ -4132,7 +4132,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: 'コンセントにプラグを差し込んだ。',
-    learningState: null,
+    
     cloze: 'コンセントにプラグを___んだ。',
   },
   {
@@ -4143,7 +4143,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '税金を差し引く。',
-    learningState: null,
+    
     cloze: '税金を___。',
   },
   {
@@ -4154,7 +4154,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: 'データを打ち込んだ。',
-    learningState: null,
+    
     cloze: 'データを___んだ。',
   },
   {
@@ -4165,7 +4165,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: 'その噂を打ち消した。',
-    learningState: null,
+    
     cloze: 'その噂を___した。',
   },
   {
@@ -4176,7 +4176,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '仕事を引き受けた。',
-    learningState: null,
+    
     cloze: '仕事を___た。',
   },
   {
@@ -4187,7 +4187,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: 'このクラスを受け持っている。',
-    learningState: null,
+    
     cloze: 'このクラスを___っている。',
   },
   {
@@ -4198,7 +4198,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '問題を取り上げた。',
-    learningState: null,
+    
     cloze: '問題を___た。',
   },
   {
@@ -4209,7 +4209,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '予約を取り消した。',
-    learningState: null,
+    
     cloze: '予約を___した。',
   },
   {
@@ -4220,7 +4220,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '電池を取り替えた。',
-    learningState: null,
+    
     cloze: '電池を___た。',
   },
   {
@@ -4231,7 +4231,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '新しい方法を取り入れた。',
-    learningState: null,
+    
     cloze: '新しい方法を___た。',
   },
   {
@@ -4242,7 +4242,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '財布を取り出した。',
-    learningState: null,
+    
     cloze: '財布を___した。',
   },
   {
@@ -4253,7 +4253,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '自信を取り戻した。',
-    learningState: null,
+    
     cloze: '自信を___した。',
   },
   {
@@ -4264,7 +4264,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '計画を見直した。',
-    learningState: null,
+    
     cloze: '計画を___した。',
   },
   {
@@ -4275,7 +4275,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '重要な点を見逃した。',
-    learningState: null,
+    
     cloze: '重要な点を___した。',
   },
   {
@@ -4286,7 +4286,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '部屋の中を見回した。',
-    learningState: null,
+    
     cloze: '部屋の中を___した。',
   },
   {
@@ -4297,7 +4297,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '費用を見積もった。',
-    learningState: null,
+    
     cloze: '費用を___った。',
   },
   {
@@ -4308,7 +4308,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '駅で彼を見かけた。',
-    learningState: null,
+    
     cloze: '駅で彼を___た。',
   },
   {
@@ -4319,7 +4319,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '景色を見渡した。',
-    learningState: null,
+    
     cloze: '景色を___した。',
   },
   {
@@ -4330,7 +4330,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '山から町を見下ろした。',
-    learningState: null,
+    
     cloze: '山から町を___した。',
   },
   {
@@ -4341,7 +4341,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '空を見上げた。',
-    learningState: null,
+    
     cloze: '空を___た。',
   },
   {
@@ -4352,7 +4352,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '二つの写真を見比べた。',
-    learningState: null,
+    
     cloze: '二つの写真を___た。',
   },
   {
@@ -4363,7 +4363,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '本物と偽物を見分ける。',
-    learningState: null,
+    
     cloze: '本物と偽物を___。',
   },
   {
@@ -4374,7 +4374,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '相手の目を見つめた。',
-    learningState: null,
+    
     cloze: '相手の目を___た。',
   },
   {
@@ -4385,7 +4385,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '子どもを見守っている。',
-    learningState: null,
+    
     cloze: '子どもを___っている。',
   },
   {
@@ -4396,7 +4396,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '先輩を見習う。',
-    learningState: null,
+    
     cloze: '先輩を___。',
   },
   {
@@ -4407,7 +4407,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '売上を見込む。',
-    learningState: null,
+    
     cloze: '売上を___。',
   },
   {
@@ -4418,7 +4418,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '問題を見過ごした。',
-    learningState: null,
+    
     cloze: '問題を___した。',
   },
   {
@@ -4429,7 +4429,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '医者が患者を診察した。',
-    learningState: null,
+    
     cloze: '医者が患者を___した。',
   },
   {
@@ -4440,7 +4440,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '入口で検温してください。',
-    learningState: null,
+    
     cloze: '入口で___してください。',
   },
   {
@@ -4451,7 +4451,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '病院で採血した。',
-    learningState: null,
+    
     cloze: '病院で___した。',
   },
   {
@@ -4462,7 +4462,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '傷口を消毒した。',
-    learningState: null,
+    
     cloze: '傷口を___した。',
   },
   {
@@ -4473,7 +4473,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '祖父は一週間入院した。',
-    learningState: null,
+    
     cloze: '祖父は一週間___した。',
   },
   {
@@ -4484,7 +4484,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '母は昨日退院した。',
-    learningState: null,
+    
     cloze: '母は昨日___した。',
   },
   {
@@ -4495,7 +4495,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '週に一度通院している。',
-    learningState: null,
+    
     cloze: '週に一度___している。',
   },
   {
@@ -4506,7 +4506,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: '医者が手術した。',
-    learningState: null,
+    
     cloze: '医者が___した。',
   },
   {
@@ -4517,7 +4517,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '体力が少し回復した。',
-    learningState: null,
+    
     cloze: '体力が少し___した。',
   },
   {
@@ -4528,7 +4528,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '症状が悪化した。',
-    learningState: null,
+    
     cloze: '症状が___した。',
   },
   {
@@ -4539,7 +4539,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '症状を医者に説明した。',
-    learningState: null,
+    
     cloze: '___を医者に説明した。',
   },
   {
@@ -4550,7 +4550,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '発熱があるので休んだ。',
-    learningState: null,
+    
     cloze: '___があるので休んだ。',
   },
   {
@@ -4561,7 +4561,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '朝から微熱がある。',
-    learningState: null,
+    
     cloze: '朝から___がある。',
   },
   {
@@ -4572,7 +4572,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '高熱で病院へ行った。',
-    learningState: null,
+    
     cloze: '___で病院へ行った。',
   },
   {
@@ -4583,7 +4583,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 2,
     example: '咳がなかなか止まらない。',
-    learningState: null,
+    
     cloze: '___がなかなか止まらない。',
   },
   {
@@ -4594,7 +4594,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '鼻水が出て困っている。',
-    learningState: null,
+    
     cloze: '___が出て困っている。',
   },
   {
@@ -4605,7 +4605,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '朝から吐き気がする。',
-    learningState: null,
+    
     cloze: '朝から___がする。',
   },
   {
@@ -4616,7 +4616,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 2,
     example: '急にめまいがした。',
-    learningState: null,
+    
     cloze: '急に___がした。',
   },
   {
@@ -4627,7 +4627,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '腹痛で学校を休んだ。',
-    learningState: null,
+    
     cloze: '___で学校を休んだ。',
   },
   {
@@ -4638,7 +4638,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '頭痛がひどい。',
-    learningState: null,
+    
     cloze: '___がひどい。',
   },
   {
@@ -4649,7 +4649,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '歯痛で歯医者に行った。',
-    learningState: null,
+    
     cloze: '___で歯医者に行った。',
   },
   {
@@ -4660,7 +4660,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '体温を測った。',
-    learningState: null,
+    
     cloze: '___を測った。',
   },
   {
@@ -4671,7 +4671,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '毎朝血圧を測る。',
-    learningState: null,
+    
     cloze: '毎朝___を測る。',
   },
   {
@@ -4682,7 +4682,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 2,
     example: '看護師が脈を取った。',
-    learningState: null,
+    
     cloze: '看護師が___を取った。',
   },
   {
@@ -4693,7 +4693,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '傷口をきれいに洗った。',
-    learningState: null,
+    
     cloze: '___をきれいに洗った。',
   },
   {
@@ -4704,7 +4704,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '腕に包帯を巻いた。',
-    learningState: null,
+    
     cloze: '腕に___を巻いた。',
   },
   {
@@ -4715,7 +4715,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '指に絆創膏を貼った。',
-    learningState: null,
+    
     cloze: '指に___を貼った。',
   },
   {
@@ -4726,7 +4726,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: 'しばらく松葉杖を使う。',
-    learningState: null,
+    
     cloze: 'しばらく___を使う。',
   },
   {
@@ -4737,7 +4737,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '病院で車椅子を借りた。',
-    learningState: null,
+    
     cloze: '病院で___を借りた。',
   },
   {
@@ -4748,7 +4748,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '救急車を呼んだ。',
-    learningState: null,
+    
     cloze: '___を呼んだ。',
   },
   {
@@ -4759,7 +4759,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '待合室で名前を呼ばれた。',
-    learningState: null,
+    
     cloze: '___で名前を呼ばれた。',
   },
   {
@@ -4770,7 +4770,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 4,
     example: '受付で診察券を出した。',
-    learningState: null,
+    
     cloze: '受付で___を出した。',
   },
   {
@@ -4781,7 +4781,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '保険証を忘れた。',
-    learningState: null,
+    
     cloze: '___を忘れた。',
   },
   {
@@ -4792,7 +4792,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '薬局に処方箋を持って行く。',
-    learningState: null,
+    
     cloze: '薬局に___を持って行く。',
   },
   {
@@ -4803,7 +4803,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '駅前の薬局で薬を買った。',
-    learningState: null,
+    
     cloze: '駅前の___で薬を買った。',
   },
   {
@@ -4814,7 +4814,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '薬剤師に飲み方を聞いた。',
-    learningState: null,
+    
     cloze: '___に飲み方を聞いた。',
   },
   {
@@ -4825,7 +4825,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '看護師が体温を測った。',
-    learningState: null,
+    
     cloze: '___が体温を測った。',
   },
   {
@@ -4836,7 +4836,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '待合室に患者が多い。',
-    learningState: null,
+    
     cloze: '待合室に___が多い。',
   },
   {
@@ -4847,7 +4847,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '午後に歯科へ行く。',
-    learningState: null,
+    
     cloze: '午後に___へ行く。',
   },
   {
@@ -4858,7 +4858,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '熱があるので内科に行った。',
-    learningState: null,
+    
     cloze: '熱があるので___に行った。',
   },
   {
@@ -4869,7 +4869,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: 'けがをして外科で診てもらった。',
-    learningState: null,
+    
     cloze: 'けがをして___で診てもらった。',
   },
   {
@@ -4880,7 +4880,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '皮膚科で薬をもらった。',
-    learningState: null,
+    
     cloze: '___で薬をもらった。',
   },
   {
@@ -4891,7 +4891,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '目が痛くて眼科へ行った。',
-    learningState: null,
+    
     cloze: '目が痛くて___へ行った。',
   },
   {
@@ -4902,7 +4902,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '鼻水が出るので耳鼻科へ行く。',
-    learningState: null,
+    
     cloze: '鼻水が出るので___へ行く。',
   },
   {
@@ -4913,7 +4913,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '食後に飲み薬を飲む。',
-    learningState: null,
+    
     cloze: '食後に___を飲む。',
   },
   {
@@ -4924,7 +4924,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '傷に塗り薬をつけた。',
-    learningState: null,
+    
     cloze: '傷に___をつけた。',
   },
   {
@@ -4935,7 +4935,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 2,
     example: '目薬をさした。',
-    learningState: null,
+    
     cloze: '___をさした。',
   },
   {
@@ -4946,7 +4946,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '痛み止めを飲んだ。',
-    learningState: null,
+    
     cloze: '___を飲んだ。',
   },
   {
@@ -4957,7 +4957,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 2,
     example: '胃薬を買った。',
-    learningState: null,
+    
     cloze: '___を買った。',
   },
   {
@@ -4968,7 +4968,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '薬の副作用について聞いた。',
-    learningState: null,
+    
     cloze: '薬の___について聞いた。',
   },
   {
@@ -4979,7 +4979,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '名前を用紙に記入した。',
-    learningState: null,
+    
     cloze: '名前を用紙に___した。',
   },
   {
@@ -4990,7 +4990,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '受付で用紙をもらった。',
-    learningState: null,
+    
     cloze: '受付で___をもらった。',
   },
   {
@@ -5001,7 +5001,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '申込書に住所を書いた。',
-    learningState: null,
+    
     cloze: '___に住所を書いた。',
   },
   {
@@ -5012,7 +5012,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '書類に印鑑を押した。',
-    learningState: null,
+    
     cloze: '書類に___を押した。',
   },
   {
@@ -5023,7 +5023,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: 'ここに署名してください。',
-    learningState: null,
+    
     cloze: 'ここに___してください。',
   },
   {
@@ -5034,7 +5034,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: 'レポートを先生に提出した。',
-    learningState: null,
+    
     cloze: 'レポートを先生に___した。',
   },
   {
@@ -5045,7 +5045,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '申し込みを受け付ける。',
-    learningState: null,
+    
     cloze: '申し込みを___。',
   },
   {
@@ -5056,7 +5056,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '応募を明日で締め切る。',
-    learningState: null,
+    
     cloze: '応募を明日で___。',
   },
   {
@@ -5067,7 +5067,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '期限までに出してください。',
-    learningState: null,
+    
     cloze: '___までに出してください。',
   },
   {
@@ -5078,7 +5078,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: 'アルバイトに応募した。',
-    learningState: null,
+    
     cloze: 'アルバイトに___した。',
   },
   {
@@ -5089,7 +5089,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '新しいメンバーを募集している。',
-    learningState: null,
+    
     cloze: '新しいメンバーを___している。',
   },
   {
@@ -5100,7 +5100,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '新しい社員を採用した。',
-    learningState: null,
+    
     cloze: '新しい社員を___した。',
   },
   {
@@ -5111,7 +5111,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '明日、会社の面接がある。',
-    learningState: null,
+    
     cloze: '明日、会社の___がある。',
   },
   {
@@ -5122,7 +5122,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '履歴書をメールで送った。',
-    learningState: null,
+    
     cloze: '___をメールで送った。',
   },
   {
@@ -5133,7 +5133,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '職場まで電車で行く。',
-    learningState: null,
+    
     cloze: '___まで電車で行く。',
   },
   {
@@ -5144,7 +5144,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '今日は残業がある。',
-    learningState: null,
+    
     cloze: '今日は___がある。',
   },
   {
@@ -5155,7 +5155,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '来週、大阪へ出張する。',
-    learningState: null,
+    
     cloze: '来週、大阪へ___する。',
   },
   {
@@ -5166,7 +5166,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '十分だけ休憩しよう。',
-    learningState: null,
+    
     cloze: '十分だけ___しよう。',
   },
   {
@@ -5177,7 +5177,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '次の人と交代した。',
-    learningState: null,
+    
     cloze: '次の人と___した。',
   },
   {
@@ -5188,7 +5188,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '私は受付を担当している。',
-    learningState: null,
+    
     cloze: '私は受付を___している。',
   },
   {
@@ -5199,7 +5199,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '会議の資料を準備した。',
-    learningState: null,
+    
     cloze: '会議の___を準備した。',
   },
   {
@@ -5210,7 +5210,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '資料を十部印刷した。',
-    learningState: null,
+    
     cloze: '資料を十部___した。',
   },
   {
@@ -5221,7 +5221,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '荷物を家まで配達する。',
-    learningState: null,
+    
     cloze: '荷物を家まで___する。',
   },
   {
@@ -5232,7 +5232,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '再配達をお願いした。',
-    learningState: null,
+    
     cloze: '___をお願いした。',
   },
   {
@@ -5243,7 +5243,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '送料は五百円です。',
-    learningState: null,
+    
     cloze: '___は五百円です。',
   },
   {
@@ -5254,7 +5254,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '封筒に宛先を書いた。',
-    learningState: null,
+    
     cloze: '封筒に___を書いた。',
   },
   {
@@ -5265,7 +5265,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '差出人の名前を確認した。',
-    learningState: null,
+    
     cloze: '___の名前を確認した。',
   },
   {
@@ -5276,7 +5276,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '郵便物が届いた。',
-    learningState: null,
+    
     cloze: '___が届いた。',
   },
   {
@@ -5287,7 +5287,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '封筒に手紙を入れた。',
-    learningState: null,
+    
     cloze: '___に手紙を入れた。',
   },
   {
@@ -5298,7 +5298,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '封筒に切手を貼った。',
-    learningState: null,
+    
     cloze: '封筒に___を貼った。',
   },
   {
@@ -5309,7 +5309,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '現金で払った。',
-    learningState: null,
+    
     cloze: '___で払った。',
   },
   {
@@ -5320,7 +5320,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '財布に硬貨が少しある。',
-    learningState: null,
+    
     cloze: '財布に___が少しある。',
   },
   {
@@ -5331,7 +5331,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '古い紙幣を集めている。',
-    learningState: null,
+    
     cloze: '古い___を集めている。',
   },
   {
@@ -5342,7 +5342,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '駅で小銭に両替した。',
-    learningState: null,
+    
     cloze: '駅で小銭に___した。',
   },
   {
@@ -5353,7 +5353,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '小銭を用意してください。',
-    learningState: null,
+    
     cloze: '___を用意してください。',
   },
   {
@@ -5364,7 +5364,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '銀行で通帳を作った。',
-    learningState: null,
+    
     cloze: '銀行で___を作った。',
   },
   {
@@ -5375,7 +5375,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '新しい口座を開いた。',
-    learningState: null,
+    
     cloze: '新しい___を開いた。',
   },
   {
@@ -5386,7 +5386,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '家賃を振込で払った。',
-    learningState: null,
+    
     cloze: '家賃を___で払った。',
   },
   {
@@ -5397,7 +5397,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 2,
     example: '手数料がかかる。',
-    learningState: null,
+    
     cloze: '___がかかる。',
   },
   {
@@ -5408,7 +5408,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '請求書をメールで送った。',
-    learningState: null,
+    
     cloze: '___をメールで送った。',
   },
   {
@@ -5419,7 +5419,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '領収書をください。',
-    learningState: null,
+    
     cloze: '___をください。',
   },
   {
@@ -5430,7 +5430,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: 'この価格は税込みです。',
-    learningState: null,
+    
     cloze: 'この価格は___です。',
   },
   {
@@ -5441,7 +5441,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '表示価格は税抜きです。',
-    learningState: null,
+    
     cloze: '表示価格は___です。',
   },
   {
@@ -5452,7 +5452,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '値札を確認した。',
-    learningState: null,
+    
     cloze: '___を確認した。',
   },
   {
@@ -5463,7 +5463,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '人気商品は品切れだった。',
-    learningState: null,
+    
     cloze: '人気商品は___だった。',
   },
   {
@@ -5474,7 +5474,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 4,
     example: 'チケットがすぐに売り切れた。',
-    learningState: null,
+    
     cloze: 'チケットがすぐに___た。',
   },
   {
@@ -5485,7 +5485,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: 'サイズが合わず返品した。',
-    learningState: null,
+    
     cloze: 'サイズが合わず___した。',
   },
   {
@@ -5496,7 +5496,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '商品を別の色に交換した。',
-    learningState: null,
+    
     cloze: '商品を別の色に___した。',
   },
   {
@@ -5507,7 +5507,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '保証書を箱に入れておいた。',
-    learningState: null,
+    
     cloze: '___を箱に入れておいた。',
   },
   {
@@ -5518,7 +5518,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '店員に在庫を確認した。',
-    learningState: null,
+    
     cloze: '店員に___を確認した。',
   },
   {
@@ -5529,7 +5529,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: 'リモコンの乾電池を交換した。',
-    learningState: null,
+    
     cloze: 'リモコンの___を交換した。',
   },
   {
@@ -5540,7 +5540,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '寝る前にスマホを充電した。',
-    learningState: null,
+    
     cloze: '寝る前にスマホを___した。',
   },
   {
@@ -5551,7 +5551,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '旅行に充電器を持って行く。',
-    learningState: null,
+    
     cloze: '旅行に___を持って行く。',
   },
   {
@@ -5562,7 +5562,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '電源を入れてください。',
-    learningState: null,
+    
     cloze: '___を入れてください。',
   },
   {
@@ -5573,7 +5573,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '切れた電球を替えた。',
-    learningState: null,
+    
     cloze: '切れた___を替えた。',
   },
   {
@@ -5584,7 +5584,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 5,
     example: '延長コードを使って机まで電気を通した。',
-    learningState: null,
+    
     cloze: '___を使って机まで電気を通した。',
   },
   {
@@ -5595,7 +5595,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 4,
     example: '差し込み口にプラグを入れた。',
-    learningState: null,
+    
     cloze: '___にプラグを入れた。',
   },
   {
@@ -5606,7 +5606,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '長時間使うと電池が消耗する。',
-    learningState: null,
+    
     cloze: '長時間使うと電池が___する。',
   },
   {
@@ -5617,7 +5617,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '電気代を節約する。',
-    learningState: null,
+    
     cloze: '電気代を___する。',
   },
   {
@@ -5628,7 +5628,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '省エネの家電を選んだ。',
-    learningState: null,
+    
     cloze: '___の家電を選んだ。',
   },
   {
@@ -5639,7 +5639,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '新しい家電を買った。',
-    learningState: null,
+    
     cloze: '新しい___を買った。',
   },
   {
@@ -5650,7 +5650,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '冷蔵庫に飲み物を入れた。',
-    learningState: null,
+    
     cloze: '___に飲み物を入れた。',
   },
   {
@@ -5661,7 +5661,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 4,
     example: '洗濯機が故障した。',
-    learningState: null,
+    
     cloze: '___が故障した。',
   },
   {
@@ -5672,7 +5672,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '炊飯器でご飯を炊く。',
-    learningState: null,
+    
     cloze: '___でご飯を炊く。',
   },
   {
@@ -5683,7 +5683,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 4,
     example: '電子レンジで弁当を温めた。',
-    learningState: null,
+    
     cloze: '___で弁当を温めた。',
   },
   {
@@ -5694,7 +5694,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '掃除機で部屋を掃除した。',
-    learningState: null,
+    
     cloze: '___で部屋を掃除した。',
   },
   {
@@ -5705,7 +5705,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '暑いので扇風機をつけた。',
-    learningState: null,
+    
     cloze: '暑いので___をつけた。',
   },
   {
@@ -5716,7 +5716,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '冬は暖房を使う。',
-    learningState: null,
+    
     cloze: '冬は___を使う。',
   },
   {
@@ -5727,7 +5727,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '夏は冷房が必要だ。',
-    learningState: null,
+    
     cloze: '夏は___が必要だ。',
   },
   {
@@ -5738,7 +5738,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '雨の日は除湿を使う。',
-    learningState: null,
+    
     cloze: '雨の日は___を使う。',
   },
   {
@@ -5749,7 +5749,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '冬は加湿器を使っている。',
-    learningState: null,
+    
     cloze: '冬は___を使っている。',
   },
   {
@@ -5760,7 +5760,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 7,
     example: '寝室に空気清浄機を置いた。',
-    learningState: null,
+    
     cloze: '寝室に___を置いた。',
   },
   {
@@ -5771,7 +5771,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '窓を開けて部屋を換気した。',
-    learningState: null,
+    
     cloze: '窓を開けて部屋を___した。',
   },
   {
@@ -5782,7 +5782,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '部屋の照明を消した。',
-    learningState: null,
+    
     cloze: '部屋の___を消した。',
   },
   {
@@ -5793,7 +5793,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '遠くに家の明かりが見えた。',
-    learningState: null,
+    
     cloze: '遠くに家の___が見えた。',
   },
   {
@@ -5804,7 +5804,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '夕方になると街灯が点灯する。',
-    learningState: null,
+    
     cloze: '夕方になると街灯が___する。',
   },
   {
@@ -5815,7 +5815,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '病院では九時に消灯する。',
-    learningState: null,
+    
     cloze: '病院では九時に___する。',
   },
   {
@@ -5826,7 +5826,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '台風で停電になった。',
-    learningState: null,
+    
     cloze: '台風で___になった。',
   },
   {
@@ -5837,7 +5837,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '工事のため断水する。',
-    learningState: null,
+    
     cloze: '工事のため___する。',
   },
   {
@@ -5848,7 +5848,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '水道の水を飲む。',
-    learningState: null,
+    
     cloze: '___の水を飲む。',
   },
   {
@@ -5859,7 +5859,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '蛇口をしっかり閉めた。',
-    learningState: null,
+    
     cloze: '___をしっかり閉めた。',
   },
   {
@@ -5870,7 +5870,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '排水の音が聞こえる。',
-    learningState: null,
+    
     cloze: '___の音が聞こえる。',
   },
   {
@@ -5881,7 +5881,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '下水の工事をしている。',
-    learningState: null,
+    
     cloze: '___の工事をしている。',
   },
   {
@@ -5892,7 +5892,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '浴槽にお湯をためた。',
-    learningState: null,
+    
     cloze: '___にお湯をためた。',
   },
   {
@@ -5903,7 +5903,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '洗面所で顔を洗った。',
-    learningState: null,
+    
     cloze: '___で顔を洗った。',
   },
   {
@@ -5914,7 +5914,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '台所で料理を作る。',
-    learningState: null,
+    
     cloze: '___で料理を作る。',
   },
   {
@@ -5925,7 +5925,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '古い電球を新しいものに換えた。',
-    learningState: null,
+    
     cloze: '古い電球を新しいものに___た。',
   },
   {
@@ -5936,7 +5936,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: 'ねじが緩んでいる。',
-    learningState: null,
+    
     cloze: 'ねじが___んでいる。',
   },
   {
@@ -5947,7 +5947,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: 'ベルトを少し緩めた。',
-    learningState: null,
+    
     cloze: 'ベルトを少し___た。',
   },
   {
@@ -5958,7 +5958,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: 'ねじがしっかり締まった。',
-    learningState: null,
+    
     cloze: 'ねじがしっかり___った。',
   },
   {
@@ -5969,7 +5969,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 2,
     example: 'ベルトを締めた。',
-    learningState: null,
+    
     cloze: 'ベルトを___た。',
   },
   {
@@ -5980,7 +5980,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 3,
     example: '靴ひもがほどけた。',
-    learningState: null,
+    
     cloze: '靴ひもが___た。',
   },
   {
@@ -5991,7 +5991,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 5,
     example: '靴ひもを結び直した。',
-    learningState: null,
+    
     cloze: '靴ひもを___した。',
   },
   {
@@ -6002,7 +6002,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '壁にメモを貼り付けた。',
-    learningState: null,
+    
     cloze: '壁にメモを___た。',
   },
   {
@@ -6013,7 +6013,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 3,
     example: 'シールが剥がれた。',
-    learningState: null,
+    
     cloze: 'シールが___た。',
   },
   {
@@ -6024,7 +6024,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '古いポスターを剥がした。',
-    learningState: null,
+    
     cloze: '古いポスターを___した。',
   },
   {
@@ -6035,7 +6035,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '本にしおりを挟んだ。',
-    learningState: null,
+    
     cloze: '本にしおりを___んだ。',
   },
   {
@@ -6046,7 +6046,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '紙がドアに挟まった。',
-    learningState: null,
+    
     cloze: '紙がドアに___った。',
   },
   {
@@ -6057,7 +6057,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '棚を壁に固定した。',
-    learningState: null,
+    
     cloze: '棚を壁に___した。',
   },
   {
@@ -6068,7 +6068,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: 'エアコンの温度を調節した。',
-    learningState: null,
+    
     cloze: 'エアコンの温度を___した。',
   },
   {
@@ -6079,7 +6079,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '天気予報を確認した。',
-    learningState: null,
+    
     cloze: '天気___を確認した。',
   },
   {
@@ -6090,7 +6090,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '今日は快晴だ。',
-    learningState: null,
+    
     cloze: '今日は___だ。',
   },
   {
@@ -6101,7 +6101,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '午後から曇りになる。',
-    learningState: null,
+    
     cloze: '午後から___になる。',
   },
   {
@@ -6112,7 +6112,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '夜中に雷が鳴った。',
-    learningState: null,
+    
     cloze: '夜中に___が鳴った。',
   },
   {
@@ -6123,7 +6123,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '空に稲妻が光った。',
-    learningState: null,
+    
     cloze: '空に___が光った。',
   },
   {
@@ -6134,7 +6134,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '朝は霧が濃かった。',
-    learningState: null,
+    
     cloze: '朝は___が濃かった。',
   },
   {
@@ -6145,7 +6145,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '今日は湿度が高い。',
-    learningState: null,
+    
     cloze: '今日は___が高い。',
   },
   {
@@ -6156,7 +6156,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '気圧が急に下がった。',
-    learningState: null,
+    
     cloze: '___が急に下がった。',
   },
   {
@@ -6167,7 +6167,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '冬は空気が乾燥する。',
-    learningState: null,
+    
     cloze: '冬は空気が___する。',
   },
   {
@@ -6178,7 +6178,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 4,
     example: '今日は蒸し暑い。',
-    learningState: null,
+    
     cloze: '今日は___。',
   },
   {
@@ -6189,7 +6189,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '湖が凍った。',
-    learningState: null,
+    
     cloze: '湖が___った。',
   },
   {
@@ -6200,7 +6200,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 2,
     example: '雪が溶け始めた。',
-    learningState: null,
+    
     cloze: '雪が___始めた。',
   },
   {
@@ -6211,7 +6211,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '砂糖をお湯で溶かした。',
-    learningState: null,
+    
     cloze: '砂糖をお湯で___した。',
   },
   {
@@ -6222,7 +6222,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '水が少しずつ蒸発した。',
-    learningState: null,
+    
     cloze: '水が少しずつ___した。',
   },
   {
@@ -6233,7 +6233,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '布を少し湿らせた。',
-    learningState: null,
+    
     cloze: '布を少し___た。',
   },
   {
@@ -6244,7 +6244,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '乾燥機で服を乾かした。',
-    learningState: null,
+    
     cloze: '___で服を乾かした。',
   },
   {
@@ -6255,7 +6255,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: 'この部屋は風通しがいい。',
-    learningState: null,
+    
     cloze: 'この部屋は___がいい。',
   },
   {
@@ -6266,7 +6266,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 2,
     example: '台風の前に雨戸を閉めた。',
-    learningState: null,
+    
     cloze: '台風の前に___を閉めた。',
   },
   {
@@ -6277,7 +6277,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 4,
     example: '部屋の整理整頓をした。',
-    learningState: null,
+    
     cloze: '部屋の___をした。',
   },
   {
@@ -6288,7 +6288,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '庭に散水した。',
-    learningState: null,
+    
     cloze: '庭に___した。',
   },
   {
@@ -6299,7 +6299,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '部屋の片隅に箱を置いた。',
-    learningState: null,
+    
     cloze: '部屋の___に箱を置いた。',
   },
   {
@@ -6310,7 +6310,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '食事の後で片付けをした。',
-    learningState: null,
+    
     cloze: '食事の後で___をした。',
   },
   {
@@ -6321,7 +6321,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 1,
     example: '玄関を掃いた。',
-    learningState: null,
+    
     cloze: '玄関を___いた。',
   },
   {
@@ -6332,7 +6332,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '机をきれいに拭いた。',
-    learningState: null,
+    
     cloze: '机をきれいに___いた。',
   },
   {
@@ -6343,7 +6343,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '毎朝歯を磨く。',
-    learningState: null,
+    
     cloze: '毎朝歯を___。',
   },
   {
@@ -6354,7 +6354,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '食器を水ですすいだ。',
-    learningState: null,
+    
     cloze: '食器を水で___いだ。',
   },
   {
@@ -6365,7 +6365,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: 'シャツの汚れが落ちない。',
-    learningState: null,
+    
     cloze: 'シャツの___が落ちない。',
   },
   {
@@ -6376,7 +6376,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 2,
     example: '靴に泥がついた。',
-    learningState: null,
+    
     cloze: '靴に___がついた。',
   },
   {
@@ -6387,7 +6387,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '棚の上にほこりがたまった。',
-    learningState: null,
+    
     cloze: '棚の上に___がたまった。',
   },
   {
@@ -6398,7 +6398,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: 'シャツに染みがついた。',
-    learningState: null,
+    
     cloze: 'シャツに___がついた。',
   },
   {
@@ -6409,7 +6409,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 3,
     example: 'コーヒーがこぼれた。',
-    learningState: null,
+    
     cloze: 'コーヒーが___た。',
   },
   {
@@ -6420,7 +6420,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '水をこぼしてしまった。',
-    learningState: null,
+    
     cloze: '水を___してしまった。',
   },
   {
@@ -6431,7 +6431,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 0,
     example: '水が漏れている。',
-    learningState: null,
+    
     cloze: '水が___ている。',
   },
   {
@@ -6442,7 +6442,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '秘密を漏らした。',
-    learningState: null,
+    
     cloze: '秘密を___した。',
   },
   {
@@ -6453,7 +6453,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: '排水口が詰まった。',
-    learningState: null,
+    
     cloze: '排水口が___った。',
   },
   {
@@ -6464,7 +6464,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: 'かばんに服を詰めた。',
-    learningState: null,
+    
     cloze: 'かばんに服を___た。',
   },
   {
@@ -6475,7 +6475,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 3,
     example: '髪が湿気で縮れた。',
-    learningState: null,
+    
     cloze: '髪が湿気で___た。',
   },
   {
@@ -6486,7 +6486,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: 'コードが絡んでいる。',
-    learningState: null,
+    
     cloze: 'コードが___んでいる。',
   },
   {
@@ -6497,7 +6497,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 4,
     example: '糸が絡まった。',
-    learningState: null,
+    
     cloze: '糸が___った。',
   },
   {
@@ -6508,7 +6508,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '指を絡めた。',
-    learningState: null,
+    
     cloze: '指を___た。',
   },
   {
@@ -6519,7 +6519,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '雪道で転倒した。',
-    learningState: null,
+    
     cloze: '雪道で___した。',
   },
   {
@@ -6530,7 +6530,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '雨で路面が滑りやすい。',
-    learningState: null,
+    
     cloze: '雨で___が滑りやすい。',
   },
   {
@@ -6541,7 +6541,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '階段から転落した。',
-    learningState: null,
+    
     cloze: '階段から___した。',
   },
   {
@@ -6552,7 +6552,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 2,
     example: '海の波が高い。',
-    learningState: null,
+    
     cloze: '海の___が高い。',
   },
   {
@@ -6563,7 +6563,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: 'ボールが水に浮いた。',
-    learningState: null,
+    
     cloze: 'ボールが水に___いた。',
   },
   {
@@ -6574,7 +6574,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 0,
     example: '寒さで手が震えた。',
-    learningState: null,
+    
     cloze: '寒さで手が___た。',
   },
   {
@@ -6585,7 +6585,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '大きな音が窓を震わした。',
-    learningState: null,
+    
     cloze: '大きな音が窓を___した。',
   },
   {
@@ -6596,7 +6596,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '古い棚が傾いている。',
-    learningState: null,
+    
     cloze: '古い棚が___いている。',
   },
   {
@@ -6607,7 +6607,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: 'コップを傾けた。',
-    learningState: null,
+    
     cloze: 'コップを___た。',
   },
   {
@@ -6618,7 +6618,7 @@ export const n4Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 3,
     example: '雪で屋根が崩れた。',
-    learningState: null,
+    
     cloze: '雪で屋根が___た。',
   },
 ];

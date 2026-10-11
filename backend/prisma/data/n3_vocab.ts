@@ -9,7 +9,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: 'この店は高級品を扱っている。',
-    learningState: null,
+
     cloze: 'この店は高級品を___ている。',
   },
   {
@@ -20,7 +20,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '夢を諦めないでください。',
-    learningState: null,
+
     cloze: '夢を___ないでください。',
   },
   {
@@ -31,7 +31,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 2,
     example: '観光客が増えている。',
-    learningState: null,
+
     cloze: '観光客が___ている。',
   },
   {
@@ -42,7 +42,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '売上を増やしたい。',
-    learningState: null,
+
     cloze: '売上を___たい。',
   },
   {
@@ -53,7 +53,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '人口が減っている。',
-    learningState: null,
+
     cloze: '人口が___ている。',
   },
   {
@@ -64,7 +64,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '無駄を減らそう。',
-    learningState: null,
+
     cloze: '無駄を___そう。',
   },
   {
@@ -75,7 +75,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '雨が続いた。',
-    learningState: null,
+
     cloze: '雨が___た。',
   },
   {
@@ -86,7 +86,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '勉強を続けている。',
-    learningState: null,
+
     cloze: '勉強を___ている。',
   },
   {
@@ -97,7 +97,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '予定を決める。',
-    learningState: null,
+
     cloze: '予定を___。',
   },
   {
@@ -108,7 +108,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '日程が決まった。',
-    learningState: null,
+
     cloze: '日程が___た。',
   },
   {
@@ -119,7 +119,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '計画が進む。',
-    learningState: null,
+
     cloze: '計画が___。',
   },
   {
@@ -130,7 +130,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '話を進める。',
-    learningState: null,
+
     cloze: '話を___。',
   },
   {
@@ -141,7 +141,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '状況が変わる。',
-    learningState: null,
+
     cloze: '状況が___。',
   },
   {
@@ -152,7 +152,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '方法を変える。',
-    learningState: null,
+
     cloze: '方法を___。',
   },
   {
@@ -163,7 +163,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '道を選ぶ。',
-    learningState: null,
+
     cloze: '道を___。',
   },
   {
@@ -174,7 +174,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '二つを比べる。',
-    learningState: null,
+
     cloze: '二つを___。',
   },
   {
@@ -185,7 +185,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 2,
     example: '山が見える。',
-    learningState: null,
+
     cloze: '山が___。',
   },
   {
@@ -196,7 +196,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '写真を見せる。',
-    learningState: null,
+
     cloze: '写真を___。',
   },
   {
@@ -207,7 +207,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 0,
     example: '音が聞こえる。',
-    learningState: null,
+
     cloze: '音が___。',
   },
   {
@@ -218,7 +218,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '話を聞かせる。',
-    learningState: null,
+
     cloze: '話を___。',
   },
   {
@@ -229,7 +229,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '結果に影響する。',
-    learningState: null,
+
     cloze: '結果に___する。',
   },
   {
@@ -240,7 +240,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '環境を守る。',
-    learningState: null,
+
     cloze: '___を守る。',
   },
   {
@@ -251,7 +251,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '状況を確認する。',
-    learningState: null,
+
     cloze: '___を確認する。',
   },
   {
@@ -262,7 +262,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '原因を調べる。',
-    learningState: null,
+
     cloze: '___を調べる。',
   },
   {
@@ -273,7 +273,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '結果が出る。',
-    learningState: null,
+
     cloze: '___が出る。',
   },
   {
@@ -284,7 +284,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '案を提案する。',
-    learningState: null,
+
     cloze: '案を___する。',
   },
   {
@@ -295,7 +295,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '判断を下す。',
-    learningState: null,
+
     cloze: '___を下す。',
   },
   {
@@ -306,7 +306,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '説明を聞く。',
-    learningState: null,
+
     cloze: '___を聞く。',
   },
   {
@@ -317,7 +317,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '一般の人。',
-    learningState: null,
+
     cloze: '___の人。',
   },
   {
@@ -328,7 +328,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '全体を見る。',
-    learningState: null,
+
     cloze: '___を見る。',
   },
   {
@@ -339,7 +339,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '部分を修正する。',
-    learningState: null,
+
     cloze: '___を修正する。',
   },
   {
@@ -350,7 +350,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '重要な問題。',
-    learningState: null,
+
     cloze: '___な問題。',
   },
   {
@@ -361,7 +361,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '準備が必要だ。',
-    learningState: null,
+
     cloze: '準備が___だ。',
   },
   {
@@ -372,7 +372,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '実現可能だ。',
-    learningState: null,
+
     cloze: '実現___だ。',
   },
   {
@@ -383,7 +383,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '適切な対応。',
-    learningState: null,
+
     cloze: '___な対応。',
   },
   {
@@ -394,7 +394,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '目標が明確だ。',
-    learningState: null,
+
     cloze: '目標が___だ。',
   },
   {
@@ -405,7 +405,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 3,
     example: '条件が厳しい。',
-    learningState: null,
+
     cloze: '条件が___。',
   },
   {
@@ -416,7 +416,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 2,
     example: '理解が深い。',
-    learningState: null,
+
     cloze: '理解が___。',
   },
   {
@@ -427,7 +427,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 2,
     example: '視野が広い。',
-    learningState: null,
+
     cloze: '視野が___。',
   },
   {
@@ -438,7 +438,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 2,
     example: '意志が強い。',
-    learningState: null,
+
     cloze: '意志が___。',
   },
   {
@@ -449,7 +449,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 2,
     example: '体が弱い。',
-    learningState: null,
+
     cloze: '体が___。',
   },
   {
@@ -460,7 +460,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '突然雨が降る。',
-    learningState: null,
+
     cloze: '___雨が降る。',
   },
   {
@@ -471,7 +471,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: '徐々に良くなる。',
-    learningState: null,
+
     cloze: '___良くなる。',
   },
   {
@@ -482,7 +482,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: '特に問題ない。',
-    learningState: null,
+
     cloze: '___問題ない。',
   },
   {
@@ -493,7 +493,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: 'すでに終わった。',
-    learningState: null,
+
     cloze: '___終わった。',
   },
   {
@@ -504,7 +504,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '実際にやる。',
-    learningState: null,
+
     cloze: '___やる。',
   },
   {
@@ -515,7 +515,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '制度を導入する。',
-    learningState: null,
+
     cloze: '制度を___する。',
   },
   {
@@ -526,7 +526,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '計画を実施する。',
-    learningState: null,
+
     cloze: '計画を___する。',
   },
   {
@@ -537,7 +537,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '中心に集まる。',
-    learningState: null,
+
     cloze: '___に集まる。',
   },
   {
@@ -548,7 +548,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '周囲を見る。',
-    learningState: null,
+
     cloze: '___を見る。',
   },
   {
@@ -559,7 +559,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '感情を表現する。',
-    learningState: null,
+
     cloze: '感情を___する。',
   },
   {
@@ -570,7 +570,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '温度が上がる。',
-    learningState: null,
+
     cloze: '温度が___。',
   },
   {
@@ -581,7 +581,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '手を上げる。',
-    learningState: null,
+
     cloze: '手を___。',
   },
   {
@@ -592,7 +592,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '値段が下がる。',
-    learningState: null,
+
     cloze: '値段が___。',
   },
   {
@@ -603,7 +603,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '音量を下げる。',
-    learningState: null,
+
     cloze: '音量を___。',
   },
   {
@@ -614,7 +614,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 3,
     example: '能力に優れる。',
-    learningState: null,
+
     cloze: '能力に___。',
   },
   {
@@ -625,7 +625,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 3,
     example: 'しっかり準備する。',
-    learningState: null,
+
     cloze: '___準備する。',
   },
   {
@@ -636,7 +636,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 3,
     example: 'はっきり言う。',
-    learningState: null,
+
     cloze: '___言う。',
   },
   {
@@ -647,7 +647,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 3,
     example: 'ゆっくり話す。',
-    learningState: null,
+
     cloze: '___話す。',
   },
   {
@@ -658,7 +658,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 2,
     example: 'きちんと説明する。',
-    learningState: null,
+
     cloze: '___説明する。',
   },
   {
@@ -669,7 +669,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: 'しばらく待つ。',
-    learningState: null,
+
     cloze: '___待つ。',
   },
   {
@@ -680,7 +680,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '必ず成功する。',
-    learningState: null,
+
     cloze: '___成功する。',
   },
   {
@@ -691,7 +691,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '絶対に忘れない。',
-    learningState: null,
+
     cloze: '___忘れない。',
   },
   {
@@ -702,7 +702,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: '多分大丈夫。',
-    learningState: null,
+
     cloze: '___大丈夫。',
   },
   {
@@ -713,7 +713,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: '確かに正しい。',
-    learningState: null,
+
     cloze: '___正しい。',
   },
   {
@@ -724,7 +724,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: 'もし時間があれば行く。',
-    learningState: null,
+
     cloze: '___時間があれば行く。',
   },
   {
@@ -735,7 +735,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '例えばこの方法。',
-    learningState: null,
+
     cloze: '___この方法。',
   },
   {
@@ -746,7 +746,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: 'つまり同じだ。',
-    learningState: null,
+
     cloze: '___同じだ。',
   },
   {
@@ -757,7 +757,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '一方で問題もある。',
-    learningState: null,
+
     cloze: '___問題もある。',
   },
   {
@@ -768,7 +768,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: 'その結果成功した。',
-    learningState: null,
+
     cloze: '___成功した。',
   },
   {
@@ -779,7 +779,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '逆に難しい。',
-    learningState: null,
+
     cloze: '___難しい。',
   },
   {
@@ -790,7 +790,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '努力が必要だ。',
-    learningState: null,
+
     cloze: '___が必要だ。',
   },
   {
@@ -801,7 +801,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '経験を積む。',
-    learningState: null,
+
     cloze: '___を積む。',
   },
   {
@@ -812,7 +812,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '成長を感じる。',
-    learningState: null,
+
     cloze: '___を感じる。',
   },
   {
@@ -823,7 +823,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '成功を目指す。',
-    learningState: null,
+
     cloze: '___を目指す。',
   },
   {
@@ -834,7 +834,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '失敗から学ぶ。',
-    learningState: null,
+
     cloze: '___から学ぶ。',
   },
   {
@@ -845,7 +845,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '挑戦する。',
-    learningState: null,
+
     cloze: '___する。',
   },
   {
@@ -856,7 +856,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '成績が上がる。',
-    learningState: null,
+
     cloze: '___が上がる。',
   },
   {
@@ -867,7 +867,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '目的を達成する。',
-    learningState: null,
+
     cloze: '___を達成する。',
   },
   {
@@ -878,7 +878,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '方法を考える。',
-    learningState: null,
+
     cloze: '___を考える。',
   },
   {
@@ -889,7 +889,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '理由を説明する。',
-    learningState: null,
+
     cloze: '___を説明する。',
   },
   {
@@ -900,7 +900,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '簡単な問題。',
-    learningState: null,
+
     cloze: '___な問題。',
   },
   {
@@ -911,7 +911,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '複雑な構造。',
-    learningState: null,
+
     cloze: '___な構造。',
   },
   {
@@ -922,7 +922,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 3,
     example: '答えが正しい。',
-    learningState: null,
+
     cloze: '答えが___。',
   },
   {
@@ -933,7 +933,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '答えを間違う。',
-    learningState: null,
+
     cloze: '答えを___。',
   },
   {
@@ -944,7 +944,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '番号を間違える。',
-    learningState: null,
+
     cloze: '番号を___。',
   },
   {
@@ -955,7 +955,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '続けて話す。',
-    learningState: null,
+
     cloze: '___話す。',
   },
   {
@@ -966,7 +966,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '改めて説明する。',
-    learningState: null,
+
     cloze: '___説明する。',
   },
   {
@@ -977,7 +977,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '次第に良くなる。',
-    learningState: null,
+
     cloze: '___良くなる。',
   },
   {
@@ -988,7 +988,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: '常に努力する。',
-    learningState: null,
+
     cloze: '___努力する。',
   },
   {
@@ -999,7 +999,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '偶然会った。',
-    learningState: null,
+
     cloze: '___会った。',
   },
   {
@@ -1010,7 +1010,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '必死に頑張る。',
-    learningState: null,
+
     cloze: '___に頑張る。',
   },
   {
@@ -1021,7 +1021,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '自然を守る。',
-    learningState: null,
+
     cloze: '___を守る。',
   },
   {
@@ -1032,7 +1032,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '技術が進歩する。',
-    learningState: null,
+
     cloze: '___が進歩する。',
   },
   {
@@ -1043,7 +1043,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '文化を学ぶ。',
-    learningState: null,
+
     cloze: '___を学ぶ。',
   },
   {
@@ -1054,7 +1054,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '社会に貢献する。',
-    learningState: null,
+
     cloze: '___に貢献する。',
   },
   {
@@ -1065,7 +1065,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '家族を支える。',
-    learningState: null,
+
     cloze: '家族を___。',
   },
   {
@@ -1076,7 +1076,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '仕事を任せる。',
-    learningState: null,
+
     cloze: '仕事を___。',
   },
   {
@@ -1087,7 +1087,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '事故を防ぐ。',
-    learningState: null,
+
     cloze: '事故を___。',
   },
   {
@@ -1098,7 +1098,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 2,
     example: '危険を避ける。',
-    learningState: null,
+
     cloze: '危険を___。',
   },
   {
@@ -1109,7 +1109,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '荷物を受け取る。',
-    learningState: null,
+
     cloze: '荷物を___。',
   },
   {
@@ -1120,7 +1120,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '仕事を引き受ける。',
-    learningState: null,
+
     cloze: '仕事を___。',
   },
   {
@@ -1131,7 +1131,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '依頼を断る。',
-    learningState: null,
+
     cloze: '依頼を___。',
   },
   {
@@ -1142,7 +1142,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '努力を認める。',
-    learningState: null,
+
     cloze: '努力を___。',
   },
   {
@@ -1153,7 +1153,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '結果を疑う。',
-    learningState: null,
+
     cloze: '結果を___。',
   },
   {
@@ -1164,7 +1164,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '彼を信じる。',
-    learningState: null,
+
     cloze: '彼を___。',
   },
   {
@@ -1175,7 +1175,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: '違いに気づく。',
-    learningState: null,
+
     cloze: '違いに___。',
   },
   {
@@ -1186,7 +1186,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '不安を感じる。',
-    learningState: null,
+
     cloze: '不安を___。',
   },
   {
@@ -1197,7 +1197,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '気持ちを表す。',
-    learningState: null,
+
     cloze: '気持ちを___。',
   },
   {
@@ -1208,7 +1208,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '意見を伝える。',
-    learningState: null,
+
     cloze: '意見を___。',
   },
   {
@@ -1219,7 +1219,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '気持ちが伝わる。',
-    learningState: null,
+
     cloze: '気持ちが___。',
   },
   {
@@ -1230,7 +1230,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '説明を加える。',
-    learningState: null,
+
     cloze: '説明を___。',
   },
   {
@@ -1241,7 +1241,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '新メンバーが加わる。',
-    learningState: null,
+
     cloze: '新メンバーが___。',
   },
   {
@@ -1252,7 +1252,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '影響が広がる。',
-    learningState: null,
+
     cloze: '影響が___。',
   },
   {
@@ -1263,7 +1263,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '活動を広げる。',
-    learningState: null,
+
     cloze: '活動を___。',
   },
   {
@@ -1274,7 +1274,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '距離が縮む。',
-    learningState: null,
+
     cloze: '距離が___。',
   },
   {
@@ -1285,7 +1285,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '責任を取る。',
-    learningState: null,
+
     cloze: '___を取る。',
   },
   {
@@ -1296,7 +1296,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '役割を果たす。',
-    learningState: null,
+
     cloze: '___を果たす。',
   },
   {
@@ -1307,7 +1307,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '関係を築く。',
-    learningState: null,
+
     cloze: '___を築く。',
   },
   {
@@ -1318,7 +1318,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '影響力が大きい。',
-    learningState: null,
+
     cloze: '___が大きい。',
   },
   {
@@ -1329,7 +1329,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '価値がある。',
-    learningState: null,
+
     cloze: '___がある。',
   },
   {
@@ -1340,7 +1340,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '利益を得る。',
-    learningState: null,
+
     cloze: '___を得る。',
   },
   {
@@ -1351,7 +1351,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '損失が出る。',
-    learningState: null,
+
     cloze: '___が出る。',
   },
   {
@@ -1362,7 +1362,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '費用がかかる。',
-    learningState: null,
+
     cloze: '___がかかる。',
   },
   {
@@ -1373,7 +1373,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '予算を決める。',
-    learningState: null,
+
     cloze: '___を決める。',
   },
   {
@@ -1384,7 +1384,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '制度を導入する。',
-    learningState: null,
+
     cloze: '___を導入する。',
   },
   {
@@ -1395,7 +1395,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '条件を満たす。',
-    learningState: null,
+
     cloze: '___を満たす。',
   },
   {
@@ -1406,7 +1406,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '基準を守る。',
-    learningState: null,
+
     cloze: '___を守る。',
   },
   {
@@ -1417,7 +1417,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '段階的に進む。',
-    learningState: null,
+
     cloze: '___的に進む。',
   },
   {
@@ -1428,7 +1428,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '過程が重要だ。',
-    learningState: null,
+
     cloze: '___が重要だ。',
   },
   {
@@ -1439,7 +1439,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '傾向を分析する。',
-    learningState: null,
+
     cloze: '___を分析する。',
   },
   {
@@ -1450,7 +1450,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '安全な場所。',
-    learningState: null,
+
     cloze: '___な場所。',
   },
   {
@@ -1461,7 +1461,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '危険な行動。',
-    learningState: null,
+
     cloze: '___な行動。',
   },
   {
@@ -1472,7 +1472,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 1,
     example: '有利な条件。',
-    learningState: null,
+
     cloze: '___な条件。',
   },
   {
@@ -1483,7 +1483,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 1,
     example: '不利な状況。',
-    learningState: null,
+
     cloze: '___な状況。',
   },
   {
@@ -1494,7 +1494,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 1,
     example: '豊かな生活。',
-    learningState: null,
+
     cloze: '___な生活。',
   },
   {
@@ -1505,7 +1505,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 3,
     example: '貧しい地域。',
-    learningState: null,
+
     cloze: '___地域。',
   },
   {
@@ -1516,7 +1516,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 3,
     example: '雨が激しい。',
-    learningState: null,
+
     cloze: '雨が___。',
   },
   {
@@ -1527,7 +1527,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 2,
     example: '穏やかな性格。',
-    learningState: null,
+
     cloze: '___な性格。',
   },
   {
@@ -1538,7 +1538,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '正確な情報。',
-    learningState: null,
+
     cloze: '___な情報。',
   },
   {
@@ -1549,7 +1549,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '曖昧な表現。',
-    learningState: null,
+
     cloze: '___な表現。',
   },
   {
@@ -1560,7 +1560,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: 'たとえ失敗しても挑戦する。',
-    learningState: null,
+
     cloze: '___失敗しても挑戦する。',
   },
   {
@@ -1571,7 +1571,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: 'むしろ良かった。',
-    learningState: null,
+
     cloze: '___良かった。',
   },
   {
@@ -1582,7 +1582,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: 'どうしても行きたい。',
-    learningState: null,
+
     cloze: '___行きたい。',
   },
   {
@@ -1593,7 +1593,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: 'さすがに難しい。',
-    learningState: null,
+
     cloze: '___難しい。',
   },
   {
@@ -1604,7 +1604,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '結果的に成功した。',
-    learningState: null,
+
     cloze: '___成功した。',
   },
   {
@@ -1615,7 +1615,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '行動を起こす。',
-    learningState: null,
+
     cloze: '___を起こす。',
   },
   {
@@ -1626,7 +1626,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '判断力が必要だ。',
-    learningState: null,
+
     cloze: '___が必要だ。',
   },
   {
@@ -1637,7 +1637,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '集中する。',
-    learningState: null,
+
     cloze: '___する。',
   },
   {
@@ -1648,7 +1648,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '彼は努力家だ。',
-    learningState: null,
+
     cloze: '彼は___だ。',
   },
   {
@@ -1659,7 +1659,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '才能がある。',
-    learningState: null,
+
     cloze: '___がある。',
   },
   {
@@ -1670,7 +1670,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 1,
     example: '無理な計画。',
-    learningState: null,
+
     cloze: '___な計画。',
   },
   {
@@ -1681,7 +1681,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 3,
     example: '十分な準備。',
-    learningState: null,
+
     cloze: '___な準備。',
   },
   {
@@ -1692,7 +1692,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 3,
     example: '不十分な説明。',
-    learningState: null,
+
     cloze: '___な説明。',
   },
   {
@@ -1703,7 +1703,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '適当な返事。',
-    learningState: null,
+
     cloze: '___な返事。',
   },
   {
@@ -1714,7 +1714,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '真剣に考える。',
-    learningState: null,
+
     cloze: '___に考える。',
   },
   {
@@ -1725,7 +1725,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '一生懸命働く。',
-    learningState: null,
+
     cloze: '___働く。',
   },
   {
@@ -1736,7 +1736,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '自然に話せる。',
-    learningState: null,
+
     cloze: '___話せる。',
   },
   {
@@ -1747,7 +1747,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '確実に成功する。',
-    learningState: null,
+
     cloze: '___成功する。',
   },
   {
@@ -1758,7 +1758,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '急に雨が降る。',
-    learningState: null,
+
     cloze: '___雨が降る。',
   },
   {
@@ -1769,7 +1769,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: '主に日本で使われる。',
-    learningState: null,
+
     cloze: '___日本で使われる。',
   },
   {
@@ -1780,7 +1780,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '完全な成功。',
-    learningState: null,
+
     cloze: '___な成功。',
   },
   {
@@ -1791,7 +1791,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 3,
     example: '不完全なデータ。',
-    learningState: null,
+
     cloze: '___なデータ。',
   },
   {
@@ -1802,7 +1802,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '公平な判断。',
-    learningState: null,
+
     cloze: '___な判断。',
   },
   {
@@ -1813,7 +1813,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 3,
     example: '不公平な扱い。',
-    learningState: null,
+
     cloze: '___な扱い。',
   },
   {
@@ -1824,7 +1824,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '有名な人。',
-    learningState: null,
+
     cloze: '___な人。',
   },
   {
@@ -1835,7 +1835,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '無名の作家。',
-    learningState: null,
+
     cloze: '___の作家。',
   },
   {
@@ -1846,7 +1846,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '友達と共に行く。',
-    learningState: null,
+
     cloze: '友達と___行く。',
   },
   {
@@ -1857,7 +1857,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '別々に行動する。',
-    learningState: null,
+
     cloze: '___行動する。',
   },
   {
@@ -1868,7 +1868,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '互いに助ける。',
-    learningState: null,
+
     cloze: '___助ける。',
   },
   {
@@ -1879,7 +1879,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '順番に話す。',
-    learningState: null,
+
     cloze: '___話す。',
   },
   {
@@ -1890,7 +1890,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '制度的な問題。',
-    learningState: null,
+
     cloze: '___な問題。',
   },
   {
@@ -1901,7 +1901,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '基本を学ぶ。',
-    learningState: null,
+
     cloze: '___を学ぶ。',
   },
   {
@@ -1912,7 +1912,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '応用が大切。',
-    learningState: null,
+
     cloze: '___が大切。',
   },
   {
@@ -1923,7 +1923,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '目標を達成する。',
-    learningState: null,
+
     cloze: '目標を___。',
   },
   {
@@ -1934,7 +1934,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: '状態を維持する。',
-    learningState: null,
+
     cloze: '状態を___。',
   },
   {
@@ -1945,7 +1945,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '問題を改善する。',
-    learningState: null,
+
     cloze: '問題を___。',
   },
   {
@@ -1956,7 +1956,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '状況が悪化する。',
-    learningState: null,
+
     cloze: '状況が___。',
   },
   {
@@ -1967,7 +1967,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '問題が発生する。',
-    learningState: null,
+
     cloze: '問題が___。',
   },
   {
@@ -1978,7 +1978,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '不安を解消する。',
-    learningState: null,
+
     cloze: '不安を___。',
   },
   {
@@ -1989,7 +1989,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '契約が成立する。',
-    learningState: null,
+
     cloze: '契約が___。',
   },
   {
@@ -2000,7 +2000,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞/他動詞)',
     pitchAccent: 0,
     example: '問題に対応する。',
-    learningState: null,
+
     cloze: '問題に___。',
   },
   {
@@ -2011,7 +2011,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '仕事を依頼する。',
-    learningState: null,
+
     cloze: '仕事を___。',
   },
   {
@@ -2022,7 +2022,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: '使用を許可する。',
-    learningState: null,
+
     cloze: '使用を___。',
   },
   {
@@ -2033,7 +2033,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: '喫煙を禁止する。',
-    learningState: null,
+
     cloze: '喫煙を___。',
   },
   {
@@ -2044,7 +2044,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '品質を保証する。',
-    learningState: null,
+
     cloze: '品質を___。',
   },
   {
@@ -2055,7 +2055,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '計画を承認する。',
-    learningState: null,
+
     cloze: '計画を___。',
   },
   {
@@ -2066,7 +2066,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: '提案を拒否する。',
-    learningState: null,
+
     cloze: '提案を___。',
   },
   {
@@ -2077,7 +2077,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '案を検討する。',
-    learningState: null,
+
     cloze: '案を___。',
   },
   {
@@ -2088,7 +2088,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '夢を実現する。',
-    learningState: null,
+
     cloze: '夢を___。',
   },
   {
@@ -2099,7 +2099,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '予定を調整する。',
-    learningState: null,
+
     cloze: '予定を___。',
   },
   {
@@ -2110,7 +2110,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '重要性を強調する。',
-    learningState: null,
+
     cloze: '重要性を___。',
   },
   {
@@ -2121,7 +2121,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '結果を発表する。',
-    learningState: null,
+
     cloze: '結果を___。',
   },
   {
@@ -2132,7 +2132,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: 'データを記録する。',
-    learningState: null,
+
     cloze: 'データを___。',
   },
   {
@@ -2143,7 +2143,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '結果的に成功した。',
-    learningState: null,
+
     cloze: '___に成功した。',
   },
   {
@@ -2154,7 +2154,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '要因を分析する。',
-    learningState: null,
+
     cloze: '___を分析する。',
   },
   {
@@ -2165,7 +2165,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '目的地に着く。',
-    learningState: null,
+
     cloze: '___に着く。',
   },
   {
@@ -2176,7 +2176,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '手段を選ぶ。',
-    learningState: null,
+
     cloze: '___を選ぶ。',
   },
   {
@@ -2187,7 +2187,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '範囲を広げる。',
-    learningState: null,
+
     cloze: '___を広げる。',
   },
   {
@@ -2198,7 +2198,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '規模が大きい。',
-    learningState: null,
+
     cloze: '___が大きい。',
   },
   {
@@ -2209,7 +2209,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '機能を追加する。',
-    learningState: null,
+
     cloze: '___を追加する。',
   },
   {
@@ -2220,7 +2220,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '性能が高い。',
-    learningState: null,
+
     cloze: '___が高い。',
   },
   {
@@ -2231,7 +2231,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '資源を活用する。',
-    learningState: null,
+
     cloze: '___を活用する。',
   },
   {
@@ -2242,7 +2242,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '需要が増える。',
-    learningState: null,
+
     cloze: '___が増える。',
   },
   {
@@ -2253,7 +2253,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 2,
     example: '理由は明らかだ。',
-    learningState: null,
+
     cloze: '理由は___だ。',
   },
   {
@@ -2264,7 +2264,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 1,
     example: '適度な運動。',
-    learningState: null,
+
     cloze: '___な運動。',
   },
   {
@@ -2275,7 +2275,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '重大な問題。',
-    learningState: null,
+
     cloze: '___な問題。',
   },
   {
@@ -2286,7 +2286,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '微妙な違い。',
-    learningState: null,
+
     cloze: '___な違い。',
   },
   {
@@ -2297,7 +2297,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '単純な作業。',
-    learningState: null,
+
     cloze: '___な作業。',
   },
   {
@@ -2308,7 +2308,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '複雑な問題。',
-    learningState: null,
+
     cloze: '___問題。',
   },
   {
@@ -2319,7 +2319,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 4,
     example: '柔らかい布。',
-    learningState: null,
+
     cloze: '___布。',
   },
   {
@@ -2330,7 +2330,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 2,
     example: '固い石。',
-    learningState: null,
+
     cloze: '___石。',
   },
   {
@@ -2341,7 +2341,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 2,
     example: '荷物が軽い。',
-    learningState: null,
+
     cloze: '荷物が___。',
   },
   {
@@ -2352,7 +2352,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 2,
     example: '荷物が重い。',
-    learningState: null,
+
     cloze: '荷物が___。',
   },
   {
@@ -2363,7 +2363,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 2,
     example: 'ほとんど終わった。',
-    learningState: null,
+
     cloze: '___終わった。',
   },
   {
@@ -2374,7 +2374,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: 'まったく分からない。',
-    learningState: null,
+
     cloze: '___分からない。',
   },
   {
@@ -2385,7 +2385,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '主として使われる。',
-    learningState: null,
+
     cloze: '___使われる。',
   },
   {
@@ -2396,7 +2396,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '一般に知られている。',
-    learningState: null,
+
     cloze: '___知られている。',
   },
   {
@@ -2407,7 +2407,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '成果を上げる。',
-    learningState: null,
+
     cloze: '___を上げる。',
   },
   {
@@ -2418,7 +2418,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '評価が高い。',
-    learningState: null,
+
     cloze: '___が高い。',
   },
   {
@@ -2429,7 +2429,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '印象が良い。',
-    learningState: null,
+
     cloze: '___が良い。',
   },
   {
@@ -2440,7 +2440,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '雰囲気がいい。',
-    learningState: null,
+
     cloze: '___がいい。',
   },
   {
@@ -2451,7 +2451,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '魅力がある。',
-    learningState: null,
+
     cloze: '___がある。',
   },
   {
@@ -2462,7 +2462,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '効率を上げる。',
-    learningState: null,
+
     cloze: '___を上げる。',
   },
   {
@@ -2473,7 +2473,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '手間がかかる。',
-    learningState: null,
+
     cloze: '___がかかる。',
   },
   {
@@ -2484,7 +2484,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '工夫する。',
-    learningState: null,
+
     cloze: '___する。',
   },
   {
@@ -2495,7 +2495,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '知識を得る。',
-    learningState: null,
+
     cloze: '___を得る。',
   },
   {
@@ -2506,7 +2506,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '情報を集める。',
-    learningState: null,
+
     cloze: '___を集める。',
   },
   {
@@ -2517,7 +2517,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '現実を見る。',
-    learningState: null,
+
     cloze: '___を見る。',
   },
   {
@@ -2528,7 +2528,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '理想を追う。',
-    learningState: null,
+
     cloze: '___を追う。',
   },
   {
@@ -2539,7 +2539,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '差がある。',
-    learningState: null,
+
     cloze: '___がある。',
   },
   {
@@ -2550,7 +2550,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '比較的簡単だ。',
-    learningState: null,
+
     cloze: '___簡単だ。',
   },
   {
@@ -2561,7 +2561,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '意外に簡単だった。',
-    learningState: null,
+
     cloze: '___簡単だった。',
   },
   {
@@ -2572,7 +2572,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '目標に達する。',
-    learningState: null,
+
     cloze: '目標に___。',
   },
   {
@@ -2583,7 +2583,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '影響が及ぶ。',
-    learningState: null,
+
     cloze: '影響が___。',
   },
   {
@@ -2594,7 +2594,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '影響を及ぼす。',
-    learningState: null,
+
     cloze: '影響を___。',
   },
   {
@@ -2605,7 +2605,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '限界を超える。',
-    learningState: null,
+
     cloze: '限界を___。',
   },
   {
@@ -2616,7 +2616,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '予想を下回る。',
-    learningState: null,
+
     cloze: '予想を___。',
   },
   {
@@ -2627,7 +2627,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '期待を上回る。',
-    learningState: null,
+
     cloze: '期待を___。',
   },
   {
@@ -2638,7 +2638,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '水分を含む。',
-    learningState: null,
+
     cloze: '水分を___。',
   },
   {
@@ -2649,7 +2649,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 4,
     example: '成分が含まれる。',
-    learningState: null,
+
     cloze: '成分が___。',
   },
   {
@@ -2660,7 +2660,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 2,
     example: '大部分を占める。',
-    learningState: null,
+
     cloze: '大部分を___。',
   },
   {
@@ -2671,7 +2671,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '専門領域。',
-    learningState: null,
+
     cloze: '専門___。',
   },
   {
@@ -2682,7 +2682,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '限界がある。',
-    learningState: null,
+
     cloze: '___がある。',
   },
   {
@@ -2693,7 +2693,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '水準を保つ。',
-    learningState: null,
+
     cloze: '___を保つ。',
   },
   {
@@ -2704,7 +2704,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '割合が高い。',
-    learningState: null,
+
     cloze: '___が高い。',
   },
   {
@@ -2715,7 +2715,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '膨大な量。',
-    learningState: null,
+
     cloze: '___量。',
   },
   {
@@ -2726,7 +2726,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '莫大な費用。',
-    learningState: null,
+
     cloze: '___費用。',
   },
   {
@@ -2737,7 +2737,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 1,
     example: 'わずかな差。',
-    learningState: null,
+
     cloze: '___差。',
   },
   {
@@ -2748,7 +2748,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '極端な意見。',
-    learningState: null,
+
     cloze: '___意見。',
   },
   {
@@ -2759,7 +2759,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 4,
     example: '著しい変化。',
-    learningState: null,
+
     cloze: '___変化。',
   },
   {
@@ -2770,7 +2770,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '建物の構造。',
-    learningState: null,
+
     cloze: '建物の___。',
   },
   {
@@ -2781,7 +2781,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '仕組みを理解する。',
-    learningState: null,
+
     cloze: '___を理解する。',
   },
   {
@@ -2792,7 +2792,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '重要な要素。',
-    learningState: null,
+
     cloze: '重要な___。',
   },
   {
@@ -2803,7 +2803,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '比率を計算する。',
-    learningState: null,
+
     cloze: '___を計算する。',
   },
   {
@@ -2814,7 +2814,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '割合的に安い。',
-    learningState: null,
+
     cloze: '___に安い。',
   },
   {
@@ -2825,7 +2825,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '結果次第。',
-    learningState: null,
+
     cloze: '___。',
   },
   {
@@ -2836,7 +2836,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: 'ある程度。',
-    learningState: null,
+
     cloze: 'ある___。',
   },
   {
@@ -2847,7 +2847,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '経済指標。',
-    learningState: null,
+
     cloze: '経済___。',
   },
   {
@@ -2858,7 +2858,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '観点から考える。',
-    learningState: null,
+
     cloze: '___から考える。',
   },
   {
@@ -2869,7 +2869,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '新しい視点。',
-    learningState: null,
+
     cloze: '新しい___。',
   },
   {
@@ -2880,7 +2880,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '特徴を持つ。',
-    learningState: null,
+
     cloze: '___を持つ。',
   },
   {
@@ -2891,7 +2891,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '性質が異なる。',
-    learningState: null,
+
     cloze: '___が異なる。',
   },
   {
@@ -2902,7 +2902,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '考えが傾く。',
-    learningState: null,
+
     cloze: '考えが___。',
   },
   {
@@ -2913,7 +2913,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '意見が偏る。',
-    learningState: null,
+
     cloze: '意見が___。',
   },
   {
@@ -2924,7 +2924,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '偏見を持つ。',
-    learningState: null,
+
     cloze: '___を持つ。',
   },
   {
@@ -2935,7 +2935,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '公平な判断。',
-    learningState: null,
+
     cloze: '___判断。',
   },
   {
@@ -2946,7 +2946,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 3,
     example: '不公平な扱い。',
-    learningState: null,
+
     cloze: '___扱い。',
   },
   {
@@ -2957,7 +2957,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞/他動詞)',
     pitchAccent: 0,
     example: '市場を拡大する。',
-    learningState: null,
+
     cloze: '市場を___。',
   },
   {
@@ -2968,7 +2968,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞/他動詞)',
     pitchAccent: 0,
     example: '規模を縮小する。',
-    learningState: null,
+
     cloze: '規模を___。',
   },
   {
@@ -2979,7 +2979,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '技術が発展する。',
-    learningState: null,
+
     cloze: '技術が___。',
   },
   {
@@ -2990,7 +2990,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 1,
     example: '社会が進化する。',
-    learningState: null,
+
     cloze: '社会が___。',
   },
   {
@@ -3001,7 +3001,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '状況が変化する。',
-    learningState: null,
+
     cloze: '状況が___。',
   },
   {
@@ -3012,7 +3012,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '基準を統一する。',
-    learningState: null,
+
     cloze: '基準を___。',
   },
   {
@@ -3023,7 +3023,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: 'データを分離する。',
-    learningState: null,
+
     cloze: 'データを___。',
   },
   {
@@ -3034,7 +3034,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '要素を結合する。',
-    learningState: null,
+
     cloze: '要素を___。',
   },
   {
@@ -3045,7 +3045,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '結論を導く。',
-    learningState: null,
+
     cloze: '結論を___。',
   },
   {
@@ -3056,7 +3056,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '事実に基づく。',
-    learningState: null,
+
     cloze: '事実に___。',
   },
   {
@@ -3067,7 +3067,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '答えを求める。',
-    learningState: null,
+
     cloze: '答えを___。',
   },
   {
@@ -3078,7 +3078,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 1,
     example: '知識を得る。',
-    learningState: null,
+
     cloze: '知識を___。',
   },
   {
@@ -3089,7 +3089,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '信頼を失う。',
-    learningState: null,
+
     cloze: '信頼を___。',
   },
   {
@@ -3100,7 +3100,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: 'バランスを保つ。',
-    learningState: null,
+
     cloze: 'バランスを___。',
   },
   {
@@ -3111,7 +3111,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: 'ルールを守る。',
-    learningState: null,
+
     cloze: 'ルールを___。',
   },
   {
@@ -3122,7 +3122,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '約束を破る。',
-    learningState: null,
+
     cloze: '約束を___。',
   },
   {
@@ -3133,7 +3133,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 0,
     example: '限界を越える。',
-    learningState: null,
+
     cloze: '限界を___。',
   },
   {
@@ -3144,7 +3144,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '基礎を学ぶ。',
-    learningState: null,
+
     cloze: '___を学ぶ。',
   },
   {
@@ -3155,7 +3155,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '応用力が重要。',
-    learningState: null,
+
     cloze: '___が重要。',
   },
   {
@@ -3166,7 +3166,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '判断基準を決める。',
-    learningState: null,
+
     cloze: '___を決める。',
   },
   {
@@ -3177,7 +3177,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '現象を観察する。',
-    learningState: null,
+
     cloze: '___を観察する。',
   },
   {
@@ -3188,7 +3188,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '合理的な判断。',
-    learningState: null,
+
     cloze: '___な判断。',
   },
   {
@@ -3199,7 +3199,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '非合理的な考え。',
-    learningState: null,
+
     cloze: '___な考え。',
   },
   {
@@ -3210,7 +3210,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '具体的な説明。',
-    learningState: null,
+
     cloze: '___な説明。',
   },
   {
@@ -3221,7 +3221,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '抽象的な概念。',
-    learningState: null,
+
     cloze: '___な概念。',
   },
   {
@@ -3232,7 +3232,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '典型的な例。',
-    learningState: null,
+
     cloze: '___な例。',
   },
   {
@@ -3243,7 +3243,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 2,
     example: '鋭い指摘。',
-    learningState: null,
+
     cloze: '___指摘。',
   },
   {
@@ -3254,7 +3254,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 2,
     example: '反応が鈍い。',
-    learningState: null,
+
     cloze: '反応が___。',
   },
   {
@@ -3265,7 +3265,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 3,
     example: '優しい人。',
-    learningState: null,
+
     cloze: '___人。',
   },
   {
@@ -3276,7 +3276,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '厳格なルール。',
-    learningState: null,
+
     cloze: '___なルール。',
   },
   {
@@ -3287,7 +3287,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '柔軟な対応。',
-    learningState: null,
+
     cloze: '___な対応。',
   },
   {
@@ -3298,7 +3298,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: 'あらかじめ準備する。',
-    learningState: null,
+
     cloze: '___準備する。',
   },
   {
@@ -3309,7 +3309,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: 'そのうち分かる。',
-    learningState: null,
+
     cloze: '___分かる。',
   },
   {
@@ -3320,7 +3320,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: 'いずれ成功する。',
-    learningState: null,
+
     cloze: '___成功する。',
   },
   {
@@ -3331,7 +3331,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: 'たまたま会った。',
-    learningState: null,
+
     cloze: '___会った。',
   },
   {
@@ -3342,7 +3342,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '次々に起こる。',
-    learningState: null,
+
     cloze: '___起こる。',
   },
   {
@@ -3353,7 +3353,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '成果物を提出する。',
-    learningState: null,
+
     cloze: '___を提出する。',
   },
   {
@@ -3364,7 +3364,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '手続きを行う。',
-    learningState: null,
+
     cloze: '___を行う。',
   },
   {
@@ -3375,7 +3375,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '段取りを決める。',
-    learningState: null,
+
     cloze: '___を決める。',
   },
   {
@@ -3386,7 +3386,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '工事が始まる。',
-    learningState: null,
+
     cloze: '___が始まる。',
   },
   {
@@ -3397,7 +3397,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '設備を整える。',
-    learningState: null,
+
     cloze: '___を整える。',
   },
   {
@@ -3408,7 +3408,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '課題に取り組む。',
-    learningState: null,
+
     cloze: '課題に___。',
   },
   {
@@ -3419,7 +3419,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '試合に挑む。',
-    learningState: null,
+
     cloze: '試合に___。',
   },
   {
@@ -3430,7 +3430,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '一歩を踏み出す。',
-    learningState: null,
+
     cloze: '一歩を___。',
   },
   {
@@ -3441,7 +3441,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '困難を乗り越える。',
-    learningState: null,
+
     cloze: '困難を___。',
   },
   {
@@ -3452,7 +3452,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '新事業に乗り出す。',
-    learningState: null,
+
     cloze: '新事業に___。',
   },
   {
@@ -3463,7 +3463,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '気持ちを切り替える。',
-    learningState: null,
+
     cloze: '気持ちを___。',
   },
   {
@@ -3474,7 +3474,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 4,
     example: 'モードが切り替わる。',
-    learningState: null,
+
     cloze: 'モードが___。',
   },
   {
@@ -3485,7 +3485,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '電車を乗り換える。',
-    learningState: null,
+
     cloze: '電車を___。',
   },
   {
@@ -3496,7 +3496,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 4,
     example: '道で立ち止まる。',
-    learningState: null,
+
     cloze: '道で___。',
   },
   {
@@ -3507,7 +3507,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '過去を振り返る。',
-    learningState: null,
+
     cloze: '過去を___。',
   },
   {
@@ -3518,7 +3518,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '課題を解決する。',
-    learningState: null,
+
     cloze: '___を解決する。',
   },
   {
@@ -3529,7 +3529,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '目標を立てる。',
-    learningState: null,
+
     cloze: '___を立てる。',
   },
   {
@@ -3540,7 +3540,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '制度改革。',
-    learningState: null,
+
     cloze: '制度___。',
   },
   {
@@ -3551,7 +3551,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '交渉が進展する。',
-    learningState: null,
+
     cloze: '交渉が___。',
   },
   {
@@ -3562,7 +3562,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '積極的な姿勢。',
-    learningState: null,
+
     cloze: '___姿勢。',
   },
   {
@@ -3573,7 +3573,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '消極的な態度。',
-    learningState: null,
+
     cloze: '___態度。',
   },
   {
@@ -3584,7 +3584,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '明確な答え。',
-    learningState: null,
+
     cloze: '___答え。',
   },
   {
@@ -3595,7 +3595,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '曖昧な表現。',
-    learningState: null,
+
     cloze: '___表現。',
   },
   {
@@ -3606,7 +3606,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '単純な構造。',
-    learningState: null,
+
     cloze: '___構造。',
   },
   {
@@ -3617,7 +3617,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '具体的な計画。',
-    learningState: null,
+
     cloze: '___計画。',
   },
   {
@@ -3628,7 +3628,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '抽象的な概念。',
-    learningState: null,
+
     cloze: '___概念。',
   },
   {
@@ -3639,7 +3639,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '形容動詞',
     pitchAccent: 0,
     example: '安定した成長。',
-    learningState: null,
+
     cloze: '___成長。',
   },
   {
@@ -3650,7 +3650,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '不安定な状況。',
-    learningState: null,
+
     cloze: '___状況。',
   },
   {
@@ -3661,7 +3661,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '手順を守る。',
-    learningState: null,
+
     cloze: '___を守る。',
   },
   {
@@ -3672,7 +3672,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '工程を管理する。',
-    learningState: null,
+
     cloze: '___を管理する。',
   },
   {
@@ -3683,7 +3683,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '認識を共有する。',
-    learningState: null,
+
     cloze: '___を共有する。',
   },
   {
@@ -3694,7 +3694,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '意識を高める。',
-    learningState: null,
+
     cloze: '___を高める。',
   },
   {
@@ -3705,7 +3705,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '注意を払う。',
-    learningState: null,
+
     cloze: '___を払う。',
   },
   {
@@ -3716,7 +3716,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '警告を出す。',
-    learningState: null,
+
     cloze: '___を出す。',
   },
   {
@@ -3727,7 +3727,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '指示に従う。',
-    learningState: null,
+
     cloze: '___に従う。',
   },
   {
@@ -3738,7 +3738,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '命令を出す。',
-    learningState: null,
+
     cloze: '___を出す。',
   },
   {
@@ -3749,7 +3749,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: 'ルールを適用する。',
-    learningState: null,
+
     cloze: 'ルールを___。',
   },
   {
@@ -3760,7 +3760,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '環境に適応する。',
-    learningState: null,
+
     cloze: '環境に___。',
   },
   {
@@ -3771,7 +3771,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: '違いを区別する。',
-    learningState: null,
+
     cloze: '違いを___。',
   },
   {
@@ -3782,7 +3782,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '顔を識別する。',
-    learningState: null,
+
     cloze: '顔を___。',
   },
   {
@@ -3793,7 +3793,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: 'データを分類する。',
-    learningState: null,
+
     cloze: 'データを___。',
   },
   {
@@ -3804,7 +3804,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: '情報を整理する。',
-    learningState: null,
+
     cloze: '情報を___。',
   },
   {
@@ -3815,7 +3815,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '準備が整う。',
-    learningState: null,
+
     cloze: '準備が___。',
   },
   {
@@ -3826,7 +3826,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '環境を整える。',
-    learningState: null,
+
     cloze: '環境を___。',
   },
   {
@@ -3837,7 +3837,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: 'データを処理する。',
-    learningState: null,
+
     cloze: 'データを___。',
   },
   {
@@ -3848,7 +3848,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 0,
     example: '問題に対応できる。',
-    learningState: null,
+
     cloze: '問題に___。',
   },
   {
@@ -3859,7 +3859,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '内容を確認する。',
-    learningState: null,
+
     cloze: '内容を___。',
   },
   {
@@ -3870,7 +3870,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '状況を把握する。',
-    learningState: null,
+
     cloze: '状況を___。',
   },
   {
@@ -3881,7 +3881,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: '意味を理解する。',
-    learningState: null,
+
     cloze: '意味を___。',
   },
   {
@@ -3892,7 +3892,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '意味を誤解する。',
-    learningState: null,
+
     cloze: '意味を___。',
   },
   {
@@ -3903,7 +3903,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '説明に納得する。',
-    learningState: null,
+
     cloze: '説明に___。',
   },
   {
@@ -3914,7 +3914,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '未来を想像する。',
-    learningState: null,
+
     cloze: '未来を___。',
   },
   {
@@ -3925,7 +3925,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '結果を予測する。',
-    learningState: null,
+
     cloze: '結果を___。',
   },
   {
@@ -3936,7 +3936,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '利益を見込む。',
-    learningState: null,
+
     cloze: '利益を___。',
   },
   {
@@ -3947,7 +3947,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: 'チャンスを見逃す。',
-    learningState: null,
+
     cloze: 'チャンスを___。',
   },
   {
@@ -3958,7 +3958,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '計画を見直す。',
-    learningState: null,
+
     cloze: '計画を___。',
   },
   {
@@ -3969,7 +3969,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '前提を確認する。',
-    learningState: null,
+
     cloze: '___を確認する。',
   },
   {
@@ -3980,7 +3980,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '条件付きで許可する。',
-    learningState: null,
+
     cloze: '___で許可する。',
   },
   {
@@ -3991,7 +3991,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '結果論に過ぎない。',
-    learningState: null,
+
     cloze: '___に過ぎない。',
   },
   {
@@ -4002,7 +4002,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '仮定を立てる。',
-    learningState: null,
+
     cloze: '___を立てる。',
   },
   {
@@ -4013,7 +4013,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '現状を分析する。',
-    learningState: null,
+
     cloze: '___を分析する。',
   },
   {
@@ -4024,7 +4024,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '将来性がある。',
-    learningState: null,
+
     cloze: '___がある。',
   },
   {
@@ -4035,7 +4035,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '可能性を探る。',
-    learningState: null,
+
     cloze: '___を探る。',
   },
   {
@@ -4046,7 +4046,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '余裕がある。',
-    learningState: null,
+
     cloze: '___がある。',
   },
   {
@@ -4057,7 +4057,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '負担を減らす。',
-    learningState: null,
+
     cloze: '___を減らす。',
   },
   {
@@ -4068,7 +4068,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 3,
     example: '不適切な発言。',
-    learningState: null,
+
     cloze: '___な発言。',
   },
   {
@@ -4079,7 +4079,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '有効な手段。',
-    learningState: null,
+
     cloze: '___な手段。',
   },
   {
@@ -4090,7 +4090,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '無効な結果。',
-    learningState: null,
+
     cloze: '___な結果。',
   },
   {
@@ -4101,7 +4101,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 1,
     example: '便利な道具。',
-    learningState: null,
+
     cloze: '___な道具。',
   },
   {
@@ -4112,7 +4112,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 1,
     example: '不便な場所。',
-    learningState: null,
+
     cloze: '___な場所。',
   },
   {
@@ -4123,7 +4123,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 3,
     example: '詳しい説明。',
-    learningState: null,
+
     cloze: '___説明。',
   },
   {
@@ -4134,7 +4134,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '困難な状況。',
-    learningState: null,
+
     cloze: '___な状況。',
   },
   {
@@ -4145,7 +4145,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 4,
     example: '珍しい例。',
-    learningState: null,
+
     cloze: '___例。',
   },
   {
@@ -4156,7 +4156,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: 'さらに改善する。',
-    learningState: null,
+
     cloze: '___改善する。',
   },
   {
@@ -4167,7 +4167,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '同時に進める。',
-    learningState: null,
+
     cloze: '___進める。',
   },
   {
@@ -4178,7 +4178,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '責任感が強い。',
-    learningState: null,
+
     cloze: '___が強い。',
   },
   {
@@ -4189,7 +4189,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '信頼性が高い。',
-    learningState: null,
+
     cloze: '___が高い。',
   },
   {
@@ -4200,7 +4200,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '安全性を確認する。',
-    learningState: null,
+
     cloze: '___を確認する。',
   },
   {
@@ -4211,7 +4211,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '効率性を高める。',
-    learningState: null,
+
     cloze: '___を高める。',
   },
   {
@@ -4222,7 +4222,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '柔軟性が必要だ。',
-    learningState: null,
+
     cloze: '___が必要だ。',
   },
   {
@@ -4233,7 +4233,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '開始を遅らせる。',
-    learningState: null,
+
     cloze: '開始を___。',
   },
   {
@@ -4244,7 +4244,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 0,
     example: '電車が遅れる。',
-    learningState: null,
+
     cloze: '電車が___。',
   },
   {
@@ -4255,7 +4255,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: '急いでください。',
-    learningState: null,
+
     cloze: '___でください。',
   },
   {
@@ -4266,7 +4266,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '彼を急かす。',
-    learningState: null,
+
     cloze: '彼を___。',
   },
   {
@@ -4277,7 +4277,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: '友達に頼る。',
-    learningState: null,
+
     cloze: '友達に___。',
   },
   {
@@ -4288,7 +4288,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '人を助ける。',
-    learningState: null,
+
     cloze: '人を___。',
   },
   {
@@ -4299,7 +4299,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '命を救う。',
-    learningState: null,
+
     cloze: '命を___。',
   },
   {
@@ -4310,7 +4310,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 2,
     example: 'すぐ逃げる。',
-    learningState: null,
+
     cloze: 'すぐ___。',
   },
   {
@@ -4321,7 +4321,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: 'チャンスを逃がす。',
-    learningState: null,
+
     cloze: 'チャンスを___。',
   },
   {
@@ -4332,7 +4332,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '犯人を捕まえる。',
-    learningState: null,
+
     cloze: '犯人を___。',
   },
   {
@@ -4343,7 +4343,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '警察に捕まる。',
-    learningState: null,
+
     cloze: '警察に___。',
   },
   {
@@ -4354,7 +4354,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '商品を取り扱う。',
-    learningState: null,
+
     cloze: '商品を___。',
   },
   {
@@ -4365,7 +4365,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '義務を果たす。',
-    learningState: null,
+
     cloze: '___を果たす。',
   },
   {
@@ -4376,7 +4376,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '権利を守る。',
-    learningState: null,
+
     cloze: '___を守る。',
   },
   {
@@ -4387,7 +4387,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 2,
     example: '自由を求める。',
-    learningState: null,
+
     cloze: '___を求める。',
   },
   {
@@ -4398,7 +4398,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '制約がある。',
-    learningState: null,
+
     cloze: '___がある。',
   },
   {
@@ -4409,7 +4409,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 2,
     example: '規則を守る。',
-    learningState: null,
+
     cloze: '___を守る。',
   },
   {
@@ -4420,7 +4420,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 2,
     example: '狭い道。',
-    learningState: null,
+
     cloze: '___道。',
   },
   {
@@ -4431,7 +4431,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 2,
     example: '高い評価。',
-    learningState: null,
+
     cloze: '___評価。',
   },
   {
@@ -4442,7 +4442,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 2,
     example: '低い温度。',
-    learningState: null,
+
     cloze: '___温度。',
   },
   {
@@ -4453,7 +4453,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'い形容詞',
     pitchAccent: 2,
     example: '浅い知識。',
-    learningState: null,
+
     cloze: '___知識。',
   },
   {
@@ -4464,7 +4464,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: 'かなり難しい。',
-    learningState: null,
+
     cloze: '___難しい。',
   },
   {
@@ -4475,7 +4475,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 2,
     example: '非常に重要。',
-    learningState: null,
+
     cloze: '___重要。',
   },
   {
@@ -4486,7 +4486,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '全く分からない。',
-    learningState: null,
+
     cloze: '___分からない。',
   },
   {
@@ -4497,7 +4497,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '安心する。',
-    learningState: null,
+
     cloze: '___する。',
   },
   {
@@ -4508,7 +4508,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '不安を感じる。',
-    learningState: null,
+
     cloze: '___を感じる。',
   },
   {
@@ -4519,7 +4519,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '満足する。',
-    learningState: null,
+
     cloze: '___する。',
   },
   {
@@ -4530,7 +4530,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '不満がある。',
-    learningState: null,
+
     cloze: '___がある。',
   },
   {
@@ -4541,7 +4541,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '違いが分かる。',
-    learningState: null,
+
     cloze: '___が分かる。',
   },
   {
@@ -4552,7 +4552,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: '状況に対処する。',
-    learningState: null,
+
     cloze: '状況に___。',
   },
   {
@@ -4563,7 +4563,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '問題を解決する。',
-    learningState: null,
+
     cloze: '問題を___。',
   },
   {
@@ -4574,7 +4574,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '新しい方法を発見する。',
-    learningState: null,
+
     cloze: '新しい方法を___。',
   },
   {
@@ -4585,7 +4585,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '鍵が見つかる。',
-    learningState: null,
+
     cloze: '鍵が___。',
   },
   {
@@ -4596,7 +4596,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '答えを見つける。',
-    learningState: null,
+
     cloze: '答えを___。',
   },
   {
@@ -4607,7 +4607,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '問題を起こす。',
-    learningState: null,
+
     cloze: '問題を___。',
   },
   {
@@ -4618,7 +4618,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 2,
     example: '事故が起きる。',
-    learningState: null,
+
     cloze: '事故が___。',
   },
   {
@@ -4629,7 +4629,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '事故を防止する。',
-    learningState: null,
+
     cloze: '事故を___。',
   },
   {
@@ -4640,7 +4640,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '体制を強化する。',
-    learningState: null,
+
     cloze: '体制を___。',
   },
   {
@@ -4651,7 +4651,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '影響を弱める。',
-    learningState: null,
+
     cloze: '影響を___。',
   },
   {
@@ -4662,7 +4662,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 2,
     example: '売上が伸びる。',
-    learningState: null,
+
     cloze: '売上が___。',
   },
   {
@@ -4673,7 +4673,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '期限を伸ばす。',
-    learningState: null,
+
     cloze: '期限を___。',
   },
   {
@@ -4684,7 +4684,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '時間を縮める。',
-    learningState: null,
+
     cloze: '時間を___。',
   },
   {
@@ -4695,7 +4695,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '対策を取る。',
-    learningState: null,
+
     cloze: '___を取る。',
   },
   {
@@ -4706,7 +4706,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '手法を変える。',
-    learningState: null,
+
     cloze: '___を変える。',
   },
   {
@@ -4717,7 +4717,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '方針を決める。',
-    learningState: null,
+
     cloze: '___を決める。',
   },
   {
@@ -4728,7 +4728,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '戦略を立てる。',
-    learningState: null,
+
     cloze: '___を立てる。',
   },
   {
@@ -4739,7 +4739,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '軽微なミス。',
-    learningState: null,
+
     cloze: '___なミス。',
   },
   {
@@ -4750,7 +4750,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '急激に変化する。',
-    learningState: null,
+
     cloze: '___変化する。',
   },
   {
@@ -4761,7 +4761,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '安定して成長する。',
-    learningState: null,
+
     cloze: '___成長する。',
   },
   {
@@ -4772,7 +4772,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '偶然に出会う。',
-    learningState: null,
+
     cloze: '___出会う。',
   },
   {
@@ -4783,7 +4783,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '能力を高める。',
-    learningState: null,
+
     cloze: '___を高める。',
   },
   {
@@ -4794,7 +4794,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '実力を試す。',
-    learningState: null,
+
     cloze: '___を試す。',
   },
   {
@@ -4805,7 +4805,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '進歩する。',
-    learningState: null,
+
     cloze: '___する。',
   },
   {
@@ -4816,7 +4816,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '最終的に決まる。',
-    learningState: null,
+
     cloze: '___決まる。',
   },
   {
@@ -4827,7 +4827,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '基本的に同じ。',
-    learningState: null,
+
     cloze: '___同じ。',
   },
   {
@@ -4838,7 +4838,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '一般的に知られている。',
-    learningState: null,
+
     cloze: '___知られている。',
   },
   {
@@ -4849,7 +4849,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '部分的に修正する。',
-    learningState: null,
+
     cloze: '___修正する。',
   },
   {
@@ -4860,7 +4860,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '全面的に支持する。',
-    learningState: null,
+
     cloze: '___支持する。',
   },
   {
@@ -4871,7 +4871,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: '環境を整備する。',
-    learningState: null,
+
     cloze: '環境を___。',
   },
   {
@@ -4882,7 +4882,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '不足を補う。',
-    learningState: null,
+
     cloze: '不足を___。',
   },
   {
@@ -4893,7 +4893,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '説明を補足する。',
-    learningState: null,
+
     cloze: '説明を___。',
   },
   {
@@ -4904,7 +4904,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '風が強まる。',
-    learningState: null,
+
     cloze: '風が___。',
   },
   {
@@ -4915,7 +4915,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '警戒を強める。',
-    learningState: null,
+
     cloze: '警戒を___。',
   },
   {
@@ -4926,7 +4926,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '影響が弱まる。',
-    learningState: null,
+
     cloze: '影響が___。',
   },
   {
@@ -4937,7 +4937,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '情報を広める。',
-    learningState: null,
+
     cloze: '情報を___。',
   },
   {
@@ -4948,7 +4948,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '噂が広まる。',
-    learningState: null,
+
     cloze: '噂が___。',
   },
   {
@@ -4959,7 +4959,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 4,
     example: '結果が表れる。',
-    learningState: null,
+
     cloze: '結果が___。',
   },
   {
@@ -4970,7 +4970,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: 'データを示す。',
-    learningState: null,
+
     cloze: 'データを___。',
   },
   {
@@ -4981,7 +4981,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '原因を明らかにする。',
-    learningState: null,
+
     cloze: '原因を___。',
   },
   {
@@ -4992,7 +4992,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '事実を隠す。',
-    learningState: null,
+
     cloze: '事実を___。',
   },
   {
@@ -5003,7 +5003,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 3,
     example: '物陰に隠れる。',
-    learningState: null,
+
     cloze: '物陰に___。',
   },
   {
@@ -5014,7 +5014,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '証拠を集める。',
-    learningState: null,
+
     cloze: '___を集める。',
   },
   {
@@ -5025,7 +5025,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '事実を確認する。',
-    learningState: null,
+
     cloze: '___を確認する。',
   },
   {
@@ -5036,7 +5036,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '真実を知る。',
-    learningState: null,
+
     cloze: '___を知る。',
   },
   {
@@ -5047,7 +5047,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '差異を分析する。',
-    learningState: null,
+
     cloze: '___を分析する。',
   },
   {
@@ -5058,7 +5058,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '共通点を探す。',
-    learningState: null,
+
     cloze: '___を探す。',
   },
   {
@@ -5069,7 +5069,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '相違点を比較する。',
-    learningState: null,
+
     cloze: '___を比較する。',
   },
   {
@@ -5080,7 +5080,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 3,
     example: '不明確な説明。',
-    learningState: null,
+
     cloze: '___説明。',
   },
   {
@@ -5091,7 +5091,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '自然な流れ。',
-    learningState: null,
+
     cloze: '___流れ。',
   },
   {
@@ -5102,7 +5102,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 3,
     example: '不自然な表現。',
-    learningState: null,
+
     cloze: '___表現。',
   },
   {
@@ -5113,7 +5113,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '十分な時間。',
-    learningState: null,
+
     cloze: '___時間。',
   },
   {
@@ -5124,7 +5124,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 4,
     example: '不十分な準備。',
-    learningState: null,
+
     cloze: '___準備。',
   },
   {
@@ -5135,7 +5135,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 2,
     example: '確かな情報。',
-    learningState: null,
+
     cloze: '___情報。',
   },
   {
@@ -5146,7 +5146,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 4,
     example: '不確かな情報。',
-    learningState: null,
+
     cloze: '___情報。',
   },
   {
@@ -5157,7 +5157,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '正確なデータ。',
-    learningState: null,
+
     cloze: '___データ。',
   },
   {
@@ -5168,7 +5168,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 4,
     example: '不正確な情報。',
-    learningState: null,
+
     cloze: '___情報。',
   },
   {
@@ -5179,7 +5179,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: 'ルールに従う。',
-    learningState: null,
+
     cloze: 'ルールに___。',
   },
   {
@@ -5190,7 +5190,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 5,
     example: '命令に従わせる。',
-    learningState: null,
+
     cloze: '命令に___。',
   },
   {
@@ -5201,7 +5201,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '流れに逆らう。',
-    learningState: null,
+
     cloze: '流れに___。',
   },
   {
@@ -5212,7 +5212,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '意見を受け入れる。',
-    learningState: null,
+
     cloze: '意見を___。',
   },
   {
@@ -5223,7 +5223,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 0,
     example: '申請が認まる。',
-    learningState: null,
+
     cloze: '申請が___。',
   },
   {
@@ -5234,7 +5234,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '事実を否定する。',
-    learningState: null,
+
     cloze: '事実を___。',
   },
   {
@@ -5245,7 +5245,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '決断する。',
-    learningState: null,
+
     cloze: '___する。',
   },
   {
@@ -5256,7 +5256,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '選択する。',
-    learningState: null,
+
     cloze: '___する。',
   },
   {
@@ -5267,7 +5267,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '優先する。',
-    learningState: null,
+
     cloze: '___する。',
   },
   {
@@ -5278,7 +5278,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '順位が上がる。',
-    learningState: null,
+
     cloze: '___が上がる。',
   },
   {
@@ -5289,7 +5289,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '重要な決定。',
-    learningState: null,
+
     cloze: '___決定。',
   },
   {
@@ -5300,7 +5300,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '不要な物。',
-    learningState: null,
+
     cloze: '___物。',
   },
   {
@@ -5311,7 +5311,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '適切な対応。',
-    learningState: null,
+
     cloze: '___対応。',
   },
   {
@@ -5322,7 +5322,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 4,
     example: '不適切な発言。',
-    learningState: null,
+
     cloze: '___発言。',
   },
   {
@@ -5333,7 +5333,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '妥当な判断。',
-    learningState: null,
+
     cloze: '___判断。',
   },
   {
@@ -5344,7 +5344,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 2,
     example: '目標を遂げる。',
-    learningState: null,
+
     cloze: '目標を___。',
   },
   {
@@ -5355,7 +5355,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '時間を費やす。',
-    learningState: null,
+
     cloze: '時間を___。',
   },
   {
@@ -5366,7 +5366,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '無駄を省く。',
-    learningState: null,
+
     cloze: '無駄を___。',
   },
   {
@@ -5377,7 +5377,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '災害に備える。',
-    learningState: null,
+
     cloze: '災害に___。',
   },
   {
@@ -5388,7 +5388,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '努力を怠る。',
-    learningState: null,
+
     cloze: '努力を___。',
   },
   {
@@ -5399,7 +5399,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '役割を担う。',
-    learningState: null,
+
     cloze: '役割を___。',
   },
   {
@@ -5410,7 +5410,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '信頼を築く。',
-    learningState: null,
+
     cloze: '信頼を___。',
   },
   {
@@ -5421,7 +5421,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 3,
     example: '均衡が崩れる。',
-    learningState: null,
+
     cloze: '均衡が___。',
   },
   {
@@ -5432,7 +5432,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 0,
     example: '心が揺れる。',
-    learningState: null,
+
     cloze: '心が___。',
   },
   {
@@ -5443,7 +5443,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 4,
     example: '態度が改まる。',
-    learningState: null,
+
     cloze: '態度が___。',
   },
   {
@@ -5454,7 +5454,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '方針を改める。',
-    learningState: null,
+
     cloze: '方針を___。',
   },
   {
@@ -5465,7 +5465,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '信用を損なう。',
-    learningState: null,
+
     cloze: '信用を___。',
   },
   {
@@ -5476,7 +5476,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 2,
     example: '研究に励む。',
-    learningState: null,
+
     cloze: '研究に___。',
   },
   {
@@ -5487,7 +5487,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '友人を励ます。',
-    learningState: null,
+
     cloze: '友人を___。',
   },
   {
@@ -5498,7 +5498,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '方針を打ち出す。',
-    learningState: null,
+
     cloze: '方針を___。',
   },
   {
@@ -5509,7 +5509,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '能力を引き出す。',
-    learningState: null,
+
     cloze: '能力を___。',
   },
   {
@@ -5520,7 +5520,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 5,
     example: '問題を引き起こす。',
-    learningState: null,
+
     cloze: '問題を___。',
   },
   {
@@ -5531,7 +5531,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '協力を呼びかける。',
-    learningState: null,
+
     cloze: '協力を___。',
   },
   {
@@ -5542,7 +5542,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '記憶を呼び起こす。',
-    learningState: null,
+
     cloze: '記憶を___。',
   },
   {
@@ -5553,7 +5553,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '手を差し出す。',
-    learningState: null,
+
     cloze: '手を___。',
   },
   {
@@ -5564,7 +5564,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '辺りを見渡す。',
-    learningState: null,
+
     cloze: '辺りを___。',
   },
   {
@@ -5575,7 +5575,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '成長を見守る。',
-    learningState: null,
+
     cloze: '成長を___。',
   },
   {
@@ -5586,7 +5586,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '将来を見据える。',
-    learningState: null,
+
     cloze: '将来を___。',
   },
   {
@@ -5597,7 +5597,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '本質を見極める。',
-    learningState: null,
+
     cloze: '本質を___。',
   },
   {
@@ -5608,7 +5608,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '表現を言い換える。',
-    learningState: null,
+
     cloze: '表現を___。',
   },
   {
@@ -5619,7 +5619,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 5,
     example: '発言を差し控える。',
-    learningState: null,
+
     cloze: '発言を___。',
   },
   {
@@ -5630,7 +5630,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 4,
     example: '講座に申し込む。',
-    learningState: null,
+
     cloze: '講座に___。',
   },
   {
@@ -5641,7 +5641,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 4,
     example: '協力を申し出る。',
-    learningState: null,
+
     cloze: '協力を___。',
   },
   {
@@ -5652,7 +5652,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '計画を見合わせる。',
-    learningState: null,
+
     cloze: '計画を___。',
   },
   {
@@ -5663,7 +5663,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '費用を見積もる。',
-    learningState: null,
+
     cloze: '費用を___。',
   },
   {
@@ -5674,7 +5674,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '案を持ち込む。',
-    learningState: null,
+
     cloze: '案を___。',
   },
   {
@@ -5685,7 +5685,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '問題を取り上げる。',
-    learningState: null,
+
     cloze: '問題を___。',
   },
   {
@@ -5696,7 +5696,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '不安を取り除く。',
-    learningState: null,
+
     cloze: '不安を___。',
   },
   {
@@ -5707,7 +5707,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '意見を受け止める。',
-    learningState: null,
+
     cloze: '意見を___。',
   },
   {
@@ -5718,7 +5718,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 0,
     example: '伝統を受け継ぐ。',
-    learningState: null,
+
     cloze: '伝統を___。',
   },
   {
@@ -5729,7 +5729,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '価値を生み出す。',
-    learningState: null,
+
     cloze: '価値を___。',
   },
   {
@@ -5740,7 +5740,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '違いを見分ける。',
-    learningState: null,
+
     cloze: '違いを___。',
   },
   {
@@ -5751,7 +5751,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '要点を書き留める。',
-    learningState: null,
+
     cloze: '要点を___。',
   },
   {
@@ -5762,7 +5762,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '案を切り捨てる。',
-    learningState: null,
+
     cloze: '案を___。',
   },
   {
@@ -5773,7 +5773,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '問題を切り離す。',
-    learningState: null,
+
     cloze: '問題を___。',
   },
   {
@@ -5784,7 +5784,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '相手に問いかける。',
-    learningState: null,
+
     cloze: '相手に___。',
   },
   {
@@ -5795,7 +5795,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '前提を問い直す。',
-    learningState: null,
+
     cloze: '前提を___。',
   },
   {
@@ -5806,7 +5806,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '理由を問い詰める。',
-    learningState: null,
+
     cloze: '理由を___。',
   },
   {
@@ -5817,7 +5817,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 4,
     example: '条件に当てはまる。',
-    learningState: null,
+
     cloze: '条件に___。',
   },
   {
@@ -5828,7 +5828,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 5,
     example: '規則を当てはめる。',
-    learningState: null,
+
     cloze: '規則を___。',
   },
   {
@@ -5839,7 +5839,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '結果を当てにする。',
-    learningState: null,
+
     cloze: '結果を___。',
   },
   {
@@ -5850,7 +5850,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '出費を控える。',
-    learningState: null,
+
     cloze: '出費を___。',
   },
   {
@@ -5861,7 +5861,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 4,
     example: '時期に差しかかる。',
-    learningState: null,
+
     cloze: '時期に___。',
   },
   {
@@ -5872,7 +5872,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '秩序を乱す。',
-    learningState: null,
+
     cloze: '秩序を___。',
   },
   {
@@ -5883,7 +5883,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 3,
     example: '生活が乱れる。',
-    learningState: null,
+
     cloze: '生活が___。',
   },
   {
@@ -5894,7 +5894,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '緊張を和らげる。',
-    learningState: null,
+
     cloze: '緊張を___。',
   },
   {
@@ -5905,7 +5905,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '痛みが和らぐ。',
-    learningState: null,
+
     cloze: '痛みが___。',
   },
   {
@@ -5916,7 +5916,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 4,
     example: '期待が膨らむ。',
-    learningState: null,
+
     cloze: '期待が___。',
   },
   {
@@ -5927,7 +5927,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '理解が深まる。',
-    learningState: null,
+
     cloze: '理解が___。',
   },
   {
@@ -5938,7 +5938,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '理解を深める。',
-    learningState: null,
+
     cloze: '理解を___。',
   },
   {
@@ -5949,7 +5949,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '意識が高まる。',
-    learningState: null,
+
     cloze: '意識が___。',
   },
   {
@@ -5960,7 +5960,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '意識を高める。',
-    learningState: null,
+
     cloze: '意識を___。',
   },
   {
@@ -5971,7 +5971,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '固定観念。',
-    learningState: null,
+
     cloze: '固定___。',
   },
   {
@@ -5982,7 +5982,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '発想を変える。',
-    learningState: null,
+
     cloze: '___を変える。',
   },
   {
@@ -5993,7 +5993,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '議論の展開。',
-    learningState: null,
+
     cloze: '議論の___。',
   },
   {
@@ -6004,7 +6004,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '文章構成。',
-    learningState: null,
+
     cloze: '文章___。',
   },
   {
@@ -6015,7 +6015,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '問題の本質。',
-    learningState: null,
+
     cloze: '問題の___。',
   },
   {
@@ -6026,7 +6026,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '別の側面。',
-    learningState: null,
+
     cloze: '別の___。',
   },
   {
@@ -6037,7 +6037,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '観察を続ける。',
-    learningState: null,
+
     cloze: '___を続ける。',
   },
   {
@@ -6048,7 +6048,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '認知が広がる。',
-    learningState: null,
+
     cloze: '___が広がる。',
   },
   {
@@ -6059,7 +6059,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '実態を調べる。',
-    learningState: null,
+
     cloze: '___を調べる。',
   },
   {
@@ -6070,7 +6070,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '実情を知る。',
-    learningState: null,
+
     cloze: '___を知る。',
   },
   {
@@ -6081,7 +6081,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '理論を実践する。',
-    learningState: null,
+
     cloze: '理論を___する。',
   },
   {
@@ -6092,7 +6092,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '手掛かりをつかむ。',
-    learningState: null,
+
     cloze: '___をつかむ。',
   },
   {
@@ -6103,7 +6103,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '根拠を示す。',
-    learningState: null,
+
     cloze: '___を示す。',
   },
   {
@@ -6114,7 +6114,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '筋道を立てる。',
-    learningState: null,
+
     cloze: '___を立てる。',
   },
   {
@@ -6125,7 +6125,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '見方を変える。',
-    learningState: null,
+
     cloze: '___を変える。',
   },
   {
@@ -6136,7 +6136,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '価値観が合う。',
-    learningState: null,
+
     cloze: '___が合う。',
   },
   {
@@ -6147,7 +6147,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '役目を果たす。',
-    learningState: null,
+
     cloze: '___を果たす。',
   },
   {
@@ -6158,7 +6158,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '任務を終える。',
-    learningState: null,
+
     cloze: '___を終える。',
   },
   {
@@ -6169,7 +6169,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '責務を負う。',
-    learningState: null,
+
     cloze: '___を負う。',
   },
   {
@@ -6180,7 +6180,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '意欲を示す。',
-    learningState: null,
+
     cloze: '___を示す。',
   },
   {
@@ -6191,7 +6191,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '熱意が伝わる。',
-    learningState: null,
+
     cloze: '___が伝わる。',
   },
   {
@@ -6202,7 +6202,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '誠意を見せる。',
-    learningState: null,
+
     cloze: '___を見せる。',
   },
   {
@@ -6213,7 +6213,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '安全に配慮する。',
-    learningState: null,
+
     cloze: '安全に___する。',
   },
   {
@@ -6224,7 +6224,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '費用の内訳。',
-    learningState: null,
+
     cloze: '費用の___。',
   },
   {
@@ -6235,7 +6235,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '改善の余地。',
-    learningState: null,
+
     cloze: '改善の___。',
   },
   {
@@ -6246,7 +6246,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '達成感がある。',
-    learningState: null,
+
     cloze: '___がある。',
   },
   {
@@ -6257,7 +6257,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '効果的な方法。',
-    learningState: null,
+
     cloze: '___方法。',
   },
   {
@@ -6268,7 +6268,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '画期的な発明。',
-    learningState: null,
+
     cloze: '___発明。',
   },
   {
@@ -6279,7 +6279,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '合理的な判断。',
-    learningState: null,
+
     cloze: '___判断。',
   },
   {
@@ -6290,7 +6290,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '柔軟な発想。',
-    learningState: null,
+
     cloze: '___発想。',
   },
   {
@@ -6301,7 +6301,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '慎重な対応。',
-    learningState: null,
+
     cloze: '___対応。',
   },
   {
@@ -6312,7 +6312,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '大胆な提案。',
-    learningState: null,
+
     cloze: '___提案。',
   },
   {
@@ -6323,7 +6323,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '的確な判断。',
-    learningState: null,
+
     cloze: '___判断。',
   },
   {
@@ -6334,7 +6334,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '緻密な計画。',
-    learningState: null,
+
     cloze: '___計画。',
   },
   {
@@ -6345,7 +6345,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 1,
     example: '顕著な差。',
-    learningState: null,
+
     cloze: '___差。',
   },
   {
@@ -6356,7 +6356,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '微妙な違い。',
-    learningState: null,
+
     cloze: '___違い。',
   },
   {
@@ -6367,7 +6367,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '明瞭な説明。',
-    learningState: null,
+
     cloze: '___説明。',
   },
   {
@@ -6378,7 +6378,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '迅速な対応。',
-    learningState: null,
+
     cloze: '___対応。',
   },
   {
@@ -6389,7 +6389,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '着実な成長。',
-    learningState: null,
+
     cloze: '___成長。',
   },
   {
@@ -6400,7 +6400,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: 'とりわけ重要だ。',
-    learningState: null,
+
     cloze: '___重要だ。',
   },
   {
@@ -6411,7 +6411,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: 'あえて反対する。',
-    learningState: null,
+
     cloze: '___反対する。',
   },
   {
@@ -6422,7 +6422,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: 'どうやら本当らしい。',
-    learningState: null,
+
     cloze: '___本当らしい。',
   },
   {
@@ -6433,7 +6433,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: '概して正しい。',
-    learningState: null,
+
     cloze: '___正しい。',
   },
   {
@@ -6444,7 +6444,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: 'やがて終わる。',
-    learningState: null,
+
     cloze: '___終わる。',
   },
   // ===== VERBS =====
@@ -6456,7 +6456,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '本質を見極める。',
-    learningState: null,
+
     cloze: '本質を___。',
   },
   {
@@ -6467,7 +6467,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: 'タイミングを見計らう。',
-    learningState: null,
+
     cloze: 'タイミングを___。',
   },
   {
@@ -6478,7 +6478,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '将来を見通す。',
-    learningState: null,
+
     cloze: '将来を___。',
   },
   {
@@ -6489,7 +6489,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '本音を見抜く。',
-    learningState: null,
+
     cloze: '本音を___。',
   },
   {
@@ -6500,7 +6500,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '成長を見守る。',
-    learningState: null,
+
     cloze: '成長を___。',
   },
 
@@ -6512,7 +6512,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '計画を見送る。',
-    learningState: null,
+
     cloze: '計画を___。',
   },
   {
@@ -6523,7 +6523,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '方針を見直す。',
-    learningState: null,
+
     cloze: '方針を___。',
   },
   {
@@ -6534,7 +6534,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '全体を見渡す。',
-    learningState: null,
+
     cloze: '全体を___。',
   },
 
@@ -6547,7 +6547,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '成功の見込み。',
-    learningState: null,
+
     cloze: '成功の___。',
   },
   {
@@ -6558,7 +6558,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '見当をつける。',
-    learningState: null,
+
     cloze: '___をつける。',
   },
   {
@@ -6569,7 +6569,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '専門的見地。',
-    learningState: null,
+
     cloze: '専門的___。',
   },
 
@@ -6582,7 +6582,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '明白な違い。',
-    learningState: null,
+
     cloze: '___違い。',
   },
   {
@@ -6593,7 +6593,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 1,
     example: '顕著な差。',
-    learningState: null,
+
     cloze: '___差。',
   },
 
@@ -6606,7 +6606,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: 'おおよそ理解した。',
-    learningState: null,
+
     cloze: '___理解した。',
   },
   {
@@ -6617,7 +6617,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '対策を講じる。',
-    learningState: null,
+
     cloze: '対策を___。',
   },
   {
@@ -6628,7 +6628,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '新方針を打ち出す。',
-    learningState: null,
+
     cloze: '新方針を___。',
   },
   {
@@ -6639,7 +6639,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '将来を見据える。',
-    learningState: null,
+
     cloze: '将来を___。',
   },
   {
@@ -6650,7 +6650,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '重要な点を見落とす。',
-    learningState: null,
+
     cloze: '重要な点を___。',
   },
   {
@@ -6661,7 +6661,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '機会を見逃す。',
-    learningState: null,
+
     cloze: '機会を___。',
   },
 
@@ -6673,7 +6673,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '事情を踏まえる。',
-    learningState: null,
+
     cloze: '事情を___。',
   },
   {
@@ -6684,7 +6684,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '能力を引き出す。',
-    learningState: null,
+
     cloze: '能力を___。',
   },
   {
@@ -6695,7 +6695,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '混乱を引き起こす。',
-    learningState: null,
+
     cloze: '混乱を___。',
   },
   {
@@ -6706,7 +6706,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '違反を取り締まる。',
-    learningState: null,
+
     cloze: '違反を___。',
   },
   {
@@ -6717,7 +6717,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 5,
     example: '個人情報を取り扱う。',
-    learningState: null,
+
     cloze: '個人情報を___。',
   },
 
@@ -6730,7 +6730,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '変化を観測する。',
-    learningState: null,
+
     cloze: '変化を___。',
   },
   {
@@ -6741,7 +6741,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '結果を推測する。',
-    learningState: null,
+
     cloze: '結果を___。',
   },
   {
@@ -6752,7 +6752,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '最悪の事態を想定する。',
-    learningState: null,
+
     cloze: '最悪の事態を___。',
   },
   {
@@ -6763,7 +6763,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '重要性を強調する。',
-    learningState: null,
+
     cloze: '重要性を___。',
   },
   {
@@ -6774,7 +6774,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '自分の意見を主張する。',
-    learningState: null,
+
     cloze: '自分の意見を___。',
   },
 
@@ -6786,7 +6786,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '可能性を示唆する。',
-    learningState: null,
+
     cloze: '可能性を___。',
   },
   {
@@ -6797,7 +6797,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '環境に適応する。',
-    learningState: null,
+
     cloze: '環境に___。',
   },
   {
@@ -6808,7 +6808,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '変化に順応する。',
-    learningState: null,
+
     cloze: '変化に___。',
   },
   {
@@ -6819,7 +6819,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '問題に対処する。',
-    learningState: null,
+
     cloze: '問題に___。',
   },
   {
@@ -6830,7 +6830,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '適切に処置する。',
-    learningState: null,
+
     cloze: '適切に___。',
   },
 
@@ -6842,7 +6842,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '状態を維持する。',
-    learningState: null,
+
     cloze: '状態を___。',
   },
   {
@@ -6853,7 +6853,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: 'データを保持する。',
-    learningState: null,
+
     cloze: 'データを___。',
   },
   {
@@ -6864,7 +6864,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '時間を確保する。',
-    learningState: null,
+
     cloze: '時間を___。',
   },
   {
@@ -6875,7 +6875,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '制度を確立する。',
-    learningState: null,
+
     cloze: '制度を___。',
   },
   {
@@ -6886,7 +6886,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '契約が成立する。',
-    learningState: null,
+
     cloze: '契約が___。',
   },
 
@@ -6898,7 +6898,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '体制を強化する。',
-    learningState: null,
+
     cloze: '体制を___。',
   },
   {
@@ -6909,7 +6909,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '組織が弱体化する。',
-    learningState: null,
+
     cloze: '組織が___。',
   },
   {
@@ -6920,7 +6920,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '地域を活性化する。',
-    learningState: null,
+
     cloze: '地域を___。',
   },
   {
@@ -6931,7 +6931,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '成長が停滞する。',
-    learningState: null,
+
     cloze: '成長が___。',
   },
   {
@@ -6942,7 +6942,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '交流を促進する。',
-    learningState: null,
+
     cloze: '交流を___。',
   },
 
@@ -6955,7 +6955,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '措置を取る。',
-    learningState: null,
+
     cloze: '___を取る。',
   },
   {
@@ -6966,7 +6966,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '見通しが立つ。',
-    learningState: null,
+
     cloze: '___が立つ。',
   },
   {
@@ -6977,7 +6977,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '改善の余地。',
-    learningState: null,
+
     cloze: '改善の___。',
   },
   {
@@ -6988,7 +6988,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '時間に余裕がある。',
-    learningState: null,
+
     cloze: '時間に___がある。',
   },
   {
@@ -6999,7 +6999,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '見解を示す。',
-    learningState: null,
+
     cloze: '___を示す。',
   },
 
@@ -7011,7 +7011,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '意向を確認する。',
-    learningState: null,
+
     cloze: '___を確認する。',
   },
   {
@@ -7022,7 +7022,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '業界動向。',
-    learningState: null,
+
     cloze: '業界___。',
   },
   {
@@ -7033,7 +7033,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '実態を調べる。',
-    learningState: null,
+
     cloze: '___を調べる。',
   },
   {
@@ -7044,7 +7044,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '枠組みを作る。',
-    learningState: null,
+
     cloze: '___を作る。',
   },
   {
@@ -7055,7 +7055,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '根拠を示す。',
-    learningState: null,
+
     cloze: '___を示す。',
   },
 
@@ -7068,7 +7068,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '明瞭な説明。',
-    learningState: null,
+
     cloze: '___説明。',
   },
   {
@@ -7079,7 +7079,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '不明瞭な点。',
-    learningState: null,
+
     cloze: '___点。',
   },
   {
@@ -7090,7 +7090,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '明白な理由。',
-    learningState: null,
+
     cloze: '___理由。',
   },
   {
@@ -7101,7 +7101,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 4,
     example: '不明確な条件。',
-    learningState: null,
+
     cloze: '___条件。',
   },
   {
@@ -7112,7 +7112,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 1,
     example: '過度な期待。',
-    learningState: null,
+
     cloze: '___期待。',
   },
 
@@ -7125,7 +7125,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: '概して正しい。',
-    learningState: null,
+
     cloze: '___正しい。',
   },
   {
@@ -7136,7 +7136,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: 'おおむね理解した。',
-    learningState: null,
+
     cloze: '___理解した。',
   },
   {
@@ -7147,7 +7147,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: 'あらかじめ伝える。',
-    learningState: null,
+
     cloze: '___伝える。',
   },
   {
@@ -7158,7 +7158,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 4,
     example: 'いち早く対応する。',
-    learningState: null,
+
     cloze: '___対応する。',
   },
   {
@@ -7169,7 +7169,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 4,
     example: '努力が才能と相まって成功した。',
-    learningState: null,
+
     cloze: '努力が才能と___成功した。',
   },
   // ===== VERBS =====
@@ -7181,7 +7181,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '状況を見定める。',
-    learningState: null,
+
     cloze: '状況を___。',
   },
   {
@@ -7192,7 +7192,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '費用を見積もる。',
-    learningState: null,
+
     cloze: '費用を___。',
   },
   {
@@ -7203,7 +7203,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '実施を見合わせる。',
-    learningState: null,
+
     cloze: '実施を___。',
   },
   {
@@ -7214,7 +7214,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '変化が見受けられる。',
-    learningState: null,
+
     cloze: '変化が___。',
   },
   {
@@ -7225,7 +7225,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '結果を見届ける。',
-    learningState: null,
+
     cloze: '結果を___。',
   },
 
@@ -7237,7 +7237,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 5,
     example: '発言を差し控える。',
-    learningState: null,
+
     cloze: '発言を___。',
   },
   {
@@ -7248,7 +7248,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '書類を差し出す。',
-    learningState: null,
+
     cloze: '書類を___。',
   },
   {
@@ -7259,7 +7259,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 4,
     example: '業務に差し支える。',
-    learningState: null,
+
     cloze: '業務に___。',
   },
   {
@@ -7270,7 +7270,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '資料を差し替える。',
-    learningState: null,
+
     cloze: '資料を___。',
   },
   {
@@ -7281,7 +7281,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '計画を差し止める。',
-    learningState: null,
+
     cloze: '計画を___。',
   },
 
@@ -7294,7 +7294,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '仮説を検証する。',
-    learningState: null,
+
     cloze: '仮説を___。',
   },
   {
@@ -7305,7 +7305,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: 'データを分析する。',
-    learningState: null,
+
     cloze: 'データを___。',
   },
   {
@@ -7316,7 +7316,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '成果を評価する。',
-    learningState: null,
+
     cloze: '成果を___。',
   },
   {
@@ -7327,7 +7327,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '状況を判断する。',
-    learningState: null,
+
     cloze: '状況を___。',
   },
   {
@@ -7338,7 +7338,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '進路を決断する。',
-    learningState: null,
+
     cloze: '進路を___。',
   },
 
@@ -7350,7 +7350,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '候補を選定する。',
-    learningState: null,
+
     cloze: '候補を___。',
   },
   {
@@ -7361,7 +7361,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '場所を指定する。',
-    learningState: null,
+
     cloze: '場所を___。',
   },
   {
@@ -7372,7 +7372,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '条件を設定する。',
-    learningState: null,
+
     cloze: '条件を___。',
   },
   {
@@ -7383,7 +7383,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '日程を調整する。',
-    learningState: null,
+
     cloze: '日程を___。',
   },
   {
@@ -7394,7 +7394,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '情報を整理する。',
-    learningState: null,
+
     cloze: '情報を___。',
   },
 
@@ -7406,7 +7406,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: 'システムを統合する。',
-    learningState: null,
+
     cloze: 'システムを___。',
   },
   {
@@ -7417,7 +7417,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '成分を分離する。',
-    learningState: null,
+
     cloze: '成分を___。',
   },
   {
@@ -7428,7 +7428,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '資料を分類する。',
-    learningState: null,
+
     cloze: '資料を___。',
   },
   {
@@ -7439,7 +7439,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: 'データを抽出する。',
-    learningState: null,
+
     cloze: 'データを___。',
   },
   {
@@ -7450,7 +7450,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '結論を導出する。',
-    learningState: null,
+
     cloze: '結論を___。',
   },
 
@@ -7463,7 +7463,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '観点を変える。',
-    learningState: null,
+
     cloze: '___を変える。',
   },
   {
@@ -7474,7 +7474,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '視点を持つ。',
-    learningState: null,
+
     cloze: '___を持つ。',
   },
   {
@@ -7485,7 +7485,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '別の側面。',
-    learningState: null,
+
     cloze: '別の___。',
   },
   {
@@ -7496,7 +7496,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '観測値を記録する。',
-    learningState: null,
+
     cloze: '___を記録する。',
   },
   {
@@ -7507,7 +7507,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '重要な指標。',
-    learningState: null,
+
     cloze: '重要な___。',
   },
 
@@ -7520,7 +7520,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '妥協的な解決。',
-    learningState: null,
+
     cloze: '___解決。',
   },
   {
@@ -7531,7 +7531,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '決定的な証拠。',
-    learningState: null,
+
     cloze: '___証拠。',
   },
   {
@@ -7542,7 +7542,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '象徴的な出来事。',
-    learningState: null,
+
     cloze: '___出来事。',
   },
   {
@@ -7553,7 +7553,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '本質的な問題。',
-    learningState: null,
+
     cloze: '___問題。',
   },
   {
@@ -7564,7 +7564,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '形式的な手続き。',
-    learningState: null,
+
     cloze: '___手続き。',
   },
 
@@ -7577,7 +7577,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '体系的に学ぶ。',
-    learningState: null,
+
     cloze: '___学ぶ。',
   },
   {
@@ -7588,7 +7588,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '意図的に避ける。',
-    learningState: null,
+
     cloze: '___避ける。',
   },
   {
@@ -7599,7 +7599,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '結果的に成功した。',
-    learningState: null,
+
     cloze: '___成功した。',
   },
   {
@@ -7610,7 +7610,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '部分的に一致する。',
-    learningState: null,
+
     cloze: '___一致する。',
   },
   {
@@ -7621,7 +7621,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '全面的に支持する。',
-    learningState: null,
+
     cloze: '___支持する。',
   },
 
@@ -7634,7 +7634,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '事実に基づく。',
-    learningState: null,
+
     cloze: '事実に___。',
   },
   {
@@ -7645,7 +7645,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '変化に伴う。',
-    learningState: null,
+
     cloze: '変化に___。',
   },
   {
@@ -7656,7 +7656,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 1,
     example: '方針に沿う。',
-    learningState: null,
+
     cloze: '方針に___。',
   },
   {
@@ -7667,7 +7667,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '現実に即する。',
-    learningState: null,
+
     cloze: '現実に___。',
   },
   {
@@ -7678,7 +7678,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '意見を反映する。',
-    learningState: null,
+
     cloze: '意見を___。',
   },
 
@@ -7690,7 +7690,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '結果を左右する。',
-    learningState: null,
+
     cloze: '結果を___。',
   },
   {
@@ -7701,7 +7701,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '環境に依存する。',
-    learningState: null,
+
     cloze: '環境に___。',
   },
   {
@@ -7712,7 +7712,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 1,
     example: 'データに依拠する。',
-    learningState: null,
+
     cloze: 'データに___。',
   },
   {
@@ -7723,7 +7723,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '問題に着目する。',
-    learningState: null,
+
     cloze: '問題に___。',
   },
   {
@@ -7734,7 +7734,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: 'その点に言及する。',
-    learningState: null,
+
     cloze: 'その点に___。',
   }, // ===== VERBS =====
   {
@@ -7745,7 +7745,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '効果を見込む。',
-    learningState: null,
+
     cloze: '効果を___。',
   },
   {
@@ -7756,7 +7756,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '意図を読み取る。',
-    learningState: null,
+
     cloze: '意図を___。',
   },
   {
@@ -7767,7 +7767,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '現状を照らす。',
-    learningState: null,
+
     cloze: '現状を___。',
   },
   {
@@ -7778,7 +7778,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 6,
     example: '資料を照らし合わせる。',
-    learningState: null,
+
     cloze: '資料を___。',
   },
   {
@@ -7789,7 +7789,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '前提を問い直す。',
-    learningState: null,
+
     cloze: '前提を___。',
   },
 
@@ -7801,7 +7801,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '社会に問いかける。',
-    learningState: null,
+
     cloze: '社会に___。',
   },
   {
@@ -7812,7 +7812,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '入口を見張る。',
-    learningState: null,
+
     cloze: '入口を___。',
   },
   {
@@ -7823,7 +7823,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 5,
     example: '予算を割り当てる。',
-    learningState: null,
+
     cloze: '予算を___。',
   },
   {
@@ -7834,7 +7834,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '気持ちを割り切る。',
-    learningState: null,
+
     cloze: '気持ちを___。',
   },
   {
@@ -7845,7 +7845,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '原因を割り出す。',
-    learningState: null,
+
     cloze: '原因を___。',
   },
 
@@ -7858,7 +7858,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: '条件を明示する。',
-    learningState: null,
+
     cloze: '条件を___。',
   },
   {
@@ -7869,7 +7869,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: '案を提示する。',
-    learningState: null,
+
     cloze: '案を___。',
   },
   {
@@ -7880,7 +7880,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: '課題を提起する。',
-    learningState: null,
+
     cloze: '課題を___。',
   },
   {
@@ -7891,7 +7891,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '有効性を立証する。',
-    learningState: null,
+
     cloze: '有効性を___。',
   },
   {
@@ -7902,7 +7902,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '仮説を実証する。',
-    learningState: null,
+
     cloze: '仮説を___。',
   },
 
@@ -7914,7 +7914,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: '特徴を例示する。',
-    learningState: null,
+
     cloze: '特徴を___。',
   },
   {
@@ -7925,7 +7925,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '役割を明確化する。',
-    learningState: null,
+
     cloze: '役割を___。',
   },
   {
@@ -7936,7 +7936,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '成果を数値化する。',
-    learningState: null,
+
     cloze: '成果を___。',
   },
   {
@@ -7947,7 +7947,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: 'データを可視化する。',
-    learningState: null,
+
     cloze: 'データを___。',
   },
   {
@@ -7958,7 +7958,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '情報を共有する。',
-    learningState: null,
+
     cloze: '情報を___。',
   },
 
@@ -7970,7 +7970,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '機能を補完する。',
-    learningState: null,
+
     cloze: '機能を___。',
   },
   {
@@ -7981,7 +7981,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '人手を代替する。',
-    learningState: null,
+
     cloze: '人手を___。',
   },
   {
@@ -7992,7 +7992,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '根拠を補強する。',
-    learningState: null,
+
     cloze: '根拠を___。',
   },
   {
@@ -8003,7 +8003,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '負担を緩和する。',
-    learningState: null,
+
     cloze: '負担を___。',
   },
   {
@@ -8014,7 +8014,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '偏りを是正する。',
-    learningState: null,
+
     cloze: '偏りを___。',
   },
 
@@ -8027,7 +8027,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '見積もりを出す。',
-    learningState: null,
+
     cloze: '___を出す。',
   },
   {
@@ -8038,7 +8038,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '費用の内訳。',
-    learningState: null,
+
     cloze: '費用の___。',
   },
   {
@@ -8049,7 +8049,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '明細を確認する。',
-    learningState: null,
+
     cloze: '___を確認する。',
   },
   {
@@ -8060,7 +8060,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '論拠が弱い。',
-    learningState: null,
+
     cloze: '___が弱い。',
   },
   {
@@ -8071,7 +8071,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '整合性を保つ。',
-    learningState: null,
+
     cloze: '___を保つ。',
   },
 
@@ -8083,7 +8083,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '再現性が高い。',
-    learningState: null,
+
     cloze: '___が高い。',
   },
   {
@@ -8094,7 +8094,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '妥当性を検討する。',
-    learningState: null,
+
     cloze: '___を検討する。',
   },
   {
@@ -8105,7 +8105,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '均衡を保つ。',
-    learningState: null,
+
     cloze: '___を保つ。',
   },
   {
@@ -8116,7 +8116,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '認識の相違。',
-    learningState: null,
+
     cloze: '認識の___。',
   },
   {
@@ -8127,7 +8127,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '失敗の一因。',
-    learningState: null,
+
     cloze: '失敗の___。',
   },
 
@@ -8140,7 +8140,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '明示的な表現。',
-    learningState: null,
+
     cloze: '___表現。',
   },
   {
@@ -8151,7 +8151,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '暗黙的な了解。',
-    learningState: null,
+
     cloze: '___了解。',
   },
   {
@@ -8162,7 +8162,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '包括的な支援。',
-    learningState: null,
+
     cloze: '___支援。',
   },
   {
@@ -8173,7 +8173,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '限定的な効果。',
-    learningState: null,
+
     cloze: '___効果。',
   },
   {
@@ -8184,7 +8184,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '補足的な説明。',
-    learningState: null,
+
     cloze: '___説明。',
   },
 
@@ -8197,7 +8197,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '総合的に判断する。',
-    learningState: null,
+
     cloze: '___判断する。',
   },
   {
@@ -8208,7 +8208,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '相対的に低い。',
-    learningState: null,
+
     cloze: '___低い。',
   },
   {
@@ -8219,7 +8219,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '一律に適用する。',
-    learningState: null,
+
     cloze: '___適用する。',
   },
   {
@@ -8230,7 +8230,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '段階的に進める。',
-    learningState: null,
+
     cloze: '___進める。',
   },
   {
@@ -8241,7 +8241,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '包括的に見直す。',
-    learningState: null,
+
     cloze: '___見直す。',
   },
 
@@ -8254,7 +8254,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 5,
     example: '傾向が見受けられる。',
-    learningState: null,
+
     cloze: '傾向が___。',
   },
   {
@@ -8265,7 +8265,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '原因をミスと見立てる。',
-    learningState: null,
+
     cloze: '原因をミスと___。',
   },
   {
@@ -8276,7 +8276,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '作業を割り振る。',
-    learningState: null,
+
     cloze: '作業を___。',
   },
   {
@@ -8287,7 +8287,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '文章を書き換える。',
-    learningState: null,
+
     cloze: '文章を___。',
   },
   {
@@ -8298,7 +8298,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '表現を置き換える。',
-    learningState: null,
+
     cloze: '表現を___。',
   },
   // ===== VERBS =====
@@ -8310,7 +8310,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '案を会議に持ち込む。',
-    learningState: null,
+
     cloze: '案を会議に___。',
   },
   {
@@ -8321,7 +8321,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '話題を持ち出す。',
-    learningState: null,
+
     cloze: '話題を___。',
   },
   {
@@ -8332,7 +8332,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '業務を引き継ぐ。',
-    learningState: null,
+
     cloze: '業務を___。',
   },
   {
@@ -8343,7 +8343,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '差を引き離す。',
-    learningState: null,
+
     cloze: '差を___。',
   },
   {
@@ -8354,7 +8354,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '関心を引き寄せる。',
-    learningState: null,
+
     cloze: '関心を___。',
   },
 
@@ -8366,7 +8366,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '機能を組み込む。',
-    learningState: null,
+
     cloze: '機能を___。',
   },
   {
@@ -8377,7 +8377,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 5,
     example: '要素を組み合わせる。',
-    learningState: null,
+
     cloze: '要素を___。',
   },
   {
@@ -8388,7 +8388,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '理論を組み立てる。',
-    learningState: null,
+
     cloze: '理論を___。',
   },
   {
@@ -8399,7 +8399,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '計画を組み替える。',
-    learningState: null,
+
     cloze: '計画を___。',
   },
   {
@@ -8410,7 +8410,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '状況が問題を取り巻く。',
-    learningState: null,
+
     cloze: '状況が問題を___。',
   },
 
@@ -8423,7 +8423,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '関係を構築する。',
-    learningState: null,
+
     cloze: '関係を___。',
   },
   {
@@ -8434,7 +8434,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '情報を集約する。',
-    learningState: null,
+
     cloze: '情報を___。',
   },
   {
@@ -8445,7 +8445,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '内容を要約する。',
-    learningState: null,
+
     cloze: '内容を___。',
   },
   {
@@ -8456,7 +8456,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '詳細を省略する。',
-    learningState: null,
+
     cloze: '詳細を___。',
   },
   {
@@ -8467,7 +8467,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '説明を補足する。',
-    learningState: null,
+
     cloze: '説明を___。',
   },
 
@@ -8479,7 +8479,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '在庫を補充する。',
-    learningState: null,
+
     cloze: '在庫を___。',
   },
   {
@@ -8490,7 +8490,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '任務を遂行する。',
-    learningState: null,
+
     cloze: '任務を___。',
   },
   {
@@ -8501,7 +8501,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 2,
     example: '目標を遂げる。',
-    learningState: null,
+
     cloze: '目標を___。',
   },
   {
@@ -8512,7 +8512,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '目標を達成する。',
-    learningState: null,
+
     cloze: '目標を___。',
   },
   {
@@ -8523,7 +8523,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '計画を断念する。',
-    learningState: null,
+
     cloze: '計画を___。',
   },
 
@@ -8535,7 +8535,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '発言を撤回する。',
-    learningState: null,
+
     cloze: '発言を___。',
   },
   {
@@ -8546,7 +8546,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '設備を撤去する。',
-    learningState: null,
+
     cloze: '設備を___。',
   },
   {
@@ -8557,7 +8557,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 1,
     example: '周囲に配慮する。',
-    learningState: null,
+
     cloze: '周囲に___。',
   },
   {
@@ -8568,7 +8568,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '参加を遠慮する。',
-    learningState: null,
+
     cloze: '参加を___。',
   },
   {
@@ -8579,7 +8579,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '資源を配分する。',
-    learningState: null,
+
     cloze: '資源を___。',
   },
 
@@ -8592,7 +8592,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '見当をつける。',
-    learningState: null,
+
     cloze: '___をつける。',
   },
   {
@@ -8603,7 +8603,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '手掛かりを得る。',
-    learningState: null,
+
     cloze: '___を得る。',
   },
   {
@@ -8614,7 +8614,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '手応えを感じる。',
-    learningState: null,
+
     cloze: '___を感じる。',
   },
   {
@@ -8625,7 +8625,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '手順を守る。',
-    learningState: null,
+
     cloze: '___を守る。',
   },
   {
@@ -8636,7 +8636,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '手法を学ぶ。',
-    learningState: null,
+
     cloze: '___を学ぶ。',
   },
 
@@ -8648,7 +8648,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '枠を広げる。',
-    learningState: null,
+
     cloze: '___を広げる。',
   },
   {
@@ -8659,7 +8659,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '余白を残す。',
-    learningState: null,
+
     cloze: '___を残す。',
   },
   {
@@ -8670,7 +8670,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '折衷案を出す。',
-    learningState: null,
+
     cloze: '___案を出す。',
   },
   {
@@ -8681,7 +8681,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '予算との兼ね合い。',
-    learningState: null,
+
     cloze: '予算との___。',
   },
   {
@@ -8692,7 +8692,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '論点を整理する。',
-    learningState: null,
+
     cloze: '___を整理する。',
   },
 
@@ -8705,7 +8705,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '一方的な判断。',
-    learningState: null,
+
     cloze: '___判断。',
   },
   {
@@ -8716,7 +8716,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '客観的な見方。',
-    learningState: null,
+
     cloze: '___見方。',
   },
   {
@@ -8727,7 +8727,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '主観的な意見。',
-    learningState: null,
+
     cloze: '___意見。',
   },
   {
@@ -8738,7 +8738,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '暫定的な結論。',
-    learningState: null,
+
     cloze: '___結論。',
   },
   {
@@ -8749,7 +8749,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '断片的な情報。',
-    learningState: null,
+
     cloze: '___情報。',
   },
 
@@ -8762,7 +8762,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '一律に変更する。',
-    learningState: null,
+
     cloze: '___変更する。',
   },
   {
@@ -8773,7 +8773,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '暫定的に決める。',
-    learningState: null,
+
     cloze: '___決める。',
   },
   {
@@ -8784,7 +8784,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '相応に評価する。',
-    learningState: null,
+
     cloze: '___評価する。',
   },
   {
@@ -8795,7 +8795,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: 'おのずと分かる。',
-    learningState: null,
+
     cloze: '___分かる。',
   },
   {
@@ -8806,7 +8806,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: 'ひいては成長につながる。',
-    learningState: null,
+
     cloze: '___成長につながる。',
   },
 
@@ -8819,7 +8819,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 4,
     example: '先が見通せる。',
-    learningState: null,
+
     cloze: '先が___。',
   },
   {
@@ -8830,7 +8830,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '時間を持て余す。',
-    learningState: null,
+
     cloze: '時間を___。',
   },
   {
@@ -8841,7 +8841,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '議論を引き延ばす。',
-    learningState: null,
+
     cloze: '議論を___。',
   },
   {
@@ -8852,7 +8852,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 4,
     example: '途中で引き返す。',
-    learningState: null,
+
     cloze: '途中で___。',
   },
   {
@@ -8863,7 +8863,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '計画を組み直す。',
-    learningState: null,
+
     cloze: '計画を___。',
   },
   {
@@ -8874,7 +8874,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '経営を立て直す。',
-    learningState: null,
+
     cloze: '経営を___。',
   },
   {
@@ -8885,7 +8885,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '電話を取り次ぐ。',
-    learningState: null,
+
     cloze: '電話を___。',
   },
   {
@@ -8896,7 +8896,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '不安を取り除く。',
-    learningState: null,
+
     cloze: '不安を___。',
   },
   {
@@ -8907,7 +8907,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '信頼を取り戻す。',
-    learningState: null,
+
     cloze: '信頼を___。',
   },
   {
@@ -8918,7 +8918,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '退職を引き止める。',
-    learningState: null,
+
     cloze: '退職を___。',
   },
 
@@ -8930,7 +8930,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '役目を引き受ける。',
-    learningState: null,
+
     cloze: '役目を___。',
   },
   {
@@ -8941,7 +8941,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '価格を引き下げる。',
-    learningState: null,
+
     cloze: '価格を___。',
   },
   {
@@ -8952,7 +8952,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '水準を引き上げる。',
-    learningState: null,
+
     cloze: '水準を___。',
   },
   {
@@ -8963,7 +8963,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '導入に踏み切る。',
-    learningState: null,
+
     cloze: '導入に___。',
   },
   {
@@ -8974,7 +8974,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '原因を突き止める。',
-    learningState: null,
+
     cloze: '原因を___。',
   },
 
@@ -8987,7 +8987,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '組織を再編する。',
-    learningState: null,
+
     cloze: '組織を___。',
   },
   {
@@ -8998,7 +8998,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '関係を再構築する。',
-    learningState: null,
+
     cloze: '関係を___。',
   },
   {
@@ -9009,7 +9009,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '計画を再検討する。',
-    learningState: null,
+
     cloze: '計画を___。',
   },
   {
@@ -9020,7 +9020,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '内容を再確認する。',
-    learningState: null,
+
     cloze: '内容を___。',
   },
   {
@@ -9031,7 +9031,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '価値を再評価する。',
-    learningState: null,
+
     cloze: '価値を___。',
   },
 
@@ -9043,7 +9043,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '案を検討する。',
-    learningState: null,
+
     cloze: '案を___。',
   },
   {
@@ -9054,7 +9054,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: '事情を考慮する。',
-    learningState: null,
+
     cloze: '事情を___。',
   },
   {
@@ -9065,7 +9065,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '結果を想像する。',
-    learningState: null,
+
     cloze: '結果を___。',
   },
   {
@@ -9076,7 +9076,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '変化を予測する。',
-    learningState: null,
+
     cloze: '変化を___。',
   },
   {
@@ -9087,7 +9087,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '課題を認識する。',
-    learningState: null,
+
     cloze: '課題を___。',
   },
 
@@ -9099,7 +9099,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '全体像を把握する。',
-    learningState: null,
+
     cloze: '全体像を___。',
   },
   {
@@ -9110,7 +9110,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '変化に反応する。',
-    learningState: null,
+
     cloze: '変化に___。',
   },
   {
@@ -9121,7 +9121,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '利用者を誘導する。',
-    learningState: null,
+
     cloze: '利用者を___。',
   },
   {
@@ -9132,7 +9132,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '技術を転用する。',
-    learningState: null,
+
     cloze: '技術を___。',
   },
   {
@@ -9143,7 +9143,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '内容を転記する。',
-    learningState: null,
+
     cloze: '内容を___。',
   },
 
@@ -9156,7 +9156,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 4,
     example: '見込み違いだった。',
-    learningState: null,
+
     cloze: '___だった。',
   },
   {
@@ -9167,7 +9167,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '新しい手掛け。',
-    learningState: null,
+
     cloze: '新しい___。',
   },
   {
@@ -9178,7 +9178,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '持続性を高める。',
-    learningState: null,
+
     cloze: '___を高める。',
   },
   {
@@ -9189,7 +9189,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '即効性がある。',
-    learningState: null,
+
     cloze: '___がある。',
   },
   {
@@ -9200,7 +9200,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '到達点を示す。',
-    learningState: null,
+
     cloze: '___を示す。',
   },
 
@@ -9212,7 +9212,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '論理が通る。',
-    learningState: null,
+
     cloze: '___が通る。',
   },
   {
@@ -9223,7 +9223,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '制度整備。',
-    learningState: null,
+
     cloze: '制度___。',
   },
   {
@@ -9234,7 +9234,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '合意点を探る。',
-    learningState: null,
+
     cloze: '___を探る。',
   },
   {
@@ -9245,7 +9245,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '両者の接点。',
-    learningState: null,
+
     cloze: '両者の___。',
   },
   {
@@ -9256,7 +9256,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '認識の隔たり。',
-    learningState: null,
+
     cloze: '認識の___。',
   },
 
@@ -9269,7 +9269,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '実質的な改善。',
-    learningState: null,
+
     cloze: '___改善。',
   },
   {
@@ -9280,7 +9280,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '画期的な方法。',
-    learningState: null,
+
     cloze: '___方法。',
   },
   {
@@ -9291,7 +9291,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '補助的な役割。',
-    learningState: null,
+
     cloze: '___役割。',
   },
   {
@@ -9302,7 +9302,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '一時的な措置。',
-    learningState: null,
+
     cloze: '___措置。',
   },
   {
@@ -9313,7 +9313,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '恒常的な課題。',
-    learningState: null,
+
     cloze: '___課題。',
   },
 
@@ -9326,7 +9326,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '一体的に進める。',
-    learningState: null,
+
     cloze: '___進める。',
   },
   {
@@ -9337,7 +9337,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '重点的に調べる。',
-    learningState: null,
+
     cloze: '___調べる。',
   },
   {
@@ -9348,7 +9348,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '断続的に続く。',
-    learningState: null,
+
     cloze: '___続く。',
   },
   {
@@ -9359,7 +9359,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '恒常的に見直す。',
-    learningState: null,
+
     cloze: '___見直す。',
   },
   {
@@ -9370,7 +9370,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '必然的に変わる。',
-    learningState: null,
+
     cloze: '___変わる。',
   },
 
@@ -9383,7 +9383,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '理由を問い詰める。',
-    learningState: null,
+
     cloze: '理由を___。',
   },
   {
@@ -9394,7 +9394,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '真意を問いただす。',
-    learningState: null,
+
     cloze: '真意を___。',
   },
   {
@@ -9405,7 +9405,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '表現を読み替える。',
-    learningState: null,
+
     cloze: '表現を___。',
   },
   {
@@ -9416,7 +9416,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '問題を切り離す。',
-    learningState: null,
+
     cloze: '問題を___。',
   },
   {
@@ -9427,7 +9427,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 4,
     example: '表示が切り替わる。',
-    learningState: null,
+
     cloze: '表示が___。',
   },
   {
@@ -9438,7 +9438,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '発想を切り替える。',
-    learningState: null,
+
     cloze: '発想を___。',
   },
   {
@@ -9449,7 +9449,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '費用を切り詰める。',
-    learningState: null,
+
     cloze: '費用を___。',
   },
   {
@@ -9460,7 +9460,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '道を切り開く。',
-    learningState: null,
+
     cloze: '道を___。',
   },
   {
@@ -9471,7 +9471,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '論点を掘り下げる。',
-    learningState: null,
+
     cloze: '論点を___。',
   },
   {
@@ -9482,7 +9482,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '原因を突き詰める。',
-    learningState: null,
+
     cloze: '原因を___。',
   },
 
@@ -9494,7 +9494,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '相手を突き放す。',
-    learningState: null,
+
     cloze: '相手を___。',
   },
   {
@@ -9505,7 +9505,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '議論に踏み込む。',
-    learningState: null,
+
     cloze: '議論に___。',
   },
   {
@@ -9516,7 +9516,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '手順を踏み外す。',
-    learningState: null,
+
     cloze: '手順を___。',
   },
   {
@@ -9527,7 +9527,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '実績を積み上げる。',
-    learningState: null,
+
     cloze: '実績を___。',
   },
   {
@@ -9538,7 +9538,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 5,
     example: '努力を積み重ねる。',
-    learningState: null,
+
     cloze: '努力を___。',
   },
 
@@ -9551,7 +9551,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '経験を蓄積する。',
-    learningState: null,
+
     cloze: '経験を___。',
   },
   {
@@ -9562,7 +9562,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '情報を集積する。',
-    learningState: null,
+
     cloze: '情報を___。',
   },
   {
@@ -9573,7 +9573,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: '内容を精査する。',
-    learningState: null,
+
     cloze: '内容を___。',
   },
   {
@@ -9584,7 +9584,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '事情に精通する。',
-    learningState: null,
+
     cloze: '事情に___。',
   },
   {
@@ -9595,7 +9595,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: '期限を厳守する。',
-    learningState: null,
+
     cloze: '期限を___。',
   },
 
@@ -9607,7 +9607,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '管理が徹底する。',
-    learningState: null,
+
     cloze: '管理が___。',
   },
   {
@@ -9618,7 +9618,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '対策を徹底化する。',
-    learningState: null,
+
     cloze: '対策を___。',
   },
   {
@@ -9629,7 +9629,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '手続きを簡略化する。',
-    learningState: null,
+
     cloze: '手続きを___。',
   },
   {
@@ -9640,7 +9640,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '形式を標準化する。',
-    learningState: null,
+
     cloze: '形式を___。',
   },
   {
@@ -9651,7 +9651,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '工程を自動化する。',
-    learningState: null,
+
     cloze: '工程を___。',
   },
 
@@ -9663,7 +9663,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '配分を最適化する。',
-    learningState: null,
+
     cloze: '配分を___。',
   },
   {
@@ -9674,7 +9674,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '品質を均一化する。',
-    learningState: null,
+
     cloze: '品質を___。',
   },
   {
@@ -9685,7 +9685,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '運用を安定化する。',
-    learningState: null,
+
     cloze: '運用を___。',
   },
   {
@@ -9696,7 +9696,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '状態を正常化する。',
-    learningState: null,
+
     cloze: '状態を___。',
   },
   {
@@ -9707,7 +9707,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '問題が深刻化する。',
-    learningState: null,
+
     cloze: '問題が___。',
   },
 
@@ -9720,7 +9720,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '余波が広がる。',
-    learningState: null,
+
     cloze: '___が広がる。',
   },
   {
@@ -9731,7 +9731,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '影響の波及。',
-    learningState: null,
+
     cloze: '影響の___。',
   },
   {
@@ -9742,7 +9742,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '余剰が生じる。',
-    learningState: null,
+
     cloze: '___が生じる。',
   },
   {
@@ -9753,7 +9753,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '配慮の欠如。',
-    learningState: null,
+
     cloze: '配慮の___。',
   },
   {
@@ -9764,7 +9764,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '偏向が見られる。',
-    learningState: null,
+
     cloze: '___が見られる。',
   },
 
@@ -9776,7 +9776,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '偏見をなくす。',
-    learningState: null,
+
     cloze: '___をなくす。',
   },
   {
@@ -9787,7 +9787,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '先行きが不透明だ。',
-    learningState: null,
+
     cloze: '___が不透明だ。',
   },
   {
@@ -9798,7 +9798,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '先行きの不透明。',
-    learningState: null,
+
     cloze: '先行きの___。',
   },
   {
@@ -9809,7 +9809,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '交渉が難航する。',
-    learningState: null,
+
     cloze: '交渉が___する。',
   },
   {
@@ -9820,7 +9820,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '計画が暗礁に乗り上げる。',
-    learningState: null,
+
     cloze: '計画が___に乗り上げる。',
   },
 
@@ -9833,7 +9833,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '中核的な役割。',
-    learningState: null,
+
     cloze: '___役割。',
   },
   {
@@ -9844,7 +9844,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '周辺的な問題。',
-    learningState: null,
+
     cloze: '___問題。',
   },
   {
@@ -9855,7 +9855,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '多角的な分析。',
-    learningState: null,
+
     cloze: '___分析。',
   },
   {
@@ -9866,7 +9866,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '一面的な理解。',
-    learningState: null,
+
     cloze: '___理解。',
   },
   {
@@ -9877,7 +9877,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '可変的な要素。',
-    learningState: null,
+
     cloze: '___要素。',
   },
 
@@ -9890,7 +9890,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '一貫して主張する。',
-    learningState: null,
+
     cloze: '___主張する。',
   },
   {
@@ -9901,7 +9901,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '結果として改善した。',
-    learningState: null,
+
     cloze: '___改善した。',
   },
   {
@@ -9912,7 +9912,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '局所的に調整する。',
-    learningState: null,
+
     cloze: '___調整する。',
   },
   {
@@ -9923,7 +9923,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '部分部分で異なる。',
-    learningState: null,
+
     cloze: '___異なる。',
   },
   {
@@ -9934,7 +9934,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: '総じて良好だ。',
-    learningState: null,
+
     cloze: '___良好だ。',
   },
 
@@ -9947,7 +9947,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '情報が出回る。',
-    learningState: null,
+
     cloze: '情報が___。',
   },
   {
@@ -9958,7 +9958,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 4,
     example: '対応が出遅れる。',
-    learningState: null,
+
     cloze: '対応が___。',
   },
   {
@@ -9969,7 +9969,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 4,
     example: '交渉が行き詰まる。',
-    learningState: null,
+
     cloze: '交渉が___。',
   },
   {
@@ -9980,7 +9980,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 4,
     example: '意見が出尽くす。',
-    learningState: null,
+
     cloze: '意見が___。',
   },
   {
@@ -9991,7 +9991,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '議論が煮詰まる。',
-    learningState: null,
+
     cloze: '議論が___。',
   },
   {
@@ -10002,7 +10002,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 4,
     example: '情報が行き渡る。',
-    learningState: null,
+
     cloze: '情報が___。',
   },
   {
@@ -10013,7 +10013,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 4,
     example: '認識が行き違う。',
-    learningState: null,
+
     cloze: '認識が___。',
   },
   {
@@ -10024,7 +10024,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '意見を受け止める。',
-    learningState: null,
+
     cloze: '意見を___。',
   },
   {
@@ -10035,7 +10035,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '伝統を受け継ぐ。',
-    learningState: null,
+
     cloze: '伝統を___。',
   },
   {
@@ -10046,7 +10046,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '提案を受け入れる。',
-    learningState: null,
+
     cloze: '提案を___。',
   },
 
@@ -10058,7 +10058,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '価値を生み出す。',
-    learningState: null,
+
     cloze: '価値を___。',
   },
   {
@@ -10069,7 +10069,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '経験を生かす。',
-    learningState: null,
+
     cloze: '経験を___。',
   },
   {
@@ -10080,7 +10080,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '部下を引き連れる。',
-    learningState: null,
+
     cloze: '部下を___。',
   },
   {
@@ -10091,7 +10091,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '券を商品と引き換える。',
-    learningState: null,
+
     cloze: '券を商品と___。',
   },
   {
@@ -10102,7 +10102,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 5,
     example: '資料を突き合わせる。',
-    learningState: null,
+
     cloze: '資料を___。',
   },
 
@@ -10115,7 +10115,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '情報を共有化する。',
-    learningState: null,
+
     cloze: '情報を___。',
   },
   {
@@ -10126,7 +10126,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '構想を具現化する。',
-    learningState: null,
+
     cloze: '構想を___。',
   },
   {
@@ -10137,7 +10137,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '関係を数式化する。',
-    learningState: null,
+
     cloze: '関係を___。',
   },
   {
@@ -10148,7 +10148,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '概念を抽象化する。',
-    learningState: null,
+
     cloze: '概念を___。',
   },
   {
@@ -10159,7 +10159,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '計画を具体化する。',
-    learningState: null,
+
     cloze: '計画を___。',
   },
 
@@ -10171,7 +10171,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '管理を一元化する。',
-    learningState: null,
+
     cloze: '管理を___。',
   },
   {
@@ -10182,7 +10182,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '負荷が分散する。',
-    learningState: null,
+
     cloze: '負荷が___。',
   },
   {
@@ -10193,7 +10193,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '誤差を補正する。',
-    learningState: null,
+
     cloze: '誤差を___。',
   },
   {
@@ -10204,7 +10204,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '感情を抑圧する。',
-    learningState: null,
+
     cloze: '感情を___。',
   },
   {
@@ -10215,7 +10215,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '規則を明文化する。',
-    learningState: null,
+
     cloze: '規則を___。',
   },
 
@@ -10227,7 +10227,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '現象を再現する。',
-    learningState: null,
+
     cloze: '現象を___。',
   },
   {
@@ -10238,7 +10238,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '問題が再発する。',
-    learningState: null,
+
     cloze: '問題が___。',
   },
   {
@@ -10249,7 +10249,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '地位が転落する。',
-    learningState: null,
+
     cloze: '地位が___。',
   },
   {
@@ -10260,7 +10260,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '研究者に転身する。',
-    learningState: null,
+
     cloze: '研究者に___。',
   },
   {
@@ -10271,7 +10271,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '議論が転調する。',
-    learningState: null,
+
     cloze: '議論が___。',
   },
 
@@ -10284,7 +10284,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '組織の再編成。',
-    learningState: null,
+
     cloze: '組織の___。',
   },
   {
@@ -10295,7 +10295,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '整然としている。',
-    learningState: null,
+
     cloze: '___としている。',
   },
   {
@@ -10306,7 +10306,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '平均からの偏差。',
-    learningState: null,
+
     cloze: '平均からの___。',
   },
   {
@@ -10317,7 +10317,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '現実との隔絶。',
-    learningState: null,
+
     cloze: '現実との___。',
   },
   {
@@ -10328,7 +10328,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '残像が残る。',
-    learningState: null,
+
     cloze: '___が残る。',
   },
 
@@ -10340,7 +10340,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '重要な分岐点。',
-    learningState: null,
+
     cloze: '重要な___。',
   },
   {
@@ -10351,7 +10351,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '均質を保つ。',
-    learningState: null,
+
     cloze: '___を保つ。',
   },
   {
@@ -10362,7 +10362,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '異質な要素。',
-    learningState: null,
+
     cloze: '___な要素。',
   },
   {
@@ -10373,7 +10373,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '整合を取る。',
-    learningState: null,
+
     cloze: '___を取る。',
   },
   {
@@ -10384,7 +10384,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '問題の連鎖。',
-    learningState: null,
+
     cloze: '問題の___。',
   },
 
@@ -10397,7 +10397,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '明示的な条件。',
-    learningState: null,
+
     cloze: '___条件。',
   },
   {
@@ -10408,7 +10408,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '抽象的な説明。',
-    learningState: null,
+
     cloze: '___説明。',
   },
   {
@@ -10419,7 +10419,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '具体的な提案。',
-    learningState: null,
+
     cloze: '___提案。',
   },
   {
@@ -10430,7 +10430,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '持続的な成長。',
-    learningState: null,
+
     cloze: '___成長。',
   },
   {
@@ -10441,7 +10441,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '即時的な対応。',
-    learningState: null,
+
     cloze: '___対応。',
   },
 
@@ -10454,7 +10454,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 1,
     example: '即座に判断する。',
-    learningState: null,
+
     cloze: '___判断する。',
   },
   {
@@ -10465,7 +10465,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '継続的に改善する。',
-    learningState: null,
+
     cloze: '___改善する。',
   },
   {
@@ -10476,7 +10476,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '連続的に変化する。',
-    learningState: null,
+
     cloze: '___変化する。',
   },
   {
@@ -10487,7 +10487,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '断定的に言う。',
-    learningState: null,
+
     cloze: '___言う。',
   },
   {
@@ -10498,7 +10498,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '暗黙のうちに共有される。',
-    learningState: null,
+
     cloze: '___共有される。',
   },
 
@@ -10511,7 +10511,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '批判を受け流す。',
-    learningState: null,
+
     cloze: '批判を___。',
   },
   {
@@ -10522,7 +10522,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '授業を受け持つ。',
-    learningState: null,
+
     cloze: '授業を___。',
   },
   {
@@ -10533,7 +10533,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 3,
     example: '差が生じる。',
-    learningState: null,
+
     cloze: '差が___。',
   },
   {
@@ -10544,7 +10544,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '新しい文化を生み落とす。',
-    learningState: null,
+
     cloze: '新しい文化を___。',
   },
   {
@@ -10555,7 +10555,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 5,
     example: '制度が生まれ変わる。',
-    learningState: null,
+
     cloze: '制度が___。',
   }, // ===== VERBS =====
   {
@@ -10566,7 +10566,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 4,
     example: '景気が持ち直す。',
-    learningState: null,
+
     cloze: '景気が___。',
   },
   {
@@ -10577,7 +10577,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 2,
     example: '影響力を持てる。',
-    learningState: null,
+
     cloze: '影響力を___。',
   },
   {
@@ -10588,7 +10588,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '申請を受け付ける。',
-    learningState: null,
+
     cloze: '申請を___。',
   },
   {
@@ -10599,7 +10599,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: 'この部分を受け持つ。',
-    learningState: null,
+
     cloze: 'この部分を___。',
   },
   {
@@ -10610,7 +10610,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '質問を受け流す。',
-    learningState: null,
+
     cloze: '質問を___。',
   },
 
@@ -10622,7 +10622,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 5,
     example: '日程を取り計らう。',
-    learningState: null,
+
     cloze: '日程を___。',
   },
   {
@@ -10633,7 +10633,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '失敗を取り立てる。',
-    learningState: null,
+
     cloze: '失敗を___。',
   },
   {
@@ -10644,7 +10644,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 5,
     example: '意見を取りまとめる。',
-    learningState: null,
+
     cloze: '意見を___。',
   },
   {
@@ -10655,7 +10655,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '原因を切り分ける。',
-    learningState: null,
+
     cloze: '原因を___。',
   },
   {
@@ -10666,7 +10666,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 4,
     example: '限界を突き抜ける。',
-    learningState: null,
+
     cloze: '限界を___。',
   },
 
@@ -10679,7 +10679,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '条件を規定する。',
-    learningState: null,
+
     cloze: '条件を___。',
   },
   {
@@ -10690,7 +10690,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '行為を規制する。',
-    learningState: null,
+
     cloze: '行為を___。',
   },
   {
@@ -10701,7 +10701,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '方針を是認する。',
-    learningState: null,
+
     cloze: '方針を___。',
   },
   {
@@ -10712,7 +10712,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '違反を黙認する。',
-    learningState: null,
+
     cloze: '違反を___。',
   },
   {
@@ -10723,7 +10723,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '変更を容認する。',
-    learningState: null,
+
     cloze: '変更を___。',
   },
 
@@ -10735,7 +10735,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '事実を否認する。',
-    learningState: null,
+
     cloze: '事実を___。',
   },
   {
@@ -10746,7 +10746,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '判断を一任する。',
-    learningState: null,
+
     cloze: '判断を___。',
   },
   {
@@ -10757,7 +10757,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '原因を断定する。',
-    learningState: null,
+
     cloze: '原因を___。',
   },
   {
@@ -10768,7 +10768,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: '記憶を想起する。',
-    learningState: null,
+
     cloze: '記憶を___。',
   },
   {
@@ -10779,7 +10779,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: '関心を喚起する。',
-    learningState: null,
+
     cloze: '関心を___。',
   },
 
@@ -10791,7 +10791,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '理論を実践する。',
-    learningState: null,
+
     cloze: '理論を___。',
   },
   {
@@ -10802,7 +10802,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '任務を遂行する。',
-    learningState: null,
+
     cloze: '任務を___。',
   },
   {
@@ -10813,7 +10813,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '義務を履行する。',
-    learningState: null,
+
     cloze: '義務を___。',
   },
   {
@@ -10824,7 +10824,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '改革を断行する。',
-    learningState: null,
+
     cloze: '改革を___。',
   },
   {
@@ -10835,7 +10835,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '計画を強行する。',
-    learningState: null,
+
     cloze: '計画を___。',
   },
 
@@ -10848,7 +10848,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '行動規範。',
-    learningState: null,
+
     cloze: '行動___。',
   },
   {
@@ -10859,7 +10859,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '規約を守る。',
-    learningState: null,
+
     cloze: '___を守る。',
   },
   {
@@ -10870,7 +10870,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '社会通念。',
-    learningState: null,
+
     cloze: '社会___。',
   },
   {
@@ -10881,7 +10881,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '真意を問う。',
-    learningState: null,
+
     cloze: '___を問う。',
   },
   {
@@ -10892,7 +10892,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '要領を得る。',
-    learningState: null,
+
     cloze: '___を得る。',
   },
 
@@ -10904,7 +10904,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '専門的見地。',
-    learningState: null,
+
     cloze: '専門的___。',
   },
   {
@@ -10915,7 +10915,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '指針を示す。',
-    learningState: null,
+
     cloze: '___を示す。',
   },
   {
@@ -10926,7 +10926,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '論旨が明快だ。',
-    learningState: null,
+
     cloze: '___が明快だ。',
   },
   {
@@ -10937,7 +10937,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '計画の骨子。',
-    learningState: null,
+
     cloze: '計画の___。',
   },
   {
@@ -10948,7 +10948,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '趣旨を説明する。',
-    learningState: null,
+
     cloze: '___を説明する。',
   },
 
@@ -10961,7 +10961,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '慣例的な表現。',
-    learningState: null,
+
     cloze: '___表現。',
   },
   {
@@ -10972,7 +10972,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '先駆的な試み。',
-    learningState: null,
+
     cloze: '___試み。',
   },
   {
@@ -10983,7 +10983,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '示唆的な発言。',
-    learningState: null,
+
     cloze: '___発言。',
   },
   {
@@ -10994,7 +10994,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '排他的な態度。',
-    learningState: null,
+
     cloze: '___態度。',
   },
   {
@@ -11005,7 +11005,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '包括的な制度。',
-    learningState: null,
+
     cloze: '___制度。',
   },
 
@@ -11018,7 +11018,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '抜本的に見直す。',
-    learningState: null,
+
     cloze: '___見直す。',
   },
   {
@@ -11029,7 +11029,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '慣例的に行う。',
-    learningState: null,
+
     cloze: '___行う。',
   },
   {
@@ -11040,7 +11040,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '形式上成立する。',
-    learningState: null,
+
     cloze: '___成立する。',
   },
   {
@@ -11051,7 +11051,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '実質上同じだ。',
-    learningState: null,
+
     cloze: '___同じだ。',
   },
   {
@@ -11062,7 +11062,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '大筋で合意した。',
-    learningState: null,
+
     cloze: '___合意した。',
   },
 
@@ -11075,7 +11075,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '案を持ち寄る。',
-    learningState: null,
+
     cloze: '案を___。',
   },
   {
@@ -11086,7 +11086,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 5,
     example: '知識を持ち合わせる。',
-    learningState: null,
+
     cloze: '知識を___。',
   },
   {
@@ -11097,7 +11097,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 5,
     example: 'この範囲を受け持てる。',
-    learningState: null,
+
     cloze: 'この範囲を___。',
   },
   {
@@ -11108,7 +11108,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 6,
     example: '表示を切り替えられる。',
-    learningState: null,
+
     cloze: '表示を___。',
   },
   {
@@ -11119,7 +11119,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '全体を取り仕切る。',
-    learningState: null,
+
     cloze: '全体を___。',
   }, // ===== VERBS =====
   {
@@ -11130,7 +11130,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: 'その場を取り繕う。',
-    learningState: null,
+
     cloze: 'その場を___。',
   },
   {
@@ -11141,7 +11141,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '貯金を取り崩す。',
-    learningState: null,
+
     cloze: '貯金を___。',
   },
   {
@@ -11152,7 +11152,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '課題を取り残す。',
-    learningState: null,
+
     cloze: '課題を___。',
   },
   {
@@ -11163,7 +11163,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '調子を持ち返す。',
-    learningState: null,
+
     cloze: '調子を___。',
   },
   {
@@ -11174,7 +11174,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '判断を持ち越す。',
-    learningState: null,
+
     cloze: '判断を___。',
   },
 
@@ -11186,7 +11186,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 6,
     example: '結果は受け入れ難い。',
-    learningState: null,
+
     cloze: '結果は___。',
   },
   {
@@ -11197,7 +11197,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 5,
     example: '伝統が受け継がれる。',
-    learningState: null,
+
     cloze: '伝統が___。',
   },
   {
@@ -11208,7 +11208,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 4,
     example: '意図が正しく受け止まる。',
-    learningState: null,
+
     cloze: '意図が正しく___。',
   },
   {
@@ -11219,7 +11219,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 5,
     example: '経験が生かされる。',
-    learningState: null,
+
     cloze: '経験が___。',
   },
   {
@@ -11230,7 +11230,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '新しい価値を生み付ける。',
-    learningState: null,
+
     cloze: '新しい価値を___。',
   },
 
@@ -11243,7 +11243,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '責任を明確にする。',
-    learningState: null,
+
     cloze: '責任を___。',
   },
   {
@@ -11254,7 +11254,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '問題を単純化する。',
-    learningState: null,
+
     cloze: '問題を___。',
   },
   {
@@ -11265,7 +11265,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '構造が複雑化する。',
-    learningState: null,
+
     cloze: '構造が___。',
   },
   {
@@ -11276,7 +11276,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '役割が固定化する。',
-    learningState: null,
+
     cloze: '役割が___。',
   },
   {
@@ -11287,7 +11287,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '人材が流動化する。',
-    learningState: null,
+
     cloze: '人材が___。',
   },
 
@@ -11299,7 +11299,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '制度を恒久化する。',
-    learningState: null,
+
     cloze: '制度を___。',
   },
   {
@@ -11310,7 +11310,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '体制を一新する。',
-    learningState: null,
+
     cloze: '体制を___。',
   },
   {
@@ -11321,7 +11321,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: 'イメージが刷新される。',
-    learningState: null,
+
     cloze: 'イメージが___。',
   },
   {
@@ -11332,7 +11332,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '課題が顕在化する。',
-    learningState: null,
+
     cloze: '課題が___。',
   },
   {
@@ -11343,7 +11343,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '不満が潜在化する。',
-    learningState: null,
+
     cloze: '不満が___。',
   },
 
@@ -11355,7 +11355,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '法案を可決する。',
-    learningState: null,
+
     cloze: '法案を___。',
   },
   {
@@ -11366,7 +11366,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '提案を否決する。',
-    learningState: null,
+
     cloze: '提案を___。',
   },
   {
@@ -11377,7 +11377,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '意見を黙殺する。',
-    learningState: null,
+
     cloze: '意見を___。',
   },
   {
@@ -11388,7 +11388,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '責任を痛感する。',
-    learningState: null,
+
     cloze: '責任を___。',
   },
   {
@@ -11399,7 +11399,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '変化を実感する。',
-    learningState: null,
+
     cloze: '変化を___。',
   },
 
@@ -11412,7 +11412,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '采配を振る。',
-    learningState: null,
+
     cloze: '___を振る。',
   },
   {
@@ -11423,7 +11423,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '裁量に任せる。',
-    learningState: null,
+
     cloze: '___に任せる。',
   },
   {
@@ -11434,7 +11434,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '所見を述べる。',
-    learningState: null,
+
     cloze: '___を述べる。',
   },
   {
@@ -11445,7 +11445,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '概況を説明する。',
-    learningState: null,
+
     cloze: '___を説明する。',
   },
   {
@@ -11456,7 +11456,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '概算を出す。',
-    learningState: null,
+
     cloze: '___を出す。',
   },
 
@@ -11468,7 +11468,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '進捗を確認する。',
-    learningState: null,
+
     cloze: '___を確認する。',
   },
   {
@@ -11479,7 +11479,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '成否を分ける。',
-    learningState: null,
+
     cloze: '___を分ける。',
   },
   {
@@ -11490,7 +11490,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '正否を問う。',
-    learningState: null,
+
     cloze: '___を問う。',
   },
   {
@@ -11501,7 +11501,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '転機点を迎える。',
-    learningState: null,
+
     cloze: '___を迎える。',
   },
   {
@@ -11512,7 +11512,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '真価が問われる。',
-    learningState: null,
+
     cloze: '___が問われる。',
   },
 
@@ -11525,7 +11525,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '裁量的な判断。',
-    learningState: null,
+
     cloze: '___判断。',
   },
   {
@@ -11536,7 +11536,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '画一的な対応。',
-    learningState: null,
+
     cloze: '___対応。',
   },
   {
@@ -11547,7 +11547,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '漸進的な改革。',
-    learningState: null,
+
     cloze: '___改革。',
   },
   {
@@ -11558,7 +11558,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '即効的な手段。',
-    learningState: null,
+
     cloze: '___手段。',
   },
   {
@@ -11569,7 +11569,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '抜本的な改革。',
-    learningState: null,
+
     cloze: '___改革。',
   },
 
@@ -11582,7 +11582,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '抜本的に改める。',
-    learningState: null,
+
     cloze: '___改める。',
   },
   {
@@ -11593,7 +11593,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '漸進的に進める。',
-    learningState: null,
+
     cloze: '___進める。',
   },
   {
@@ -11604,7 +11604,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '一概には言えない。',
-    learningState: null,
+
     cloze: '___言えない。',
   },
   {
@@ -11615,7 +11615,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '概ね理解できた。',
-    learningState: null,
+
     cloze: '___理解できた。',
   },
   {
@@ -11626,7 +11626,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '逐一確認する。',
-    learningState: null,
+
     cloze: '___確認する。',
   },
 
@@ -11639,7 +11639,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 7,
     example: '日程が取り計らわれる。',
-    learningState: null,
+
     cloze: '日程が___。',
   },
   {
@@ -11650,7 +11650,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 5,
     example: '状況が持ち堪える。',
-    learningState: null,
+
     cloze: '状況が___。',
   },
   {
@@ -11661,7 +11661,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 6,
     example: '申請が受け付けられる。',
-    learningState: null,
+
     cloze: '申請が___。',
   },
   {
@@ -11672,7 +11672,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '店を切り盛りする。',
-    learningState: null,
+
     cloze: '店を___。',
   },
   {
@@ -11683,7 +11683,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '関係を取り持つ。',
-    learningState: null,
+
     cloze: '関係を___。',
   }, // ===== VERBS =====
   {
@@ -11694,7 +11694,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '契約を取り交わす。',
-    learningState: null,
+
     cloze: '契約を___。',
   },
   {
@@ -11705,7 +11705,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '新しい制度を取り込む。',
-    learningState: null,
+
     cloze: '新しい制度を___。',
   },
   {
@@ -11716,7 +11716,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '不安を取り払う。',
-    learningState: null,
+
     cloze: '不安を___。',
   },
   {
@@ -11727,7 +11727,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '組織を引っ張る。',
-    learningState: null,
+
     cloze: '組織を___。',
   },
   {
@@ -11738,7 +11738,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 5,
     example: '課題が引き連らなる。',
-    learningState: null,
+
     cloze: '課題が___。',
   },
 
@@ -11750,7 +11750,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '予算を積み増す。',
-    learningState: null,
+
     cloze: '予算を___。',
   },
   {
@@ -11761,7 +11761,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '資金を積み立てる。',
-    learningState: null,
+
     cloze: '資金を___。',
   },
   {
@@ -11772,7 +11772,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '仕組みを組み直す。',
-    learningState: null,
+
     cloze: '仕組みを___。',
   },
   {
@@ -11783,7 +11783,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 4,
     example: '体制が組み替わる。',
-    learningState: null,
+
     cloze: '体制が___。',
   },
   {
@@ -11794,7 +11794,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '案を計画に組み入れる。',
-    learningState: null,
+
     cloze: '案を計画に___。',
   },
 
@@ -11807,7 +11807,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '方針を明言する。',
-    learningState: null,
+
     cloze: '方針を___。',
   },
   {
@@ -11818,7 +11818,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '目標を公言する。',
-    learningState: null,
+
     cloze: '目標を___。',
   },
   {
@@ -11829,7 +11829,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '立場を言明する。',
-    learningState: null,
+
     cloze: '立場を___。',
   },
   {
@@ -11840,7 +11840,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '新しい考え方を提唱する。',
-    learningState: null,
+
     cloze: '新しい考え方を___。',
   },
   {
@@ -11851,7 +11851,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '改善策を提言する。',
-    learningState: null,
+
     cloze: '改善策を___。',
   },
 
@@ -11863,7 +11863,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '改革を推進する。',
-    learningState: null,
+
     cloze: '改革を___。',
   },
   {
@@ -11874,7 +11874,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '育成を促成する。',
-    learningState: null,
+
     cloze: '育成を___。',
   },
   {
@@ -11885,7 +11885,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '関係を修復する。',
-    learningState: null,
+
     cloze: '関係を___。',
   },
   {
@@ -11896,7 +11896,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '表現を修正する。',
-    learningState: null,
+
     cloze: '表現を___。',
   },
   {
@@ -11907,7 +11907,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '語句を修飾する。',
-    learningState: null,
+
     cloze: '語句を___。',
   },
 
@@ -11919,7 +11919,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '協力を要請する。',
-    learningState: null,
+
     cloze: '協力を___。',
   },
   {
@@ -11930,7 +11930,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '時間を要する。',
-    learningState: null,
+
     cloze: '時間を___。',
   },
   {
@@ -11941,7 +11941,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '内容が要約される。',
-    learningState: null,
+
     cloze: '内容が___。',
   },
   {
@@ -11952,7 +11952,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '役割を分担する。',
-    learningState: null,
+
     cloze: '役割を___。',
   },
   {
@@ -11963,7 +11963,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '机を整頓する。',
-    learningState: null,
+
     cloze: '机を___。',
   },
 
@@ -11976,7 +11976,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '要請に応じる。',
-    learningState: null,
+
     cloze: '___に応じる。',
   },
   {
@@ -11987,7 +11987,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '応対が丁寧だ。',
-    learningState: null,
+
     cloze: '___が丁寧だ。',
   },
   {
@@ -11998,7 +11998,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '言い分を聞く。',
-    learningState: null,
+
     cloze: '___を聞く。',
   },
   {
@@ -12009,7 +12009,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '持論を展開する。',
-    learningState: null,
+
     cloze: '___を展開する。',
   },
   {
@@ -12020,7 +12020,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '所要時間。',
-    learningState: null,
+
     cloze: '___時間。',
   },
 
@@ -12032,7 +12032,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '修正案を出す。',
-    learningState: null,
+
     cloze: '___を出す。',
   },
   {
@@ -12043,7 +12043,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 4,
     example: '補足説明を加える。',
-    learningState: null,
+
     cloze: '___を加える。',
   },
   {
@@ -12054,7 +12054,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '進行役を務める。',
-    learningState: null,
+
     cloze: '___を務める。',
   },
   {
@@ -12065,7 +12065,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '調停に入る。',
-    learningState: null,
+
     cloze: '___に入る。',
   },
   {
@@ -12076,7 +12076,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '折り合いをつける。',
-    learningState: null,
+
     cloze: '___をつける。',
   },
 
@@ -12089,7 +12089,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '端的な表現。',
-    learningState: null,
+
     cloze: '___表現。',
   },
   {
@@ -12100,7 +12100,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '簡潔な説明。',
-    learningState: null,
+
     cloze: '___説明。',
   },
   {
@@ -12111,7 +12111,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '詳細な報告。',
-    learningState: null,
+
     cloze: '___報告。',
   },
   {
@@ -12122,7 +12122,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '慎重な判断。',
-    learningState: null,
+
     cloze: '___判断。',
   },
   {
@@ -12133,7 +12133,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '柔軟な対応。',
-    learningState: null,
+
     cloze: '___対応。',
   },
 
@@ -12146,7 +12146,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '端的に言う。',
-    learningState: null,
+
     cloze: '___言う。',
   },
   {
@@ -12157,7 +12157,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '慎重に進める。',
-    learningState: null,
+
     cloze: '___進める。',
   },
   {
@@ -12168,7 +12168,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '柔軟に対応する。',
-    learningState: null,
+
     cloze: '___対応する。',
   },
   {
@@ -12179,7 +12179,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '詳細に述べる。',
-    learningState: null,
+
     cloze: '___述べる。',
   },
   {
@@ -12190,7 +12190,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '簡潔にまとめる。',
-    learningState: null,
+
     cloze: '___まとめる。',
   },
 
@@ -12203,7 +12203,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '取り計らいに感謝する。',
-    learningState: null,
+
     cloze: '___に感謝する。',
   },
   {
@@ -12214,7 +12214,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '持ち味を生かす。',
-    learningState: null,
+
     cloze: '___を生かす。',
   },
   {
@@ -12225,7 +12225,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '受け答えが自然だ。',
-    learningState: null,
+
     cloze: '___が自然だ。',
   },
   {
@@ -12236,7 +12236,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '組み合わせを変える。',
-    learningState: null,
+
     cloze: '___を変える。',
   },
   {
@@ -12247,7 +12247,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '積み重ねが大切だ。',
-    learningState: null,
+
     cloze: '___が大切だ。',
   }, // ===== VERBS =====
   {
@@ -12258,7 +12258,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '能力を引き出す。',
-    learningState: null,
+
     cloze: '能力を___。',
   },
   {
@@ -12269,7 +12269,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '期限を引き伸ばす。',
-    learningState: null,
+
     cloze: '期限を___。',
   },
   {
@@ -12280,7 +12280,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '気持ちを引き締める。',
-    learningState: null,
+
     cloze: '気持ちを___。',
   },
   {
@@ -12291,7 +12291,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '資料を引き渡す。',
-    learningState: null,
+
     cloze: '資料を___。',
   },
   {
@@ -12302,7 +12302,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 4,
     example: '途中で引き返す。',
-    learningState: null,
+
     cloze: '途中で___。',
   },
 
@@ -12314,7 +12314,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '荷物を積み替える。',
-    learningState: null,
+
     cloze: '荷物を___。',
   },
   {
@@ -12325,7 +12325,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 4,
     example: '課題が積み上がる。',
-    learningState: null,
+
     cloze: '課題が___。',
   },
   {
@@ -12336,7 +12336,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '構造が組み立つ。',
-    learningState: null,
+
     cloze: '構造が___。',
   },
   {
@@ -12347,7 +12347,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・自動詞)',
     pitchAccent: 5,
     example: '機能が組み込まれる。',
-    learningState: null,
+
     cloze: '機能が___。',
   },
   {
@@ -12358,7 +12358,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '配置を組み替える。',
-    learningState: null,
+
     cloze: '配置を___。',
   },
 
@@ -12371,7 +12371,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '知識を体系化する。',
-    learningState: null,
+
     cloze: '知識を___。',
   },
   {
@@ -12382,7 +12382,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '情報を構造化する。',
-    learningState: null,
+
     cloze: '情報を___。',
   },
   {
@@ -12393,7 +12393,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 5,
     example: '理論を体系立てる。',
-    learningState: null,
+
     cloze: '理論を___。',
   },
   {
@@ -12404,7 +12404,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '情報を再整理する。',
-    learningState: null,
+
     cloze: '情報を___。',
   },
   {
@@ -12415,7 +12415,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '資源を再配分する。',
-    learningState: null,
+
     cloze: '資源を___。',
   },
 
@@ -12427,7 +12427,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '人員を再配置する。',
-    learningState: null,
+
     cloze: '人員を___。',
   },
   {
@@ -12438,7 +12438,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: 'データを配列する。',
-    learningState: null,
+
     cloze: 'データを___。',
   },
   {
@@ -12449,7 +12449,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '列に整列する。',
-    learningState: null,
+
     cloze: '列に___。',
   },
   {
@@ -12460,7 +12460,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '資料を分類する。',
-    learningState: null,
+
     cloze: '資料を___。',
   },
   {
@@ -12471,7 +12471,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 3,
     example: '書類を仕分ける。',
-    learningState: null,
+
     cloze: '書類を___。',
   },
 
@@ -12483,7 +12483,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: 'データを抽出する。',
-    learningState: null,
+
     cloze: 'データを___。',
   },
   {
@@ -12494,7 +12494,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '要素が抽出される。',
-    learningState: null,
+
     cloze: '要素が___。',
   },
   {
@@ -12505,7 +12505,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '情報が集約される。',
-    learningState: null,
+
     cloze: '情報が___。',
   },
   {
@@ -12516,7 +12516,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '結果を反映する。',
-    learningState: null,
+
     cloze: '結果を___。',
   },
   {
@@ -12527,7 +12527,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '意見が反映される。',
-    learningState: null,
+
     cloze: '意見が___。',
   },
 
@@ -12540,7 +12540,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '配列を変える。',
-    learningState: null,
+
     cloze: '___を変える。',
   },
   {
@@ -12551,7 +12551,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '構造を理解する。',
-    learningState: null,
+
     cloze: '___を理解する。',
   },
   {
@@ -12562,7 +12562,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '体系を整える。',
-    learningState: null,
+
     cloze: '___を整える。',
   },
   {
@@ -12573,7 +12573,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '区分を明確にする。',
-    learningState: null,
+
     cloze: '___を明確にする。',
   },
   {
@@ -12584,7 +12584,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '仕分けを行う。',
-    learningState: null,
+
     cloze: '___を行う。',
   },
 
@@ -12596,7 +12596,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '抽出を行う。',
-    learningState: null,
+
     cloze: '___を行う。',
   },
   {
@@ -12607,7 +12607,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '結果の反映。',
-    learningState: null,
+
     cloze: '結果の___。',
   },
   {
@@ -12618,7 +12618,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '人員の再配置。',
-    learningState: null,
+
     cloze: '人員の___。',
   },
   {
@@ -12629,7 +12629,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '資源の再配分。',
-    learningState: null,
+
     cloze: '資源の___。',
   },
   {
@@ -12640,7 +12640,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '知識の体系化。',
-    learningState: null,
+
     cloze: '知識の___。',
   },
 
@@ -12653,7 +12653,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '体系的な理解。',
-    learningState: null,
+
     cloze: '___理解。',
   },
   {
@@ -12664,7 +12664,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '構造的な問題。',
-    learningState: null,
+
     cloze: '___問題。',
   },
   {
@@ -12675,7 +12675,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '形式的な対応。',
-    learningState: null,
+
     cloze: '___対応。',
   },
   {
@@ -12686,7 +12686,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '実質的な変化。',
-    learningState: null,
+
     cloze: '___変化。',
   },
   {
@@ -12697,7 +12697,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '分類的な視点。',
-    learningState: null,
+
     cloze: '___視点。',
   },
 
@@ -12710,7 +12710,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '体系的に学ぶ。',
-    learningState: null,
+
     cloze: '___学ぶ。',
   },
   {
@@ -12721,7 +12721,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '構造的に分析する。',
-    learningState: null,
+
     cloze: '___分析する。',
   },
   {
@@ -12732,7 +12732,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '形式的に成立する。',
-    learningState: null,
+
     cloze: '___成立する。',
   },
   {
@@ -12743,7 +12743,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '実質的に同じ。',
-    learningState: null,
+
     cloze: '___同じ。',
   },
   {
@@ -12754,7 +12754,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '分類的に整理する。',
-    learningState: null,
+
     cloze: '___整理する。',
   },
 
@@ -12767,7 +12767,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 4,
     example: '引き受け手がいない。',
-    learningState: null,
+
     cloze: '___がいない。',
   },
   {
@@ -12778,7 +12778,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 5,
     example: '積み上げ式で計算する。',
-    learningState: null,
+
     cloze: '___で計算する。',
   },
   {
@@ -12789,7 +12789,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 5,
     example: '組み込み型システム。',
-    learningState: null,
+
     cloze: '___システム。',
   },
   {
@@ -12800,7 +12800,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 6,
     example: '再編成案を提示する。',
-    learningState: null,
+
     cloze: '___を提示する。',
   },
   {
@@ -12811,7 +12811,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 6,
     example: '再配分策を検討する。',
-    learningState: null,
+
     cloze: '___を検討する。',
   }, // ===== VERBS =====
   {
@@ -12822,7 +12822,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '実施に踏み切る。',
-    learningState: null,
+
     cloze: '実施に___。',
   },
   {
@@ -12833,7 +12833,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '状況を踏まえる。',
-    learningState: null,
+
     cloze: '状況を___。',
   },
   {
@@ -12844,7 +12844,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '議論に踏み込む。',
-    learningState: null,
+
     cloze: '議論に___。',
   },
   {
@@ -12855,7 +12855,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '手順を踏み外す。',
-    learningState: null,
+
     cloze: '手順を___。',
   },
   {
@@ -12866,7 +12866,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・自動詞)',
     pitchAccent: 3,
     example: '一歩を踏み出す。',
-    learningState: null,
+
     cloze: '一歩を___。',
   },
 
@@ -12878,7 +12878,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '重要な点を見落とす。',
-    learningState: null,
+
     cloze: '重要な点を___。',
   },
   {
@@ -12889,7 +12889,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '将来を見据える。',
-    learningState: null,
+
     cloze: '将来を___。',
   },
   {
@@ -12900,7 +12900,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '計画を見直す。',
-    learningState: null,
+
     cloze: '計画を___。',
   },
   {
@@ -12911,7 +12911,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 5,
     example: '実施を見合わせる。',
-    learningState: null,
+
     cloze: '実施を___。',
   },
   {
@@ -12922,7 +12922,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '本質を見極める。',
-    learningState: null,
+
     cloze: '本質を___。',
   },
 
@@ -12935,7 +12935,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '仮説を検証する。',
-    learningState: null,
+
     cloze: '仮説を___。',
   },
   {
@@ -12946,7 +12946,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '案を検討する。',
-    learningState: null,
+
     cloze: '案を___。',
   },
   {
@@ -12957,7 +12957,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: 'データを分析する。',
-    learningState: null,
+
     cloze: 'データを___。',
   },
   {
@@ -12968,7 +12968,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '意味を解釈する。',
-    learningState: null,
+
     cloze: '意味を___。',
   },
   {
@@ -12979,7 +12979,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '結果を評価する。',
-    learningState: null,
+
     cloze: '結果を___。',
   },
 
@@ -12991,7 +12991,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '価値を再評価する。',
-    learningState: null,
+
     cloze: '価値を___。',
   },
   {
@@ -13002,7 +13002,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: '内容を精査する。',
-    learningState: null,
+
     cloze: '内容を___。',
   },
   {
@@ -13013,7 +13013,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 1,
     example: '条件を吟味する。',
-    learningState: null,
+
     cloze: '条件を___。',
   },
   {
@@ -13024,7 +13024,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '異常を検出する。',
-    learningState: null,
+
     cloze: '異常を___。',
   },
   {
@@ -13035,7 +13035,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '概念を抽象化する。',
-    learningState: null,
+
     cloze: '概念を___。',
   },
 
@@ -13047,7 +13047,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '計画を具体化する。',
-    learningState: null,
+
     cloze: '計画を___。',
   },
   {
@@ -13058,7 +13058,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '問題を単純化する。',
-    learningState: null,
+
     cloze: '問題を___。',
   },
   {
@@ -13069,7 +13069,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '技術が高度化する。',
-    learningState: null,
+
     cloze: '技術が___。',
   },
   {
@@ -13080,7 +13080,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '処理を最適化する。',
-    learningState: null,
+
     cloze: '処理を___。',
   },
   {
@@ -13091,7 +13091,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '手順を標準化する。',
-    learningState: null,
+
     cloze: '手順を___。',
   },
 
@@ -13103,7 +13103,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '業務を合理化する。',
-    learningState: null,
+
     cloze: '業務を___。',
   },
   {
@@ -13114,7 +13114,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '課題を可視化する。',
-    learningState: null,
+
     cloze: '課題を___。',
   },
   {
@@ -13125,7 +13125,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '成果を数値化する。',
-    learningState: null,
+
     cloze: '成果を___。',
   },
   {
@@ -13136,7 +13136,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '責任を明確化する。',
-    learningState: null,
+
     cloze: '責任を___。',
   },
   {
@@ -13147,7 +13147,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '知識を体系化する。',
-    learningState: null,
+
     cloze: '知識を___。',
   },
 
@@ -13160,7 +13160,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 1,
     example: '視座を変える。',
-    learningState: null,
+
     cloze: '___を変える。',
   },
   {
@@ -13171,7 +13171,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '観測値を比べる。',
-    learningState: null,
+
     cloze: '___を比べる。',
   },
   {
@@ -13182,7 +13182,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 3,
     example: '評価軸を定める。',
-    learningState: null,
+
     cloze: '___を定める。',
   },
   {
@@ -13193,7 +13193,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 5,
     example: '判断基準を共有する。',
-    learningState: null,
+
     cloze: '___を共有する。',
   },
   {
@@ -13204,7 +13204,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 5,
     example: '前提条件を確認する。',
-    learningState: null,
+
     cloze: '___を確認する。',
   },
 
@@ -13217,7 +13217,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '合理的な判断。',
-    learningState: null,
+
     cloze: '___判断。',
   },
   {
@@ -13228,7 +13228,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '論理的な説明。',
-    learningState: null,
+
     cloze: '___説明。',
   },
   {
@@ -13239,7 +13239,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '客観的な視点。',
-    learningState: null,
+
     cloze: '___視点。',
   },
   {
@@ -13250,7 +13250,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '主観的な意見。',
-    learningState: null,
+
     cloze: '___意見。',
   },
   {
@@ -13261,7 +13261,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: 'な形容詞',
     pitchAccent: 0,
     example: '包括的な分析。',
-    learningState: null,
+
     cloze: '___分析。',
   },
 
@@ -13274,7 +13274,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '客観的に判断する。',
-    learningState: null,
+
     cloze: '___判断する。',
   },
   {
@@ -13285,7 +13285,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '論理的に説明する。',
-    learningState: null,
+
     cloze: '___説明する。',
   },
   {
@@ -13296,7 +13296,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '合理的に進める。',
-    learningState: null,
+
     cloze: '___進める。',
   },
   {
@@ -13307,7 +13307,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '具体的に示す。',
-    learningState: null,
+
     cloze: '___示す。',
   },
   {
@@ -13318,7 +13318,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '副詞',
     pitchAccent: 0,
     example: '抽象的に捉える。',
-    learningState: null,
+
     cloze: '___捉える。',
   },
 
@@ -13331,7 +13331,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '見落としがあった。',
-    learningState: null,
+
     cloze: '___があった。',
   },
   {
@@ -13342,7 +13342,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '見極めが重要だ。',
-    learningState: null,
+
     cloze: '___が重要だ。',
   },
   {
@@ -13353,7 +13353,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '踏み込みが足りない。',
-    learningState: null,
+
     cloze: '___が足りない。',
   },
   {
@@ -13364,7 +13364,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '踏み出しが大事だ。',
-    learningState: null,
+
     cloze: '___が大事だ。',
   },
   {
@@ -13375,7 +13375,7 @@ export const n3Flashcards: FlashcardType[] = [
     wordType: '名詞',
     pitchAccent: 0,
     example: '見通しを立てる。',
-    learningState: null,
+
     cloze: '___を立てる。',
   },
 ];

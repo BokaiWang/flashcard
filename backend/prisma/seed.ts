@@ -29,7 +29,7 @@ async function main() {
   });
   // create n5 flashcards
   await prisma.flashcard.createMany({
-    data: Object.values(n5Flashcards).map(({ learningState, ...card }) => {
+    data: Object.values(n5Flashcards).map((card) => {
       return {
         ...card,
       };
