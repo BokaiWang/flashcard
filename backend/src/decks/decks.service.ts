@@ -32,7 +32,11 @@ export class DecksService {
       include: {
         flashcards: {
           include: {
-            flashcard: true,
+            flashcard: {
+              include: {
+                flashcardProgresses: { where: { userId: 'guest' } },
+              },
+            },
           },
         },
       },
@@ -43,7 +47,11 @@ export class DecksService {
 
     return {
       ...deck,
-      flashcards: deck.flashcards.map((card) => card.flashcard),
+      flashcards: deck.flashcards.map((card) => {
+        const { flashcardProgresses, ...rest } = card.flashcard;
+
+        return { ...rest, flashcardProgress: flashcardProgresses[0] };
+      }),
     };
   }
 

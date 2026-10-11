@@ -2,18 +2,26 @@ import React from "react";
 import { Progress } from "@/components/ui/progress";
 import useStudyCardsStore from "@/store/studyCardsStore";
 import { isEmpty } from "@/helpers";
+import { Button } from "../ui/button";
+import { useNavigate } from "react-router";
+import { Router } from "@/routes.constants";
 
 const ProgressIndicator = () => {
+  const navigate = useNavigate();
   const studyCardIndex = useStudyCardsStore((state) => state.studyCardIndex);
   const studyCards = useStudyCardsStore((state) => state.studyCards);
   const total = studyCards.length;
   const current = studyCardIndex + 1;
   const percentage = ((current / total) * 100).toFixed(1);
+  const onCancel = () => navigate(Router.homePage);
 
   return (
     !isEmpty(studyCards) && (
       <>
-        <div className="w-full flex justify-between items-end">
+        <div className="w-full flex justify-between items-center">
+          <Button variant={"destructive"} onClick={onCancel}>
+            Cancel
+          </Button>
           <p>{`${current}/${total}`}</p>
           <p>{percentage}%</p>
         </div>

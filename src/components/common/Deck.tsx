@@ -1,6 +1,6 @@
 import { useEffect, useMemo, type FC } from "react";
 import TestCard from "../test/TestCard";
-import { Mode } from "@/types";
+import { LearningState, Mode, type Progress } from "@/types";
 import { useNavigate } from "react-router";
 import StudyCard from "../study/StudyCard";
 import { Router } from "@/routes.constants";
@@ -14,13 +14,15 @@ import useStudyCardsStore from "@/store/studyCardsStore";
 import NoReviewCard from "../study/NoReviewCard";
 import { Spinner } from "../ui/spinner";
 import { useDeck } from "@/hooks/useDeck";
+import { useMutation } from "@tanstack/react-query";
+import { addProgresses } from "@/apiServices/progress.services";
 
 const Deck: FC = () => {
   const navigate = useNavigate();
   const { deckId, wordNumber, customWordNumber, mode } = useStudySettings(
     useShallow(studySettingsPropertySelector),
   );
-  const { isPending, isError, data: deckDetails, isFetching } = useDeck(deckId);
+  const { isPending, isError, data: deckDetails } = useDeck(deckId);
   const updateStudyCards = useStudyCardsStore(
     (state) => state.updateStudyCards,
   );
@@ -43,9 +45,15 @@ const Deck: FC = () => {
     return getStudyCards(flashcards, Number(wordNumberToUse), mode);
   }, [flashcards, wordNumberToUse, mode]);
 
+  const { mutate: addFlashcardProgresses } = useMutation({
+    mutationFn: (progresses: Progress[]) => {
+      return addProgresses(progresses);
+    },
+  });
+
   useEffect(() => {
     updateStudyCards(studyCards);
-  }, [studyCards, updateStudyCards]);
+  }, [studyCards]);
 
   const isLastCard = studyCardIndex === studyCards.length - 1;
   const isFirstCard = studyCardIndex === 0;
@@ -53,6 +61,15 @@ const Deck: FC = () => {
   const goNext = () => {
     if (isLastCard) {
       navigate(Router.learningResultPage);
+      addFlashcardProgresses(
+        studyCards.map(({ id, ownerId }) => {
+          return {
+            learningState: LearningState.NEW,
+            flashcardId: id,
+            userId: ownerId ?? "guest",
+          };
+        }),
+      );
     } else {
       updateStudyCardIndex(studyCardIndex + 1);
     }
@@ -70,8 +87,12 @@ const Deck: FC = () => {
     }
   };
 
-  if (isPending || isFetching || isError) {
+  if (isPending) {
     return <Spinner />;
+  }
+
+  if (isError) {
+    return "Failed to load the deck";
   }
 
   if (mode !== Mode.TEST) {
@@ -80,6 +101,7 @@ const Deck: FC = () => {
     } else {
       return (
         <StudyCard
+          deckName={deckDetails.name}
           flashcard={studyCards[studyCardIndex]}
           goNext={goNext}
           goPrevious={goPrevious}

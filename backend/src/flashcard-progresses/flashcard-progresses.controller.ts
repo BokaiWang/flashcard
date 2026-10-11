@@ -34,9 +34,14 @@ export class FlashcardProgressesController {
 
   @Post()
   @UsePipes(ValidationPipe)
-  create(@Body() createFlashcardProgressDto: CreateFlashcardProgressDto) {
-    return this.flashcardProgressesService.createFlashcardProgress(
-      createFlashcardProgressDto,
+  create(
+    @Body()
+    createManyFlashcardProgressesDto: {
+      progresses: CreateFlashcardProgressDto[];
+    },
+  ) {
+    return this.flashcardProgressesService.createManyFlashcardProgresses(
+      createManyFlashcardProgressesDto,
     );
   }
 

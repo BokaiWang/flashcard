@@ -36,8 +36,20 @@ export const getStudyCards = (
   count: number,
   mode: Mode | "",
 ) => {
-  const newCards = cards.filter((c) => isEmpty(c.lastReviewedAt));
-  const reviewCards = cards.filter((c) => !isEmpty(c.lastReviewedAt));
+  const { newCards, reviewCards } = cards.reduce(
+    (
+      acc: { newCards: FlashcardType[]; reviewCards: FlashcardType[] },
+      curr: FlashcardType,
+    ) => {
+      return {
+        ...acc,
+        ...(isEmpty(curr.flashcardProgress)
+          ? { newCards: [...acc.newCards, curr] }
+          : { reviewCards: [...acc.reviewCards, curr] }),
+      };
+    },
+    { newCards: [], reviewCards: [] },
+  );
   let selected: FlashcardType[] = [];
   if (mode === Mode.MIXED) {
     selected = [

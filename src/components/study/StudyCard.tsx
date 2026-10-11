@@ -9,12 +9,10 @@ import {
 import type { FlashcardType } from "@/types";
 import PitchAccent from "../common/PitchAccent";
 import { Button } from "../ui/button";
-import useStudySettings from "@/store/studySettingsStore";
-import { useShallow } from "zustand/react/shallow";
-import { studySettingsPropertySelector } from "@/selector/studySettings.selectors";
 import { Separator } from "../ui/separator";
 
 interface Props {
+  deckName: string;
   flashcard: FlashcardType;
   isFirstCard: boolean;
   goNext: () => void;
@@ -26,15 +24,12 @@ const StudyCard: FC<PropsWithChildren<Props>> = ({
   isFirstCard,
   goNext,
   goPrevious,
+  deckName,
 }) => {
-  const { deckId } = useStudySettings(
-    useShallow(studySettingsPropertySelector),
-  );
-
   return (
     <Card className="bg-amber-100 dark:bg-slate-950 flex flex-col w-full h-full gap-3">
       <CardHeader>
-        <CardTitle className="text-2xl text-center">{deckId}</CardTitle>
+        <CardTitle className="text-2xl text-center">{deckName}</CardTitle>
       </CardHeader>
       <CardContent className="text-2xl flex flex-col justify-between items-center gap-1 h-full m-0!">
         <div className="flex flex-col gap-2 justify-center items-center w-full mt-2">

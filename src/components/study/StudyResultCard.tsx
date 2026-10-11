@@ -17,15 +17,14 @@ import {
 import { Label, Pie, PieChart } from "recharts";
 import { useNavigate } from "react-router";
 import useStudySettings from "@/store/studySettingsStore";
-import useLearningHistory from "@/store/learningHistoryStore";
 import { isEmpty } from "@/helpers";
 import { useShallow } from "zustand/react/shallow";
 import {
   studySettingsActionSelector,
   studySettingsPropertySelector,
 } from "@/selector/studySettings.selectors";
-import { learningHistoryPropertySelector } from "@/selector/learningHistory.selectors";
 import { Router } from "@/routes.constants";
+import { useDeck } from "@/hooks/useDeck";
 
 const chartConfig = {
   unlearned: { label: "Unlearned", color: "var(--accent)" },
@@ -36,26 +35,22 @@ const StudyResultCard = () => {
   const { deckId } = useStudySettings(
     useShallow(studySettingsPropertySelector),
   );
+
   const { resetStudySettings } = useStudySettings(
     useShallow(studySettingsActionSelector),
   );
 
-  const { decks: historyDecks } = useLearningHistory(
-    useShallow(learningHistoryPropertySelector),
-  );
+  const { data: deckDetails } = useDeck(deckId);
 
   const navigate = useNavigate();
-  const selectedDeck = useMemo(() => {
-    return historyDecks[deckId];
-  }, [deckId]);
 
   const studyResult = useMemo(
     () =>
-      selectedDeck?.flashcards.reduce(
+      deckDetails?.flashcards.reduce(
         (acc, curr) => {
           return {
             ...acc,
-            ...(isEmpty(curr.lastReviewedAt)
+            ...(isEmpty(curr?.flashcardProgress?.learningState)
               ? { unlearnedCounts: acc.unlearnedCounts + 1 }
               : { learnedCounts: acc.learnedCounts + 1 }),
           };
@@ -68,10 +63,11 @@ const StudyResultCard = () => {
         unlearnedCounts: 0,
         learnedCounts: 0,
       },
-    [selectedDeck],
+    [deckDetails],
   );
+
   const { unlearnedCounts, learnedCounts } = studyResult;
-  const totalCounts = selectedDeck?.flashcards.length ?? 0;
+  const totalCounts = deckDetails?.flashcards.length ?? 0;
 
   const chartData = [
     {
@@ -88,19 +84,24 @@ const StudyResultCard = () => {
 
   const studiedPercentage = ((learnedCounts / totalCounts) * 100).toFixed(1);
 
+  const updateLearningProgress = () => {};
+
   const onReview = () => {
     navigate(Router.learningPage, {
       state: { shouldUseTheSameStudyCards: true },
     });
+    updateLearningProgress();
   };
 
   const onStartNewSession = () => {
     navigate(Router.learningPage);
+    updateLearningProgress();
   };
 
   const onFinish = () => {
     resetStudySettings();
     navigate("/");
+    updateLearningProgress();
   };
 
   return (

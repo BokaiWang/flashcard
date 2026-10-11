@@ -1,0 +1,10 @@
+import type { Progress } from "@/types";
+import axiosInstance from "./apiInstance";
+
+export const addProgresses = async (progresses: Progress[]) => {
+  const response = await axiosInstance.post("/flashcard-progresses", {
+    progresses,
+  });
+
+  return response.data;
+};

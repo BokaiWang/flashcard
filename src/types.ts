@@ -13,19 +13,31 @@ export enum LearningState {
   MASTERED = "MASTERED",
 }
 
+export type Progress = {
+  userId: string;
+  flashcardId: string;
+  learningState?: LearningState;
+  incorrectCount?: number;
+  correctCount?: number;
+  lastReviewedAt?: string;
+  nextReviewAt?: string;
+  interval?: number;
+};
+
 export type FlashcardType = {
   id: string;
   word: string; // 単語
   pronunciation: string; // たんご
   meaning: string; // "word"
+  ownerId?: string;
 
   // Japanese-specific
   wordType: WordType;
   pitchAccent: number; // 0, 1, 2, 3...
   example?: string;
-  learningState: LearningState | null;
   cloze: string;
   choices?: string[];
+  flashcardProgress: Progress;
 
   // spaced repetition (future)
   lastReviewedAt?: Date;

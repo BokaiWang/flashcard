@@ -27,11 +27,11 @@ export class FlashcardProgressesService {
     });
   }
 
-  async createFlashcardProgress(
-    createFlashcardProgressDto: CreateFlashcardProgressDto,
-  ) {
-    return this.databaseService.flashcardProgress.create({
-      data: createFlashcardProgressDto,
+  async createManyFlashcardProgresses(createManyFlashcardProgressesDto: {
+    progresses: CreateFlashcardProgressDto[];
+  }) {
+    return this.databaseService.flashcardProgress.createMany({
+      data: createManyFlashcardProgressesDto.progresses,
     });
   }
 
