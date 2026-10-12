@@ -31,6 +31,4 @@ const useStudySettings = create<StudySettingsState & StudySettingsActions>()(
   }),
 );
 
-// const useStudySettings = createSelectors(useStudySettingsBase);
-
 export default useStudySettings;

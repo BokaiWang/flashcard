@@ -2,15 +2,13 @@ import {
   learningHistoryActionSelector,
   learningHistoryPropertySelector,
 } from "@/selector/learningHistory.selectors";
-import useLearningHistory from "@/store/learningHistoryStore";
+import useThemeMode from "@/store/themeModeStore";
 import { Moon, Sun } from "lucide-react";
 import { useShallow } from "zustand/react/shallow";
 
 const ThemeToggle = () => {
-  const { theme } = useLearningHistory(
-    useShallow(learningHistoryPropertySelector),
-  );
-  const { updateTheme } = useLearningHistory(
+  const { theme } = useThemeMode(useShallow(learningHistoryPropertySelector));
+  const { updateTheme } = useThemeMode(
     useShallow(learningHistoryActionSelector),
   );
 

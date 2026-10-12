@@ -8,7 +8,7 @@ import {
   type ChartConfig,
 } from "../ui/chart";
 import TestResultCardControls from "./TestResultCardControls";
-import useTestSession from "@/store/testSession";
+import useTestSession from "@/store/testSessionStore";
 import { useShallow } from "zustand/react/shallow";
 import { testSessionPropertySelector } from "@/selector/testSession.selectors";
 import { TableCell, TableRow } from "@/components/ui/table";

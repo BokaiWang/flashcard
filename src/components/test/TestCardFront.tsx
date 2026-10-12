@@ -6,7 +6,7 @@ import { useShallow } from "zustand/react/shallow";
 import { studySettingsPropertySelector } from "@/selector/studySettings.selectors";
 import { Button } from "../ui/button";
 import { Separator } from "../ui/separator";
-import useTestSession from "@/store/testSession";
+import useTestSession from "@/store/testSessionStore";
 import { testSessionActionSelector } from "@/selector/testSession.selectors";
 import { useDeck } from "@/hooks/useDeck";
 import useStudyCardsStore from "@/store/studyCardsStore";

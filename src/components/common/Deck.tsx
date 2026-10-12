@@ -16,7 +16,7 @@ import { Spinner } from "../ui/spinner";
 import { useDeck } from "@/hooks/useDeck";
 import { useMutation } from "@tanstack/react-query";
 import { addProgresses } from "@/apiServices/progress.services";
-import useTestSession from "@/store/testSession";
+import useTestSession from "@/store/testSessionStore";
 import { testSessionActionSelector } from "@/selector/testSession.selectors";
 
 const Deck: FC = () => {

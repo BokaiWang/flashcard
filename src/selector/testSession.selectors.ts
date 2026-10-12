@@ -1,4 +1,7 @@
-import type { TestSessionActions, TestSessionState } from "@/store/testSession";
+import type {
+  TestSessionActions,
+  TestSessionState,
+} from "@/store/testSessionStore";
 
 export const testSessionPropertySelector = ({
   correctAnswers,

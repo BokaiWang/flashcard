@@ -8,16 +8,12 @@ import { Router } from "./routes.constants";
 import LearningResultPage from "./pages/LearningResultPage";
 import Layout from "./components/common/Layout";
 import { useEffect } from "react";
-import useLearningHistory from "./store/learningHistoryStore";
-import { useShallow } from "zustand/shallow";
-import { learningHistoryPropertySelector } from "./selector/learningHistory.selectors";
+import useThemeMode from "./store/themeModeStore";
 
 const queryClient = new QueryClient();
 
 function App() {
-  const { theme } = useLearningHistory(
-    useShallow(learningHistoryPropertySelector),
-  );
+  const theme = useThemeMode((state) => state.theme);
   useEffect(() => {
     if (theme === "DARK") {
       document.documentElement.classList.add("dark");
