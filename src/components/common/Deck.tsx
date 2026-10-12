@@ -16,6 +16,8 @@ import { Spinner } from "../ui/spinner";
 import { useDeck } from "@/hooks/useDeck";
 import { useMutation } from "@tanstack/react-query";
 import { addProgresses } from "@/apiServices/progress.services";
+import useTestSession from "@/store/testSession";
+import { testSessionActionSelector } from "@/selector/testSession.selectors";
 
 const Deck: FC = () => {
   const navigate = useNavigate();
@@ -29,7 +31,13 @@ const Deck: FC = () => {
   const updateStudyCardIndex = useStudyCardsStore(
     (state) => state.updateStudyCardIndex,
   );
+  const updateLearningState = useStudyCardsStore(
+    (state) => state.updateLearningState,
+  );
   const studyCardIndex = useStudyCardsStore((state) => state.studyCardIndex);
+  const { updateCorrectAnswers } = useTestSession(
+    useShallow(testSessionActionSelector),
+  );
 
   const wordNumberToUse = !isEmpty(customWordNumber)
     ? customWordNumber
@@ -53,6 +61,9 @@ const Deck: FC = () => {
 
   useEffect(() => {
     updateStudyCards(studyCards);
+    if (mode === Mode.TEST) {
+      updateCorrectAnswers(studyCards.map((card) => card.word));
+    }
   }, [studyCards]);
 
   const isLastCard = studyCardIndex === studyCards.length - 1;
@@ -79,8 +90,9 @@ const Deck: FC = () => {
     updateStudyCardIndex(studyCardIndex - 1);
   };
 
-  const onAnswerLearningState = () => {
+  const onAnswerLearningState = (learningState: LearningState) => {
     if (!isLastCard) {
+      updateLearningState(learningState);
       updateStudyCardIndex(studyCardIndex + 1);
     } else {
       navigate(Router.testResultPage);
@@ -97,7 +109,7 @@ const Deck: FC = () => {
 
   if (mode !== Mode.TEST) {
     if (isEmpty(studyCards)) {
-      return <NoReviewCard />;
+      return <NoReviewCard deckName={deckDetails.name} />;
     } else {
       return (
         <StudyCard

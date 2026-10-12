@@ -8,6 +8,8 @@ import { Button } from "../ui/button";
 import { Separator } from "../ui/separator";
 import useTestSession from "@/store/testSession";
 import { testSessionActionSelector } from "@/selector/testSession.selectors";
+import { useDeck } from "@/hooks/useDeck";
+import useStudyCardsStore from "@/store/studyCardsStore";
 interface Props {
   cardIndex: number;
   flashcard: FlashcardType;
@@ -22,6 +24,15 @@ const FlashcardFront: FC<PropsWithChildren<Props>> = ({
   const { deckId } = useStudySettings(
     useShallow(studySettingsPropertySelector),
   );
+  const { data: deckDetails } = useDeck(deckId);
+  const incrementCorrectCount = useStudyCardsStore(
+    (state) => state.incrementCorrectCount,
+  );
+  const incrementIncorrectCount = useStudyCardsStore(
+    (state) => state.incrementIncorrectCount,
+  );
+  const studyCards = useStudyCardsStore((state) => state.studyCards);
+
   const { updateChoices } = useTestSession(
     useShallow(testSessionActionSelector),
   );
@@ -29,12 +40,20 @@ const FlashcardFront: FC<PropsWithChildren<Props>> = ({
   const onAnswer = (choice: string) => {
     flipCard();
     updateChoices(choice);
+
+    const currentCard = studyCards[cardIndex];
+
+    if (choice === currentCard.word) {
+      incrementCorrectCount();
+    } else {
+      incrementIncorrectCount();
+    }
   };
 
   return (
     <Card className="bg-amber-100 dark:bg-slate-950 absolute backface-hidden w-full h-full">
       <CardHeader>
-        <CardTitle className="text-2xl m-auto">{deckId}</CardTitle>
+        <CardTitle className="text-2xl m-auto">{deckDetails?.name}</CardTitle>
       </CardHeader>
       <CardContent className="text-4xl flex flex-col justify-center items-center gap-8 h-full mb-20">
         <div className="flex flex-col gap-3 w-full items-start">

@@ -1,15 +1,9 @@
 import { type FC, type PropsWithChildren } from "react";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "../ui/card";
+import { Card, CardContent, CardFooter, CardHeader } from "../ui/card";
 import type { FlashcardType } from "@/types";
-import PitchAccent from "../common/PitchAccent";
 import { Button } from "../ui/button";
-import { Separator } from "../ui/separator";
+import FlashcardContent from "../common/FlashcardContent";
+import FlashcardHeader from "../common/FlashcardHeader";
 
 interface Props {
   deckName: string;
@@ -29,26 +23,10 @@ const StudyCard: FC<PropsWithChildren<Props>> = ({
   return (
     <Card className="bg-amber-100 dark:bg-slate-950 flex flex-col w-full h-full gap-3">
       <CardHeader>
-        <CardTitle className="text-2xl text-center">{deckName}</CardTitle>
+        <FlashcardHeader deckName={deckName} />
       </CardHeader>
       <CardContent className="text-2xl flex flex-col justify-between items-center gap-1 h-full m-0!">
-        <div className="flex flex-col gap-2 justify-center items-center w-full mt-2">
-          <div className="flex gap-3 justify-center items-center">
-            <p>{flashcard.word}</p>
-            <PitchAccent pitchAccent={flashcard.pitchAccent} />
-          </div>
-          <p className="text-2xl">{flashcard.pronunciation}</p>
-          <p className="text-2xl ">{flashcard.wordType}</p>
-        </div>
-        <Separator />
-        <div>
-          <p>{flashcard.meaning}</p>
-        </div>
-        <Separator />
-        <div>
-          <p className="text-xl text-center">{flashcard.example}</p>
-        </div>
-        <Separator />
+        <FlashcardContent card={flashcard} />
       </CardContent>
       <CardFooter className="flex justify-around">
         <Button

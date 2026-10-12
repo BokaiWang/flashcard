@@ -11,11 +11,10 @@ import TestResultCardControls from "./TestResultCardControls";
 import useTestSession from "@/store/testSession";
 import { useShallow } from "zustand/react/shallow";
 import { testSessionPropertySelector } from "@/selector/testSession.selectors";
-import useLearningHistory from "@/store/learningHistoryStore";
-import { learningHistoryPropertySelector } from "@/selector/learningHistory.selectors";
 import { TableCell, TableRow } from "@/components/ui/table";
 import { ScrollArea, ScrollBar } from "../ui/scroll-area";
 import { cn } from "@/lib/utils";
+import useStudyCardsStore from "@/store/studyCardsStore";
 
 const chartConfig = {
   correct: { label: "Correct", color: "var(--color-green-600)" },
@@ -30,9 +29,9 @@ const TestResultCard: FC = () => {
     useShallow(testSessionPropertySelector),
   );
 
-  const { lastUsedCards } = useLearningHistory(
-    useShallow(learningHistoryPropertySelector),
-  );
+  const studyCards = useStudyCardsStore((state) => state.studyCards);
+  console.log({ studyCards });
+
   const { correct, wrong } = correctAnswers.reduce(
     (result, answer, index) => {
       return {
@@ -116,7 +115,7 @@ const TestResultCard: FC = () => {
         </ChartContainer>
         <div className="h-2/5 py-5">
           <ScrollArea className="h-full">
-            {lastUsedCards.map((card, index) => (
+            {studyCards.map((card, index) => (
               <TableRow key={card.id}>
                 <TableCell className="font-medium">{index + 1}</TableCell>
                 <TableCell

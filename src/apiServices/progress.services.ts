@@ -8,3 +8,11 @@ export const addProgresses = async (progresses: Progress[]) => {
 
   return response.data;
 };
+
+export const updateProgresses = async (progresses: Progress[]) => {
+  const response = await axiosInstance.patch("/flashcard-progresses", {
+    progresses,
+  });
+
+  return response.data;
+};

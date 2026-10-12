@@ -7,7 +7,7 @@ import type { LearningState, FlashcardType } from "@/types";
 interface Props {
   cardIndex: number;
   flashcard: FlashcardType;
-  onAnswerLearningState: (answer: LearningState) => void;
+  onAnswerLearningState: (learningState: LearningState) => void;
   isLastCard: boolean;
 }
 
