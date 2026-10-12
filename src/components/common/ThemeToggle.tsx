@@ -1,16 +1,9 @@
-import {
-  learningHistoryActionSelector,
-  learningHistoryPropertySelector,
-} from "@/selector/learningHistory.selectors";
 import useThemeMode from "@/store/themeModeStore";
 import { Moon, Sun } from "lucide-react";
-import { useShallow } from "zustand/react/shallow";
 
 const ThemeToggle = () => {
-  const { theme } = useThemeMode(useShallow(learningHistoryPropertySelector));
-  const { updateTheme } = useThemeMode(
-    useShallow(learningHistoryActionSelector),
-  );
+  const theme = useThemeMode((state) => state.theme);
+  const updateTheme = useThemeMode((state) => state.updateTheme);
 
   const onToggleTheme = () => {
     if (theme === "DARK") {
