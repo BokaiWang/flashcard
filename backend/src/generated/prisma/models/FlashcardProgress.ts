@@ -27,21 +27,21 @@ export type AggregateFlashcardProgress = {
 }
 
 export type FlashcardProgressAvgAggregateOutputType = {
-  incorrect: number | null
-  correct: number | null
+  incorrectCount: number | null
+  correctCount: number | null
   interval: number | null
 }
 
 export type FlashcardProgressSumAggregateOutputType = {
-  incorrect: number | null
-  correct: number | null
+  incorrectCount: number | null
+  correctCount: number | null
   interval: number | null
 }
 
 export type FlashcardProgressMinAggregateOutputType = {
   learningState: $Enums.LearningState | null
-  incorrect: number | null
-  correct: number | null
+  incorrectCount: number | null
+  correctCount: number | null
   createdAt: Date | null
   updatedAt: Date | null
   lastReviewedAt: Date | null
@@ -53,8 +53,8 @@ export type FlashcardProgressMinAggregateOutputType = {
 
 export type FlashcardProgressMaxAggregateOutputType = {
   learningState: $Enums.LearningState | null
-  incorrect: number | null
-  correct: number | null
+  incorrectCount: number | null
+  correctCount: number | null
   createdAt: Date | null
   updatedAt: Date | null
   lastReviewedAt: Date | null
@@ -66,8 +66,8 @@ export type FlashcardProgressMaxAggregateOutputType = {
 
 export type FlashcardProgressCountAggregateOutputType = {
   learningState: number
-  incorrect: number
-  correct: number
+  incorrectCount: number
+  correctCount: number
   createdAt: number
   updatedAt: number
   lastReviewedAt: number
@@ -80,21 +80,21 @@ export type FlashcardProgressCountAggregateOutputType = {
 
 
 export type FlashcardProgressAvgAggregateInputType = {
-  incorrect?: true
-  correct?: true
+  incorrectCount?: true
+  correctCount?: true
   interval?: true
 }
 
 export type FlashcardProgressSumAggregateInputType = {
-  incorrect?: true
-  correct?: true
+  incorrectCount?: true
+  correctCount?: true
   interval?: true
 }
 
 export type FlashcardProgressMinAggregateInputType = {
   learningState?: true
-  incorrect?: true
-  correct?: true
+  incorrectCount?: true
+  correctCount?: true
   createdAt?: true
   updatedAt?: true
   lastReviewedAt?: true
@@ -106,8 +106,8 @@ export type FlashcardProgressMinAggregateInputType = {
 
 export type FlashcardProgressMaxAggregateInputType = {
   learningState?: true
-  incorrect?: true
-  correct?: true
+  incorrectCount?: true
+  correctCount?: true
   createdAt?: true
   updatedAt?: true
   lastReviewedAt?: true
@@ -119,8 +119,8 @@ export type FlashcardProgressMaxAggregateInputType = {
 
 export type FlashcardProgressCountAggregateInputType = {
   learningState?: true
-  incorrect?: true
-  correct?: true
+  incorrectCount?: true
+  correctCount?: true
   createdAt?: true
   updatedAt?: true
   lastReviewedAt?: true
@@ -219,8 +219,8 @@ export type FlashcardProgressGroupByArgs<ExtArgs extends runtime.Types.Extension
 
 export type FlashcardProgressGroupByOutputType = {
   learningState: $Enums.LearningState
-  incorrect: number
-  correct: number
+  incorrectCount: number
+  correctCount: number
   createdAt: Date
   updatedAt: Date
   lastReviewedAt: Date | null
@@ -255,8 +255,8 @@ export type FlashcardProgressWhereInput = {
   OR?: Prisma.FlashcardProgressWhereInput[]
   NOT?: Prisma.FlashcardProgressWhereInput | Prisma.FlashcardProgressWhereInput[]
   learningState?: Prisma.EnumLearningStateFilter<"FlashcardProgress"> | $Enums.LearningState
-  incorrect?: Prisma.IntFilter<"FlashcardProgress"> | number
-  correct?: Prisma.IntFilter<"FlashcardProgress"> | number
+  incorrectCount?: Prisma.IntFilter<"FlashcardProgress"> | number
+  correctCount?: Prisma.IntFilter<"FlashcardProgress"> | number
   createdAt?: Prisma.DateTimeFilter<"FlashcardProgress"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"FlashcardProgress"> | Date | string
   lastReviewedAt?: Prisma.DateTimeNullableFilter<"FlashcardProgress"> | Date | string | null
@@ -270,8 +270,8 @@ export type FlashcardProgressWhereInput = {
 
 export type FlashcardProgressOrderByWithRelationInput = {
   learningState?: Prisma.SortOrder
-  incorrect?: Prisma.SortOrder
-  correct?: Prisma.SortOrder
+  incorrectCount?: Prisma.SortOrder
+  correctCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   lastReviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -289,8 +289,8 @@ export type FlashcardProgressWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.FlashcardProgressWhereInput[]
   NOT?: Prisma.FlashcardProgressWhereInput | Prisma.FlashcardProgressWhereInput[]
   learningState?: Prisma.EnumLearningStateFilter<"FlashcardProgress"> | $Enums.LearningState
-  incorrect?: Prisma.IntFilter<"FlashcardProgress"> | number
-  correct?: Prisma.IntFilter<"FlashcardProgress"> | number
+  incorrectCount?: Prisma.IntFilter<"FlashcardProgress"> | number
+  correctCount?: Prisma.IntFilter<"FlashcardProgress"> | number
   createdAt?: Prisma.DateTimeFilter<"FlashcardProgress"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"FlashcardProgress"> | Date | string
   lastReviewedAt?: Prisma.DateTimeNullableFilter<"FlashcardProgress"> | Date | string | null
@@ -304,8 +304,8 @@ export type FlashcardProgressWhereUniqueInput = Prisma.AtLeast<{
 
 export type FlashcardProgressOrderByWithAggregationInput = {
   learningState?: Prisma.SortOrder
-  incorrect?: Prisma.SortOrder
-  correct?: Prisma.SortOrder
+  incorrectCount?: Prisma.SortOrder
+  correctCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   lastReviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -325,8 +325,8 @@ export type FlashcardProgressScalarWhereWithAggregatesInput = {
   OR?: Prisma.FlashcardProgressScalarWhereWithAggregatesInput[]
   NOT?: Prisma.FlashcardProgressScalarWhereWithAggregatesInput | Prisma.FlashcardProgressScalarWhereWithAggregatesInput[]
   learningState?: Prisma.EnumLearningStateWithAggregatesFilter<"FlashcardProgress"> | $Enums.LearningState
-  incorrect?: Prisma.IntWithAggregatesFilter<"FlashcardProgress"> | number
-  correct?: Prisma.IntWithAggregatesFilter<"FlashcardProgress"> | number
+  incorrectCount?: Prisma.IntWithAggregatesFilter<"FlashcardProgress"> | number
+  correctCount?: Prisma.IntWithAggregatesFilter<"FlashcardProgress"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"FlashcardProgress"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"FlashcardProgress"> | Date | string
   lastReviewedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"FlashcardProgress"> | Date | string | null
@@ -338,8 +338,8 @@ export type FlashcardProgressScalarWhereWithAggregatesInput = {
 
 export type FlashcardProgressCreateInput = {
   learningState?: $Enums.LearningState
-  incorrect?: number
-  correct?: number
+  incorrectCount?: number
+  correctCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   lastReviewedAt?: Date | string | null
@@ -351,8 +351,8 @@ export type FlashcardProgressCreateInput = {
 
 export type FlashcardProgressUncheckedCreateInput = {
   learningState?: $Enums.LearningState
-  incorrect?: number
-  correct?: number
+  incorrectCount?: number
+  correctCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   lastReviewedAt?: Date | string | null
@@ -364,8 +364,8 @@ export type FlashcardProgressUncheckedCreateInput = {
 
 export type FlashcardProgressUpdateInput = {
   learningState?: Prisma.EnumLearningStateFieldUpdateOperationsInput | $Enums.LearningState
-  incorrect?: Prisma.IntFieldUpdateOperationsInput | number
-  correct?: Prisma.IntFieldUpdateOperationsInput | number
+  incorrectCount?: Prisma.IntFieldUpdateOperationsInput | number
+  correctCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -377,8 +377,8 @@ export type FlashcardProgressUpdateInput = {
 
 export type FlashcardProgressUncheckedUpdateInput = {
   learningState?: Prisma.EnumLearningStateFieldUpdateOperationsInput | $Enums.LearningState
-  incorrect?: Prisma.IntFieldUpdateOperationsInput | number
-  correct?: Prisma.IntFieldUpdateOperationsInput | number
+  incorrectCount?: Prisma.IntFieldUpdateOperationsInput | number
+  correctCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -390,8 +390,8 @@ export type FlashcardProgressUncheckedUpdateInput = {
 
 export type FlashcardProgressCreateManyInput = {
   learningState?: $Enums.LearningState
-  incorrect?: number
-  correct?: number
+  incorrectCount?: number
+  correctCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   lastReviewedAt?: Date | string | null
@@ -403,8 +403,8 @@ export type FlashcardProgressCreateManyInput = {
 
 export type FlashcardProgressUpdateManyMutationInput = {
   learningState?: Prisma.EnumLearningStateFieldUpdateOperationsInput | $Enums.LearningState
-  incorrect?: Prisma.IntFieldUpdateOperationsInput | number
-  correct?: Prisma.IntFieldUpdateOperationsInput | number
+  incorrectCount?: Prisma.IntFieldUpdateOperationsInput | number
+  correctCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -414,8 +414,8 @@ export type FlashcardProgressUpdateManyMutationInput = {
 
 export type FlashcardProgressUncheckedUpdateManyInput = {
   learningState?: Prisma.EnumLearningStateFieldUpdateOperationsInput | $Enums.LearningState
-  incorrect?: Prisma.IntFieldUpdateOperationsInput | number
-  correct?: Prisma.IntFieldUpdateOperationsInput | number
+  incorrectCount?: Prisma.IntFieldUpdateOperationsInput | number
+  correctCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -442,8 +442,8 @@ export type FlashcardProgressUserIdFlashcardIdCompoundUniqueInput = {
 
 export type FlashcardProgressCountOrderByAggregateInput = {
   learningState?: Prisma.SortOrder
-  incorrect?: Prisma.SortOrder
-  correct?: Prisma.SortOrder
+  incorrectCount?: Prisma.SortOrder
+  correctCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   lastReviewedAt?: Prisma.SortOrder
@@ -454,15 +454,15 @@ export type FlashcardProgressCountOrderByAggregateInput = {
 }
 
 export type FlashcardProgressAvgOrderByAggregateInput = {
-  incorrect?: Prisma.SortOrder
-  correct?: Prisma.SortOrder
+  incorrectCount?: Prisma.SortOrder
+  correctCount?: Prisma.SortOrder
   interval?: Prisma.SortOrder
 }
 
 export type FlashcardProgressMaxOrderByAggregateInput = {
   learningState?: Prisma.SortOrder
-  incorrect?: Prisma.SortOrder
-  correct?: Prisma.SortOrder
+  incorrectCount?: Prisma.SortOrder
+  correctCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   lastReviewedAt?: Prisma.SortOrder
@@ -474,8 +474,8 @@ export type FlashcardProgressMaxOrderByAggregateInput = {
 
 export type FlashcardProgressMinOrderByAggregateInput = {
   learningState?: Prisma.SortOrder
-  incorrect?: Prisma.SortOrder
-  correct?: Prisma.SortOrder
+  incorrectCount?: Prisma.SortOrder
+  correctCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   lastReviewedAt?: Prisma.SortOrder
@@ -486,8 +486,8 @@ export type FlashcardProgressMinOrderByAggregateInput = {
 }
 
 export type FlashcardProgressSumOrderByAggregateInput = {
-  incorrect?: Prisma.SortOrder
-  correct?: Prisma.SortOrder
+  incorrectCount?: Prisma.SortOrder
+  correctCount?: Prisma.SortOrder
   interval?: Prisma.SortOrder
 }
 
@@ -593,8 +593,8 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
 
 export type FlashcardProgressCreateWithoutUserInput = {
   learningState?: $Enums.LearningState
-  incorrect?: number
-  correct?: number
+  incorrectCount?: number
+  correctCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   lastReviewedAt?: Date | string | null
@@ -605,8 +605,8 @@ export type FlashcardProgressCreateWithoutUserInput = {
 
 export type FlashcardProgressUncheckedCreateWithoutUserInput = {
   learningState?: $Enums.LearningState
-  incorrect?: number
-  correct?: number
+  incorrectCount?: number
+  correctCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   lastReviewedAt?: Date | string | null
@@ -646,8 +646,8 @@ export type FlashcardProgressScalarWhereInput = {
   OR?: Prisma.FlashcardProgressScalarWhereInput[]
   NOT?: Prisma.FlashcardProgressScalarWhereInput | Prisma.FlashcardProgressScalarWhereInput[]
   learningState?: Prisma.EnumLearningStateFilter<"FlashcardProgress"> | $Enums.LearningState
-  incorrect?: Prisma.IntFilter<"FlashcardProgress"> | number
-  correct?: Prisma.IntFilter<"FlashcardProgress"> | number
+  incorrectCount?: Prisma.IntFilter<"FlashcardProgress"> | number
+  correctCount?: Prisma.IntFilter<"FlashcardProgress"> | number
   createdAt?: Prisma.DateTimeFilter<"FlashcardProgress"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"FlashcardProgress"> | Date | string
   lastReviewedAt?: Prisma.DateTimeNullableFilter<"FlashcardProgress"> | Date | string | null
@@ -659,8 +659,8 @@ export type FlashcardProgressScalarWhereInput = {
 
 export type FlashcardProgressCreateWithoutFlashcardInput = {
   learningState?: $Enums.LearningState
-  incorrect?: number
-  correct?: number
+  incorrectCount?: number
+  correctCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   lastReviewedAt?: Date | string | null
@@ -671,8 +671,8 @@ export type FlashcardProgressCreateWithoutFlashcardInput = {
 
 export type FlashcardProgressUncheckedCreateWithoutFlashcardInput = {
   learningState?: $Enums.LearningState
-  incorrect?: number
-  correct?: number
+  incorrectCount?: number
+  correctCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   lastReviewedAt?: Date | string | null
@@ -709,8 +709,8 @@ export type FlashcardProgressUpdateManyWithWhereWithoutFlashcardInput = {
 
 export type FlashcardProgressCreateManyUserInput = {
   learningState?: $Enums.LearningState
-  incorrect?: number
-  correct?: number
+  incorrectCount?: number
+  correctCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   lastReviewedAt?: Date | string | null
@@ -721,8 +721,8 @@ export type FlashcardProgressCreateManyUserInput = {
 
 export type FlashcardProgressUpdateWithoutUserInput = {
   learningState?: Prisma.EnumLearningStateFieldUpdateOperationsInput | $Enums.LearningState
-  incorrect?: Prisma.IntFieldUpdateOperationsInput | number
-  correct?: Prisma.IntFieldUpdateOperationsInput | number
+  incorrectCount?: Prisma.IntFieldUpdateOperationsInput | number
+  correctCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -733,8 +733,8 @@ export type FlashcardProgressUpdateWithoutUserInput = {
 
 export type FlashcardProgressUncheckedUpdateWithoutUserInput = {
   learningState?: Prisma.EnumLearningStateFieldUpdateOperationsInput | $Enums.LearningState
-  incorrect?: Prisma.IntFieldUpdateOperationsInput | number
-  correct?: Prisma.IntFieldUpdateOperationsInput | number
+  incorrectCount?: Prisma.IntFieldUpdateOperationsInput | number
+  correctCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -745,8 +745,8 @@ export type FlashcardProgressUncheckedUpdateWithoutUserInput = {
 
 export type FlashcardProgressUncheckedUpdateManyWithoutUserInput = {
   learningState?: Prisma.EnumLearningStateFieldUpdateOperationsInput | $Enums.LearningState
-  incorrect?: Prisma.IntFieldUpdateOperationsInput | number
-  correct?: Prisma.IntFieldUpdateOperationsInput | number
+  incorrectCount?: Prisma.IntFieldUpdateOperationsInput | number
+  correctCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -757,8 +757,8 @@ export type FlashcardProgressUncheckedUpdateManyWithoutUserInput = {
 
 export type FlashcardProgressCreateManyFlashcardInput = {
   learningState?: $Enums.LearningState
-  incorrect?: number
-  correct?: number
+  incorrectCount?: number
+  correctCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   lastReviewedAt?: Date | string | null
@@ -769,8 +769,8 @@ export type FlashcardProgressCreateManyFlashcardInput = {
 
 export type FlashcardProgressUpdateWithoutFlashcardInput = {
   learningState?: Prisma.EnumLearningStateFieldUpdateOperationsInput | $Enums.LearningState
-  incorrect?: Prisma.IntFieldUpdateOperationsInput | number
-  correct?: Prisma.IntFieldUpdateOperationsInput | number
+  incorrectCount?: Prisma.IntFieldUpdateOperationsInput | number
+  correctCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -781,8 +781,8 @@ export type FlashcardProgressUpdateWithoutFlashcardInput = {
 
 export type FlashcardProgressUncheckedUpdateWithoutFlashcardInput = {
   learningState?: Prisma.EnumLearningStateFieldUpdateOperationsInput | $Enums.LearningState
-  incorrect?: Prisma.IntFieldUpdateOperationsInput | number
-  correct?: Prisma.IntFieldUpdateOperationsInput | number
+  incorrectCount?: Prisma.IntFieldUpdateOperationsInput | number
+  correctCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -793,8 +793,8 @@ export type FlashcardProgressUncheckedUpdateWithoutFlashcardInput = {
 
 export type FlashcardProgressUncheckedUpdateManyWithoutFlashcardInput = {
   learningState?: Prisma.EnumLearningStateFieldUpdateOperationsInput | $Enums.LearningState
-  incorrect?: Prisma.IntFieldUpdateOperationsInput | number
-  correct?: Prisma.IntFieldUpdateOperationsInput | number
+  incorrectCount?: Prisma.IntFieldUpdateOperationsInput | number
+  correctCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -807,8 +807,8 @@ export type FlashcardProgressUncheckedUpdateManyWithoutFlashcardInput = {
 
 export type FlashcardProgressSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   learningState?: boolean
-  incorrect?: boolean
-  correct?: boolean
+  incorrectCount?: boolean
+  correctCount?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   lastReviewedAt?: boolean
@@ -822,8 +822,8 @@ export type FlashcardProgressSelect<ExtArgs extends runtime.Types.Extensions.Int
 
 export type FlashcardProgressSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   learningState?: boolean
-  incorrect?: boolean
-  correct?: boolean
+  incorrectCount?: boolean
+  correctCount?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   lastReviewedAt?: boolean
@@ -837,8 +837,8 @@ export type FlashcardProgressSelectCreateManyAndReturn<ExtArgs extends runtime.T
 
 export type FlashcardProgressSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   learningState?: boolean
-  incorrect?: boolean
-  correct?: boolean
+  incorrectCount?: boolean
+  correctCount?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   lastReviewedAt?: boolean
@@ -852,8 +852,8 @@ export type FlashcardProgressSelectUpdateManyAndReturn<ExtArgs extends runtime.T
 
 export type FlashcardProgressSelectScalar = {
   learningState?: boolean
-  incorrect?: boolean
-  correct?: boolean
+  incorrectCount?: boolean
+  correctCount?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   lastReviewedAt?: boolean
@@ -863,7 +863,7 @@ export type FlashcardProgressSelectScalar = {
   flashcardId?: boolean
 }
 
-export type FlashcardProgressOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"learningState" | "incorrect" | "correct" | "createdAt" | "updatedAt" | "lastReviewedAt" | "nextReviewAt" | "interval" | "userId" | "flashcardId", ExtArgs["result"]["flashcardProgress"]>
+export type FlashcardProgressOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"learningState" | "incorrectCount" | "correctCount" | "createdAt" | "updatedAt" | "lastReviewedAt" | "nextReviewAt" | "interval" | "userId" | "flashcardId", ExtArgs["result"]["flashcardProgress"]>
 export type FlashcardProgressInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   flashcard?: boolean | Prisma.FlashcardDefaultArgs<ExtArgs>
@@ -885,8 +885,8 @@ export type $FlashcardProgressPayload<ExtArgs extends runtime.Types.Extensions.I
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     learningState: $Enums.LearningState
-    incorrect: number
-    correct: number
+    incorrectCount: number
+    correctCount: number
     createdAt: Date
     updatedAt: Date
     lastReviewedAt: Date | null
@@ -977,8 +977,8 @@ export interface FlashcardProgressDelegate<ExtArgs extends runtime.Types.Extensi
    * // Get first 10 FlashcardProgresses
    * const flashcardProgresses = await prisma.flashcardProgress.findMany({ take: 10 })
    * 
-   * // Only select the `incorrect`
-   * const flashcardProgressWithIncorrectOnly = await prisma.flashcardProgress.findMany({ select: { incorrect: true } })
+   * // Only select the `incorrectCount`
+   * const flashcardProgressWithIncorrectCountOnly = await prisma.flashcardProgress.findMany({ select: { incorrectCount: true } })
    * 
    */
   findMany<T extends FlashcardProgressFindManyArgs>(args?: Prisma.SelectSubset<T, FlashcardProgressFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FlashcardProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -1022,9 +1022,9 @@ export interface FlashcardProgressDelegate<ExtArgs extends runtime.Types.Extensi
    *   ]
    * })
    * 
-   * // Create many FlashcardProgresses and only return the `incorrect`
-   * const flashcardProgressWithIncorrectOnly = await prisma.flashcardProgress.createManyAndReturn({
-   *   select: { incorrect: true },
+   * // Create many FlashcardProgresses and only return the `incorrectCount`
+   * const flashcardProgressWithIncorrectCountOnly = await prisma.flashcardProgress.createManyAndReturn({
+   *   select: { incorrectCount: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -1113,9 +1113,9 @@ export interface FlashcardProgressDelegate<ExtArgs extends runtime.Types.Extensi
    *   ]
    * })
    * 
-   * // Update zero or more FlashcardProgresses and only return the `incorrect`
-   * const flashcardProgressWithIncorrectOnly = await prisma.flashcardProgress.updateManyAndReturn({
-   *   select: { incorrect: true },
+   * // Update zero or more FlashcardProgresses and only return the `incorrectCount`
+   * const flashcardProgressWithIncorrectCountOnly = await prisma.flashcardProgress.updateManyAndReturn({
+   *   select: { incorrectCount: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1320,8 +1320,8 @@ export interface Prisma__FlashcardProgressClient<T, Null = never, ExtArgs extend
  */
 export interface FlashcardProgressFieldRefs {
   readonly learningState: Prisma.FieldRef<"FlashcardProgress", 'LearningState'>
-  readonly incorrect: Prisma.FieldRef<"FlashcardProgress", 'Int'>
-  readonly correct: Prisma.FieldRef<"FlashcardProgress", 'Int'>
+  readonly incorrectCount: Prisma.FieldRef<"FlashcardProgress", 'Int'>
+  readonly correctCount: Prisma.FieldRef<"FlashcardProgress", 'Int'>
   readonly createdAt: Prisma.FieldRef<"FlashcardProgress", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"FlashcardProgress", 'DateTime'>
   readonly lastReviewedAt: Prisma.FieldRef<"FlashcardProgress", 'DateTime'>

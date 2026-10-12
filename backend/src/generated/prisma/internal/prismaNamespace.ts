@@ -878,8 +878,8 @@ export type DeckFlashcardScalarFieldEnum = (typeof DeckFlashcardScalarFieldEnum)
 
 export const FlashcardProgressScalarFieldEnum = {
   learningState: 'learningState',
-  incorrect: 'incorrect',
-  correct: 'correct',
+  incorrectCount: 'incorrectCount',
+  correctCount: 'correctCount',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   lastReviewedAt: 'lastReviewedAt',

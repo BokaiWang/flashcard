@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { DatabaseService } from '../database/database.service.js';
-import { FlashcardProgressUpdateInput } from '../generated/prisma/models.js';
 import { CreateFlashcardProgressDto } from './dto/create-flashcard-progress.dto.js';
+import { UpdateFlashcardProgressDto } from './dto/update-flashcard-progress.dto.js';
 
 @Injectable()
 export class FlashcardProgressesService {
@@ -32,23 +32,27 @@ export class FlashcardProgressesService {
   }) {
     return this.databaseService.flashcardProgress.createMany({
       data: createManyFlashcardProgressesDto.progresses,
+      skipDuplicates: true,
     });
   }
 
-  async updateFlashcardProgress(
-    userId: string,
-    cardId: string,
-    updateFlashcardProgressDto: FlashcardProgressUpdateInput,
-  ) {
-    return this.databaseService.flashcardProgress.update({
-      where: {
-        userId_flashcardId: {
-          userId,
-          flashcardId: cardId,
-        },
-      },
-      data: updateFlashcardProgressDto,
-    });
+  async updateFlashcardProgress(updateFlashcardProgressDto: {
+    progresses: UpdateFlashcardProgressDto[];
+  }) {
+    return this.databaseService.$transaction(
+      updateFlashcardProgressDto.progresses.map((progress) => {
+        const { userId, flashcardId } = progress;
+        return this.databaseService.flashcardProgress.update({
+          where: {
+            userId_flashcardId: {
+              userId: userId!,
+              flashcardId: flashcardId!,
+            },
+          },
+          data: progress,
+        });
+      }),
+    );
   }
 
   async deleteFlashcardProgress(params: { userId: string; cardId: string }) {

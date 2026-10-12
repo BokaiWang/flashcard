@@ -45,16 +45,15 @@ export class FlashcardProgressesController {
     );
   }
 
-  @Patch(':cardId')
+  @Patch()
   @UsePipes(ValidationPipe)
   update(
-    @Param('cardId') cardId: string,
-    @Query('userId') userId: string,
-    @Body() updateFlashcardProgressDto: UpdateFlashcardProgressDto,
+    @Body()
+    updateFlashcardProgressDto: {
+      progresses: UpdateFlashcardProgressDto[];
+    },
   ) {
     return this.flashcardProgressesService.updateFlashcardProgress(
-      userId,
-      cardId,
       updateFlashcardProgressDto,
     );
   }
