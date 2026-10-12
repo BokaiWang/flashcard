@@ -1,4 +1,4 @@
-import { type FC } from "react";
+import { useEffect, type FC } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PieChart, Pie, Label } from "recharts";
 import {
@@ -15,6 +15,9 @@ import { TableCell, TableRow } from "@/components/ui/table";
 import { ScrollArea, ScrollBar } from "../ui/scroll-area";
 import { cn } from "@/lib/utils";
 import useStudyCardsStore from "@/store/studyCardsStore";
+import { useMutation } from "@tanstack/react-query";
+import type { Progress } from "@/types";
+import { updateProgresses } from "@/apiServices/progress.services";
 
 const chartConfig = {
   correct: { label: "Correct", color: "var(--color-green-600)" },
@@ -30,7 +33,12 @@ const TestResultCard: FC = () => {
   );
 
   const studyCards = useStudyCardsStore((state) => state.studyCards);
-  console.log({ studyCards });
+
+  const { mutate: updateFlashcardProgresses } = useMutation({
+    mutationFn: (progresses: Progress[]) => {
+      return updateProgresses(progresses);
+    },
+  });
 
   const { correct, wrong } = correctAnswers.reduce(
     (result, answer, index) => {
@@ -60,6 +68,10 @@ const TestResultCard: FC = () => {
   const correctPercentage = ((correct / correctAnswers.length) * 100).toFixed(
     1,
   );
+
+  useEffect(() => {
+    updateFlashcardProgresses(studyCards.map((card) => card.flashcardProgress));
+  }, [updateFlashcardProgresses, studyCards]);
 
   return (
     <Card className="bg-amber-100 dark:bg-slate-950 flex flex-col w-full h-full">
