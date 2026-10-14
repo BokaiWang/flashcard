@@ -76,7 +76,7 @@ export class FlashcardsService {
         ...getFlashcardProgressesQueryBasedOnMode(),
       },
     });
-    console.log({ flashcards });
+
     return sampleSize(flashcards, count);
   }
 

@@ -371,10 +371,6 @@ export type DeckUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.DeckScalarWhereInput | Prisma.DeckScalarWhereInput[]
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type DeckCreateNestedOneWithoutFlashcardsInput = {
   create?: Prisma.XOR<Prisma.DeckCreateWithoutFlashcardsInput, Prisma.DeckUncheckedCreateWithoutFlashcardsInput>
   connectOrCreate?: Prisma.DeckCreateOrConnectWithoutFlashcardsInput
