@@ -14,7 +14,7 @@ export class UsersService {
     return this.databaseService.user.findMany();
   }
 
-  async findOne(id: string) {
+  async findOneById(id: string) {
     return this.databaseService.user.findUnique({ where: { id } });
   }
 

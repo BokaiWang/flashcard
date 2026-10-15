@@ -6,9 +6,25 @@ import { DatabaseModule } from './database/database.module.js';
 import { FlashcardsModule } from './flashcards/flashcards.module.js';
 import { FlashcardProgressesModule } from './flashcard-progresses/flashcard-progresses.module.js';
 import { UsersModule } from './users/users.module.js';
+import { AuthModule } from './auth/auth.module.js';
+import { AuthenticationModule } from '@nestjs/authentication';
 
 @Module({
-  imports: [DecksModule, DatabaseModule, FlashcardsModule, FlashcardProgressesModule, UsersModule],
+  imports: [
+    AuthenticationModule.forRoot({
+      session: {
+        absoluteTtl: '14d',
+        idleTtl: '3d',
+      },
+    }),
+    DecksModule,
+    DatabaseModule,
+    FlashcardsModule,
+    FlashcardProgressesModule,
+    UsersModule,
+    AuthModule,
+  ],
+
   controllers: [AppController],
   providers: [AppService],
 })
