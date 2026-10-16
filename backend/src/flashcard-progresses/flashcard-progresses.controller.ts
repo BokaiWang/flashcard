@@ -7,8 +7,6 @@ import {
   Patch,
   Post,
   Query,
-  UsePipes,
-  ValidationPipe,
 } from '@nestjs/common';
 import { FlashcardProgressesService } from './flashcard-progresses.service.js';
 import { CreateFlashcardProgressDto } from './dto/create-flashcard-progress.dto.js';
@@ -33,7 +31,6 @@ export class FlashcardProgressesController {
   }
 
   @Post()
-  @UsePipes(ValidationPipe)
   create(
     @Body()
     createManyFlashcardProgressesDto: {
@@ -46,7 +43,6 @@ export class FlashcardProgressesController {
   }
 
   @Patch()
-  @UsePipes(ValidationPipe)
   update(
     @Body()
     updateFlashcardProgressDto: {

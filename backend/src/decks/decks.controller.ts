@@ -3,45 +3,99 @@ import {
   Controller,
   Delete,
   Get,
+  NotFoundException,
   Param,
   Patch,
   Post,
-  Query,
-  UsePipes,
-  ValidationPipe,
 } from '@nestjs/common';
 import { DecksService } from './decks.service.js';
 import { CreateDeckDto } from './dto/create-deck.dto.js';
 import { UpdateDeckDto } from './dto/update-deck.dto.js';
+import { AuthorizationService, Can } from '@nestjs/authorization';
+import { type AuthenticatedUser, DecksPolicy } from './decks-policy.js';
+import { CurrentUser } from '@nestjs/authentication';
 
 @Controller('decks')
 export class DecksController {
-  constructor(private readonly decksService: DecksService) {}
+  constructor(
+    private readonly decksService: DecksService,
+    private readonly authorizationService: AuthorizationService,
+  ) {}
 
   @Get()
-  findAll(@Query('userId') userId: string) {
-    return this.decksService.findAllDecks(userId);
+  @Can.Anyone()
+  findAll(@CurrentUser() user: AuthenticatedUser) {
+    return this.decksService.findAllDecks(user.id);
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.decksService.findOneDeck(id);
+  @Can.Anyone()
+  async findOne(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+  ) {
+    const deck = await this.decksService.findOneDeck(id);
+    if (!deck) {
+      throw new NotFoundException('Deck not found');
+    }
+
+    await this.authorizationService.authorize(
+      DecksPolicy,
+      'readOneDeck',
+      user,
+      deck,
+    );
+
+    return deck;
   }
 
   @Post()
-  @UsePipes(ValidationPipe)
-  create(@Body() createDeckDto: CreateDeckDto) {
-    return this.decksService.createDeck(createDeckDto);
+  @Can(DecksPolicy, 'create')
+  async create(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() createDeckDto: CreateDeckDto,
+  ) {
+    return this.decksService.createDeck(user.id, createDeckDto);
   }
 
   @Patch(':id')
-  @UsePipes(ValidationPipe)
-  update(@Param('id') id: string, @Body() updateDeckDto: UpdateDeckDto) {
+  @Can.Anyone()
+  async update(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+    @Body() updateDeckDto: UpdateDeckDto,
+  ) {
+    const deck = await this.decksService.findOneDeck(id);
+    if (!deck) {
+      throw new NotFoundException('Deck not found');
+    }
+
+    await this.authorizationService.authorize(
+      DecksPolicy,
+      'update',
+      user,
+      deck,
+    );
     return this.decksService.updateDeck(id, updateDeckDto);
   }
 
   @Delete(':id')
-  delete(@Param('id') id: string) {
+  @Can.Anyone()
+  async delete(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+  ) {
+    const deck = await this.decksService.findOneDeck(id);
+    if (!deck) {
+      throw new NotFoundException('Deck not found');
+    }
+
+    await this.authorizationService.authorize(
+      DecksPolicy,
+      'delete',
+      user,
+      deck,
+    );
     return this.decksService.deleteDeck(id);
   }
 }

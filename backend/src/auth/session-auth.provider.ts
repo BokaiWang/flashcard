@@ -20,7 +20,16 @@ export class SessionAuth extends SessionCookieProvider<User> {
 
   // Called for every request with a live session cookie.
   // Returning null (the user was deleted) ends the session.
-  validate(session: SessionRecord) {
-    return this.usersService.findOneById(session.userId);
+  async validate(session: SessionRecord) {
+    const user = await this.usersService.findOneById(session.userId);
+    if (!user) {
+      return null;
+    }
+    return {
+      email: user.email,
+      lastName: user.lastName,
+      firstName: user.firstName,
+      id: user.id,
+    };
   }
 }

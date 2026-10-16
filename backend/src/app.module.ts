@@ -8,6 +8,7 @@ import { FlashcardProgressesModule } from './flashcard-progresses/flashcard-prog
 import { UsersModule } from './users/users.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { AuthenticationModule } from '@nestjs/authentication';
+import { AuthorizationModule } from '@nestjs/authorization';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { AuthenticationModule } from '@nestjs/authentication';
         idleTtl: '3d',
       },
     }),
+    AuthorizationModule.forRoot(),
     DecksModule,
     DatabaseModule,
     FlashcardsModule,

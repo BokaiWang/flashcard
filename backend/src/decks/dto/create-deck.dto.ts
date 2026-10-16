@@ -5,7 +5,4 @@ export class CreateDeckDto {
   @IsString()
   @MaxLength(100)
   name: string;
-
-  @IsString()
-  ownerId?: string;
 }

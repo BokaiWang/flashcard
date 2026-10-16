@@ -4,11 +4,9 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { DatabaseService } from '../database/database.service.js';
-import {
-  type DeckCreateInput,
-  type DeckUpdateInput,
-} from '../generated/prisma/models/Deck.js';
 import { Prisma } from '../generated/prisma/client.js';
+import { CreateDeckDto } from './dto/create-deck.dto.js';
+import { UpdateDeckDto } from './dto/update-deck.dto.js';
 
 @Injectable()
 export class DecksService {
@@ -55,10 +53,10 @@ export class DecksService {
     };
   }
 
-  async createDeck(createDeckDto: DeckCreateInput) {
+  async createDeck(userId: string, createDeckDto: CreateDeckDto) {
     try {
       return await this.databaseService.deck.create({
-        data: createDeckDto,
+        data: { ...createDeckDto, ownerId: userId },
       });
     } catch (error) {
       if (
@@ -73,7 +71,7 @@ export class DecksService {
     }
   }
 
-  async updateDeck(id: string, updateDeckDto: DeckUpdateInput) {
+  async updateDeck(id: string, updateDeckDto: UpdateDeckDto) {
     try {
       return await this.databaseService.deck.update({
         where: { id },
