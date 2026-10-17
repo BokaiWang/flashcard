@@ -11,6 +11,7 @@ import {
 import { FlashcardProgressesService } from './flashcard-progresses.service.js';
 import { CreateFlashcardProgressDto } from './dto/create-flashcard-progress.dto.js';
 import { UpdateFlashcardProgressDto } from './dto/update-flashcard-progress.dto.js';
+import { Can } from '@nestjs/authorization';
 
 @Controller('flashcard-progresses')
 export class FlashcardProgressesController {
@@ -18,11 +19,13 @@ export class FlashcardProgressesController {
     private readonly flashcardProgressesService: FlashcardProgressesService,
   ) {}
   @Get()
+  @Can.Anyone()
   findAll(@Query('userId') userId: string) {
     return this.flashcardProgressesService.findAllFlashcardProgresses(userId);
   }
 
   @Get(':cardId')
+  @Can.Anyone()
   findOne(@Param('cardId') cardId: string, @Query('userId') userId: string) {
     return this.flashcardProgressesService.findUniqueFlashcardProgress({
       userId,
@@ -31,6 +34,7 @@ export class FlashcardProgressesController {
   }
 
   @Post()
+  @Can.Anyone()
   create(
     @Body()
     createManyFlashcardProgressesDto: {
@@ -43,6 +47,7 @@ export class FlashcardProgressesController {
   }
 
   @Patch()
+  @Can.Anyone()
   update(
     @Body()
     updateFlashcardProgressDto: {
@@ -55,6 +60,7 @@ export class FlashcardProgressesController {
   }
 
   @Delete(':cardId')
+  @Can.Anyone()
   delete(@Param('cardId') cardId: string, @Query('userId') userId: string) {
     return this.flashcardProgressesService.deleteFlashcardProgress({
       userId,
