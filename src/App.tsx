@@ -9,6 +9,7 @@ import LearningResultPage from "./pages/LearningResultPage";
 import Layout from "./components/common/Layout";
 import { useEffect } from "react";
 import useThemeMode from "./store/themeModeStore";
+import LandingPage from "./pages/LandingPage";
 
 const queryClient = new QueryClient();
 
@@ -25,8 +26,9 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <Routes>
+          <Route index element={<LandingPage />} />
           <Route element={<Layout />}>
-            <Route
+            {/* <Route
               index
               element={
                 <Navigate
@@ -34,7 +36,7 @@ function App() {
                   replace
                 />
               }
-            />
+            /> */}
             <Route
               path={removeRoutePrefixForwardSlash(Router.homePage)}
               element={<HomePage />}

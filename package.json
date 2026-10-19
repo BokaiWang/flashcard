@@ -12,6 +12,7 @@
     "dev:all": "concurrently -n frontend,backend \"yarn dev\" \"yarn dev:backend\""
   },
   "dependencies": {
+    "@base-ui/react": "^1.9.0",
     "@fontsource-variable/inter": "^5.2.8",
     "@fontsource-variable/public-sans": "^5.2.7",
     "@redux-devtools/extension": "^4.0.0",
@@ -28,8 +29,9 @@
     "radix-ui": "^1.4.3",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
+    "react-is": "^19",
     "react-router": "^7.13.1",
-    "recharts": "2.15.4",
+    "recharts": "3.8.0",
     "shadcn": "^4.0.8",
     "tailwind-merge": "^3.5.0",
     "tailwindcss": "^4.2.1",
@@ -42,6 +44,7 @@
     "@types/node": "^24.12.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
+    "@types/react-is": "^19",
     "@vitejs/plugin-react": "^6.0.0",
     "concurrently": "^10.0.6",
     "eslint": "^9.39.4",
