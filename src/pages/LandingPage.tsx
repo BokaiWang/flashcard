@@ -10,8 +10,114 @@ import {
   ChartColumn,
   Zap,
   Heart,
+  Check,
 } from "lucide-react";
 import LandingPageMenu from "@/components/LandingPageMenu";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { cn } from "@/lib/utils";
+
+const ButtonActions = [
+  {
+    iconComponent: UserPlus,
+    action: "Sign up",
+    hint: "Save your progress",
+    primary: true,
+  },
+  {
+    iconComponent: LogIn,
+    action: "Sign in",
+    hint: "Access your account",
+    primary: false,
+  },
+  {
+    iconComponent: Play,
+    action: "Continue as guest",
+    hint: "Try it without an account",
+    primary: false,
+  },
+] as const;
+
+const Features = [
+  {
+    title: "JLPT-focused",
+    iconComponent: BookOpen,
+    iconBgColor: "bg-sky-100",
+    iconColor: "text-blue-600",
+    hint: "Curated vocabulary for N5 - N1 with kanji, readings, and example sentences",
+  },
+  {
+    title: "Track your progress",
+    iconComponent: ChartColumn,
+    iconBgColor: "bg-emerald-100",
+    iconColor: "text-green-600",
+    hint: "See your learning history and focus on what you need to review",
+  },
+  {
+    title: "Study smarter",
+    iconComponent: Zap,
+    iconBgColor: "bg-amber-100",
+    iconColor: "text-yellow-600",
+    hint: "Multiple study modes including review, test, and custom decks",
+  },
+  {
+    title: "JLPT-focused",
+    iconComponent: Heart,
+    iconBgColor: "bg-rose-100",
+    iconColor: "text-red-600",
+    hint: "A clean, focused interface designed for an enjoyable learning experience",
+  },
+] as const;
+
+const Accordions = [
+  {
+    triggerIcon: Sprout,
+    iconBgColor: "bg-emerald-100",
+    iconColor: "text-green-600",
+    title: "Continue as guest?",
+    hint: "Try the app immediately without creating an account",
+    details: [
+      "Study all public word decks",
+      "Try different study modes",
+      "No sign-up required",
+    ],
+    buttonText: "Continue as guest",
+    recommended: false,
+  },
+  {
+    triggerIcon: UserPlus,
+    iconBgColor: "bg-sky-100",
+    iconColor: "text-blue-600",
+    title: "Sign up",
+    hint: "Create a free account to save your progress and customize your learning experience",
+    details: [
+      "Save your learning history",
+      "Create custom decks",
+      "Track your progress",
+      "Access across devices",
+    ],
+    buttonText: "Sign up",
+    recommended: true,
+  },
+  {
+    triggerIcon: LogIn,
+    iconBgColor: "bg-zinc-100",
+    iconColor: "text-black",
+    title: "Sign in",
+    hint: "Already have an account? Sing in to continue your learning journey",
+    details: [
+      "Access your saved progress",
+      "Sync across devices",
+      "Continue where you left off",
+    ],
+    buttonText: "Sign in",
+    recommended: false,
+  },
+] as const;
 
 const LandingPage = () => {
   return (
@@ -37,78 +143,111 @@ const LandingPage = () => {
               progress, review smarter, and build real Japanese skills.
             </p>
             <div className="flex flex-col md:flex-row gap-3">
-              <Button className={"py-7 px-4"}>
-                <UserPlus className="mr-3 size-6" />
-                <div className="flex flex-col items-start">
-                  <p>Sign up</p>
-                  <p>Save your progress</p>
-                </div>
-              </Button>
-              <Button variant={"outline"} className={"py-7 px-4"}>
-                <LogIn className="mr-3 size-6" />
-                <div className="flex flex-col items-start">
-                  <p>Sign in</p>
-                  <p>Access your account</p>
-                </div>
-              </Button>
-              <Button variant={"outline"} className={"py-7 px-4"}>
-                <Play className="mr-3 size-6" />
-                <div className="flex flex-col items-start">
-                  <p>Continue as guest</p>
-                  <p>Try it without an account</p>
-                </div>
-              </Button>
+              {ButtonActions.map(
+                ({ iconComponent: Icon, action, hint, primary }) => (
+                  <Button
+                    key={action}
+                    variant={primary ? "default" : "outline"}
+                    className={"py-7 px-4"}
+                  >
+                    <Icon className="mr-3 size-6" />
+                    <div className="flex flex-col items-start">
+                      <p>{action}</p>
+                      <p>{hint}</p>
+                    </div>
+                  </Button>
+                ),
+              )}
             </div>
           </div>
           <div className="md:flex-1 bg-amber-700 h-60"></div>
         </div>
         <div className="flex md:justify-between gap-2 my-2">
-          <section className="bg-white flex-1 text-center rounded-md p-2 max-w-72">
-            <div className="m-auto rounded-full size-12 flex items-center justify-center bg-sky-100">
-              <BookOpen className="size-6 text-blue-600" />
-            </div>
-            <header className="text-sm md:text-lg font-semibold">
-              JLPT-focused
-            </header>
-            <p className="md:text-sm text-muted-foreground text-xs">
-              Curated vocabulary for N5 - N1 with kanji, readings, and example
-              sentences
-            </p>
-          </section>
-          <section className="bg-white flex-1 text-center rounded-md p-2 max-w-64">
-            <div className="m-auto rounded-full size-12 flex items-center justify-center bg-emerald-100">
-              <ChartColumn className="size-6 text-green-600" />
-            </div>
-            <header className="text-sm md:text-lg font-semibold">
-              Track your progress
-            </header>
-            <p className="text-xs md:text-sm text-muted-foreground">
-              See your learning history and focus on what you need to review
-            </p>
-          </section>
-          <section className="bg-white flex-1 text-center rounded-md p-2 max-w-64">
-            <div className="m-auto rounded-full size-12 flex items-center justify-center bg-amber-100">
-              <Zap className="size-6 text-yellow-600" />
-            </div>
-            <header className="text-sm md:text-lg font-semibold">
-              Study smarter
-            </header>
-            <p className="md:text-sm text-xs text-muted-foreground">
-              Multiple study modes including review, test, and custom decks
-            </p>
-          </section>
-          <section className="bg-white flex-1 text-center rounded-md p-2 max-w-64">
-            <div className="m-auto rounded-full size-12 flex items-center justify-center bg-rose-100">
-              <Heart className="size-6 text-red-600" />
-            </div>
-            <header className="text-sm md:text-lg font-semibold">
-              Beautiful and simple
-            </header>
-            <p className="md:text-sm text-xs text-muted-foreground">
-              A clean, focused interface designed for an enjoyable learning
-              experience
-            </p>
-          </section>
+          {Features.map(
+            ({ title, hint, iconComponent: Icon, iconBgColor, iconColor }) => (
+              <section
+                key={title}
+                className="bg-white flex-1 text-center rounded-md p-2 max-w-72"
+              >
+                <div
+                  className={cn(
+                    "m-auto rounded-full size-12 flex items-center justify-center bg-sky-100",
+                    iconBgColor,
+                  )}
+                >
+                  <Icon className={cn("size-6", iconColor)} />
+                </div>
+                <header className="text-sm md:text-lg font-semibold">
+                  {title}
+                </header>
+                <p className="md:text-sm text-muted-foreground text-xs">
+                  {hint}
+                </p>
+              </section>
+            ),
+          )}
+        </div>
+        <div className="flex flex-col justify-center items-center gap-2">
+          <Badge className="p-4 bg-violet-100 text-primary">
+            Choose how you want to start
+          </Badge>
+          <p className="text-2xl font-semibold">Three ways to get started</p>
+          {Accordions.map(
+            ({
+              triggerIcon: Icon,
+              iconBgColor,
+              iconColor,
+              buttonText,
+              title,
+              hint,
+              details,
+              recommended,
+            }) => (
+              <Accordion key={title} className={"bg-white border rounded-lg"}>
+                <AccordionItem value="guest">
+                  <AccordionTrigger
+                    className={"flex justify-center items-center gap-2 p-2"}
+                  >
+                    <div
+                      className={cn(
+                        "shrink-0 rounded-md size-10 flex items-center justify-center bg-emerald-50",
+                        iconBgColor,
+                      )}
+                    >
+                      <Icon className={iconColor} />
+                    </div>
+                    <div className="flex flex-col">
+                      <div className="flex justify-between">
+                        <p>{title}</p>
+                        {recommended && <Badge>Recommended</Badge>}
+                      </div>
+                      <p className="text-muted-foreground">{hint}</p>
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent className={"flex flex-col gap-1"}>
+                    <div
+                      className={
+                        "text-muted-foreground flex flex-col gap-1 p-2"
+                      }
+                    >
+                      {details.map((text) => (
+                        <span key={text} className="flex items-center gap-2">
+                          <Check className="text-emerald-500 size-4" />
+                          {text}
+                        </span>
+                      ))}
+                    </div>
+                    <Button
+                      className={"mx-5"}
+                      variant={recommended ? "default" : "outline"}
+                    >
+                      {buttonText}
+                    </Button>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            ),
+          )}
         </div>
       </section>
     </div>

@@ -14,7 +14,7 @@ const LandingPageMenu = () => {
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
-            <div className="md:hidden flex justify-end">
+            <div className="md:hidden flex justify-end sticky top-0">
               <Button variant="ghost">
                 <Menu />
               </Button>
