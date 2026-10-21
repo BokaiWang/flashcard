@@ -3,6 +3,7 @@ import LandingPageMenu from "@/components/LandingPageMenu";
 import HeroSection from "@/components/HeroSection";
 import FeaturesSection from "@/components/FeaturesSection";
 import AccordionsSection from "@/components/AccordionsSection";
+import FooterSection from "@/components/FooterSection";
 
 const LandingPage = () => {
   return (
@@ -11,19 +12,22 @@ const LandingPage = () => {
       <main className="">
         <div className="relative isolate overflow-hidden">
           <div className="absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat bg-[url(/image/japanese-landscape-mobile.webp)] md:bg-[url(/image/japanese-landscape-desktop.webp)]" />
-          <div className="px-30">
+          <div className="px-5 md:px-30">
             <HeroSection />
             <FeaturesSection />
           </div>
         </div>
 
-        <div className="flex flex-col justify-center items-center gap-2 px-30">
+        <div className="flex flex-col justify-center items-center gap-2 px-5 md:px-30">
           <Badge className="p-4 bg-violet-100 text-primary">
             Choose how you want to start
           </Badge>
           <p className="text-2xl font-semibold">Three ways to get started</p>
           <AccordionsSection />
         </div>
+        <footer className="bg-violet-50 py-3 px-5 md:px-30">
+          <FooterSection />
+        </footer>
       </main>
     </div>
   );

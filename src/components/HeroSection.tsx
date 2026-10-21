@@ -1,28 +1,8 @@
 import { Badge } from "./ui/badge";
-import { LogIn, Play, Sprout, UserPlus } from "lucide-react";
+import { Sprout } from "lucide-react";
 import { Button } from "./ui/button";
 import { cn } from "cn";
-
-const ButtonActions = [
-  {
-    iconComponent: UserPlus,
-    action: "Sign up",
-    hint: "Save your progress",
-    primary: true,
-  },
-  {
-    iconComponent: LogIn,
-    action: "Sign in",
-    hint: "Access your account",
-    primary: false,
-  },
-  {
-    iconComponent: Play,
-    action: "Continue as guest",
-    hint: "Try it without an account",
-    primary: false,
-  },
-] as const;
+import { ButtonActions } from "@/data/landingPage.constants";
 
 const HeroSection = () => {
   return (
