@@ -11,9 +11,11 @@ import InputComponent from "./common/InputComponent";
 import { Button, buttonVariants } from "./ui/button";
 import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { routes } from "@/routes.constants";
 import { cn } from "cn";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { signIn } from "@/apiServices/user.apiServices";
 
 const formSchema = z.object({
   email: z.email(),
@@ -23,6 +25,18 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 const SignInForm = () => {
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const { mutate: signInUser } = useMutation({
+    mutationFn: (credentials: { email: string; password: string }) => {
+      return signIn(credentials);
+    },
+    onSuccess: (user) => {
+      queryClient.setQueryData(["currentUser"], user);
+      navigate(routes.homePage, { replace: true });
+    },
+  });
+
   const { control, handleSubmit } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -32,7 +46,7 @@ const SignInForm = () => {
   });
 
   const submitHandler: SubmitHandler<FormValues> = (formValues) => {
-    console.log(formValues);
+    signInUser(formValues);
   };
 
   return (

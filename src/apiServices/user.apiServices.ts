@@ -8,3 +8,11 @@ export const signUp = async (user: User) => {
 
   return response.data;
 };
+
+export const signIn = async (credentials:{email:string, password:string}) => {
+  const response = await axiosInstance.post("/auth/sign-in", {
+    ...credentials,
+  });
+
+  return response.data;
+};
