@@ -2,7 +2,7 @@ import { Field, FieldError, FieldGroup } from "@/components/ui/field";
 import InputComponent from "./common/InputComponent";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm, type SubmitHandler } from "react-hook-form";
-import * as z from "zod";
+import z from "zod";
 import {
   Card,
   CardContent,
@@ -10,13 +10,16 @@ import {
   CardFooter,
   CardTitle,
 } from "./ui/card";
-import { Button } from "./ui/button";
+import { Button, buttonVariants } from "./ui/button";
+import { cn } from "cn";
+import { Link } from "react-router";
+import { routes } from "@/routes.constants";
 
 const formSchema = z.object({
-  firstName: z.string(),
-  lastName: z.string(),
+  firstName: z.string().trim().min(1),
+  lastName: z.string().trim().min(1),
   email: z.email(),
-  password: z.string(),
+  password: z.string().trim().min(1),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -143,24 +146,31 @@ const SignUpForm = () => {
           <Button type="submit" form="signUpForm">
             Create account
           </Button>
-          <Button type="button" variant={"outline"}>
+          <Link
+            to={routes.signInPage}
+            className={cn(buttonVariants({ variant: "outline" }))}
+          >
             Already have an account? Sign in
-          </Button>
+          </Link>
           <div className="flex justify-center items-center">
-            <Button
-              type="button"
-              variant={"ghost"}
-              className={"text-xs text-muted-foreground"}
+            <Link
+              to={routes.homePage}
+              className={cn(
+                buttonVariants({ variant: "ghost" }),
+                "text-xs text-muted-foreground",
+              )}
             >
               Continue as guest
-            </Button>
-            <Button
-              type="button"
-              variant={"ghost"}
-              className={"text-xs text-muted-foreground"}
+            </Link>
+            <Link
+              to={"/"}
+              className={cn(
+                buttonVariants({ variant: "ghost" }),
+                "text-xs text-muted-foreground",
+              )}
             >
               Back to home
-            </Button>
+            </Link>
           </div>
         </Field>
       </CardFooter>

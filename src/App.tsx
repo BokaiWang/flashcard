@@ -12,6 +12,7 @@ import useThemeMode from "./store/themeModeStore";
 import LandingPage from "./pages/LandingPage";
 import AuthLayout from "./layouts/AuthLayout";
 import SignUpPage from "./pages/SignUpPage";
+import SignInPage from "./pages/SignInPage";
 
 const queryClient = new QueryClient();
 
@@ -31,6 +32,7 @@ function App() {
           <Route index element={<LandingPage />} />
           <Route element={<AuthLayout />}>
             <Route path={"/sign-up"} element={<SignUpPage />} />
+            <Route path={"/sign-in"} element={<SignInPage />} />
           </Route>
           <Route element={<MainLayout />}>
             {/* <Route
