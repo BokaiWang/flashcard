@@ -9,7 +9,7 @@ const LandingPage = () => {
   return (
     <div className={"min-h-screen bg-white"}>
       <LandingPageMenu />
-      <main className="">
+      <main>
         <div className="relative isolate overflow-hidden">
           <div className="absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat bg-[url(/image/japanese-landscape-mobile.webp)] md:bg-[url(/image/japanese-landscape-desktop.webp)]" />
           <div className="px-5 md:px-30">

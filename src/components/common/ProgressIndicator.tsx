@@ -4,7 +4,7 @@ import useStudyCardsStore from "@/store/studyCardsStore";
 import { isEmpty } from "@/helpers";
 import { Button } from "../ui/button";
 import { useNavigate } from "react-router";
-import { Router } from "@/routes.constants";
+import { routes } from "@/routes.constants";
 
 const ProgressIndicator = () => {
   const navigate = useNavigate();
@@ -13,7 +13,7 @@ const ProgressIndicator = () => {
   const total = studyCards.length;
   const current = studyCardIndex + 1;
   const percentage = ((current / total) * 100).toFixed(1);
-  const onCancel = () => navigate(Router.homePage);
+  const onCancel = () => navigate(routes.homePage);
 
   return (
     !isEmpty(studyCards) && (

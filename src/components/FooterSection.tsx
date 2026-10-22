@@ -1,5 +1,8 @@
-import { ButtonActions } from "@/data/landingPage.constants";
-import { Button } from "./ui/button";
+import { ButtonActions, SignIn, SignUp } from "@/data/landingPage.constants";
+import { buttonVariants } from "./ui/button";
+import { Link } from "react-router";
+import { routes } from "@/routes.constants";
+import { cn } from "cn";
 
 const FooterSection = () => {
   const sortedButtonActions = ButtonActions.toSorted((a, b) => {
@@ -15,16 +18,27 @@ const FooterSection = () => {
       </p>
       <div className="my-4 flex gap-2">
         {sortedButtonActions.map(({ iconComponent: Icon, action, primary }) => (
-          <Button
+          <Link
             key={action}
-            variant={primary ? "default" : "outline"}
-            className={"py-5 px-3"}
+            to={
+              action === SignUp
+                ? routes.signUpPage
+                : action === SignIn
+                  ? routes.signInPage
+                  : routes.homePage
+            }
+            className={cn(
+              buttonVariants({
+                variant: primary ? "default" : "outline",
+              }),
+              "py-7 px-4",
+            )}
           >
             <Icon className="mr-1 size-4" />
             <div className="flex flex-col items-start">
               <p className="font-semibold">{action}</p>
             </div>
-          </Button>
+          </Link>
         ))}
       </div>
     </section>

@@ -4,12 +4,14 @@ import HomePage from "./pages/HomePage";
 import LearningPage from "./pages/LearningPage";
 import TestResultPage from "./pages/TestResultPage";
 import { removeRoutePrefixForwardSlash } from "./helpers";
-import { Router } from "./routes.constants";
+import { routes } from "./routes.constants";
 import LearningResultPage from "./pages/LearningResultPage";
-import Layout from "./components/common/Layout";
+import MainLayout from "./layouts/MainLayout";
 import { useEffect } from "react";
 import useThemeMode from "./store/themeModeStore";
 import LandingPage from "./pages/LandingPage";
+import AuthLayout from "./layouts/AuthLayout";
+import SignUpPage from "./pages/SignUpPage";
 
 const queryClient = new QueryClient();
 
@@ -27,7 +29,10 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route index element={<LandingPage />} />
-          <Route element={<Layout />}>
+          <Route element={<AuthLayout />}>
+            <Route path={"/sign-up"} element={<SignUpPage />} />
+          </Route>
+          <Route element={<MainLayout />}>
             {/* <Route
               index
               element={
@@ -38,19 +43,19 @@ function App() {
               }
             /> */}
             <Route
-              path={removeRoutePrefixForwardSlash(Router.homePage)}
+              path={removeRoutePrefixForwardSlash(routes.homePage)}
               element={<HomePage />}
             />
             <Route
-              path={removeRoutePrefixForwardSlash(Router.learningPage)}
+              path={removeRoutePrefixForwardSlash(routes.learningPage)}
               element={<LearningPage />}
             />
             <Route
-              path={removeRoutePrefixForwardSlash(Router.learningResultPage)}
+              path={removeRoutePrefixForwardSlash(routes.learningResultPage)}
               element={<LearningResultPage />}
             />
             <Route
-              path={removeRoutePrefixForwardSlash(Router.testResultPage)}
+              path={removeRoutePrefixForwardSlash(routes.testResultPage)}
               element={<TestResultPage />}
             />
           </Route>

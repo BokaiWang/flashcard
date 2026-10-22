@@ -1,53 +1,87 @@
-import React from "react";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
-import { Button } from "./ui/button";
+import { Button, buttonVariants } from "./ui/button";
 import { Menu } from "lucide-react";
+import { Link } from "react-router";
+import { cn } from "cn";
+import { routes } from "@/routes.constants";
 
 const LandingPageMenu = () => {
   return (
     <>
-      <DropdownMenu>
-        <DropdownMenuTrigger
-          render={
-            <div className="md:hidden flex justify-end sticky top-0">
-              <Button variant="ghost">
+      <div className="md:hidden flex justify-end sticky top-0 z-50 bg-white">
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={
+              <Button variant="outline">
                 <Menu />
               </Button>
-            </div>
-          }
-        />
-        <DropdownMenuContent
-          align="end"
-          className={"flex flex-col justify-end w-fit bg-white"}
+            }
+          />
+          <DropdownMenuContent
+            align="end"
+            className={"flex flex-col justify-end w-fit bg-white"}
+          >
+            <DropdownMenuItem
+              className={"focus:bg-primary/80! focus:text-primary-foreground!"}
+              render={
+                <Link
+                  to={routes.signUpPage}
+                  className={cn(
+                    buttonVariants({ variant: "default" }),
+                    "w-full",
+                  )}
+                >
+                  Sign up
+                </Link>
+              }
+            />
+            <DropdownMenuItem
+              render={
+                <Link
+                  to={routes.signInPage}
+                  className={cn(buttonVariants({ variant: "ghost" }), "w-full")}
+                >
+                  Sign in
+                </Link>
+              }
+            />
+            <DropdownMenuItem
+              render={
+                <Link
+                  to={routes.homePage}
+                  className={cn(buttonVariants({ variant: "ghost" }), "w-full")}
+                >
+                  Continue as guest
+                </Link>
+              }
+            />
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+      <nav className="hidden sticky top-0 z-50 bg-white p-2 md:flex justify-end gap-2">
+        <Link
+          to={routes.homePage}
+          className={cn(buttonVariants({ variant: "ghost" }))}
         >
-          <DropdownMenuItem
-            render={<Button className={"w-full"}>Sign up</Button>}
-          />
-          <DropdownMenuItem
-            render={
-              <Button variant={"ghost"} className={"w-full"}>
-                Sign in
-              </Button>
-            }
-          />
-          <DropdownMenuItem
-            render={
-              <Button variant={"ghost"} className={"w-full"}>
-                Continue as guest
-              </Button>
-            }
-          />
-        </DropdownMenuContent>
-      </DropdownMenu>
-      <nav className="hidden sticky top-0 bg-white p-2 md:flex justify-end gap-2 ">
-        <Button variant={"ghost"}>Continue as guest</Button>
-        <Button variant={"secondary"}>Sign in</Button>
-        <Button>Sign up</Button>
+          Continue as guest
+        </Link>
+        <Link
+          to={routes.signInPage}
+          className={cn(buttonVariants({ variant: "ghost" }))}
+        >
+          Sign in
+        </Link>
+        <Link
+          to={routes.signUpPage}
+          className={cn(buttonVariants({ variant: "default" }))}
+        >
+          Sign up
+        </Link>
       </nav>
     </>
   );

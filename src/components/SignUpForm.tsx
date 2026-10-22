@@ -1,0 +1,171 @@
+import { Field, FieldError, FieldGroup } from "@/components/ui/field";
+import InputComponent from "./common/InputComponent";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Controller, useForm, type SubmitHandler } from "react-hook-form";
+import * as z from "zod";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardTitle,
+} from "./ui/card";
+import { Button } from "./ui/button";
+
+const formSchema = z.object({
+  firstName: z.string(),
+  lastName: z.string(),
+  email: z.email(),
+  password: z.string(),
+});
+
+type FormValues = z.infer<typeof formSchema>;
+
+const SignUpForm = () => {
+  const { control, handleSubmit } = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      firstName: "",
+      lastName: "",
+      email: "",
+      password: "",
+    },
+  });
+
+  const submitHandler: SubmitHandler<FormValues> = (formValues) => {
+    console.log(formValues);
+  };
+
+  return (
+    <Card className="bg-violet-200/50 m-4 p-3 w-full md:w-1/2">
+      <CardTitle className="font-semibold text-2xl text-center">
+        Create your account
+      </CardTitle>
+      <CardDescription className="text-center">
+        Save your progress and personalize your Japanese learning journey.
+      </CardDescription>
+      <CardContent>
+        <form id="signUpForm" onSubmit={handleSubmit(submitHandler)}>
+          <FieldGroup>
+            <Field>
+              <Controller
+                control={control}
+                name="firstName"
+                render={({ field, fieldState }) => {
+                  return (
+                    <Field data-invalid={fieldState.invalid}>
+                      <InputComponent
+                        {...field}
+                        label="First Name"
+                        aria-invalid={fieldState.invalid}
+                        placeholder="John"
+                        className={"bg-violet-200 border-0"}
+                      />
+                      {fieldState.invalid && (
+                        <FieldError errors={[fieldState.error]} />
+                      )}
+                    </Field>
+                  );
+                }}
+              />
+            </Field>
+            <Field>
+              <Controller
+                control={control}
+                name="lastName"
+                render={({ field, fieldState }) => {
+                  return (
+                    <Field data-invalid={fieldState.invalid}>
+                      <InputComponent
+                        {...field}
+                        label="Last Name"
+                        aria-invalid={fieldState.invalid}
+                        placeholder="Doe"
+                        className={"bg-violet-200 border-0"}
+                      />
+                      {fieldState.invalid && (
+                        <FieldError errors={[fieldState.error]} />
+                      )}
+                    </Field>
+                  );
+                }}
+              />
+            </Field>
+            <Field>
+              <Controller
+                control={control}
+                name="email"
+                render={({ field, fieldState }) => {
+                  return (
+                    <Field data-invalid={fieldState.invalid}>
+                      <InputComponent
+                        {...field}
+                        label="Email"
+                        aria-invalid={fieldState.invalid}
+                        placeholder="john@example.com"
+                        className={"bg-violet-200 border-0"}
+                      />
+                      {fieldState.invalid && (
+                        <FieldError errors={[fieldState.error]} />
+                      )}
+                    </Field>
+                  );
+                }}
+              />
+            </Field>
+            <Field>
+              <Controller
+                control={control}
+                name="password"
+                render={({ field, fieldState }) => {
+                  return (
+                    <Field data-invalid={fieldState.invalid}>
+                      <InputComponent
+                        {...field}
+                        label="Password"
+                        aria-invalid={fieldState.invalid}
+                        type={"password"}
+                        className={"bg-violet-200 border-0"}
+                      />
+                      {fieldState.invalid && (
+                        <FieldError errors={[fieldState.error]} />
+                      )}
+                    </Field>
+                  );
+                }}
+              />
+            </Field>
+          </FieldGroup>
+        </form>
+      </CardContent>
+      <CardFooter>
+        <Field>
+          <Button type="submit" form="signUpForm">
+            Create account
+          </Button>
+          <Button type="button" variant={"outline"}>
+            Already have an account? Sign in
+          </Button>
+          <div className="flex justify-center items-center">
+            <Button
+              type="button"
+              variant={"ghost"}
+              className={"text-xs text-muted-foreground"}
+            >
+              Continue as guest
+            </Button>
+            <Button
+              type="button"
+              variant={"ghost"}
+              className={"text-xs text-muted-foreground"}
+            >
+              Back to home
+            </Button>
+          </div>
+        </Field>
+      </CardFooter>
+    </Card>
+  );
+};
+
+export default SignUpForm;

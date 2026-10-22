@@ -23,7 +23,7 @@ import {
   studySettingsActionSelector,
   studySettingsPropertySelector,
 } from "@/selector/studySettings.selectors";
-import { Router } from "@/routes.constants";
+import { routes } from "@/routes.constants";
 import { useDeck } from "@/hooks/useDeck";
 
 const chartConfig = {
@@ -87,14 +87,14 @@ const StudyResultCard = () => {
   const updateLearningProgress = () => {};
 
   const onReview = () => {
-    navigate(Router.learningPage, {
+    navigate(routes.learningPage, {
       state: { shouldUseTheSameStudyCards: true },
     });
     updateLearningProgress();
   };
 
   const onStartNewSession = () => {
-    navigate(Router.learningPage);
+    navigate(routes.learningPage);
     updateLearningProgress();
   };
 

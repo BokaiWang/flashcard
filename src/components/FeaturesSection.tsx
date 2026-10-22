@@ -24,7 +24,7 @@ const Features = [
     hint: "Multiple study modes including review, test, and custom decks",
   },
   {
-    title: "JLPT-focused",
+    title: "Beautiful and simple",
     iconComponent: Heart,
     iconBgColor: "bg-rose-100",
     iconColor: "text-red-600",

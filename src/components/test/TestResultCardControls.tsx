@@ -1,14 +1,14 @@
 import { Button } from "../ui/button";
 import { useNavigate } from "react-router";
-import { Router } from "@/routes.constants";
+import { routes } from "@/routes.constants";
 
 const TestResultCardControls = () => {
   const navigate = useNavigate();
   const onRetry = () =>
-    navigate(Router.learningPage, {
+    navigate(routes.learningPage, {
       state: { shouldUseTheSameStudyCards: true },
     });
-  const onFinish = () => navigate(Router.homePage);
+  const onFinish = () => navigate(routes.homePage);
   return (
     <div className="flex justify-between w-full">
       <Button onClick={onRetry} variant={"outline"}>

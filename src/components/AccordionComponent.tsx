@@ -7,8 +7,9 @@ import {
 } from "./ui/accordion";
 import { cn } from "cn";
 import { Badge } from "./ui/badge";
-import { Button } from "./ui/button";
+import { buttonVariants } from "./ui/button";
 import { Check } from "lucide-react";
+import { Link } from "react-router";
 
 interface Props {
   recommended: boolean;
@@ -19,6 +20,8 @@ interface Props {
   hint: string;
   details: string[];
   buttonText: string;
+  buttonIcon?: ElementType;
+  path: string;
 }
 
 const AccordionComponent = ({
@@ -30,6 +33,8 @@ const AccordionComponent = ({
   hint,
   details,
   buttonText,
+  buttonIcon: ButtonIcon,
+  path,
 }: Props) => {
   return (
     <Accordion
@@ -67,15 +72,24 @@ const AccordionComponent = ({
               </span>
             ))}
           </div>
-          <Button
-            className={"mx-5"}
-            variant={recommended ? "default" : "outline"}
+          <Link
+            to={path}
+            className={cn(
+              buttonVariants({
+                variant: recommended ? "default" : "outline",
+              }),
+              "mx-5 no-underline!",
+            )}
           >
-            <Icon className="mr-3 size-6" />
+            {ButtonIcon ? (
+              <ButtonIcon className="mr-1 size-4" />
+            ) : (
+              <Icon className="mr-1 size-4" />
+            )}
             <div className="flex flex-col items-start">
-              <p>{buttonText}</p>
+              <p className="font-semibold">{buttonText}</p>
             </div>
-          </Button>
+          </Link>
         </AccordionContent>
       </AccordionItem>
     </Accordion>

@@ -1,21 +1,25 @@
 import { LogIn, Play, Sprout, UserPlus } from "lucide-react";
 
+export const SignUp = "Sign up";
+export const SignIn = "Sign in";
+export const asGuest = "Continue as guest";
+
 export const ButtonActions = [
   {
     iconComponent: UserPlus,
-    action: "Sign up",
+    action: SignUp,
     hint: "Save your progress",
     primary: true,
   },
   {
     iconComponent: LogIn,
-    action: "Sign in",
+    action: SignIn,
     hint: "Access your account",
     primary: false,
   },
   {
     iconComponent: Play,
-    action: "Continue as guest",
+    action: asGuest,
     hint: "Try it without an account",
     primary: false,
   },
@@ -33,7 +37,8 @@ export const Accordions = [
       "Try different study modes",
       "No sign-up required",
     ],
-    buttonText: "Continue as guest",
+    buttonText: asGuest,
+    buttonIcon: Play,
     recommended: false,
   },
   {
@@ -48,7 +53,7 @@ export const Accordions = [
       "Track your progress",
       "Access across devices",
     ],
-    buttonText: "Sign up",
+    buttonText: SignUp,
     recommended: true,
   },
   {
@@ -62,7 +67,7 @@ export const Accordions = [
       "Sync across devices",
       "Continue where you left off",
     ],
-    buttonText: "Sign in",
+    buttonText: SignIn,
     recommended: false,
   },
 ];

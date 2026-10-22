@@ -1,8 +1,10 @@
 import { Badge } from "./ui/badge";
 import { Sprout } from "lucide-react";
-import { Button } from "./ui/button";
+import { buttonVariants } from "./ui/button";
 import { cn } from "cn";
-import { ButtonActions } from "@/data/landingPage.constants";
+import { ButtonActions, SignIn, SignUp } from "@/data/landingPage.constants";
+import { Link } from "react-router";
+import { routes } from "@/routes.constants";
 
 const HeroSection = () => {
   return (
@@ -24,10 +26,21 @@ const HeroSection = () => {
           <div className="flex flex-col md:flex-row gap-3">
             {ButtonActions.map(
               ({ iconComponent: Icon, action, hint, primary }) => (
-                <Button
+                <Link
                   key={action}
-                  variant={primary ? "default" : "outline"}
-                  className={"py-7 px-4"}
+                  to={
+                    action === SignUp
+                      ? routes.signUpPage
+                      : action === SignIn
+                        ? routes.signInPage
+                        : routes.homePage
+                  }
+                  className={cn(
+                    buttonVariants({
+                      variant: primary ? "default" : "outline",
+                    }),
+                    "py-7 px-4",
+                  )}
                 >
                   <Icon className="mr-3 size-6" />
                   <div className="flex flex-col items-start">
@@ -41,7 +54,7 @@ const HeroSection = () => {
                       {hint}
                     </p>
                   </div>
-                </Button>
+                </Link>
               ),
             )}
           </div>

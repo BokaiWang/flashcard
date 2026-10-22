@@ -1,8 +1,8 @@
 import { Outlet } from "react-router";
-import ThemeToggle from "./ThemeToggle";
-import { Separator } from "../ui/separator";
+import ThemeToggle from "../components/common/ThemeToggle";
+import { Separator } from "../components/ui/separator";
 
-const Layout = () => {
+const MainLayout = () => {
   return (
     <div className="bg-amber-50 dark:bg-slate-900">
       <div className="bg-amber-100 dark:bg-slate-950 flex justify-end p-3">
@@ -14,4 +14,4 @@ const Layout = () => {
   );
 };
 
-export default Layout;
+export default MainLayout;

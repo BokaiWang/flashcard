@@ -6,7 +6,7 @@ import {
   CardTitle,
 } from "../ui/card";
 import { Button } from "../ui/button";
-import { Router } from "@/routes.constants";
+import { routes } from "@/routes.constants";
 import { useNavigate } from "react-router";
 import useStudySettings from "@/store/studySettingsStore";
 import { useShallow } from "zustand/react/shallow";
@@ -29,7 +29,7 @@ const NoReviewCard = ({ deckName }: PropsWithChildren<Props>) => {
   const navigate = useNavigate();
   const onBackToStudySettings = () => {
     resetStudySettings();
-    navigate(Router.homePage);
+    navigate(routes.homePage);
   };
   return (
     <Card className="bg-amber-100 dark:bg-slate-950 flex flex-col w-full h-full">

@@ -1,8 +1,9 @@
 import { cn } from "cn";
 import { Badge } from "./ui/badge";
 import { Check } from "lucide-react";
-import { Button } from "./ui/button";
+import { buttonVariants } from "./ui/button";
 import type { ElementType } from "react";
+import { Link } from "react-router";
 
 interface Props {
   recommended: boolean;
@@ -13,6 +14,8 @@ interface Props {
   hint: string;
   details: string[];
   buttonText: string;
+  buttonIcon?: ElementType;
+  path: string;
 }
 
 const AccordionCard = ({
@@ -24,6 +27,8 @@ const AccordionCard = ({
   hint,
   details,
   buttonText,
+  buttonIcon: ButtonIcon,
+  path,
 }: Props) => {
   return (
     <section
@@ -58,15 +63,24 @@ const AccordionCard = ({
         ))}
       </div>
       <div>
-        <Button
-          className={"w-full"}
-          variant={recommended ? "default" : "outline"}
+        <Link
+          to={path}
+          className={cn(
+            buttonVariants({
+              variant: recommended ? "default" : "outline",
+            }),
+            "w-full no-underline!",
+          )}
         >
-          <Icon className="mr-3 size-6" />
+          {ButtonIcon ? (
+            <ButtonIcon className="mr-1 size-4" />
+          ) : (
+            <Icon className="mr-1 size-4" />
+          )}
           <div className="flex flex-col items-start">
-            <p>{buttonText}</p>
+            <p className="font-semibold">{buttonText}</p>
           </div>
-        </Button>
+        </Link>
       </div>
     </section>
   );

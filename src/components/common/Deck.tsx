@@ -3,7 +3,7 @@ import TestCard from "../test/TestCard";
 import { LearningState, Mode, type Progress } from "@/types";
 import { useNavigate } from "react-router";
 import StudyCard from "../study/StudyCard";
-import { Router } from "@/routes.constants";
+import { routes } from "@/routes.constants";
 import { isEmpty } from "lodash";
 import { getStudyCards } from "@/helpers";
 import useStudySettings from "@/store/studySettingsStore";
@@ -71,7 +71,7 @@ const Deck: FC = () => {
 
   const goNext = () => {
     if (isLastCard) {
-      navigate(Router.learningResultPage);
+      navigate(routes.learningResultPage);
       addFlashcardProgresses(
         studyCards.map(({ id, ownerId }) => {
           return {
@@ -95,7 +95,7 @@ const Deck: FC = () => {
       updateLearningState(learningState);
       updateStudyCardIndex(studyCardIndex + 1);
     } else {
-      navigate(Router.testResultPage);
+      navigate(routes.testResultPage);
     }
   };
 
