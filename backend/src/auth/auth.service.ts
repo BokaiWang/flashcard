@@ -27,8 +27,6 @@ export class AuthService {
       password: passwordHash,
     });
 
-    this.signIn({ email: user.email, password: user.password! });
-
     return user;
   }
 

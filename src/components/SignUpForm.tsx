@@ -12,8 +12,11 @@ import {
 } from "./ui/card";
 import { Button, buttonVariants } from "./ui/button";
 import { cn } from "cn";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { routes } from "@/routes.constants";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import type { User } from "@/types";
+import { signUp } from "@/apiServices/user.apiServices";
 
 const formSchema = z.object({
   firstName: z.string().trim().min(1),
@@ -25,6 +28,18 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 const SignUpForm = () => {
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const { mutate: signUpUser } = useMutation({
+    mutationFn: (user: User) => {
+      return signUp(user);
+    },
+    onSuccess: (user) => {
+      queryClient.setQueryData(["currentUser"], user);
+      navigate(routes.homePage, { replace: true });
+    },
+  });
+
   const { control, handleSubmit } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -36,7 +51,7 @@ const SignUpForm = () => {
   });
 
   const submitHandler: SubmitHandler<FormValues> = (formValues) => {
-    console.log(formValues);
+    signUpUser(formValues);
   };
 
   return (

@@ -16,6 +16,7 @@ import { AuthorizationModule } from '@nestjs/authorization';
       session: {
         absoluteTtl: '14d',
         idleTtl: '3d',
+        trustedOrigins: ['http://localhost:5173'],
       },
     }),
     AuthorizationModule.forRoot(),
