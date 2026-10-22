@@ -1,9 +1,9 @@
 import { Badge } from "@/components/ui/badge";
-import LandingPageMenu from "@/components/LandingPageMenu";
-import HeroSection from "@/components/HeroSection";
-import FeaturesSection from "@/components/FeaturesSection";
-import AccordionsSection from "@/components/AccordionsSection";
-import FooterSection from "@/components/FooterSection";
+import LandingPageMenu from "@/components/landingPage/LandingPageMenu";
+import HeroSection from "@/components/landingPage/HeroSection";
+import FeaturesSection from "@/components/landingPage/FeaturesSection";
+import AccordionsSection from "@/components/landingPage/AccordionsSection";
+import FooterSection from "@/components/landingPage/FooterSection";
 
 const LandingPage = () => {
   return (

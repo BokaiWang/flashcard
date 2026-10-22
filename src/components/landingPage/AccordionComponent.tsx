@@ -4,10 +4,10 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "./ui/accordion";
+} from "../ui/accordion";
 import { cn } from "cn";
-import { Badge } from "./ui/badge";
-import { buttonVariants } from "./ui/button";
+import { Badge } from "../ui/badge";
+import { buttonVariants } from "../ui/button";
 import { Check } from "lucide-react";
 import { Link } from "react-router";
 

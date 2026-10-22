@@ -3,8 +3,8 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "./ui/dropdown-menu";
-import { Button, buttonVariants } from "./ui/button";
+} from "../ui/dropdown-menu";
+import { Button, buttonVariants } from "../ui/button";
 import { Menu } from "lucide-react";
 import { Link } from "react-router";
 import { cn } from "cn";

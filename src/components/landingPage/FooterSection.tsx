@@ -1,5 +1,5 @@
 import { ButtonActions, SignIn, SignUp } from "@/data/landingPage.constants";
-import { buttonVariants } from "./ui/button";
+import { buttonVariants } from "../ui/button";
 import { Link } from "react-router";
 import { routes } from "@/routes.constants";
 import { cn } from "cn";

@@ -1,9 +1,9 @@
-import { cn } from "cn";
-import { Badge } from "./ui/badge";
-import { Check } from "lucide-react";
-import { buttonVariants } from "./ui/button";
 import type { ElementType } from "react";
+import { cn } from "cn";
+import { Check } from "lucide-react";
 import { Link } from "react-router";
+import { Badge } from "../ui/badge";
+import { buttonVariants } from "../ui/button";
 
 interface Props {
   recommended: boolean;

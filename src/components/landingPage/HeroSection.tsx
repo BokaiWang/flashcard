@@ -1,6 +1,6 @@
-import { Badge } from "./ui/badge";
+import { Badge } from "../ui/badge";
 import { Sprout } from "lucide-react";
-import { buttonVariants } from "./ui/button";
+import { buttonVariants } from "../ui/button";
 import { cn } from "cn";
 import { ButtonActions, SignIn, SignUp } from "@/data/landingPage.constants";
 import { Link } from "react-router";
