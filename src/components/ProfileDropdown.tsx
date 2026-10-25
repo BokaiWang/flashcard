@@ -7,9 +7,29 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { UserRound, ChevronDown } from "lucide-react";
+import { Spinner } from "./ui/spinner";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "react-router";
+import { signOut } from "@/apiServices/user.apiServices";
 
 const ProfileDropdown = () => {
+  const { data: user, isLoading } = useCurrentUser();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const { mutate: signUserOut } = useMutation({
+    mutationFn: signOut,
+    onSuccess: async () => {
+      queryClient.clear();
+      navigate("/sign-in");
+    },
+  });
+
+  if (isLoading) {
+    return <Spinner />;
+  }
+
   return (
     <div>
       <DropdownMenu>
@@ -17,7 +37,7 @@ const ProfileDropdown = () => {
           render={
             <Button variant="outline" className="rounded-full">
               <UserRound />
-              <p className="hidden md:block">Joeasdgasrhbresb</p>
+              <p className="hidden md:block">{`${user?.firstName} ${user?.lastName}`}</p>
               <ChevronDown className="hidden md:block" />
             </Button>
           }
@@ -32,8 +52,8 @@ const ProfileDropdown = () => {
               <UserRound />
             </div>
             <div>
-              <p>Joeasdgasrhbresb Doe</p>
-              <p className="text-muted-foreground text-sm">joe@exmple.com</p>
+              <p>{`${user?.firstName} ${user?.lastName}`}</p>
+              <p className="text-muted-foreground text-sm">{user?.email}</p>
             </div>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
@@ -47,7 +67,7 @@ const ProfileDropdown = () => {
             <DropdownMenuItem
               variant="destructive"
               className={"justify-center"}
-              onClick={() => console.log("Clicked!")}
+              onClick={() => signUserOut()}
             >
               Sign Out
             </DropdownMenuItem>

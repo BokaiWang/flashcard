@@ -11,6 +11,8 @@ import { UsersService } from './users.service.js';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { Can } from '@nestjs/authorization';
+import { CurrentUser } from '@nestjs/authentication';
+import { type AuthenticatedUser } from '../decks/decks-policy.js';
 
 @Controller('users')
 export class UsersController {
@@ -26,6 +28,12 @@ export class UsersController {
   @Can.Anyone()
   findAll() {
     return this.usersService.findAll();
+  }
+
+  @Get('current-user')
+  @Can.Anyone()
+  findCurrentUser(@CurrentUser() user: AuthenticatedUser) {
+    return this.usersService.findOneById(user.id);
   }
 
   @Get(':id')
