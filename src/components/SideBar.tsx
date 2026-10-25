@@ -7,7 +7,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import { sideBarMenuItems } from "@/data/sideBar.constants";
+import { SideBarMenuItems } from "@/data/sideBar.constants";
 import { Link, useLocation } from "react-router";
 
 const SideBar = () => {
@@ -19,7 +19,7 @@ const SideBar = () => {
       <SidebarContent className="bg-violet-100">
         <SidebarGroup>
           <SidebarMenu className="flex flex-col gap-5">
-            {sideBarMenuItems.map(({ key, title, path }) => {
+            {SideBarMenuItems.map(({ key, title, path }) => {
               const isActivePath = pathname === path;
               return (
                 <SidebarMenuItem key={key}>

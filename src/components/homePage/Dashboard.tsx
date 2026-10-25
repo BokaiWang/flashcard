@@ -1,7 +1,13 @@
-import React from "react";
+import OverviewCard from "./OverviewCard";
+import ProgressCard from "./ProgressCard";
 
 const Dashboard = () => {
-  return <div>dashboard</div>;
+  return (
+    <div className="p-3">
+      <OverviewCard />
+      <ProgressCard />
+    </div>
+  );
 };
 
 export default Dashboard;

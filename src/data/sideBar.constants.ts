@@ -1,6 +1,6 @@
 import { routes } from "@/routes.constants";
 
-export const sideBarMenuItems = [
+export const SideBarMenuItems = [
   { key: "home", path: routes.homePage, title: "Home" },
   { key: "study", path: routes.studyPage, title: "Study" },
   { key: "progress", path: routes.progressPage, title: "Progress" },
