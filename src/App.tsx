@@ -13,6 +13,10 @@ import LandingPage from "./pages/LandingPage";
 import AuthLayout from "./layouts/AuthLayout";
 import SignUpPage from "./pages/SignUpPage";
 import SignInPage from "./pages/SignInPage";
+import StudyPage from "./pages/StudyPage";
+import ProgressPage from "./pages/ProgressPage";
+import DecksPage from "./pages/DecksPage";
+import CardsPage from "./pages/CardsPage";
 
 const queryClient = new QueryClient();
 
@@ -47,6 +51,22 @@ function App() {
             <Route
               path={removeRoutePrefixForwardSlash(routes.homePage)}
               element={<HomePage />}
+            />
+            <Route
+              path={removeRoutePrefixForwardSlash(routes.studyPage)}
+              element={<StudyPage />}
+            />
+            <Route
+              path={removeRoutePrefixForwardSlash(routes.progressPage)}
+              element={<ProgressPage />}
+            />
+            <Route
+              path={removeRoutePrefixForwardSlash(routes.decksPage)}
+              element={<DecksPage />}
+            />
+            <Route
+              path={removeRoutePrefixForwardSlash(routes.cardsPage)}
+              element={<CardsPage />}
             />
             <Route
               path={removeRoutePrefixForwardSlash(routes.learningPage)}

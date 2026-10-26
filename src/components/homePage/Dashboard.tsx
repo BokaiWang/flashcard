@@ -5,7 +5,7 @@ import ProgressCard from "./ProgressCard";
 
 const Dashboard = () => {
   return (
-    <div className="flex flex-col-reverse gap-3 md:flex-row md:gap-3 p-10">
+    <div className="flex flex-col-reverse gap-3 md:flex-row p-10">
       <div className="flex flex-col gap-3 flex-1">
         <OverviewCard />
         <ProgressCard />
