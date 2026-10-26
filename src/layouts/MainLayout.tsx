@@ -4,6 +4,7 @@ import { Separator } from "../components/ui/separator";
 import ProfileDropdown from "@/components/ProfileDropdown";
 import SideBar from "@/components/SideBar";
 import { SidebarProvider } from "@/components/ui/sidebar";
+import BottomBar from "@/components/BottomBar";
 
 const MainLayout = () => {
   return (
@@ -18,6 +19,9 @@ const MainLayout = () => {
         <main className="h-fit w-full">
           <Outlet />
         </main>
+        <div className="sticky bottom-0 flex justify-center mb-2">
+          <BottomBar />
+        </div>
       </div>
     </SidebarProvider>
   );

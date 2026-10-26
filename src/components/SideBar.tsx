@@ -14,12 +14,12 @@ const SideBar = () => {
   const { pathname } = useLocation();
 
   return (
-    <Sidebar>
+    <Sidebar className="hidden md:flex">
       <SidebarHeader className="bg-violet-100 h-13" />
       <SidebarContent className="bg-violet-100">
         <SidebarGroup>
           <SidebarMenu className="flex flex-col gap-5">
-            {SideBarMenuItems.map(({ key, title, path }) => {
+            {SideBarMenuItems.map(({ key, title, path, icon: Icon }) => {
               const isActivePath = pathname === path;
               return (
                 <SidebarMenuItem key={key}>
@@ -27,6 +27,7 @@ const SideBar = () => {
                     render={<Link to={path} />}
                     isActive={isActivePath}
                   >
+                    <Icon />
                     {title}
                   </SidebarMenuButton>
                 </SidebarMenuItem>
