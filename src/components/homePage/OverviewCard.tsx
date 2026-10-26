@@ -16,7 +16,7 @@ const OverviewCard = () => {
     streak: 0,
   });
   return (
-    <Card className="w-1/3">
+    <Card>
       <CardHeader>
         <CardTitle className="font-semibold">Learning overview</CardTitle>
         <CardDescription>

@@ -10,12 +10,12 @@ const MainLayout = () => {
     <SidebarProvider>
       <SideBar />
       <div className="bg-violet-50 dark:bg-violet-900 flex-1">
-        <div className="bg-violet-100 dark:bg-violet-950 flex justify-end items-center gap-3 p-3">
+        <div className="sticky top-0 z-50 bg-violet-100 dark:bg-violet-950 flex justify-end items-center gap-3 p-3">
           <ThemeToggle />
           <ProfileDropdown />
         </div>
         <Separator />
-        <main className="h-full w-full">
+        <main className="h-fit w-full">
           <Outlet />
         </main>
       </div>

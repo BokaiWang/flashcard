@@ -9,7 +9,7 @@ import { Progress, ProgressLabel, ProgressValue } from "../ui/progress";
 
 const ProgressCard = () => {
   return (
-    <Card className="w-1/3">
+    <Card>
       <CardHeader>
         <CardTitle className="font-semibold">Progress by deck</CardTitle>
         <CardDescription>Vocabulary mastered in each deck</CardDescription>
