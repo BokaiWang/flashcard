@@ -1,13 +1,7 @@
-import InputComponent from "@/components/common/InputComponent";
 import PageHeader from "@/components/common/PageHeader";
 import SelectDeckSection from "@/components/studyPage/SelectDeckSection";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import StudyConfigSection from "@/components/studyPage/StudyConfigSection";
+import StudySessionSummary from "@/components/studyPage/StudySessionSummary";
 
 const StudyPage = () => {
   return (
@@ -17,34 +11,13 @@ const StudyPage = () => {
         japaneseTitle="勉強しましょう"
         description="Choose a deck to customize your study session"
       />
-      <div className="flex flex-col gap-3 md:flex-row p-5">
-        <div className="flex flex-col gap-3">
-          {/* SelectDect Section */}
+      <div className="p-10 grid grid-cols-1 items-start gap-4 md:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
+        <div className="min-w-0 space-y-4">
           <SelectDeckSection />
-          {/* StudyConfig Section */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="font-semibold">
-                2 Configure study session
-              </CardTitle>
-              <CardDescription>
-                Choose a deck to customize your session
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="flex">
-              <section className="border rounded-md p-4">
-                <div>
-                  <header className="font-semibold">Number of cards</header>
-                  <p className="text-muted-foreground">
-                    Choose how many cards to study
-                  </p>
-                </div>
-                <div>
-                    
-                </div>
-              </section>
-            </CardContent>
-          </Card>
+          <StudyConfigSection />
+        </div>
+        <div className="min-w-0 md:sticky md:top-20">
+          <StudySessionSummary />
         </div>
       </div>
     </>
