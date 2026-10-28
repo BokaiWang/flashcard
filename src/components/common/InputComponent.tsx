@@ -9,11 +9,11 @@ import { Input } from "../ui/input";
 import { FieldLabel } from "../ui/field";
 
 interface Props {
-  ref: Ref<HTMLInputElement> | undefined;
+  ref?: Ref<HTMLInputElement> | undefined;
   onChange: (e: ChangeEvent<HTMLInputElement, HTMLInputElement>) => void;
-  label: string;
+  label?: string;
   placeholder?: string;
-  name: string;
+  name?: string;
   onBlur?: FocusEventHandler<HTMLInputElement>;
   type?: string;
   className?: string;

@@ -21,6 +21,8 @@ import {
 } from "../ui/field";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import type { FormValues } from "@/pages/StudyPage";
+import { useMemo, useState } from "react";
+import { isEmpty } from "@/helpers";
 
 interface Props {
   form: UseFormReturn<FormValues>;
@@ -31,6 +33,15 @@ const SelectDeckSection = ({ form }: Props) => {
   const { data: userDecks, isFetching: isFetchingUserDecks } = useDecks(
     user?.id as string,
   );
+  const [searchKey, setSearchKey] = useState("");
+
+  const filteredUserDecks = useMemo(() => {
+    const keyword = searchKey.trim().toLowerCase();
+    if (isEmpty(keyword)) {
+      return userDecks;
+    }
+    return userDecks?.filter((deck) => deck.name.includes(keyword), []);
+  }, [userDecks, searchKey]);
 
   const { control } = form;
 
@@ -53,7 +64,11 @@ const SelectDeckSection = ({ form }: Props) => {
         ) : (
           <>
             <div className="pr-2">
-              <InputComponent placeholder="Search decks..." />
+              <InputComponent
+                value={searchKey}
+                onChange={(event) => setSearchKey(event.target.value)}
+                placeholder="Search decks..."
+              />
             </div>
             <ScrollArea className={"h-36 pr-2"}>
               <Controller
@@ -66,7 +81,7 @@ const SelectDeckSection = ({ form }: Props) => {
                       onValueChange={field.onChange}
                       className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(250px,1fr))]"
                     >
-                      {userDecks?.map(
+                      {filteredUserDecks?.map(
                         ({ name, id, flashcardCount, masteredCount }) => {
                           const masteredPercentage =
                             flashcardCount > 0
