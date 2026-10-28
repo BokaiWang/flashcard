@@ -9,7 +9,7 @@ import z from "zod";
 
 const studyConfigSchema = z.object({
   selectedDeck: z.string("Please select a deck"),
-  wordCount: z.number(),
+  cardCount: z.number(),
   mode: z.enum(Mode),
   ratio: z.number().optional(),
 });
@@ -21,7 +21,7 @@ const StudyPage = () => {
     resolver: zodResolver(studyConfigSchema),
     defaultValues: {
       selectedDeck: "",
-      wordCount: 10,
+      cardCount: 10,
       mode: Mode.NEW,
       ratio: 70,
     },

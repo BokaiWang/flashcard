@@ -1,4 +1,4 @@
-import { isNil } from "lodash";
+import { isNil, isUndefined } from "lodash";
 import { Mode, type FlashcardType } from "./types";
 
 export const removeRoutePrefixForwardSlash = (route: string) =>
@@ -85,6 +85,7 @@ export const getStudyCards = (
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const isEmpty = (value: any) =>
   isNil(value) ||
+  isUndefined(value) ||
   value === false ||
   (Object.keys(value).length === 0 && value.constructor === Object) ||
   value.length === 0;

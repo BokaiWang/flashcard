@@ -23,28 +23,35 @@ export const WordOptions = [
   },
 ];
 
+export const ModeValueTitleMap = new Map([
+  [Mode.NEW, "New words only"],
+  [Mode.REVIEW, "Review only"],
+  [Mode.MIXED, "Mixed practice"],
+  [Mode.TEST, "Test"],
+]);
+
 export const StudyModes = [
   {
     key: "new",
-    title: "New words only",
+    title: ModeValueTitleMap.get(Mode.NEW),
     description: "Discover vocabulary you haven't studied",
     value: Mode.NEW,
   },
   {
     key: "review",
-    title: "Review only",
+    title: ModeValueTitleMap.get(Mode.REVIEW),
     description: "Focus on previously studied words",
     value: Mode.REVIEW,
   },
   {
     key: "mixed",
-    title: "Mixed practice",
+    title: ModeValueTitleMap.get(Mode.MIXED),
     description: "New vocabulary and previously studied words",
     value: Mode.MIXED,
   },
   {
     key: "test",
-    title: "Test",
+    title: ModeValueTitleMap.get(Mode.TEST),
     description: "Multiple-choice exam",
     value: Mode.TEST,
   },

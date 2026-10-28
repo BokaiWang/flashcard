@@ -39,9 +39,9 @@ const StudyConfigSection = ({ form }: Props) => {
           <div>
             <Controller
               control={control}
-              name="wordCount"
+              name="cardCount"
               render={({ field, fieldState }) => {
-                const onWordCountChange = (values: string[]) => {
+                const onCardCountChange = (values: string[]) => {
                   field.onChange(Number(values?.[0] ?? ""));
                 };
 
@@ -70,8 +70,8 @@ const StudyConfigSection = ({ form }: Props) => {
                       <p className="text-sm">Quick select</p>
                       <ToggleGroup
                         variant={"outline"}
-                        onValueChange={onWordCountChange}
-                        value={[watch("wordCount").toString()]}
+                        onValueChange={onCardCountChange}
+                        value={[watch("cardCount").toString()]}
                       >
                         {WordOptions.map(({ key, title, value }) => (
                           <ToggleGroupItem key={key} value={value}>
@@ -145,6 +145,7 @@ const StudyConfigSection = ({ form }: Props) => {
                       </FieldDescription>
                       <Slider
                         onValueChange={field.onChange}
+                        value={field.value}
                         max={100}
                         step={5}
                       />
