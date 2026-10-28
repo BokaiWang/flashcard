@@ -11,6 +11,8 @@ import { Progress, ProgressValue } from "../ui/progress";
 import { Spinner } from "../ui/spinner";
 import useCurrentUser from "@/hooks/useCurrentUser";
 import useDecks from "@/hooks/useDecks";
+import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
+import { Field, FieldContent, FieldLabel, FieldTitle } from "../ui/field";
 
 const SelectDeckSection = () => {
   const { data: user, isFetching: isFetchingCurrentUser } = useCurrentUser();
@@ -20,7 +22,12 @@ const SelectDeckSection = () => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-semibold">1 Select a deck</CardTitle>
+        <CardTitle className="flex items-center gap-2 font-semibold">
+          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-md font-semibold text-white">
+            1
+          </span>
+          <span className="text-2xl font-semibold">Select a deck</span>
+        </CardTitle>
         <CardDescription>
           Choose a deck to customize your session
         </CardDescription>
@@ -30,30 +37,44 @@ const SelectDeckSection = () => {
           <Spinner />
         ) : (
           <>
-            <InputComponent placeholder="Search decks..." />
-            <ScrollArea className={"h-36"}>
-              {/* TODO: Turn this to radio group */}
-              <div className="grid gap-3 grid-cols-1 md:grid-cols-3">
+            <div className="pr-2">
+              <InputComponent placeholder="Search decks..." />
+            </div>
+            <ScrollArea className={"h-36 pr-2"}>
+              <RadioGroup className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(250px,1fr))]">
                 {userDecks?.map(
                   ({ name, id, flashcardCount, masteredCount }) => {
+                    const masteredPercentage =
+                      flashcardCount > 0
+                        ? (masteredCount / flashcardCount) * 100
+                        : 0;
                     return (
-                      <div key={id} className="border p-4 rounded-md">
-                        <header className="font-semibold text-xl">
-                          {name}
-                        </header>
-                        <Progress className={"flex justify-between"} value={56}>
-                          <div>
-                            <span className="mr-10 text-muted-foreground">
-                              {masteredCount} / {flashcardCount} mastered
-                            </span>
-                            <ProgressValue />
-                          </div>
-                        </Progress>
-                      </div>
+                      <FieldLabel key={id} className="border rounded-md">
+                        <Field
+                          orientation="horizontal"
+                          className="items-center! justify-center"
+                        >
+                          <RadioGroupItem value={id} id={id} />
+                          <FieldContent>
+                            <FieldTitle>{name}</FieldTitle>
+                            <Progress
+                              className={"flex justify-between"}
+                              value={masteredPercentage}
+                            >
+                              <div>
+                                <span className="mr-10 text-muted-foreground">
+                                  {masteredCount} / {flashcardCount} mastered
+                                </span>
+                                <ProgressValue />
+                              </div>
+                            </Progress>
+                          </FieldContent>
+                        </Field>
+                      </FieldLabel>
                     );
                   },
                 )}
-              </div>
+              </RadioGroup>
             </ScrollArea>
           </>
         )}
