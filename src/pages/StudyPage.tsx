@@ -2,8 +2,31 @@ import PageHeader from "@/components/common/PageHeader";
 import SelectDeckSection from "@/components/studyPage/SelectDeckSection";
 import StudyConfigSection from "@/components/studyPage/StudyConfigSection";
 import StudySessionSummary from "@/components/studyPage/StudySessionSummary";
+import { Mode } from "@/types";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import z from "zod";
+
+const studyConfigSchema = z.object({
+  selectedDeck: z.string("Please select a deck"),
+  wordCount: z.number(),
+  mode: z.enum(Mode),
+  ratio: z.number().optional(),
+});
+
+export type FormValues = z.infer<typeof studyConfigSchema>;
 
 const StudyPage = () => {
+  const form = useForm<FormValues>({
+    resolver: zodResolver(studyConfigSchema),
+    defaultValues: {
+      selectedDeck: "",
+      wordCount: 10,
+      mode: Mode.NEW,
+      ratio: 70,
+    },
+  });
+
   return (
     <>
       <PageHeader
@@ -13,11 +36,11 @@ const StudyPage = () => {
       />
       <div className="p-10 grid grid-cols-1 items-start gap-4 md:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
         <div className="min-w-0 space-y-4">
-          <SelectDeckSection />
-          <StudyConfigSection />
+          <SelectDeckSection form={form} />
+          <StudyConfigSection form={form} />
         </div>
         <div className="min-w-0 md:sticky md:top-20">
-          <StudySessionSummary />
+          <StudySessionSummary form={form} />
         </div>
       </div>
     </>

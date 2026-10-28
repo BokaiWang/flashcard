@@ -8,8 +8,14 @@ import {
 import { Label } from "../ui/label";
 import { Button } from "../ui/button";
 import { Separator } from "../ui/separator";
+import type { FormValues } from "@/pages/StudyPage";
+import type { UseFormReturn } from "react-hook-form";
 
-const StudySessionSummary = () => {
+interface Props {
+  form: UseFormReturn<FormValues>;
+}
+
+const StudySessionSummary = ({ form }: Props) => {
   return (
     <Card>
       <CardHeader>

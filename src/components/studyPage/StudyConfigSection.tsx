@@ -1,51 +1,92 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
   Field,
   FieldContent,
   FieldDescription,
+  FieldError,
   FieldLabel,
   FieldTitle,
 } from "@/components/ui/field";
 import InputComponent from "../common/InputComponent";
 import { Slider } from "../ui/slider";
+import { StudyModes, WordOptions } from "@/data/studyPage.constants";
+import { Controller, type UseFormReturn } from "react-hook-form";
+import { Mode } from "@/types";
+import type { FormValues } from "@/pages/StudyPage";
 
-const StudyConfigSection = () => {
+interface Props {
+  form: UseFormReturn<FormValues>;
+}
+
+const StudyConfigSection = ({ form }: Props) => {
+  const { control, watch } = form;
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-semibold">
-          2 Configure study session
+        <CardTitle className="flex items-center gap-2 font-semibold">
+          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-md font-semibold text-white">
+            2
+          </span>
+          <span className="text-2xl font-semibold">
+            Configure study session
+          </span>
         </CardTitle>
-        <CardDescription>
-          Choose a deck to customize your session
-        </CardDescription>
       </CardHeader>
       <CardContent className="flex">
         <section className="flex flex-col gap-3 border rounded-md p-4">
           <div>
-            <header className="font-semibold">Number of cards</header>
-            <p className="text-muted-foreground">
-              Choose how many cards to study
-            </p>
-          </div>
-          <div>
-            <ToggleGroup variant={"outline"}>
-              <ToggleGroupItem value="10">10</ToggleGroupItem>
-              <ToggleGroupItem value="20">20</ToggleGroupItem>
-              <ToggleGroupItem value="50">50</ToggleGroupItem>
-              <ToggleGroupItem value="100">100</ToggleGroupItem>
-              <ToggleGroupItem value="custom">Custom</ToggleGroupItem>
-            </ToggleGroup>
-            <InputComponent label="Custom" />
+            <Controller
+              control={control}
+              name="wordCount"
+              render={({ field, fieldState }) => {
+                const onWordCountChange = (values: string[]) => {
+                  field.onChange(Number(values?.[0] ?? ""));
+                };
+
+                return (
+                  <Field>
+                    <FieldLabel>
+                      <div>
+                        <header className="font-semibold">
+                          Number of cards
+                        </header>
+                        <p className="text-muted-foreground">
+                          Choose how many cards to study
+                        </p>
+                      </div>
+                    </FieldLabel>
+                    <div className="mt-2">
+                      <InputComponent
+                        {...field}
+                        onChange={(e) => field.onChange(Number(e.target.value))}
+                        label="Custom"
+                        type="number"
+                        min={1}
+                      />
+                    </div>
+                    <div>
+                      <p className="text-sm">Quick select</p>
+                      <ToggleGroup
+                        variant={"outline"}
+                        onValueChange={onWordCountChange}
+                        value={[watch("wordCount").toString()]}
+                      >
+                        {WordOptions.map(({ key, title, value }) => (
+                          <ToggleGroupItem key={key} value={value}>
+                            {title}
+                          </ToggleGroupItem>
+                        ))}
+                      </ToggleGroup>
+                    </div>
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                );
+              }}
+            />
           </div>
         </section>
         <section className="flex flex-col gap-3 border rounded-md p-4">
@@ -56,82 +97,80 @@ const StudyConfigSection = () => {
             </p>
           </div>
           <div>
-            <RadioGroup defaultValue="option-one">
-              <FieldLabel htmlFor="new">
-                <Field
-                  orientation="horizontal"
-                  className="items-center! justify-center"
-                >
-                  <RadioGroupItem value="new" id="new" />
-                  <FieldContent>
-                    <FieldTitle>New words only</FieldTitle>
-                    <FieldDescription>
-                      Discover vocabulary you haven't studied
-                    </FieldDescription>
-                  </FieldContent>
-                </Field>
-              </FieldLabel>
-              <FieldLabel htmlFor="review">
-                <Field
-                  orientation="horizontal"
-                  className="items-center! justify-center"
-                >
-                  <RadioGroupItem value="review" id="review" />
-                  <FieldContent>
-                    <FieldTitle>Review only</FieldTitle>
-                    <FieldDescription>
-                      Focus on previously studied words
-                    </FieldDescription>
-                  </FieldContent>
-                </Field>
-              </FieldLabel>
-              <FieldLabel htmlFor="mixed">
-                <Field
-                  orientation="horizontal"
-                  className="items-center! justify-center"
-                >
-                  <RadioGroupItem value="mixed" id="mixed" />
-                  <FieldContent>
-                    <FieldTitle>Mixed practice</FieldTitle>
-                    <FieldDescription>
-                      New vocabulary and previously studied words
-                    </FieldDescription>
-                  </FieldContent>
-                </Field>
-              </FieldLabel>
-              <FieldLabel htmlFor="test">
-                <Field
-                  orientation="horizontal"
-                  className="items-center! justify-center"
-                >
-                  <RadioGroupItem value="test" id="test" />
-                  <FieldContent>
-                    <FieldTitle>Test</FieldTitle>
-                    <FieldDescription>Multiple-choice</FieldDescription>
-                  </FieldContent>
-                </Field>
-              </FieldLabel>
-            </RadioGroup>
+            <Controller
+              control={control}
+              name="mode"
+              render={({ field, fieldState }) => {
+                return (
+                  <RadioGroup
+                    onValueChange={field.onChange}
+                    defaultValue={Mode.NEW}
+                  >
+                    {StudyModes.map(({ key, title, description, value }) => (
+                      <FieldLabel key={key} htmlFor={key}>
+                        <Field
+                          orientation="horizontal"
+                          className="items-center! justify-center"
+                        >
+                          <RadioGroupItem value={value} id={key} />
+                          <FieldContent>
+                            <FieldTitle>{title}</FieldTitle>
+                            <FieldDescription>{description}</FieldDescription>
+                          </FieldContent>
+                        </Field>
+                        {fieldState.invalid && (
+                          <FieldError errors={[fieldState.error]} />
+                        )}
+                      </FieldLabel>
+                    ))}
+                  </RadioGroup>
+                );
+              }}
+            />
           </div>
-          <div className="border rounded-lg p-3">
-            <div className="flex flex-col justify-between gap-1">
-              <Label htmlFor="slider-demo-temperature">
-                New vs. reviewed ratio (for mixed practice)
-              </Label>
-              <p className="text-muted-foreground">
-                Adjust the ratio of new and previously studied words
-              </p>
+          {watch("mode") === Mode.MIXED && (
+            <div className="border rounded-lg p-3">
+              <Controller
+                control={control}
+                name="ratio"
+                render={({ field, fieldState }) => {
+                  const percentageReviewed = watch("ratio") ?? 0;
+                  return (
+                    <Field>
+                      <FieldLabel>
+                        New vs. reviewed ratio (for mixed practice)
+                      </FieldLabel>
+                      <FieldDescription>
+                        Adjust the ratio of new and previously studied words
+                      </FieldDescription>
+                      <Slider
+                        onValueChange={field.onChange}
+                        max={100}
+                        step={5}
+                      />
+                      <div className="flex justify-between">
+                        <span className="text-sm">
+                          {100 - percentageReviewed}%
+                        </span>
+                        <span className="text-sm">{percentageReviewed}%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-sm text-muted-foreground">
+                          New
+                        </span>
+                        <span className="text-sm text-muted-foreground">
+                          Reviewed
+                        </span>
+                      </div>
+                      {fieldState.invalid && (
+                        <FieldError errors={[fieldState.error]} />
+                      )}
+                    </Field>
+                  );
+                }}
+              />
             </div>
-            <Slider defaultValue={[75]} max={100} step={5} />
-            <div className="flex justify-between">
-              <span className="text-sm">30%</span>
-              <span className="text-sm">70%</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-sm text-muted-foreground">New</span>
-              <span className="text-sm text-muted-foreground">Reviewed</span>
-            </div>
-          </div>
+          )}
         </section>
       </CardContent>
     </Card>

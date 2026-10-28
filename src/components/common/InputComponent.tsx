@@ -17,6 +17,8 @@ interface Props {
   onBlur?: FocusEventHandler<HTMLInputElement>;
   type?: string;
   className?: string;
+  value: string | number;
+  min?: number;
 }
 
 const InputComponent: FC<PropsWithChildren<Props>> = ({
@@ -28,6 +30,8 @@ const InputComponent: FC<PropsWithChildren<Props>> = ({
   onBlur,
   type,
   className,
+  value,
+  min,
 }) => {
   return (
     <div>
@@ -40,7 +44,9 @@ const InputComponent: FC<PropsWithChildren<Props>> = ({
         placeholder={placeholder}
         onChange={onChange}
         onBlur={onBlur}
+        value={value}
         type={type}
+        min={min}
       />
     </div>
   );
