@@ -15,7 +15,12 @@ export class UsersService {
   }
 
   async findOneById(id: string) {
-    return this.databaseService.user.findUnique({ where: { id } });
+    return this.databaseService.user.findUnique({
+      where: { id },
+      omit: {
+        password: true,
+      },
+    });
   }
 
   async findOneByEmail(email: string) {

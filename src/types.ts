@@ -48,7 +48,9 @@ export type FlashcardType = {
 export type DeckType = {
   id: string;
   name: string; // "N5 Vocabulary"
-  flashcards: FlashcardType[];
+  flashcards?: FlashcardType[];
+  flashcardCount: number;
+  masteredCount: number;
 };
 
 export enum Mode {
@@ -64,8 +66,9 @@ export type Option = {
 };
 
 export type User = {
-  firstName:string
-  lastName:string
-  email:string
-  password:string
-}
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+};

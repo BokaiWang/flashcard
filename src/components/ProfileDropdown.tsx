@@ -7,7 +7,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useCurrentUser } from "@/hooks/useCurrentUser";
+import useCurrentUser from "@/hooks/useCurrentUser";
 import { UserRound, ChevronDown } from "lucide-react";
 import { Spinner } from "./ui/spinner";
 import { useMutation, useQueryClient } from "@tanstack/react-query";

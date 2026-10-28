@@ -14,14 +14,54 @@ export class DecksService {
 
   async findAllDecks(userId: string) {
     // Get system-owned and user's decks
-    return this.databaseService.deck.findMany({
+    const decks = await this.databaseService.deck.findMany({
       where: {
         OR: [
           { ownerId: null },
           ...(userId !== 'guest' ? [{ ownerId: userId }] : []),
         ],
       },
+      select: {
+        id: true,
+        name: true,
+        ownerId: true,
+        _count: {
+          select: {
+            flashcards: true,
+          },
+        },
+      },
     });
+
+    const masteredCounts = await this.databaseService.deckFlashcard.groupBy({
+      by: ['deckId'],
+      where: {
+        deckId: {
+          in: decks.map((deck) => deck.id),
+        },
+        flashcard: {
+          flashcardProgresses: {
+            some: {
+              userId,
+              learningState: 'MASTERED',
+            },
+          },
+        },
+      },
+      _count: {
+        _all: true,
+      },
+    });
+
+    const masteredCountsMap = new Map(
+      masteredCounts.map((item) => [item.deckId, item._count._all]),
+    );
+
+    return decks.map(({ _count, ...deck }) => ({
+      ...deck,
+      flashcardCount: _count.flashcards,
+      masteredCount: masteredCountsMap.get(deck.id) ?? 0,
+    }));
   }
 
   async findOneDeck(deckId: string) {

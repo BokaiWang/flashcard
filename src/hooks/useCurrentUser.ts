@@ -2,7 +2,7 @@ import { getCurrentUser } from "@/apiServices/user.apiServices";
 import type { User } from "@/types";
 import { useQuery } from "@tanstack/react-query";
 
-export const useCurrentUser = () => {
+const useCurrentUser = () => {
   return useQuery<User>({
     queryKey: ["currentUser"],
     queryFn: getCurrentUser,
@@ -10,3 +10,5 @@ export const useCurrentUser = () => {
     retry: false,
   });
 };
+
+export default useCurrentUser;
