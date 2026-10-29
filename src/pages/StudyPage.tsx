@@ -32,7 +32,11 @@ const StudyPage = () => {
       <PageHeader
         title="Study"
         japaneseTitle="勉強しましょう"
-        description="Choose a deck to customize your study session"
+        description={
+          <p className="text-muted-foreground">
+            Choose a deck to customize your study session
+          </p>
+        }
       />
       <div className="p-10 grid grid-cols-1 items-start gap-4 md:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
         <div className="min-w-0 space-y-4">

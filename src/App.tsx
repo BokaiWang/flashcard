@@ -17,6 +17,7 @@ import StudyPage from "./pages/StudyPage";
 import ProgressPage from "./pages/ProgressPage";
 import DecksPage from "./pages/DecksPage";
 import CardsPage from "./pages/CardsPage";
+import StudySessionPage from "./pages/StudySessionPage";
 
 const queryClient = new QueryClient();
 
@@ -55,6 +56,12 @@ function App() {
             <Route
               path={removeRoutePrefixForwardSlash(routes.studyPage)}
               element={<StudyPage />}
+            />
+            <Route
+              path={removeRoutePrefixForwardSlash(
+                `${routes.studyPage}/session`,
+              )}
+              element={<StudySessionPage />}
             />
             <Route
               path={removeRoutePrefixForwardSlash(routes.progressPage)}

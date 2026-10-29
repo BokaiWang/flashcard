@@ -7,7 +7,11 @@ const HomePage = () => {
       <PageHeader
         title="Welcome Back!"
         japaneseTitle="こんにちは"
-        description="Ready for another step in your Japanese learning journey?"
+        description={
+          <p className="text-muted-foreground">
+            Ready for another step in your Japanese learning journey?
+          </p>
+        }
       />
       <Dashboard />
     </>
