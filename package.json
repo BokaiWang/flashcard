@@ -27,6 +27,7 @@
     "init": "^0.1.2",
     "lodash": "^4.17.23",
     "lucide-react": "^1.61.0",
+    "motion": "^14.7.1",
     "radix-ui": "^1.4.3",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",

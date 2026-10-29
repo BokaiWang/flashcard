@@ -1,29 +1,57 @@
 import { SideBarMenuItems } from "@/data/sideBar.constants";
 import { cn } from "cn";
 import { Link, useLocation } from "react-router";
+import { motion } from "motion/react";
 
 const BottomBar = () => {
   const { pathname } = useLocation();
   return (
     <nav className="md:hidden bg-violet-100 w-fit rounded-4xl py-1 px-4">
-      <li className="flex justify-center items-center gap-3 text-xs w-fit rounded-xl">
+      <ul className="flex justify-center items-center gap-3 text-xs w-fit rounded-xl">
         {SideBarMenuItems.map(({ key, icon: Icon, path }) => {
           const isActivePath = pathname === path;
           return (
-            <ul key={key}>
+            <li key={key}>
               <Link
                 to={path}
-                className={cn(
-                  "flex flex-col justify-center items-center rounded-full p-2",
-                  isActivePath && "bg-violet-300",
-                )}
+                aria-label={key}
+                aria-current={isActivePath ? "page" : undefined}
+                className="relative flex size-12 items-center justify-center rounded-full"
               >
-                <Icon className={cn(isActivePath && "text-violet-600")} />
+                {isActivePath && (
+                  <motion.div
+                    layoutId="bottom-bar-active-indicator"
+                    className="absolute inset-0 rounded-full bg-violet-300"
+                    transition={{
+                      type: "spring",
+                      stiffness: 400,
+                      damping: 40,
+                    }}
+                  />
+                )}
+                <motion.div
+                  className="relative z-10"
+                  animate={{
+                    scale: isActivePath ? 1.1 : 1,
+                  }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 400,
+                    damping: 40,
+                  }}
+                >
+                  <Icon
+                    className={cn(
+                      "size-6 transition-colors duration-200",
+                      isActivePath ? "text-violet-600" : "text-black",
+                    )}
+                  />
+                </motion.div>
               </Link>
-            </ul>
+            </li>
           );
         })}
-      </li>
+      </ul>
     </nav>
   );
 };
