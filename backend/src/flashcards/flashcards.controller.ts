@@ -4,7 +4,6 @@ import {
   Delete,
   Get,
   Param,
-  ParseIntPipe,
   Patch,
   Post,
   Query,
@@ -13,6 +12,9 @@ import { CreateFlashcardDto } from './dto/create-flashcard.dto.js';
 import { UpdateFlashcardDto } from './dto/update-flashcard.dto.js';
 import { FlashcardsService } from './flashcards.service.js';
 import { Can } from '@nestjs/authorization';
+import { CurrentUser } from '@nestjs/authentication';
+import { type AuthenticatedUser } from '../decks/decks-policy.js';
+import { FindFlashcardsDto } from './dto/find-flashcards.dto.js';
 
 @Controller('flashcards')
 export class FlashcardsController {
@@ -21,16 +23,12 @@ export class FlashcardsController {
   @Get()
   @Can.Anyone()
   findAll(
-    @Query('userId') userId: string,
-    @Query('deckId') deckId: string,
-    @Query('count', ParseIntPipe) count: number,
-    @Query('mode') mode: 'REVIEW' | 'NEW' | 'MIXED' | 'TEST',
+    @CurrentUser() user: AuthenticatedUser,
+    @Query() query: FindFlashcardsDto,
   ) {
     return this.flashcardsService.findAllFlashcards({
-      userId,
-      deckId,
-      count,
-      mode,
+      userId: user.id,
+      ...query,
     });
   }
 

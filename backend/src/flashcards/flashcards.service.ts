@@ -5,79 +5,107 @@ import {
 } from '../generated/prisma/models.js';
 import { DatabaseService } from '../database/database.service.js';
 import sampleSize from 'lodash/sampleSize.js';
-import { LearningState } from '../types.js';
+import { Mode } from '../types.js';
+import shuffle from 'lodash/shuffle.js';
 @Injectable()
 export class FlashcardsService {
   constructor(private readonly databaseService: DatabaseService) {}
   async findAllFlashcards({
     deckId,
     userId,
-    count,
+    cardCount,
     mode,
+    ratio,
   }: {
     deckId: string;
     userId: string;
-    count: number;
-    mode: 'REVIEW' | 'NEW' | 'MIXED' | 'TEST';
+    cardCount: number;
+    mode: Mode;
+    ratio?: number;
   }) {
-    let flashcards: FlashcardCreateInput[] = [];
-
-    const ownerId = userId === 'guest' ? null : userId;
-    const getFlashcardProgressesQueryBasedOnMode = () => {
-      switch (mode) {
-        case 'NEW': {
-          return {
-            OR: [
-              {
-                flashcardProgresses: {
-                  none: {
-                    userId,
-                  },
-                },
-              },
-              {
-                flashcardProgresses: {
-                  some: {
-                    userId,
-                    learningState: LearningState.NEW,
-                  },
-                },
-              },
-            ],
-          };
-        }
-        case 'REVIEW':
-        case 'TEST': {
-          return {
-            flashcardProgresses: {
-              some: {
-                userId,
-                learningState: {
-                  in: [LearningState.NOT_FAMILIAR, LearningState.MASTERED],
-                },
-              },
-            },
-          };
-        }
-        case 'MIXED': {
-          return {};
-        }
-      }
+    const deckFilter = {
+      decks: {
+        some: { deckId },
+      },
     };
 
-    flashcards = await this.databaseService.flashcard.findMany({
-      where: {
-        ownerId,
-        decks: {
-          some: {
-            deckId,
-          },
-        },
-        ...getFlashcardProgressesQueryBasedOnMode(),
+    const newFilter = {
+      ...deckFilter,
+      flashcardProgresses: {
+        none: { userId },
       },
-    });
+    };
 
-    return sampleSize(flashcards, count);
+    const reviewedFilter = {
+      ...deckFilter,
+      flashcardProgresses: {
+        some: { userId },
+      },
+    };
+
+    switch (mode) {
+      case Mode.NEW: {
+        const flashcards = await this.databaseService.flashcard.findMany({
+          where: newFilter,
+        });
+        return sampleSize(flashcards, cardCount);
+      }
+      case Mode.REVIEW:
+      case Mode.TEST: {
+        const flashcards = await this.databaseService.flashcard.findMany({
+          where: reviewedFilter,
+        });
+        return sampleSize(flashcards, cardCount);
+      }
+      case Mode.MIXED: {
+        if (!ratio) {
+          return [];
+        }
+
+        const newCards = await this.databaseService.flashcard.findMany({
+          where: newFilter,
+        });
+
+        const reviewedCards = await this.databaseService.flashcard.findMany({
+          where: reviewedFilter,
+        });
+
+        const reviewedCardCount = Math.floor((cardCount * ratio) / 100);
+        const newCardCount = cardCount - reviewedCardCount;
+        const selectedReviewedCards = sampleSize(
+          reviewedCards,
+          reviewedCardCount,
+        );
+        const selectedNewCards = sampleSize(newCards, newCardCount);
+        const remainingCount =
+          cardCount - selectedReviewedCards.length - selectedNewCards.length;
+
+        if (remainingCount > 0) {
+          const selectedIds = new Set(
+            [...selectedNewCards, ...selectedReviewedCards].map(
+              (card) => card.id,
+            ),
+          );
+
+          const remainingCards = [...newCards, ...reviewedCards].filter(
+            (card) => !selectedIds.has(card.id),
+          );
+
+          const extraCards = sampleSize(remainingCards, remainingCount);
+
+          return shuffle([
+            ...selectedNewCards,
+            ...selectedReviewedCards,
+            ...extraCards,
+          ]);
+        } else {
+          return shuffle([...selectedNewCards, ...selectedReviewedCards]);
+        }
+      }
+      default: {
+        return [];
+      }
+    }
   }
 
   async findOneFlashcard(flashcardId: string) {

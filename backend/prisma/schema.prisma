@@ -63,7 +63,7 @@ model DeckFlashcard {
 }
 
 model FlashcardProgress {
-  learningState  LearningState @default(NEW)
+  learningState  LearningState @default(UNKNOWN)
   incorrectCount Int           @default(0)
   correctCount   Int           @default(0)
   createdAt      DateTime      @default(now())
@@ -81,7 +81,7 @@ model FlashcardProgress {
 }
 
 enum LearningState {
-  NEW
-  NOT_FAMILIAR
+  UNKNOWN
+  FAMILIAR
   MASTERED
 }

@@ -2,23 +2,31 @@ import { PrismaClient } from '../src/generated/prisma/client.js';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { JapaneseDecks } from './data/japaneseDecks.js';
 import { n5Flashcards } from './data/n5_vocab.js';
+import { PasswordHasher } from '@nestjs/authentication';
 
 const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
 });
 
+const passwordHasher = new PasswordHasher();
+
 async function main() {
   // Clear old data first
+  await prisma.deckFlashcard.deleteMany();
+  await prisma.flashcardProgress.deleteMany();
   await prisma.deck.deleteMany();
   await prisma.flashcard.deleteMany();
+  await prisma.user.deleteMany();
+
+  const passwordHash = await passwordHasher.hash('john123456');
 
   // create users
-  await prisma.user.create({
+  const user = await prisma.user.create({
     data: {
-      id: 'guest',
-      email: 'guest@gmail.com',
+      email: 'john@gmail.com',
       firstName: 'John',
       lastName: 'Doe',
+      password: passwordHash,
     },
   });
   // create decks
@@ -48,7 +56,7 @@ async function main() {
   await prisma.flashcardProgress.createMany({
     data: n5Flashcards
       .filter(({ id }) => +id <= 10)
-      .map(({ id }) => ({ flashcardId: id, userId: 'guest' })),
+      .map(({ id }) => ({ flashcardId: id, userId: user.id })),
   });
 }
 

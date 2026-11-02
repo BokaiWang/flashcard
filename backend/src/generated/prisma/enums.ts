@@ -10,8 +10,8 @@
 */
 
 export const LearningState = {
-  NEW: 'NEW',
-  NOT_FAMILIAR: 'NOT_FAMILIAR',
+  UNKNOWN: 'UNKNOWN',
+  FAMILIAR: 'FAMILIAR',
   MASTERED: 'MASTERED'
 } as const
 

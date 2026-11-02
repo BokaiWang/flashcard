@@ -2,8 +2,8 @@ type WordType =
   '名詞' | '副詞' | '助詞' | 'い形容詞' | 'な形容詞' | '動詞' | string;
 
 export enum LearningState {
-  NEW = 'NEW',
-  NOT_FAMILIAR = 'NOT_FAMILIAR',
+  UNKNOWN = 'UNKNOWN',
+  FAMILIAR = 'FAMILIAR',
   MASTERED = 'MASTERED',
 }
 
