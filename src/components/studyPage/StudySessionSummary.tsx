@@ -11,7 +11,6 @@ import { Separator } from "../ui/separator";
 import type { FormValues } from "@/pages/StudyPage";
 import type { UseFormReturn } from "react-hook-form";
 import useDecks from "@/hooks/useDecks";
-import useCurrentUser from "@/hooks/useCurrentUser";
 import { ModeValueTitleMap } from "@/data/studyPage.constants";
 import { Mode } from "@/types";
 import { isEmpty } from "@/helpers";
@@ -23,8 +22,7 @@ interface Props {
 const StudySessionSummary = ({ form }: Props) => {
   const { watch } = form;
   const { selectedDeck, cardCount, mode, ratio } = watch();
-  const { data: user } = useCurrentUser();
-  const { data: userDecks } = useDecks(user?.id as string);
+  const { data: userDecks } = useDecks();
 
   const selectedDeckDetails = userDecks?.find(({ id }) => id === selectedDeck);
 
@@ -64,7 +62,7 @@ const StudySessionSummary = ({ form }: Props) => {
         </section>
       </CardContent>
       <CardFooter>
-        <Button>Start studying</Button>
+        <Button type="submit">Start studying</Button>
       </CardFooter>
     </Card>
   );

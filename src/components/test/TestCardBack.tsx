@@ -7,7 +7,7 @@ import {
   CardHeader,
   CardFooter,
 } from "@/components/ui/card";
-import useStudySettings from "@/store/studySettingsStore";
+import useStudySettingsStore from "@/store/studySettingsStore";
 import { useShallow } from "zustand/react/shallow";
 import { studySettingsPropertySelector } from "@/selector/studySettings.selectors";
 import { useDeck } from "@/hooks/useDeck";
@@ -27,7 +27,7 @@ const FlashcardBack: FC<PropsWithChildren<Props>> = ({
   flipCard,
   isLastCard,
 }) => {
-  const { deckId } = useStudySettings(
+  const { deckId } = useStudySettingsStore(
     useShallow(studySettingsPropertySelector),
   );
   const { data: deckDetails } = useDeck(deckId);

@@ -1,6 +1,6 @@
 import React from "react";
 import { Progress } from "@/components/ui/progress";
-import useStudyCardsStore from "@/store/studyCardsStore";
+import useStudySessionStore from "@/store/studySessionStore";
 import { isEmpty } from "@/helpers";
 import { Button } from "../ui/button";
 import { useNavigate } from "react-router";
@@ -8,8 +8,8 @@ import { routes } from "@/routes.constants";
 
 const ProgressIndicator = () => {
   const navigate = useNavigate();
-  const studyCardIndex = useStudyCardsStore((state) => state.studyCardIndex);
-  const studyCards = useStudyCardsStore((state) => state.studyCards);
+  const studyCardIndex = useStudySessionStore((state) => state.studyCardIndex);
+  const studyCards = useStudySessionStore((state) => state.studyCards);
   const total = studyCards.length;
   const current = studyCardIndex + 1;
   const percentage = ((current / total) * 100).toFixed(1);

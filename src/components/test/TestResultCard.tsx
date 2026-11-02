@@ -14,10 +14,10 @@ import { testSessionPropertySelector } from "@/selector/testSession.selectors";
 import { TableCell, TableRow } from "@/components/ui/table";
 import { ScrollArea, ScrollBar } from "../ui/scroll-area";
 import { cn } from "@/lib/utils";
-import useStudyCardsStore from "@/store/studyCardsStore";
+import useStudySessionStore from "@/store/studySessionStore";
 import { useMutation } from "@tanstack/react-query";
 import type { Progress } from "@/types";
-import { updateProgresses } from "@/apiServices/progress.services";
+import { updateProgresses } from "@/apiServices/progress.apiServices";
 
 const chartConfig = {
   correct: { label: "Correct", color: "var(--color-green-600)" },
@@ -32,7 +32,7 @@ const TestResultCard: FC = () => {
     useShallow(testSessionPropertySelector),
   );
 
-  const studyCards = useStudyCardsStore((state) => state.studyCards);
+  const studyCards = useStudySessionStore((state) => state.studyCards);
 
   const { mutate: updateFlashcardProgresses } = useMutation({
     mutationFn: (progresses: Progress[]) => {

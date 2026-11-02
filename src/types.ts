@@ -8,8 +8,8 @@ type WordType =
   | string;
 
 export enum LearningState {
-  NEW = "NEW",
-  NOT_FAMILIAR = "NOT_FAMILIAR",
+  UNKNOWN = "UNKNOWN",
+  FAMILIAR = "FAMILIAR",
   MASTERED = "MASTERED",
 }
 

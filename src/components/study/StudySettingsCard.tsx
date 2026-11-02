@@ -11,7 +11,7 @@ import {
 import { useNavigate } from "react-router";
 import { isNaN } from "lodash";
 import type { Mode } from "@/types";
-import useStudySettings from "@/store/studySettingsStore";
+import useStudySettingsStore from "@/store/studySettingsStore";
 import { isEmpty } from "@/helpers";
 import { useShallow } from "zustand/react/shallow";
 import {
@@ -26,12 +26,12 @@ const StudySettingsCard = () => {
   const navigate = useNavigate();
   const { isPending, error, data: decks, isFetching } = useDecks("guest");
 
-  const { deckId, wordNumber, customWordNumber, mode } = useStudySettings(
+  const { deckId, wordNumber, customWordNumber, mode } = useStudySettingsStore(
     useShallow(studySettingsPropertySelector),
   );
 
   const { setDeckId, setWordNumber, setCustomWordNumber, setMode } =
-    useStudySettings(useShallow(studySettingsActionSelector));
+    useStudySettingsStore(useShallow(studySettingsActionSelector));
 
   if (isFetching || isPending || error) {
     return <Spinner className="size-8" />;

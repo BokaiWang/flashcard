@@ -4,8 +4,11 @@ import StudyConfigSection from "@/components/studyPage/StudyConfigSection";
 import StudySessionSummary from "@/components/studyPage/StudySessionSummary";
 import { Mode } from "@/types";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, type SubmitHandler } from "react-hook-form";
 import z from "zod";
+import useStudySettingsStore from "../store/studySettingsStore";
+import { useNavigate } from "react-router";
+import { routes } from "@/routes.constants";
 
 const studyConfigSchema = z.object({
   selectedDeck: z.string("Please select a deck"),
@@ -17,6 +20,10 @@ const studyConfigSchema = z.object({
 export type FormValues = z.infer<typeof studyConfigSchema>;
 
 const StudyPage = () => {
+  const navigate = useNavigate();
+  const updateStudySettings = useStudySettingsStore(
+    (state) => state.updateStudySettings,
+  );
   const form = useForm<FormValues>({
     resolver: zodResolver(studyConfigSchema),
     defaultValues: {
@@ -26,6 +33,21 @@ const StudyPage = () => {
       ratio: 70,
     },
   });
+
+  const submitHandler: SubmitHandler<FormValues> = ({
+    selectedDeck,
+    cardCount,
+    mode,
+    ratio,
+  }) => {
+    updateStudySettings({
+      deckId: selectedDeck,
+      cardCount,
+      mode,
+      ...(mode === Mode.MIXED ? { ratio } : {}),
+    });
+    navigate(routes.studySessionPage);
+  };
 
   return (
     <>
@@ -38,15 +60,17 @@ const StudyPage = () => {
           </p>
         }
       />
-      <div className="p-10 grid grid-cols-1 items-start gap-4 md:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
-        <div className="min-w-0 space-y-4">
-          <SelectDeckSection form={form} />
-          <StudyConfigSection form={form} />
+      <form onSubmit={form.handleSubmit(submitHandler)}>
+        <div className="p-10 grid grid-cols-1 items-start gap-4 md:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
+          <div className="min-w-0 space-y-4">
+            <SelectDeckSection form={form} />
+            <StudyConfigSection form={form} />
+          </div>
+          <div className="min-w-0 md:sticky md:top-20">
+            <StudySessionSummary form={form} />
+          </div>
         </div>
-        <div className="min-w-0 md:sticky md:top-20">
-          <StudySessionSummary form={form} />
-        </div>
-      </div>
+      </form>
     </>
   );
 };

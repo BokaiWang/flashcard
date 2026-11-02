@@ -1,7 +1,7 @@
 import { type FC, type PropsWithChildren } from "react";
 import type { FlashcardType } from "@/types";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import useStudySettings from "@/store/studySettingsStore";
+import useStudySettingsStore from "@/store/studySettingsStore";
 import { useShallow } from "zustand/react/shallow";
 import { studySettingsPropertySelector } from "@/selector/studySettings.selectors";
 import { Button } from "../ui/button";
@@ -9,7 +9,7 @@ import { Separator } from "../ui/separator";
 import useTestSession from "@/store/testSessionStore";
 import { testSessionActionSelector } from "@/selector/testSession.selectors";
 import { useDeck } from "@/hooks/useDeck";
-import useStudyCardsStore from "@/store/studyCardsStore";
+import useStudySessionStore from "@/store/studySessionStore";
 interface Props {
   cardIndex: number;
   flashcard: FlashcardType;
@@ -21,17 +21,17 @@ const FlashcardFront: FC<PropsWithChildren<Props>> = ({
   flashcard,
   flipCard,
 }) => {
-  const { deckId } = useStudySettings(
+  const { deckId } = useStudySettingsStore(
     useShallow(studySettingsPropertySelector),
   );
   const { data: deckDetails } = useDeck(deckId);
-  const incrementCorrectCount = useStudyCardsStore(
+  const incrementCorrectCount = useStudySessionStore(
     (state) => state.incrementCorrectCount,
   );
-  const incrementIncorrectCount = useStudyCardsStore(
+  const incrementIncorrectCount = useStudySessionStore(
     (state) => state.incrementIncorrectCount,
   );
-  const studyCards = useStudyCardsStore((state) => state.studyCards);
+  const studyCards = useStudySessionStore((state) => state.studyCards);
 
   const { updateChoices } = useTestSession(
     useShallow(testSessionActionSelector),

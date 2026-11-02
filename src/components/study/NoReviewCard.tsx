@@ -8,7 +8,7 @@ import {
 import { Button } from "../ui/button";
 import { routes } from "@/routes.constants";
 import { useNavigate } from "react-router";
-import useStudySettings from "@/store/studySettingsStore";
+import useStudySettingsStore from "@/store/studySettingsStore";
 import { useShallow } from "zustand/react/shallow";
 import {
   studySettingsActionSelector,
@@ -22,10 +22,12 @@ interface Props {
 }
 
 const NoReviewCard = ({ deckName }: PropsWithChildren<Props>) => {
-  const { resetStudySettings } = useStudySettings(
+  const { resetStudySettings } = useStudySettingsStore(
     useShallow(studySettingsActionSelector),
   );
-  const { mode } = useStudySettings(useShallow(studySettingsPropertySelector));
+  const { mode } = useStudySettingsStore(
+    useShallow(studySettingsPropertySelector),
+  );
   const navigate = useNavigate();
   const onBackToStudySettings = () => {
     resetStudySettings();

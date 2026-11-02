@@ -4,27 +4,13 @@ import type {
 } from "@/store/studySettingsStore";
 
 export const studySettingsPropertySelector = ({
-  deckId,
-  wordNumber,
-  customWordNumber,
-  mode,
-}: StudySettingsState) => ({
-  deckId,
-  wordNumber,
-  customWordNumber,
-  mode,
-});
+  studySettings,
+}: StudySettingsState) => studySettings;
 
 export const studySettingsActionSelector = ({
-  setDeckId,
-  setWordNumber,
-  setCustomWordNumber,
-  setMode,
+  updateStudySettings,
   resetStudySettings,
 }: StudySettingsActions) => ({
-  setDeckId,
-  setWordNumber,
-  setCustomWordNumber,
-  setMode,
+  updateStudySettings,
   resetStudySettings,
 });

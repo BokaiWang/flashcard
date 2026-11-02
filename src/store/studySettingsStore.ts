@@ -1,34 +1,37 @@
-import type { Mode } from "@/types";
+import { Mode } from "@/types";
 import { create } from "zustand";
+import { devtools } from "zustand/middleware";
+
+type StudySettings = {
+  deckId: string;
+  cardCount: number;
+  mode: Mode;
+  ratio?: number;
+};
 
 export type StudySettingsState = {
-  deckId: string;
-  wordNumber: number | "custom";
-  customWordNumber: number;
-  mode: Mode | "";
+  studySettings: StudySettings;
 };
 
 export type StudySettingsActions = {
-  setDeckId: (value: string) => void;
-  setWordNumber: (value: number | "custom") => void;
-  setCustomWordNumber: (value: number) => void;
-  setMode: (value: Mode | "") => void;
+  updateStudySettings: (config: StudySettings) => void;
   resetStudySettings: () => void;
 };
 
-const useStudySettings = create<StudySettingsState & StudySettingsActions>()(
-  (set, _, store) => ({
-    deckId: "",
-    wordNumber: 0,
-    customWordNumber: 0,
-    mode: "",
-    setDeckId: (deckId) => set(() => ({ deckId })),
-    setWordNumber: (wordNumber) => set(() => ({ wordNumber })),
-    setCustomWordNumber: (customWordNumber) =>
-      set(() => ({ customWordNumber })),
-    setMode: (mode) => set(() => ({ mode })),
-    resetStudySettings: () => set(store.getInitialState()),
-  }),
+const useStudySettingsStore = create<
+  StudySettingsState & StudySettingsActions
+>()(
+  devtools((set, _, store) => ({
+    studySettings: {
+      deckId: "",
+      cardCount: 0,
+      mode: Mode.NEW,
+    },
+    updateStudySettings: (studySettings) =>
+      set({ studySettings }, undefined, "updateStudySettings"),
+    resetStudySettings: () =>
+      set(store.getInitialState(), undefined, "resetStudySettings"),
+  })),
 );
 
-export default useStudySettings;
+export default useStudySettingsStore;

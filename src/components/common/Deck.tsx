@@ -6,35 +6,35 @@ import StudyCard from "../study/StudyCard";
 import { routes } from "@/routes.constants";
 import { isEmpty } from "lodash";
 import { getStudyCards } from "@/helpers";
-import useStudySettings from "@/store/studySettingsStore";
+import useStudySettingsStore from "@/store/studySettingsStore";
 import { useShallow } from "zustand/react/shallow";
 import { studySettingsPropertySelector } from "@/selector/studySettings.selectors";
 import NoTestCard from "../test/NoTestCard";
-import useStudyCardsStore from "@/store/studyCardsStore";
+import useStudySessionStore from "@/store/studySessionStore";
 import NoReviewCard from "../study/NoReviewCard";
 import { Spinner } from "../ui/spinner";
 import { useDeck } from "@/hooks/useDeck";
 import { useMutation } from "@tanstack/react-query";
-import { addProgresses } from "@/apiServices/progress.services";
+import { addProgresses } from "@/apiServices/progress.apiServices";
 import useTestSession from "@/store/testSessionStore";
 import { testSessionActionSelector } from "@/selector/testSession.selectors";
 
 const Deck: FC = () => {
   const navigate = useNavigate();
-  const { deckId, wordNumber, customWordNumber, mode } = useStudySettings(
+  const { deckId, wordNumber, customWordNumber, mode } = useStudySettingsStore(
     useShallow(studySettingsPropertySelector),
   );
   const { isPending, isError, data: deckDetails } = useDeck(deckId);
-  const updateStudyCards = useStudyCardsStore(
+  const updateStudyCards = useStudySessionStore(
     (state) => state.updateStudyCards,
   );
-  const updateStudyCardIndex = useStudyCardsStore(
+  const updateStudyCardIndex = useStudySessionStore(
     (state) => state.updateStudyCardIndex,
   );
-  const updateLearningState = useStudyCardsStore(
+  const updateLearningState = useStudySessionStore(
     (state) => state.updateLearningState,
   );
-  const studyCardIndex = useStudyCardsStore((state) => state.studyCardIndex);
+  const studyCardIndex = useStudySessionStore((state) => state.studyCardIndex);
   const { updateCorrectAnswers } = useTestSession(
     useShallow(testSessionActionSelector),
   );

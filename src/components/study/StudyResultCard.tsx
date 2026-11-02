@@ -16,7 +16,7 @@ import {
 } from "../ui/chart";
 import { Label, Pie, PieChart } from "recharts";
 import { useNavigate } from "react-router";
-import useStudySettings from "@/store/studySettingsStore";
+import useStudySettingsStore from "@/store/studySettingsStore";
 import { isEmpty } from "@/helpers";
 import { useShallow } from "zustand/react/shallow";
 import {
@@ -32,11 +32,11 @@ const chartConfig = {
 } satisfies ChartConfig;
 
 const StudyResultCard = () => {
-  const { deckId } = useStudySettings(
+  const { deckId } = useStudySettingsStore(
     useShallow(studySettingsPropertySelector),
   );
 
-  const { resetStudySettings } = useStudySettings(
+  const { resetStudySettings } = useStudySettingsStore(
     useShallow(studySettingsActionSelector),
   );
 

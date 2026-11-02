@@ -6,6 +6,7 @@ export const routes = {
   signInPage: "/sign-in",
   signUpPage: "/sign-up",
   studyPage: "/study",
+  studySessionPage: "/study/session",
   progressPage: "/progress",
   decksPage: "/decks",
   cardsPage: "/cards",

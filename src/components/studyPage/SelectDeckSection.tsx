@@ -9,7 +9,6 @@ import InputComponent from "../common/InputComponent";
 import { ScrollArea } from "../ui/scroll-area";
 import { Progress, ProgressValue } from "../ui/progress";
 import { Spinner } from "../ui/spinner";
-import useCurrentUser from "@/hooks/useCurrentUser";
 import useDecks from "@/hooks/useDecks";
 import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
 import {
@@ -29,10 +28,7 @@ interface Props {
 }
 
 const SelectDeckSection = ({ form }: Props) => {
-  const { data: user, isFetching: isFetchingCurrentUser } = useCurrentUser();
-  const { data: userDecks, isFetching: isFetchingUserDecks } = useDecks(
-    user?.id as string,
-  );
+  const { data: userDecks, isFetching: isFetchingUserDecks } = useDecks();
   const [searchKey, setSearchKey] = useState("");
 
   const filteredUserDecks = useMemo(() => {
@@ -59,7 +55,7 @@ const SelectDeckSection = ({ form }: Props) => {
         </CardDescription>
       </CardHeader>
       <CardContent className="flex">
-        {isFetchingCurrentUser || isFetchingUserDecks ? (
+        {isFetchingUserDecks ? (
           <Spinner />
         ) : (
           <>
