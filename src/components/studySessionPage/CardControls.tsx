@@ -2,6 +2,8 @@ import React from "react";
 import { Button } from "../ui/button";
 import useStudySessionStore from "@/store/studySessionStore";
 import { LearningState } from "@/types";
+import { useNavigate } from "react-router";
+import { routes } from "@/routes.constants";
 
 interface Props {
   shouldReveal: boolean;
@@ -10,6 +12,7 @@ interface Props {
 }
 
 const CardControls = ({ shouldReveal, setShouldReveal, cardId }: Props) => {
+  const navigate = useNavigate();
   const updateStudyCardLearningState = useStudySessionStore(
     (state) => state.updateStudyCardLearningState,
   );
@@ -17,11 +20,16 @@ const CardControls = ({ shouldReveal, setShouldReveal, cardId }: Props) => {
     (state) => state.updateStudyCardIndex,
   );
   const studyCardIndex = useStudySessionStore((state) => state.studyCardIndex);
+  const studyCards = useStudySessionStore((state) => state.studyCards);
 
+  const isLastCard = studyCardIndex + 1 === studyCards.length;
   const onSelectState = (learningState: LearningState) => () => {
     setShouldReveal(false);
     updateStudyCardIndex(studyCardIndex + 1);
     updateStudyCardLearningState(learningState, cardId);
+    if (isLastCard) {
+      navigate(`${routes.studyPage}/results`);
+    }
   };
 
   return (

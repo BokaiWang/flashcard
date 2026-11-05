@@ -6,7 +6,7 @@ import { motion } from "motion/react";
 const BottomBar = () => {
   const { pathname } = useLocation();
   return (
-    <nav className="md:hidden bg-violet-100 w-fit rounded-4xl py-1 px-4">
+    <nav className="bg-violet-100 w-fit rounded-4xl py-1 px-4">
       <ul className="flex justify-center items-center gap-3 text-xs w-fit rounded-xl">
         {SideBarMenuItems.map(({ key, icon: Icon, path }) => {
           const isActivePath = pathname === path;

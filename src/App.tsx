@@ -1,11 +1,8 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import HomePage from "./pages/HomePage";
-import LearningPage from "./pages/LearningPage";
-import TestResultPage from "./pages/TestResultPage";
 import { removeRoutePrefixForwardSlash } from "./helpers";
 import { routes } from "./routes.constants";
-import LearningResultPage from "./pages/LearningResultPage";
 import MainLayout from "./layouts/MainLayout";
 import { useEffect } from "react";
 import useThemeMode from "./store/themeModeStore";
@@ -18,6 +15,7 @@ import ProgressPage from "./pages/ProgressPage";
 import DecksPage from "./pages/DecksPage";
 import CardsPage from "./pages/CardsPage";
 import StudySessionPage from "./pages/StudySessionPage";
+import StudyResultsPage from "./pages/StudyResultsPage";
 
 const queryClient = new QueryClient();
 
@@ -64,6 +62,12 @@ function App() {
               element={<StudySessionPage />}
             />
             <Route
+              path={removeRoutePrefixForwardSlash(
+                `${routes.studyPage}/results`,
+              )}
+              element={<StudyResultsPage />}
+            />
+            <Route
               path={removeRoutePrefixForwardSlash(routes.progressPage)}
               element={<ProgressPage />}
             />
@@ -74,18 +78,6 @@ function App() {
             <Route
               path={removeRoutePrefixForwardSlash(routes.cardsPage)}
               element={<CardsPage />}
-            />
-            <Route
-              path={removeRoutePrefixForwardSlash(routes.learningPage)}
-              element={<LearningPage />}
-            />
-            <Route
-              path={removeRoutePrefixForwardSlash(routes.learningResultPage)}
-              element={<LearningResultPage />}
-            />
-            <Route
-              path={removeRoutePrefixForwardSlash(routes.testResultPage)}
-              element={<TestResultPage />}
             />
           </Route>
         </Routes>

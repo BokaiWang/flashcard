@@ -19,7 +19,7 @@ const MainLayout = () => {
         <main className="h-fit w-full">
           <Outlet />
         </main>
-        <div className="sticky bottom-0 flex justify-center mb-2">
+        <div className="fixed bottom-4 inset-x-0 z-50 flex justify-center md:hidden">
           <BottomBar />
         </div>
       </div>

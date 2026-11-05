@@ -18,26 +18,36 @@ import CardControls from "@/components/studySessionPage/CardControls";
 const StudySessionPage = () => {
   const studySettings = useStudySettingsStore((state) => state.studySettings);
   const cardIndex = useStudySessionStore((state) => state.studyCardIndex);
+  const studyCards = useStudySessionStore((state) => state.studyCards);
   const updateCardIndex = useStudySessionStore(
     (state) => state.updateStudyCardIndex,
+  );
+  const updateStudyCards = useStudySessionStore(
+    (state) => state.updateStudyCards,
   );
 
   const { data: userDecks } = useDecks();
   const selectedDeckDetails = userDecks?.find(
     ({ id }) => id === studySettings.deckId,
   );
-  const { data: cards = [], isFetching } = useStudyCards(studySettings);
-  const card = cards?.[cardIndex] ?? {};
+  const {
+    data: cards = [],
+    isFetching,
+    isSuccess,
+  } = useStudyCards(studySettings);
+  const card = studyCards?.[cardIndex] ?? {};
   const [shouldReveal, setShouldReveal] = useState(false);
 
+  useEffect(() => {
+    if (isSuccess) {
+      updateStudyCards(cards);
+    }
+  }, [isSuccess, cards, updateStudyCards]);
+
   const cardNumber = cardIndex + 1;
-  const progress = Math.floor((cardNumber / studySettings.cardCount) * 100);
+  const progress = Math.floor((cardNumber / studyCards.length) * 100);
 
   const isFirstCard = cardIndex === 0;
-
-  useEffect(() => {
-    return () => updateCardIndex(0);
-  }, [updateCardIndex]);
 
   return (
     <>
