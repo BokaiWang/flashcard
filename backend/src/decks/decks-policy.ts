@@ -1,8 +1,5 @@
 import { Policy } from '@nestjs/authorization';
-
-export interface AuthenticatedUser {
-  id: string;
-}
+import { type AuthenticatedUser } from '../auth/types.js';
 
 interface Deck {
   id: string;

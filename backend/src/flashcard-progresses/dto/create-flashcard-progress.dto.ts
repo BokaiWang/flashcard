@@ -3,9 +3,6 @@ import { LearningState } from '../../types.js';
 
 export class CreateFlashcardProgressDto {
   @IsString()
-  userId: string;
-
-  @IsString()
   flashcardId: string;
 
   @IsEnum(LearningState)

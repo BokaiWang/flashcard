@@ -12,7 +12,7 @@ import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { Can } from '@nestjs/authorization';
 import { CurrentUser } from '@nestjs/authentication';
-import { type AuthenticatedUser } from '../decks/decks-policy.js';
+import { type AuthenticatedUser } from '../auth/types.js';
 
 @Controller('users')
 export class UsersController {

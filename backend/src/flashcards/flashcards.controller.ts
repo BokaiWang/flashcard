@@ -13,8 +13,8 @@ import { UpdateFlashcardDto } from './dto/update-flashcard.dto.js';
 import { FlashcardsService } from './flashcards.service.js';
 import { Can } from '@nestjs/authorization';
 import { CurrentUser } from '@nestjs/authentication';
-import { type AuthenticatedUser } from '../decks/decks-policy.js';
 import { FindFlashcardsDto } from './dto/find-flashcards.dto.js';
+import { type AuthenticatedUser } from '../auth/types.js';
 
 @Controller('flashcards')
 export class FlashcardsController {

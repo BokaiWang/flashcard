@@ -12,8 +12,9 @@ import { DecksService } from './decks.service.js';
 import { CreateDeckDto } from './dto/create-deck.dto.js';
 import { UpdateDeckDto } from './dto/update-deck.dto.js';
 import { AuthorizationService, Can } from '@nestjs/authorization';
-import { type AuthenticatedUser, DecksPolicy } from './decks-policy.js';
+import { DecksPolicy } from './decks-policy.js';
 import { CurrentUser } from '@nestjs/authentication';
+import { type AuthenticatedUser } from '../auth/types.js';
 
 @Controller('decks')
 export class DecksController {

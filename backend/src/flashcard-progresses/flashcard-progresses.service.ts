@@ -27,25 +27,52 @@ export class FlashcardProgressesService {
     });
   }
 
-  async createManyFlashcardProgresses(createManyFlashcardProgressesDto: {
+  async saveManyFlashcardProgresses({
+    userId,
+    progresses,
+  }: {
+    userId: string;
     progresses: CreateFlashcardProgressDto[];
   }) {
-    return this.databaseService.flashcardProgress.createMany({
-      data: createManyFlashcardProgressesDto.progresses,
-      skipDuplicates: true,
-    });
+    return this.databaseService.$transaction(
+      progresses.map((progress) => {
+        const { flashcardId, learningState } = progress;
+        return this.databaseService.flashcardProgress.upsert({
+          where: {
+            userId_flashcardId: {
+              userId,
+              flashcardId: flashcardId,
+            },
+          },
+          update: {
+            learningState,
+            lastReviewedAt: new Date(),
+          },
+          create: {
+            userId,
+            flashcardId,
+            learningState,
+            lastReviewedAt: new Date(),
+          },
+        });
+      }),
+    );
   }
 
-  async updateFlashcardProgress(updateFlashcardProgressDto: {
+  async updateFlashcardProgress({
+    userId,
+    progresses,
+  }: {
+    userId: string;
     progresses: UpdateFlashcardProgressDto[];
   }) {
     return this.databaseService.$transaction(
-      updateFlashcardProgressDto.progresses.map((progress) => {
-        const { userId, flashcardId } = progress;
+      progresses.map((progress) => {
+        const { flashcardId } = progress;
         return this.databaseService.flashcardProgress.update({
           where: {
             userId_flashcardId: {
-              userId: userId!,
+              userId,
               flashcardId: flashcardId!,
             },
           },

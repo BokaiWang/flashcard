@@ -6,64 +6,79 @@ import {
   Param,
   Patch,
   Post,
-  Query,
 } from '@nestjs/common';
 import { FlashcardProgressesService } from './flashcard-progresses.service.js';
 import { CreateFlashcardProgressDto } from './dto/create-flashcard-progress.dto.js';
 import { UpdateFlashcardProgressDto } from './dto/update-flashcard-progress.dto.js';
 import { Can } from '@nestjs/authorization';
+import { CurrentUser } from '@nestjs/authentication';
+import { FlashcardProgressesPolicy } from './flashcard-progresses-policy.js';
+import { type AuthenticatedUser } from '../auth/types.js';
 
 @Controller('flashcard-progresses')
 export class FlashcardProgressesController {
   constructor(
     private readonly flashcardProgressesService: FlashcardProgressesService,
   ) {}
+
   @Get()
-  @Can.Anyone()
-  findAll(@Query('userId') userId: string) {
-    return this.flashcardProgressesService.findAllFlashcardProgresses(userId);
+  @Can(FlashcardProgressesPolicy, 'read')
+  findAll(@CurrentUser() user: AuthenticatedUser) {
+    return this.flashcardProgressesService.findAllFlashcardProgresses(user.id);
   }
 
   @Get(':cardId')
-  @Can.Anyone()
-  findOne(@Param('cardId') cardId: string, @Query('userId') userId: string) {
+  @Can(FlashcardProgressesPolicy, 'read')
+  findOne(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('cardId') cardId: string,
+  ) {
     return this.flashcardProgressesService.findUniqueFlashcardProgress({
-      userId,
+      userId: user.id,
       cardId,
     });
   }
 
   @Post()
-  @Can.Anyone()
-  create(
+  @Can(FlashcardProgressesPolicy, 'save')
+  save(
+    @CurrentUser() user: AuthenticatedUser,
     @Body()
     createManyFlashcardProgressesDto: {
       progresses: CreateFlashcardProgressDto[];
     },
   ) {
-    return this.flashcardProgressesService.createManyFlashcardProgresses(
-      createManyFlashcardProgressesDto,
+    return this.flashcardProgressesService.saveManyFlashcardProgresses(
+      {
+        ...createManyFlashcardProgressesDto,
+        userId: user.id,
+      },
     );
   }
 
   @Patch()
-  @Can.Anyone()
+  @Can(FlashcardProgressesPolicy, 'update')
   update(
+    @CurrentUser() user: AuthenticatedUser,
     @Body()
     updateFlashcardProgressDto: {
       progresses: UpdateFlashcardProgressDto[];
     },
   ) {
-    return this.flashcardProgressesService.updateFlashcardProgress(
-      updateFlashcardProgressDto,
-    );
+    return this.flashcardProgressesService.updateFlashcardProgress({
+      ...updateFlashcardProgressDto,
+      userId: user.id,
+    });
   }
 
   @Delete(':cardId')
-  @Can.Anyone()
-  delete(@Param('cardId') cardId: string, @Query('userId') userId: string) {
+  @Can(FlashcardProgressesPolicy, 'delete')
+  delete(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('cardId') cardId: string,
+  ) {
     return this.flashcardProgressesService.deleteFlashcardProgress({
-      userId,
+      userId: user.id,
       cardId,
     });
   }
