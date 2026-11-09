@@ -20,7 +20,9 @@ const SideBar = () => {
         <SidebarGroup>
           <SidebarMenu className="flex flex-col gap-5">
             {SideBarMenuItems.map(({ key, title, path, icon: Icon }) => {
-              const isActivePath = pathname === path;
+              const isActivePath =
+                pathname === path ||
+                (path !== "/" && pathname.startsWith(`${path}/`));
               return (
                 <SidebarMenuItem key={key}>
                   <SidebarMenuButton

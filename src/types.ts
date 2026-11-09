@@ -14,7 +14,6 @@ export enum LearningState {
 }
 
 export type Progress = {
-  userId: string;
   flashcardId: string;
   learningState?: LearningState;
   incorrectCount?: number;

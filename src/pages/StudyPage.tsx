@@ -9,6 +9,7 @@ import z from "zod";
 import useStudySettingsStore from "../store/studySettingsStore";
 import { useNavigate } from "react-router";
 import { routes } from "@/routes.constants";
+import useStudySessionStore from "@/store/studySessionStore";
 
 const studyConfigSchema = z.object({
   selectedDeck: z.string("Please select a deck"),
@@ -23,6 +24,9 @@ const StudyPage = () => {
   const navigate = useNavigate();
   const updateStudySettings = useStudySettingsStore(
     (state) => state.updateStudySettings,
+  );
+  const resetStudySession = useStudySessionStore(
+    (state) => state.resetStudySession,
   );
   const form = useForm<FormValues>({
     resolver: zodResolver(studyConfigSchema),
@@ -46,6 +50,7 @@ const StudyPage = () => {
       mode,
       ...(mode === Mode.MIXED ? { ratio } : {}),
     });
+    resetStudySession();
     navigate(routes.studySessionPage);
   };
 

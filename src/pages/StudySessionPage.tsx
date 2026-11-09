@@ -14,11 +14,13 @@ import useStudySessionStore from "@/store/studySessionStore";
 import useDecks from "@/hooks/useDecks";
 import { ModeValueTitleMap } from "@/data/studyPage.constants";
 import CardControls from "@/components/studySessionPage/CardControls";
+import SessionCompleteCard from "@/components/studySessionPage/SessionCompleteCard";
 
 const StudySessionPage = () => {
   const studySettings = useStudySettingsStore((state) => state.studySettings);
   const cardIndex = useStudySessionStore((state) => state.studyCardIndex);
   const studyCards = useStudySessionStore((state) => state.studyCards);
+  const isSessionOver = useStudySessionStore((state) => state.isSessionOver);
   const updateCardIndex = useStudySessionStore(
     (state) => state.updateStudyCardIndex,
   );
@@ -37,6 +39,11 @@ const StudySessionPage = () => {
   } = useStudyCards(studySettings);
   const card = studyCards?.[cardIndex] ?? {};
   const [shouldReveal, setShouldReveal] = useState(false);
+
+  const onPreviousClick = () => {
+    updateCardIndex(cardIndex - 1);
+    setShouldReveal(true);
+  };
 
   useEffect(() => {
     if (isSuccess) {
@@ -81,34 +88,42 @@ const StudySessionPage = () => {
           </Progress>
         </div>
         <div className="flex flex-col gap-6 md:mx-30">
-          <StudyCard
-            isFetching={isFetching}
-            shouldReveal={shouldReveal}
-            word={card.word}
-            pronunciation={card.pronunciation}
-            pitchAccent={card.pitchAccent}
-            wordType={card.wordType}
-            meaning={card.meaning}
-            example={card.example!}
-          />
-          <CardControls
-            cardId={card.id}
-            shouldReveal={shouldReveal}
-            setShouldReveal={setShouldReveal}
-          />
+          {isSessionOver ? (
+            <SessionCompleteCard />
+          ) : (
+            <>
+              <StudyCard
+                isFetching={isFetching}
+                shouldReveal={shouldReveal}
+                word={card.word}
+                pronunciation={card.pronunciation}
+                pitchAccent={card.pitchAccent}
+                wordType={card.wordType}
+                meaning={card.meaning}
+                example={card.example!}
+              />
+              <CardControls
+                cardId={card.id}
+                shouldReveal={shouldReveal}
+                setShouldReveal={setShouldReveal}
+              />
+            </>
+          )}
         </div>
-        <div className="flex justify-between items-center">
+        <div className="flex justify-between items-center mt-3">
           <Button
             disabled={isFirstCard}
             variant={"outline"}
             className={"text-lg h-12"}
-            onClick={() => updateCardIndex(cardIndex - 1)}
+            onClick={onPreviousClick}
           >
             Previous
           </Button>
-          <p className={"text-sm text-muted-foreground"}>
-            Select one to continue
-          </p>
+          {!isSessionOver && (
+            <p className={"text-sm text-muted-foreground"}>
+              Select one to continue
+            </p>
+          )}
         </div>
       </div>
     </>

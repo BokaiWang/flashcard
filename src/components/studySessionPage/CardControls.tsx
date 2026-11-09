@@ -2,8 +2,6 @@ import React from "react";
 import { Button } from "../ui/button";
 import useStudySessionStore from "@/store/studySessionStore";
 import { LearningState } from "@/types";
-import { useNavigate } from "react-router";
-import { routes } from "@/routes.constants";
 
 interface Props {
   shouldReveal: boolean;
@@ -12,24 +10,28 @@ interface Props {
 }
 
 const CardControls = ({ shouldReveal, setShouldReveal, cardId }: Props) => {
-  const navigate = useNavigate();
   const updateStudyCardLearningState = useStudySessionStore(
     (state) => state.updateStudyCardLearningState,
   );
   const updateStudyCardIndex = useStudySessionStore(
     (state) => state.updateStudyCardIndex,
   );
+  const updateIsSessionOver = useStudySessionStore(
+    (state) => state.updateIsSessionOver,
+  );
   const studyCardIndex = useStudySessionStore((state) => state.studyCardIndex);
   const studyCards = useStudySessionStore((state) => state.studyCards);
 
   const isLastCard = studyCardIndex + 1 === studyCards.length;
+
   const onSelectState = (learningState: LearningState) => () => {
     setShouldReveal(false);
-    updateStudyCardIndex(studyCardIndex + 1);
-    updateStudyCardLearningState(learningState, cardId);
-    if (isLastCard) {
-      navigate(`${routes.studyPage}/results`);
+    if (!isLastCard) {
+      updateStudyCardIndex(studyCardIndex + 1);
+    } else {
+      updateIsSessionOver(true);
     }
+    updateStudyCardLearningState(learningState, cardId);
   };
 
   return (
@@ -37,21 +39,21 @@ const CardControls = ({ shouldReveal, setShouldReveal, cardId }: Props) => {
       {shouldReveal ? (
         <>
           <Button
-            className={"flex-1 h-12 text-lg"}
+            className={"flex-1 h-14 text-lg"}
             variant={"destructive"}
             onClick={onSelectState(LearningState.UNKNOWN)}
           >
             Unknown
           </Button>
           <Button
-            className={"flex-1 h-12 text-lg"}
+            className={"flex-1 h-14 text-lg"}
             variant={"outline"}
             onClick={onSelectState(LearningState.FAMILIAR)}
           >
             Familiar
           </Button>
           <Button
-            className={"flex-1 h-12 text-lg"}
+            className={"flex-1 h-14 text-lg"}
             onClick={onSelectState(LearningState.MASTERED)}
           >
             Mastered

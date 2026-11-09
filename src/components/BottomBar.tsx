@@ -9,7 +9,9 @@ const BottomBar = () => {
     <nav className="bg-violet-100 w-fit rounded-4xl py-1 px-4">
       <ul className="flex justify-center items-center gap-3 text-xs w-fit rounded-xl">
         {SideBarMenuItems.map(({ key, icon: Icon, path }) => {
-          const isActivePath = pathname === path;
+          const isActivePath =
+            pathname === path ||
+            (path !== "/" && pathname.startsWith(`${path}/`));
           return (
             <li key={key}>
               <Link

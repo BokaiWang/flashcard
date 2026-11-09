@@ -6,6 +6,7 @@ export type StudySessionState = {
   studyCards: FlashcardType[];
   studyCardIndex: number;
   studyCardLearningStates: Record<string, LearningState>;
+  isSessionOver: boolean;
 };
 
 export type StudySessionActions = {
@@ -15,6 +16,8 @@ export type StudySessionActions = {
     learningState: LearningState,
     cardId: string,
   ) => void;
+  updateIsSessionOver: (isOver: boolean) => void;
+  resetStudySession: () => void;
 };
 
 const useStudySessionStore = create<StudySessionState & StudySessionActions>()(
@@ -22,6 +25,7 @@ const useStudySessionStore = create<StudySessionState & StudySessionActions>()(
     studyCards: [],
     studyCardLearningStates: {},
     studyCardIndex: 0,
+    isSessionOver: false,
     updateStudyCards: (cards) =>
       set(() => ({ studyCards: cards }), false, "updateStudyCards"),
     updateStudyCardIndex: (cardIndex) =>
@@ -39,6 +43,27 @@ const useStudySessionStore = create<StudySessionState & StudySessionActions>()(
         },
         false,
         "updateStudyCardLearningState",
+      ),
+    updateIsSessionOver: (isOver) =>
+      set(
+        () => {
+          return { isSessionOver: isOver };
+        },
+        false,
+        "updateIsSessionOver",
+      ),
+    resetStudySession: () =>
+      set(
+        () => {
+          return {
+            studyCards: [],
+            studyCardLearningStates: {},
+            studyCardIndex: 0,
+            isSessionOver: false,
+          };
+        },
+        false,
+        "resetStudySession",
       ),
   })),
 );
