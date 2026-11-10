@@ -7,11 +7,13 @@ const useStudyCards = ({
   cardCount,
   mode,
   ratio,
+  enabled = true,
 }: {
   deckId: string;
   cardCount: number;
   mode: Mode;
   ratio?: number;
+  enabled?: boolean;
 }) =>
   useQuery<FlashcardType[]>({
     queryKey: [deckId, "flashcards", cardCount, mode, ratio],
@@ -22,6 +24,7 @@ const useStudyCards = ({
         mode,
         ratio,
       }),
+    enabled,
   });
 
 export default useStudyCards;

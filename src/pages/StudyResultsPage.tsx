@@ -1,19 +1,31 @@
 import PageHeader from "@/components/common/PageHeader";
 import LearningBreakdown from "@/components/studyResultPage/LearningBreakdown";
 import SessionStats from "@/components/studyResultPage/SessionStats";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { ModeValueTitleMap } from "@/data/studyPage.constants";
 import useDecks from "@/hooks/useDecks";
+import { routes } from "@/routes.constants";
 import useStudySessionStore from "@/store/studySessionStore";
 import useStudySettingsStore from "@/store/studySettingsStore";
+import { cn } from "cn";
+import { Link, useNavigate } from "react-router";
 
 const StudyResultsPage = () => {
+  const navigate = useNavigate();
   const studySettings = useStudySettingsStore((state) => state.studySettings);
   const studyCards = useStudySessionStore((state) => state.studyCards);
+  const resetStudySession = useStudySessionStore(
+    (state) => state.resetStudySession,
+  );
   const { data: userDecks } = useDecks();
   const selectedDeckDetails = userDecks?.find(
     ({ id }) => id === studySettings.deckId,
   );
+  const onStudyAgain = () => {
+    resetStudySession();
+    navigate(routes.studySessionPage);
+  };
+
   return (
     <>
       <PageHeader
@@ -36,10 +48,19 @@ const StudyResultsPage = () => {
         <LearningBreakdown />
       </div>
       <div className="px-10 md:px-40 flex justify-center gap-5">
-        <Button variant={"outline"} className={"flex-1 h-12"}>
+        <Button
+          onClick={onStudyAgain}
+          variant={"outline"}
+          className={"flex-1 h-12"}
+        >
           Study again
         </Button>
-        <Button className={"flex-1 h-12"}>Back to Study Settings</Button>
+        <Link
+          to={routes.studyPage}
+          className={cn(buttonVariants({ variant: "default" }), "flex-1 h-12")}
+        >
+          Back to Study Settings
+        </Link>
       </div>
     </>
   );

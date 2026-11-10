@@ -61,7 +61,7 @@ const StudySessionSummary = ({ form }: Props) => {
           )}
         </section>
       </CardContent>
-      <CardFooter>
+      <CardFooter className="justify-center">
         <Button type="submit">Start studying</Button>
       </CardFooter>
     </Card>
