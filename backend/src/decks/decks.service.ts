@@ -12,14 +12,11 @@ import { UpdateDeckDto } from './dto/update-deck.dto.js';
 export class DecksService {
   constructor(private readonly databaseService: DatabaseService) {}
 
-  async findAllDecks(userId: string) {
+  async findAllDecks(userId?: string) {
     // Get system-owned and user's decks
     const decks = await this.databaseService.deck.findMany({
       where: {
-        OR: [
-          { ownerId: null },
-          ...(userId !== 'guest' ? [{ ownerId: userId }] : []),
-        ],
+        OR: [{ ownerId: null }, ...(userId ? [{ ownerId: userId }] : [])],
       },
       select: {
         id: true,
@@ -32,6 +29,15 @@ export class DecksService {
         },
       },
     });
+
+    if (!userId) {
+      return decks.map((deck) => ({
+        id: deck.id,
+        name: deck.name,
+        totalCount: deck._count.flashcards,
+        masteredCount: 0,
+      }));
+    }
 
     const masteredCounts = await this.databaseService.deckFlashcard.groupBy({
       by: ['deckId'],
