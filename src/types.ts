@@ -71,3 +71,23 @@ export type User = {
   email: string;
   password: string;
 };
+
+export type Dashboard = {
+  learningOverview: {
+    wordsStudied: number;
+    mastered: number;
+    dueForReview: number;
+  };
+  progressByDeck: {
+    deckId: string;
+    deckName: string;
+    totalCount: number;
+    masteredCount: number;
+  }[];
+  recentDecks: {
+    deckId: string;
+    deckName: string;
+    lastStudiedAt: Date;
+    dueForReviewCount: number;
+  }[];
+};

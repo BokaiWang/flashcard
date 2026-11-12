@@ -5,49 +5,72 @@ import {
   CardHeader,
   CardTitle,
 } from "../ui/card";
-import { Progress, ProgressLabel, ProgressValue } from "../ui/progress";
-import { Button } from "../ui/button";
+import { buttonVariants } from "../ui/button";
+import { getLastStudiedText, isEmpty } from "@/helpers";
+import { isUndefined } from "lodash";
+import { createSearchParams, Link } from "react-router";
+import { routes } from "@/routes.constants";
+import { Calendar, Clock } from "lucide-react";
 
-const DeckCard = () => {
+interface Props {
+  recentDecks?: {
+    deckId: string;
+    deckName: string;
+    lastStudiedAt: Date;
+    dueForReviewCount: number;
+  }[];
+}
+
+const DeckCard = ({ recentDecks }: Props) => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-semibold">Choose a deck</CardTitle>
+        <CardTitle className="font-semibold">Continue studying</CardTitle>
         <CardDescription>
-          Select a deck to customize your next study session
+          Select a deck to pick up where you left off
         </CardDescription>
       </CardHeader>
       <CardContent className="flex">
-        <div className="flex flex-col gap-3 border p-3 rounded-md">
-          <Progress className={"flex justify-between"} value={56}>
-            <ProgressLabel className={"text-2xl"}>N5</ProgressLabel>
-            <div>
-              <span className="mr-10">100/500</span>
-              <ProgressValue />
-            </div>
-          </Progress>
-          <Button className={"w-full"}>Configure study session</Button>
-        </div>
-        <div className="flex flex-col gap-3 border p-3 rounded-md">
-          <Progress className={"flex justify-between"} value={56}>
-            <ProgressLabel className={"text-2xl"}>N4</ProgressLabel>
-            <div>
-              <span className="mr-10">100/500</span>
-              <ProgressValue />
-            </div>
-          </Progress>
-          <Button className={"w-full"}>Configure study session</Button>
-        </div>
-        <div className="flex flex-col gap-3 border p-3 rounded-md">
-          <Progress className={"flex justify-between"} value={56}>
-            <ProgressLabel className={"text-2xl"}>N4</ProgressLabel>
-            <div>
-              <span className="mr-10">100/500</span>
-              <ProgressValue />
-            </div>
-          </Progress>
-          <Button className={"w-full"}>Configure study session</Button>
-        </div>
+        {!isUndefined(recentDecks) && !isEmpty(recentDecks) ? (
+          recentDecks.map(
+            ({ deckId, deckName, lastStudiedAt, dueForReviewCount }) => {
+              const lastStudiedText = getLastStudiedText(lastStudiedAt);
+              return (
+                <div
+                  key={deckId}
+                  className="flex flex-col gap-3 border p-3 rounded-md"
+                >
+                  <div className="flex justify-between items-center">
+                    <header className="font-semibold text-2xl">
+                      {deckName}
+                    </header>
+                    <div>
+                      <div className="flex gap-3">
+                        <Calendar />
+                        <p>{lastStudiedText}</p>
+                      </div>
+                      <div className="flex gap-3">
+                        <Clock />
+                        <p>{dueForReviewCount} due for review</p>
+                      </div>
+                    </div>
+                  </div>
+                  <Link
+                    to={{
+                      pathname: routes.studyPage,
+                      search: createSearchParams({ deck: "deckId" }).toString(),
+                    }}
+                    className={buttonVariants({ variant: "default" })}
+                  >
+                    Configure study session
+                  </Link>
+                </div>
+              );
+            },
+          )
+        ) : (
+          <p>You haven't started learning!</p>
+        )}
       </CardContent>
     </Card>
   );

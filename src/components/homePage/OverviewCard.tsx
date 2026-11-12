@@ -6,14 +6,20 @@ import {
   CardTitle,
 } from "../ui/card";
 import { getLearningOverview } from "@/data/dashboard.helpers";
-import { cn } from "cn";
 
-const OverviewCard = () => {
-  const learningOverview = getLearningOverview({
-    studied: 0,
-    mastered: 0,
-    due: 0,
-    streak: 0,
+interface Props {
+  learningOverview?: {
+    wordsStudied: number;
+    mastered: number;
+    dueForReview: number;
+  };
+}
+
+const OverviewCard = ({ learningOverview }: Props) => {
+  const overview = getLearningOverview({
+    studied: learningOverview?.wordsStudied ?? 0,
+    mastered: learningOverview?.mastered ?? 0,
+    due: learningOverview?.dueForReview ?? 0,
   });
   return (
     <Card>
@@ -24,22 +30,13 @@ const OverviewCard = () => {
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-row flex-wrap">
-        {learningOverview.map(({ key, icon: Icon, counts, description }) => (
+        {overview.map(({ key, icon: Icon, counts, description }) => (
           <div
             key={key}
             className="flex gap-3 items-center border rounded-lg p-3 flex-1"
           >
-            <div
-              className={cn(
-                "rounded-md p-3",
-                key === "streak" ? "bg-rose-50" : "bg-violet-50",
-              )}
-            >
-              <Icon
-                className={cn(
-                  key === "streak" ? "text-rose-500" : "text-violet-500",
-                )}
-              />
+            <div className={"rounded-md p-3 bg-violet-50"}>
+              <Icon className={"text-violet-500"} />
             </div>
             <div className="flex flex-col justify-center items-start">
               <p className="font-semibold text-2xl">{counts}</p>

@@ -1,5 +1,6 @@
-import { isNil, isUndefined } from "lodash";
+import { isArray, isNil, isUndefined } from "lodash";
 import { Mode, type FlashcardType } from "./types";
+import { differenceInCalendarDays } from "date-fns";
 
 export const removeRoutePrefixForwardSlash = (route: string) =>
   route.substring(0);
@@ -82,10 +83,21 @@ export const getStudyCards = (
   return shuffle(selected);
 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const isEmpty = (value: any) =>
+export const isEmpty = (value: unknown) =>
   isNil(value) ||
   isUndefined(value) ||
   value === false ||
   (Object.keys(value).length === 0 && value.constructor === Object) ||
-  value.length === 0;
+  (isArray(value) && value.length === 0) ||
+  value === 0;
+
+export const getLastStudiedText = (lastStudiedAt: string | Date | null) => {
+  if (!lastStudiedAt) return "Not studied yet";
+
+  const days = differenceInCalendarDays(new Date(), new Date(lastStudiedAt));
+
+  if (days <= 0) return "Studied today";
+  if (days === 1) return "Studied yesterday";
+
+  return `Studied ${days} days ago`;
+};
