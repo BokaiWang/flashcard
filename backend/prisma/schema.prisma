@@ -24,6 +24,7 @@ model User {
   decks            Deck[]
   learningProgress FlashcardProgress[]
   flashcards       Flashcard[]
+  studyActivities  StudyActivity[]
 }
 
 model Deck {
@@ -32,9 +33,10 @@ model Deck {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  ownerId    String? // null means system-provided
-  user       User?           @relation(fields: [ownerId], references: [id])
-  flashcards DeckFlashcard[]
+  ownerId         String? // null means system-provided
+  user            User?           @relation(fields: [ownerId], references: [id])
+  flashcards      DeckFlashcard[]
+  studyActivities StudyActivity[]
 }
 
 model Flashcard {
@@ -84,4 +86,16 @@ enum LearningState {
   UNKNOWN
   FAMILIAR
   MASTERED
+}
+
+model StudyActivity {
+  id        String   @id @default(cuid())
+  studiedAt DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+  deckId String
+  deck   Deck   @relation(fields: [deckId], references: [id])
+
+  @@index([userId, studiedAt])
 }

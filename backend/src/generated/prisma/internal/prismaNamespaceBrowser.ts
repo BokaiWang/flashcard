@@ -55,7 +55,8 @@ export const ModelName = {
   Deck: 'Deck',
   Flashcard: 'Flashcard',
   DeckFlashcard: 'DeckFlashcard',
-  FlashcardProgress: 'FlashcardProgress'
+  FlashcardProgress: 'FlashcardProgress',
+  StudyActivity: 'StudyActivity'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -135,6 +136,16 @@ export const FlashcardProgressScalarFieldEnum = {
 } as const
 
 export type FlashcardProgressScalarFieldEnum = (typeof FlashcardProgressScalarFieldEnum)[keyof typeof FlashcardProgressScalarFieldEnum]
+
+
+export const StudyActivityScalarFieldEnum = {
+  id: 'id',
+  studiedAt: 'studiedAt',
+  userId: 'userId',
+  deckId: 'deckId'
+} as const
+
+export type StudyActivityScalarFieldEnum = (typeof StudyActivityScalarFieldEnum)[keyof typeof StudyActivityScalarFieldEnum]
 
 
 export const SortOrder = {

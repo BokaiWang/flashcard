@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { DatabaseService } from '../database/database.service.js';
 import { CreateFlashcardProgressDto } from './dto/create-flashcard-progress.dto.js';
 import { UpdateFlashcardProgressDto } from './dto/update-flashcard-progress.dto.js';
+import { calculateNextReview } from '../utils.js';
 
 @Injectable()
 export class FlashcardProgressesService {
@@ -29,34 +30,54 @@ export class FlashcardProgressesService {
 
   async saveManyFlashcardProgresses({
     userId,
+    deckId,
     progresses,
   }: {
     userId: string;
+    deckId: string;
     progresses: CreateFlashcardProgressDto[];
   }) {
-    return this.databaseService.$transaction(
-      progresses.map((progress) => {
-        const { flashcardId, learningState } = progress;
-        return this.databaseService.flashcardProgress.upsert({
-          where: {
-            userId_flashcardId: {
-              userId,
-              flashcardId: flashcardId,
-            },
-          },
-          update: {
-            learningState,
-            lastReviewedAt: new Date(),
-          },
-          create: {
+    const now = new Date();
+
+    const progressOperations = progresses.map((progress) => {
+      const { flashcardId, learningState } = progress;
+      return this.databaseService.flashcardProgress.upsert({
+        where: {
+          userId_flashcardId: {
             userId,
-            flashcardId,
-            learningState,
-            lastReviewedAt: new Date(),
+            flashcardId: flashcardId,
           },
-        });
-      }),
-    );
+        },
+        update: {
+          learningState,
+          lastReviewedAt: now,
+          nextReviewAt: calculateNextReview(learningState),
+        },
+        create: {
+          userId,
+          flashcardId,
+          learningState,
+          lastReviewedAt: now,
+          nextReviewAt: calculateNextReview(learningState),
+        },
+      });
+    });
+
+    const activityOperation = this.databaseService.studyActivity.create({
+      data: {
+        userId,
+        deckId,
+        studiedAt: now,
+      },
+    });
+
+    const results = await this.databaseService.$transaction([
+      ...progressOperations,
+      activityOperation,
+    ]);
+
+    // Exclude the study activity from the returned progresses.
+    return results.slice(0, -1);
   }
 
   async updateFlashcardProgress({

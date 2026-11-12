@@ -9,6 +9,7 @@ import { UsersModule } from './users/users.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { AuthenticationModule } from '@nestjs/authentication';
 import { AuthorizationModule } from '@nestjs/authorization';
+import { DashboardModule } from './dashboard/dashboard.module.js';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { AuthorizationModule } from '@nestjs/authorization';
     FlashcardProgressesModule,
     UsersModule,
     AuthModule,
+    DashboardModule,
   ],
 
   controllers: [AppController],

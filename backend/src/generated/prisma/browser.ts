@@ -42,3 +42,8 @@ export type DeckFlashcard = Prisma.DeckFlashcardModel
  * 
  */
 export type FlashcardProgress = Prisma.FlashcardProgressModel
+/**
+ * Model StudyActivity
+ * 
+ */
+export type StudyActivity = Prisma.StudyActivityModel

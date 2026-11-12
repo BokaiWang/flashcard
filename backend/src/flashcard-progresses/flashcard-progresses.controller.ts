@@ -45,15 +45,14 @@ export class FlashcardProgressesController {
     @CurrentUser() user: AuthenticatedUser,
     @Body()
     createManyFlashcardProgressesDto: {
+      deckId: string;
       progresses: CreateFlashcardProgressDto[];
     },
   ) {
-    return this.flashcardProgressesService.saveManyFlashcardProgresses(
-      {
-        ...createManyFlashcardProgressesDto,
-        userId: user.id,
-      },
-    );
+    return this.flashcardProgressesService.saveManyFlashcardProgresses({
+      ...createManyFlashcardProgressesDto,
+      userId: user.id,
+    });
   }
 
   @Patch()

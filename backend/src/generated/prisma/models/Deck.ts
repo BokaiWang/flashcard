@@ -184,6 +184,7 @@ export type DeckWhereInput = {
   ownerId?: Prisma.StringNullableFilter<"Deck"> | string | null
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   flashcards?: Prisma.DeckFlashcardListRelationFilter
+  studyActivities?: Prisma.StudyActivityListRelationFilter
 }
 
 export type DeckOrderByWithRelationInput = {
@@ -194,6 +195,7 @@ export type DeckOrderByWithRelationInput = {
   ownerId?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   flashcards?: Prisma.DeckFlashcardOrderByRelationAggregateInput
+  studyActivities?: Prisma.StudyActivityOrderByRelationAggregateInput
 }
 
 export type DeckWhereUniqueInput = Prisma.AtLeast<{
@@ -207,6 +209,7 @@ export type DeckWhereUniqueInput = Prisma.AtLeast<{
   ownerId?: Prisma.StringNullableFilter<"Deck"> | string | null
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   flashcards?: Prisma.DeckFlashcardListRelationFilter
+  studyActivities?: Prisma.StudyActivityListRelationFilter
 }, "id" | "name">
 
 export type DeckOrderByWithAggregationInput = {
@@ -238,6 +241,7 @@ export type DeckCreateInput = {
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutDecksInput
   flashcards?: Prisma.DeckFlashcardCreateNestedManyWithoutDeckInput
+  studyActivities?: Prisma.StudyActivityCreateNestedManyWithoutDeckInput
 }
 
 export type DeckUncheckedCreateInput = {
@@ -247,6 +251,7 @@ export type DeckUncheckedCreateInput = {
   updatedAt?: Date | string
   ownerId?: string | null
   flashcards?: Prisma.DeckFlashcardUncheckedCreateNestedManyWithoutDeckInput
+  studyActivities?: Prisma.StudyActivityUncheckedCreateNestedManyWithoutDeckInput
 }
 
 export type DeckUpdateInput = {
@@ -256,6 +261,7 @@ export type DeckUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutDecksNestedInput
   flashcards?: Prisma.DeckFlashcardUpdateManyWithoutDeckNestedInput
+  studyActivities?: Prisma.StudyActivityUpdateManyWithoutDeckNestedInput
 }
 
 export type DeckUncheckedUpdateInput = {
@@ -265,6 +271,7 @@ export type DeckUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flashcards?: Prisma.DeckFlashcardUncheckedUpdateManyWithoutDeckNestedInput
+  studyActivities?: Prisma.StudyActivityUncheckedUpdateManyWithoutDeckNestedInput
 }
 
 export type DeckCreateManyInput = {
@@ -385,12 +392,27 @@ export type DeckUpdateOneRequiredWithoutFlashcardsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DeckUpdateToOneWithWhereWithoutFlashcardsInput, Prisma.DeckUpdateWithoutFlashcardsInput>, Prisma.DeckUncheckedUpdateWithoutFlashcardsInput>
 }
 
+export type DeckCreateNestedOneWithoutStudyActivitiesInput = {
+  create?: Prisma.XOR<Prisma.DeckCreateWithoutStudyActivitiesInput, Prisma.DeckUncheckedCreateWithoutStudyActivitiesInput>
+  connectOrCreate?: Prisma.DeckCreateOrConnectWithoutStudyActivitiesInput
+  connect?: Prisma.DeckWhereUniqueInput
+}
+
+export type DeckUpdateOneRequiredWithoutStudyActivitiesNestedInput = {
+  create?: Prisma.XOR<Prisma.DeckCreateWithoutStudyActivitiesInput, Prisma.DeckUncheckedCreateWithoutStudyActivitiesInput>
+  connectOrCreate?: Prisma.DeckCreateOrConnectWithoutStudyActivitiesInput
+  upsert?: Prisma.DeckUpsertWithoutStudyActivitiesInput
+  connect?: Prisma.DeckWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DeckUpdateToOneWithWhereWithoutStudyActivitiesInput, Prisma.DeckUpdateWithoutStudyActivitiesInput>, Prisma.DeckUncheckedUpdateWithoutStudyActivitiesInput>
+}
+
 export type DeckCreateWithoutUserInput = {
   id?: string
   name: string
   createdAt?: Date | string
   updatedAt?: Date | string
   flashcards?: Prisma.DeckFlashcardCreateNestedManyWithoutDeckInput
+  studyActivities?: Prisma.StudyActivityCreateNestedManyWithoutDeckInput
 }
 
 export type DeckUncheckedCreateWithoutUserInput = {
@@ -399,6 +421,7 @@ export type DeckUncheckedCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   flashcards?: Prisma.DeckFlashcardUncheckedCreateNestedManyWithoutDeckInput
+  studyActivities?: Prisma.StudyActivityUncheckedCreateNestedManyWithoutDeckInput
 }
 
 export type DeckCreateOrConnectWithoutUserInput = {
@@ -444,6 +467,7 @@ export type DeckCreateWithoutFlashcardsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutDecksInput
+  studyActivities?: Prisma.StudyActivityCreateNestedManyWithoutDeckInput
 }
 
 export type DeckUncheckedCreateWithoutFlashcardsInput = {
@@ -452,6 +476,7 @@ export type DeckUncheckedCreateWithoutFlashcardsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   ownerId?: string | null
+  studyActivities?: Prisma.StudyActivityUncheckedCreateNestedManyWithoutDeckInput
 }
 
 export type DeckCreateOrConnectWithoutFlashcardsInput = {
@@ -476,6 +501,7 @@ export type DeckUpdateWithoutFlashcardsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutDecksNestedInput
+  studyActivities?: Prisma.StudyActivityUpdateManyWithoutDeckNestedInput
 }
 
 export type DeckUncheckedUpdateWithoutFlashcardsInput = {
@@ -484,6 +510,59 @@ export type DeckUncheckedUpdateWithoutFlashcardsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studyActivities?: Prisma.StudyActivityUncheckedUpdateManyWithoutDeckNestedInput
+}
+
+export type DeckCreateWithoutStudyActivitiesInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user?: Prisma.UserCreateNestedOneWithoutDecksInput
+  flashcards?: Prisma.DeckFlashcardCreateNestedManyWithoutDeckInput
+}
+
+export type DeckUncheckedCreateWithoutStudyActivitiesInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  ownerId?: string | null
+  flashcards?: Prisma.DeckFlashcardUncheckedCreateNestedManyWithoutDeckInput
+}
+
+export type DeckCreateOrConnectWithoutStudyActivitiesInput = {
+  where: Prisma.DeckWhereUniqueInput
+  create: Prisma.XOR<Prisma.DeckCreateWithoutStudyActivitiesInput, Prisma.DeckUncheckedCreateWithoutStudyActivitiesInput>
+}
+
+export type DeckUpsertWithoutStudyActivitiesInput = {
+  update: Prisma.XOR<Prisma.DeckUpdateWithoutStudyActivitiesInput, Prisma.DeckUncheckedUpdateWithoutStudyActivitiesInput>
+  create: Prisma.XOR<Prisma.DeckCreateWithoutStudyActivitiesInput, Prisma.DeckUncheckedCreateWithoutStudyActivitiesInput>
+  where?: Prisma.DeckWhereInput
+}
+
+export type DeckUpdateToOneWithWhereWithoutStudyActivitiesInput = {
+  where?: Prisma.DeckWhereInput
+  data: Prisma.XOR<Prisma.DeckUpdateWithoutStudyActivitiesInput, Prisma.DeckUncheckedUpdateWithoutStudyActivitiesInput>
+}
+
+export type DeckUpdateWithoutStudyActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneWithoutDecksNestedInput
+  flashcards?: Prisma.DeckFlashcardUpdateManyWithoutDeckNestedInput
+}
+
+export type DeckUncheckedUpdateWithoutStudyActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  flashcards?: Prisma.DeckFlashcardUncheckedUpdateManyWithoutDeckNestedInput
 }
 
 export type DeckCreateManyUserInput = {
@@ -499,6 +578,7 @@ export type DeckUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   flashcards?: Prisma.DeckFlashcardUpdateManyWithoutDeckNestedInput
+  studyActivities?: Prisma.StudyActivityUpdateManyWithoutDeckNestedInput
 }
 
 export type DeckUncheckedUpdateWithoutUserInput = {
@@ -507,6 +587,7 @@ export type DeckUncheckedUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   flashcards?: Prisma.DeckFlashcardUncheckedUpdateManyWithoutDeckNestedInput
+  studyActivities?: Prisma.StudyActivityUncheckedUpdateManyWithoutDeckNestedInput
 }
 
 export type DeckUncheckedUpdateManyWithoutUserInput = {
@@ -523,10 +604,12 @@ export type DeckUncheckedUpdateManyWithoutUserInput = {
 
 export type DeckCountOutputType = {
   flashcards: number
+  studyActivities: number
 }
 
 export type DeckCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   flashcards?: boolean | DeckCountOutputTypeCountFlashcardsArgs
+  studyActivities?: boolean | DeckCountOutputTypeCountStudyActivitiesArgs
 }
 
 /**
@@ -546,6 +629,13 @@ export type DeckCountOutputTypeCountFlashcardsArgs<ExtArgs extends runtime.Types
   where?: Prisma.DeckFlashcardWhereInput
 }
 
+/**
+ * DeckCountOutputType without action
+ */
+export type DeckCountOutputTypeCountStudyActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StudyActivityWhereInput
+}
+
 
 export type DeckSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -555,6 +645,7 @@ export type DeckSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   ownerId?: boolean
   user?: boolean | Prisma.Deck$userArgs<ExtArgs>
   flashcards?: boolean | Prisma.Deck$flashcardsArgs<ExtArgs>
+  studyActivities?: boolean | Prisma.Deck$studyActivitiesArgs<ExtArgs>
   _count?: boolean | Prisma.DeckCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["deck"]>
 
@@ -588,6 +679,7 @@ export type DeckOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = run
 export type DeckInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.Deck$userArgs<ExtArgs>
   flashcards?: boolean | Prisma.Deck$flashcardsArgs<ExtArgs>
+  studyActivities?: boolean | Prisma.Deck$studyActivitiesArgs<ExtArgs>
   _count?: boolean | Prisma.DeckCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type DeckIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -602,6 +694,7 @@ export type $DeckPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     user: Prisma.$UserPayload<ExtArgs> | null
     flashcards: Prisma.$DeckFlashcardPayload<ExtArgs>[]
+    studyActivities: Prisma.$StudyActivityPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1005,6 +1098,7 @@ export interface Prisma__DeckClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.Deck$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Deck$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   flashcards<T extends Prisma.Deck$flashcardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Deck$flashcardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DeckFlashcardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  studyActivities<T extends Prisma.Deck$studyActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Deck$studyActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudyActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1480,6 +1574,30 @@ export type Deck$flashcardsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.DeckFlashcardScalarFieldEnum | Prisma.DeckFlashcardScalarFieldEnum[]
+}
+
+/**
+ * Deck.studyActivities
+ */
+export type Deck$studyActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StudyActivity
+   */
+  select?: Prisma.StudyActivitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StudyActivity
+   */
+  omit?: Prisma.StudyActivityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StudyActivityInclude<ExtArgs> | null
+  where?: Prisma.StudyActivityWhereInput
+  orderBy?: Prisma.StudyActivityOrderByWithRelationInput | Prisma.StudyActivityOrderByWithRelationInput[]
+  cursor?: Prisma.StudyActivityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StudyActivityScalarFieldEnum | Prisma.StudyActivityScalarFieldEnum[]
 }
 
 /**
