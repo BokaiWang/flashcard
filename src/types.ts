@@ -92,6 +92,14 @@ export type Dashboard = {
     lastStudiedAt: Date;
     dueForReviewCount: number;
   }[];
+  mostDifficultWords: {
+    flashcardId: string;
+    word: string;
+    pronunciation: string;
+    meaning: string;
+    learningState: LearningState;
+    incorrectCount: number;
+  }[];
 };
 
 export type StudyActivity = {

@@ -7,13 +7,20 @@ export class DashboardService {
   constructor(private readonly databaseService: DatabaseService) {}
 
   async getDashboardInfo(userId: string) {
-    const [learningOverview, progressByDeck, recentDecks] = await Promise.all([
-      this.getLearningOverview(userId),
-      this.getProgressesByDeck(userId),
-      this.getRecentDecks(userId),
-    ]);
+    const [learningOverview, progressByDeck, recentDecks, mostDifficultWords] =
+      await Promise.all([
+        this.getLearningOverview(userId),
+        this.getProgressesByDeck(userId),
+        this.getRecentDecks(userId),
+        this.getMostDifficultWords(userId),
+      ]);
 
-    return { learningOverview, progressByDeck, recentDecks };
+    return {
+      learningOverview,
+      progressByDeck,
+      recentDecks,
+      mostDifficultWords,
+    };
   }
 
   private async getLearningOverview(userId: string) {
@@ -154,6 +161,38 @@ export class DashboardService {
       lastStudiedAt: studiedAt,
       dueForReviewCount: deck._count.flashcards,
     }));
+  }
+
+  private async getMostDifficultWords(userId: string) {
+    const progresses = await this.databaseService.flashcardProgress.findMany({
+      where: {
+        userId,
+        learningState: { not: LearningState.MASTERED },
+      },
+      orderBy: [{ incorrectCount: 'desc' }, { lastReviewedAt: 'desc' }],
+      take: 3,
+      select: {
+        flashcardId: true,
+        learningState: true,
+        incorrectCount: true,
+        flashcard: {
+          select: {
+            word: true,
+            pronunciation: true,
+            meaning: true,
+          },
+        },
+      },
+    });
+
+    return progresses.map(
+      ({ flashcardId, flashcard, learningState, incorrectCount }) => ({
+        flashcardId,
+        ...flashcard,
+        learningState,
+        incorrectCount,
+      }),
+    );
   }
 
   async getLearningActivity(userId: string, startDate: Date) {
