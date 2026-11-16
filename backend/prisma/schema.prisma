@@ -91,6 +91,7 @@ enum LearningState {
 model StudyActivity {
   id        String   @id @default(cuid())
   studiedAt DateTime @default(now())
+  flashcardsCount Int
 
   userId String
   user   User   @relation(fields: [userId], references: [id])

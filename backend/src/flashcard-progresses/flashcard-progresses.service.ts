@@ -68,6 +68,7 @@ export class FlashcardProgressesService {
         userId,
         deckId,
         studiedAt: now,
+        flashcardsCount: progresses.length,
       },
     });
 
@@ -76,8 +77,10 @@ export class FlashcardProgressesService {
       activityOperation,
     ]);
 
-    // Exclude the study activity from the returned progresses.
-    return results.slice(0, -1);
+    return {
+      progresses: results.slice(0, -1),
+      activity: results.at(-1),
+    };
   }
 
   async updateFlashcardProgress({

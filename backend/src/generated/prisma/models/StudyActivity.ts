@@ -20,13 +20,24 @@ export type StudyActivityModel = runtime.Types.Result.DefaultSelection<Prisma.$S
 
 export type AggregateStudyActivity = {
   _count: StudyActivityCountAggregateOutputType | null
+  _avg: StudyActivityAvgAggregateOutputType | null
+  _sum: StudyActivitySumAggregateOutputType | null
   _min: StudyActivityMinAggregateOutputType | null
   _max: StudyActivityMaxAggregateOutputType | null
+}
+
+export type StudyActivityAvgAggregateOutputType = {
+  flashcardsCount: number | null
+}
+
+export type StudyActivitySumAggregateOutputType = {
+  flashcardsCount: number | null
 }
 
 export type StudyActivityMinAggregateOutputType = {
   id: string | null
   studiedAt: Date | null
+  flashcardsCount: number | null
   userId: string | null
   deckId: string | null
 }
@@ -34,6 +45,7 @@ export type StudyActivityMinAggregateOutputType = {
 export type StudyActivityMaxAggregateOutputType = {
   id: string | null
   studiedAt: Date | null
+  flashcardsCount: number | null
   userId: string | null
   deckId: string | null
 }
@@ -41,15 +53,25 @@ export type StudyActivityMaxAggregateOutputType = {
 export type StudyActivityCountAggregateOutputType = {
   id: number
   studiedAt: number
+  flashcardsCount: number
   userId: number
   deckId: number
   _all: number
 }
 
 
+export type StudyActivityAvgAggregateInputType = {
+  flashcardsCount?: true
+}
+
+export type StudyActivitySumAggregateInputType = {
+  flashcardsCount?: true
+}
+
 export type StudyActivityMinAggregateInputType = {
   id?: true
   studiedAt?: true
+  flashcardsCount?: true
   userId?: true
   deckId?: true
 }
@@ -57,6 +79,7 @@ export type StudyActivityMinAggregateInputType = {
 export type StudyActivityMaxAggregateInputType = {
   id?: true
   studiedAt?: true
+  flashcardsCount?: true
   userId?: true
   deckId?: true
 }
@@ -64,6 +87,7 @@ export type StudyActivityMaxAggregateInputType = {
 export type StudyActivityCountAggregateInputType = {
   id?: true
   studiedAt?: true
+  flashcardsCount?: true
   userId?: true
   deckId?: true
   _all?: true
@@ -107,6 +131,18 @@ export type StudyActivityAggregateArgs<ExtArgs extends runtime.Types.Extensions.
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: StudyActivityAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: StudyActivitySumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: StudyActivityMinAggregateInputType
@@ -137,6 +173,8 @@ export type StudyActivityGroupByArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   _count?: StudyActivityCountAggregateInputType | true
+  _avg?: StudyActivityAvgAggregateInputType
+  _sum?: StudyActivitySumAggregateInputType
   _min?: StudyActivityMinAggregateInputType
   _max?: StudyActivityMaxAggregateInputType
 }
@@ -144,9 +182,12 @@ export type StudyActivityGroupByArgs<ExtArgs extends runtime.Types.Extensions.In
 export type StudyActivityGroupByOutputType = {
   id: string
   studiedAt: Date
+  flashcardsCount: number
   userId: string
   deckId: string
   _count: StudyActivityCountAggregateOutputType | null
+  _avg: StudyActivityAvgAggregateOutputType | null
+  _sum: StudyActivitySumAggregateOutputType | null
   _min: StudyActivityMinAggregateOutputType | null
   _max: StudyActivityMaxAggregateOutputType | null
 }
@@ -172,6 +213,7 @@ export type StudyActivityWhereInput = {
   NOT?: Prisma.StudyActivityWhereInput | Prisma.StudyActivityWhereInput[]
   id?: Prisma.StringFilter<"StudyActivity"> | string
   studiedAt?: Prisma.DateTimeFilter<"StudyActivity"> | Date | string
+  flashcardsCount?: Prisma.IntFilter<"StudyActivity"> | number
   userId?: Prisma.StringFilter<"StudyActivity"> | string
   deckId?: Prisma.StringFilter<"StudyActivity"> | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -181,6 +223,7 @@ export type StudyActivityWhereInput = {
 export type StudyActivityOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   studiedAt?: Prisma.SortOrder
+  flashcardsCount?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   deckId?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -193,6 +236,7 @@ export type StudyActivityWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.StudyActivityWhereInput[]
   NOT?: Prisma.StudyActivityWhereInput | Prisma.StudyActivityWhereInput[]
   studiedAt?: Prisma.DateTimeFilter<"StudyActivity"> | Date | string
+  flashcardsCount?: Prisma.IntFilter<"StudyActivity"> | number
   userId?: Prisma.StringFilter<"StudyActivity"> | string
   deckId?: Prisma.StringFilter<"StudyActivity"> | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -202,11 +246,14 @@ export type StudyActivityWhereUniqueInput = Prisma.AtLeast<{
 export type StudyActivityOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   studiedAt?: Prisma.SortOrder
+  flashcardsCount?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   deckId?: Prisma.SortOrder
   _count?: Prisma.StudyActivityCountOrderByAggregateInput
+  _avg?: Prisma.StudyActivityAvgOrderByAggregateInput
   _max?: Prisma.StudyActivityMaxOrderByAggregateInput
   _min?: Prisma.StudyActivityMinOrderByAggregateInput
+  _sum?: Prisma.StudyActivitySumOrderByAggregateInput
 }
 
 export type StudyActivityScalarWhereWithAggregatesInput = {
@@ -215,6 +262,7 @@ export type StudyActivityScalarWhereWithAggregatesInput = {
   NOT?: Prisma.StudyActivityScalarWhereWithAggregatesInput | Prisma.StudyActivityScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"StudyActivity"> | string
   studiedAt?: Prisma.DateTimeWithAggregatesFilter<"StudyActivity"> | Date | string
+  flashcardsCount?: Prisma.IntWithAggregatesFilter<"StudyActivity"> | number
   userId?: Prisma.StringWithAggregatesFilter<"StudyActivity"> | string
   deckId?: Prisma.StringWithAggregatesFilter<"StudyActivity"> | string
 }
@@ -222,6 +270,7 @@ export type StudyActivityScalarWhereWithAggregatesInput = {
 export type StudyActivityCreateInput = {
   id?: string
   studiedAt?: Date | string
+  flashcardsCount: number
   user: Prisma.UserCreateNestedOneWithoutStudyActivitiesInput
   deck: Prisma.DeckCreateNestedOneWithoutStudyActivitiesInput
 }
@@ -229,6 +278,7 @@ export type StudyActivityCreateInput = {
 export type StudyActivityUncheckedCreateInput = {
   id?: string
   studiedAt?: Date | string
+  flashcardsCount: number
   userId: string
   deckId: string
 }
@@ -236,6 +286,7 @@ export type StudyActivityUncheckedCreateInput = {
 export type StudyActivityUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   studiedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  flashcardsCount?: Prisma.IntFieldUpdateOperationsInput | number
   user?: Prisma.UserUpdateOneRequiredWithoutStudyActivitiesNestedInput
   deck?: Prisma.DeckUpdateOneRequiredWithoutStudyActivitiesNestedInput
 }
@@ -243,6 +294,7 @@ export type StudyActivityUpdateInput = {
 export type StudyActivityUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   studiedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  flashcardsCount?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   deckId?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -250,6 +302,7 @@ export type StudyActivityUncheckedUpdateInput = {
 export type StudyActivityCreateManyInput = {
   id?: string
   studiedAt?: Date | string
+  flashcardsCount: number
   userId: string
   deckId: string
 }
@@ -257,11 +310,13 @@ export type StudyActivityCreateManyInput = {
 export type StudyActivityUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   studiedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  flashcardsCount?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type StudyActivityUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   studiedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  flashcardsCount?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   deckId?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -279,13 +334,19 @@ export type StudyActivityOrderByRelationAggregateInput = {
 export type StudyActivityCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   studiedAt?: Prisma.SortOrder
+  flashcardsCount?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   deckId?: Prisma.SortOrder
+}
+
+export type StudyActivityAvgOrderByAggregateInput = {
+  flashcardsCount?: Prisma.SortOrder
 }
 
 export type StudyActivityMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   studiedAt?: Prisma.SortOrder
+  flashcardsCount?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   deckId?: Prisma.SortOrder
 }
@@ -293,8 +354,13 @@ export type StudyActivityMaxOrderByAggregateInput = {
 export type StudyActivityMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   studiedAt?: Prisma.SortOrder
+  flashcardsCount?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   deckId?: Prisma.SortOrder
+}
+
+export type StudyActivitySumOrderByAggregateInput = {
+  flashcardsCount?: Prisma.SortOrder
 }
 
 export type StudyActivityCreateNestedManyWithoutUserInput = {
@@ -384,12 +450,14 @@ export type StudyActivityUncheckedUpdateManyWithoutDeckNestedInput = {
 export type StudyActivityCreateWithoutUserInput = {
   id?: string
   studiedAt?: Date | string
+  flashcardsCount: number
   deck: Prisma.DeckCreateNestedOneWithoutStudyActivitiesInput
 }
 
 export type StudyActivityUncheckedCreateWithoutUserInput = {
   id?: string
   studiedAt?: Date | string
+  flashcardsCount: number
   deckId: string
 }
 
@@ -425,6 +493,7 @@ export type StudyActivityScalarWhereInput = {
   NOT?: Prisma.StudyActivityScalarWhereInput | Prisma.StudyActivityScalarWhereInput[]
   id?: Prisma.StringFilter<"StudyActivity"> | string
   studiedAt?: Prisma.DateTimeFilter<"StudyActivity"> | Date | string
+  flashcardsCount?: Prisma.IntFilter<"StudyActivity"> | number
   userId?: Prisma.StringFilter<"StudyActivity"> | string
   deckId?: Prisma.StringFilter<"StudyActivity"> | string
 }
@@ -432,12 +501,14 @@ export type StudyActivityScalarWhereInput = {
 export type StudyActivityCreateWithoutDeckInput = {
   id?: string
   studiedAt?: Date | string
+  flashcardsCount: number
   user: Prisma.UserCreateNestedOneWithoutStudyActivitiesInput
 }
 
 export type StudyActivityUncheckedCreateWithoutDeckInput = {
   id?: string
   studiedAt?: Date | string
+  flashcardsCount: number
   userId: string
 }
 
@@ -470,48 +541,56 @@ export type StudyActivityUpdateManyWithWhereWithoutDeckInput = {
 export type StudyActivityCreateManyUserInput = {
   id?: string
   studiedAt?: Date | string
+  flashcardsCount: number
   deckId: string
 }
 
 export type StudyActivityUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   studiedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  flashcardsCount?: Prisma.IntFieldUpdateOperationsInput | number
   deck?: Prisma.DeckUpdateOneRequiredWithoutStudyActivitiesNestedInput
 }
 
 export type StudyActivityUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   studiedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  flashcardsCount?: Prisma.IntFieldUpdateOperationsInput | number
   deckId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type StudyActivityUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   studiedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  flashcardsCount?: Prisma.IntFieldUpdateOperationsInput | number
   deckId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type StudyActivityCreateManyDeckInput = {
   id?: string
   studiedAt?: Date | string
+  flashcardsCount: number
   userId: string
 }
 
 export type StudyActivityUpdateWithoutDeckInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   studiedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  flashcardsCount?: Prisma.IntFieldUpdateOperationsInput | number
   user?: Prisma.UserUpdateOneRequiredWithoutStudyActivitiesNestedInput
 }
 
 export type StudyActivityUncheckedUpdateWithoutDeckInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   studiedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  flashcardsCount?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type StudyActivityUncheckedUpdateManyWithoutDeckInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   studiedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  flashcardsCount?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -520,6 +599,7 @@ export type StudyActivityUncheckedUpdateManyWithoutDeckInput = {
 export type StudyActivitySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   studiedAt?: boolean
+  flashcardsCount?: boolean
   userId?: boolean
   deckId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -529,6 +609,7 @@ export type StudyActivitySelect<ExtArgs extends runtime.Types.Extensions.Interna
 export type StudyActivitySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   studiedAt?: boolean
+  flashcardsCount?: boolean
   userId?: boolean
   deckId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -538,6 +619,7 @@ export type StudyActivitySelectCreateManyAndReturn<ExtArgs extends runtime.Types
 export type StudyActivitySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   studiedAt?: boolean
+  flashcardsCount?: boolean
   userId?: boolean
   deckId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -547,11 +629,12 @@ export type StudyActivitySelectUpdateManyAndReturn<ExtArgs extends runtime.Types
 export type StudyActivitySelectScalar = {
   id?: boolean
   studiedAt?: boolean
+  flashcardsCount?: boolean
   userId?: boolean
   deckId?: boolean
 }
 
-export type StudyActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "studiedAt" | "userId" | "deckId", ExtArgs["result"]["studyActivity"]>
+export type StudyActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "studiedAt" | "flashcardsCount" | "userId" | "deckId", ExtArgs["result"]["studyActivity"]>
 export type StudyActivityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   deck?: boolean | Prisma.DeckDefaultArgs<ExtArgs>
@@ -574,6 +657,7 @@ export type $StudyActivityPayload<ExtArgs extends runtime.Types.Extensions.Inter
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     studiedAt: Date
+    flashcardsCount: number
     userId: string
     deckId: string
   }, ExtArgs["result"]["studyActivity"]>
@@ -1003,6 +1087,7 @@ export interface Prisma__StudyActivityClient<T, Null = never, ExtArgs extends ru
 export interface StudyActivityFieldRefs {
   readonly id: Prisma.FieldRef<"StudyActivity", 'String'>
   readonly studiedAt: Prisma.FieldRef<"StudyActivity", 'DateTime'>
+  readonly flashcardsCount: Prisma.FieldRef<"StudyActivity", 'Int'>
   readonly userId: Prisma.FieldRef<"StudyActivity", 'String'>
   readonly deckId: Prisma.FieldRef<"StudyActivity", 'String'>
 }

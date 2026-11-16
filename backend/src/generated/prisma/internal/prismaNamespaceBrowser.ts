@@ -141,6 +141,7 @@ export type FlashcardProgressScalarFieldEnum = (typeof FlashcardProgressScalarFi
 export const StudyActivityScalarFieldEnum = {
   id: 'id',
   studiedAt: 'studiedAt',
+  flashcardsCount: 'flashcardsCount',
   userId: 'userId',
   deckId: 'deckId'
 } as const

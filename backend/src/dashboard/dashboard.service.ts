@@ -147,4 +147,13 @@ export class DashboardService {
       dueForReviewCount: deck._count.flashcards,
     }));
   }
+
+  async getLearningActivity(userId: string, startDate: Date) {
+    return this.databaseService.studyActivity.findMany({
+      where: {
+        userId,
+        studiedAt: { gte: startDate },
+      },
+    });
+  }
 }
