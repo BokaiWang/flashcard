@@ -91,3 +91,11 @@ export type Dashboard = {
     dueForReviewCount: number;
   }[];
 };
+
+export type StudyActivity = {
+  id: string;
+  studiedAt: string;
+  flashcardsCount: number;
+  userId: string;
+  deckId: string;
+};
