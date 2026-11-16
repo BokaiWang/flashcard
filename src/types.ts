@@ -76,6 +76,8 @@ export type Dashboard = {
   learningOverview: {
     wordsStudied: number;
     mastered: number;
+    familiar: number;
+    unknown: number;
     dueForReview: number;
   };
   progressByDeck: {

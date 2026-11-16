@@ -19,15 +19,11 @@ export class DashboardService {
   private async getLearningOverview(userId: string) {
     const now = new Date();
 
-    const [wordsStudied, mastered, dueForReview] = await Promise.all([
-      this.databaseService.flashcardProgress.count({
+    const [progressesByState, dueForReview] = await Promise.all([
+      this.databaseService.flashcardProgress.groupBy({
+        by: ['learningState'],
         where: { userId },
-      }),
-      this.databaseService.flashcardProgress.count({
-        where: {
-          userId,
-          learningState: 'MASTERED',
-        },
+        _count: { _all: true },
       }),
       this.databaseService.flashcardProgress.count({
         where: {
@@ -39,9 +35,21 @@ export class DashboardService {
       }),
     ]);
 
+    const countsByState = new Map(
+      progressesByState.map(({ learningState, _count }) => [
+        learningState,
+        _count._all,
+      ]),
+    );
+    const mastered = countsByState.get(LearningState.MASTERED) ?? 0;
+    const familiar = countsByState.get(LearningState.FAMILIAR) ?? 0;
+    const unknown = countsByState.get(LearningState.UNKNOWN) ?? 0;
+
     return {
-      wordsStudied,
+      wordsStudied: mastered + familiar + unknown,
       mastered,
+      familiar,
+      unknown,
       dueForReview,
     };
   }
