@@ -11,6 +11,7 @@ import {
 import { DecksService } from './decks.service.js';
 import { CreateDeckDto } from './dto/create-deck.dto.js';
 import { UpdateDeckDto } from './dto/update-deck.dto.js';
+import { DeleteDecksDto } from './dto/delete-decks.dto.js';
 import { AuthorizationService, Can } from '@nestjs/authorization';
 import { DecksPolicy } from './decks-policy.js';
 import { Authenticate, CurrentUser } from '@nestjs/authentication';
@@ -36,7 +37,7 @@ export class DecksController {
     @CurrentUser() user: AuthenticatedUser,
     @Param('id') id: string,
   ) {
-    const deck = await this.decksService.findOneDeck(id);
+    const deck = await this.decksService.findOneDeck(id, user.id);
     if (!deck) {
       throw new NotFoundException('Deck not found');
     }
@@ -99,5 +100,14 @@ export class DecksController {
       deck,
     );
     return this.decksService.deleteDeck(id);
+  }
+
+  @Delete()
+  @Can(DecksPolicy, 'deleteMany')
+  deleteMany(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() { deckIds }: DeleteDecksDto,
+  ) {
+    return this.decksService.deleteDecks(user.id, deckIds);
   }
 }

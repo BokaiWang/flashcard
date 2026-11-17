@@ -22,6 +22,7 @@ export class DecksService {
         id: true,
         name: true,
         ownerId: true,
+        updatedAt: true,
         _count: {
           select: {
             flashcards: true,
@@ -34,7 +35,9 @@ export class DecksService {
       return decks.map((deck) => ({
         id: deck.id,
         name: deck.name,
-        totalCount: deck._count.flashcards,
+        ownerId: deck.ownerId,
+        updatedAt: deck.updatedAt,
+        flashcardCount: deck._count.flashcards,
         masteredCount: 0,
       }));
     }
@@ -70,7 +73,7 @@ export class DecksService {
     }));
   }
 
-  async findOneDeck(deckId: string) {
+  async findOneDeck(deckId: string, userId?: string) {
     const deck = await this.databaseService.deck.findUnique({
       where: { id: deckId },
       include: {
@@ -78,7 +81,9 @@ export class DecksService {
           include: {
             flashcard: {
               include: {
-                flashcardProgresses: { where: { userId: 'guest' } },
+                flashcardProgresses: {
+                  where: { userId: userId ?? '__no_user__' },
+                },
               },
             },
           },
@@ -148,5 +153,14 @@ export class DecksService {
       }
       throw error;
     }
+  }
+
+  deleteDecks(userId: string, deckIds: string[]) {
+    return this.databaseService.deck.deleteMany({
+      where: {
+        id: { in: deckIds },
+        ownerId: userId,
+      },
+    });
   }
 }

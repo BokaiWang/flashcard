@@ -10,3 +10,20 @@ export const fetchDeckDetails = async (deckId: string) => {
   const response = await axiosInstance.get<DeckType>(`/decks/${deckId}`);
   return response.data;
 };
+
+export const createDeck = async (name: string) => {
+  const response = await axiosInstance.post<DeckType>(`/decks`, { name });
+  return response.data;
+};
+
+export const deleteDeck = async (deckId: string) => {
+  const response = await axiosInstance.delete<DeckType>(`/decks/${deckId}`);
+  return response.data;
+};
+
+export const deleteDecks = async (deckIds: string[]) => {
+  const response = await axiosInstance.delete<{ count: number }>(`/decks`, {
+    data: { deckIds },
+  });
+  return response.data;
+};

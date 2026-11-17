@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router";
+import { BrowserRouter, Routes, Route } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import HomePage from "./pages/HomePage";
 import { removeRoutePrefixForwardSlash } from "./helpers";
@@ -13,6 +13,7 @@ import SignInPage from "./pages/SignInPage";
 import StudyPage from "./pages/StudyPage";
 import ProgressPage from "./pages/ProgressPage";
 import DecksPage from "./pages/DecksPage";
+import DeckDetailsPage from "./pages/DeckDetailsPage";
 import CardsPage from "./pages/CardsPage";
 import StudySessionPage from "./pages/StudySessionPage";
 import StudyResultsPage from "./pages/StudyResultsPage";
@@ -74,6 +75,12 @@ function App() {
             <Route
               path={removeRoutePrefixForwardSlash(routes.decksPage)}
               element={<DecksPage />}
+            />
+            <Route
+              path={removeRoutePrefixForwardSlash(
+                `${routes.decksPage}/:deckId`,
+              )}
+              element={<DeckDetailsPage />}
             />
             <Route
               path={removeRoutePrefixForwardSlash(routes.cardsPage)}

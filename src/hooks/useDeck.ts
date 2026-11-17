@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 
 export const useDeck = (deckId: string) =>
   useQuery({
-    queryKey: [deckId],
+    queryKey: ["deck", deckId],
     queryFn: () => fetchDeckDetails(deckId),
+    enabled: Boolean(deckId),
   });

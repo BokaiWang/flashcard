@@ -23,4 +23,8 @@ export class DecksPolicy {
   delete(user: AuthenticatedUser | null, deck: Deck) {
     return user !== null && deck.ownerId === user.id;
   }
+
+  deleteMany(user: AuthenticatedUser | null) {
+    return user !== null;
+  }
 }

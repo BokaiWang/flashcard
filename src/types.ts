@@ -47,6 +47,8 @@ export type FlashcardType = {
 export type DeckType = {
   id: string;
   name: string; // "N5 Vocabulary"
+  ownerId?: string | null;
+  updatedAt?: string;
   flashcards?: FlashcardType[];
   flashcardCount: number;
   masteredCount: number;
