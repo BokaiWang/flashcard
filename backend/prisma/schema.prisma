@@ -40,14 +40,16 @@ model Deck {
 }
 
 model Flashcard {
-  id            String  @id @default(cuid())
+  id            String   @id @default(cuid())
   word          String
   pronunciation String
   meaning       String
   wordType      String
-  pitchAccent   Int?
+  pitchAccent   Int
   example       String
-  cloze         String?
+  cloze         String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @default(now()) @updatedAt
 
   ownerId             String? // null means system-provided
   owner               User?               @relation(fields: [ownerId], references: [id])
@@ -77,7 +79,7 @@ model FlashcardProgress {
   userId      String
   user        User      @relation(fields: [userId], references: [id])
   flashcardId String
-  flashcard   Flashcard @relation(fields: [flashcardId], references: [id])
+  flashcard   Flashcard @relation(fields: [flashcardId], references: [id], onDelete: Cascade)
 
   @@id([userId, flashcardId])
 }
@@ -89,8 +91,8 @@ enum LearningState {
 }
 
 model StudyActivity {
-  id        String   @id @default(cuid())
-  studiedAt DateTime @default(now())
+  id              String   @id @default(cuid())
+  studiedAt       DateTime @default(now())
   flashcardsCount Int
 
   userId String

@@ -1,9 +1,6 @@
-import { IsInt, IsOptional, IsString } from 'class-validator';
+import { IsInt, IsString } from 'class-validator';
 
 export class CreateFlashcardDto {
-  @IsString()
-  id: string;
-
   @IsString()
   word: string;
 
@@ -16,17 +13,12 @@ export class CreateFlashcardDto {
   @IsString()
   wordType: string;
 
-  @IsOptional()
   @IsInt()
-  pitchAccent?: number;
+  pitchAccent: number;
 
   @IsString()
   example: string;
 
-  @IsOptional()
   @IsString()
-  cloze?: string;
-
-  @IsString()
-  ownerId: string;
+  cloze: string;
 }

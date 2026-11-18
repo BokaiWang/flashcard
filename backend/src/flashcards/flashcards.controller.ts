@@ -15,6 +15,8 @@ import { Can } from '@nestjs/authorization';
 import { CurrentUser } from '@nestjs/authentication';
 import { FindFlashcardsDto } from './dto/find-flashcards.dto.js';
 import { type AuthenticatedUser } from '../auth/types.js';
+import { DeleteFlashcardsDto } from './dto/delete-flashcards.dto.js';
+import { FlashcardsPolicy } from './flashcards-policy.js';
 
 @Controller('flashcards')
 export class FlashcardsController {
@@ -22,37 +24,59 @@ export class FlashcardsController {
 
   @Get()
   @Can.Anyone()
-  findAll(
+  findStudyFlashcards(
     @CurrentUser() user: AuthenticatedUser,
     @Query() query: FindFlashcardsDto,
   ) {
-    return this.flashcardsService.findAllFlashcards({
+    return this.flashcardsService.findStudyFlashcards({
       userId: user.id,
       ...query,
     });
   }
 
+  @Get('all')
+  @Can(FlashcardsPolicy, 'read')
+  findAllFlashcards(@CurrentUser() user: AuthenticatedUser) {
+    return this.flashcardsService.findAllFlashcards(user.id);
+  }
+
+  @Delete()
+  @Can(FlashcardsPolicy, 'delete')
+  deleteManyFlashcards(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() { flashcardIds }: DeleteFlashcardsDto,
+  ) {
+    return this.flashcardsService.deleteManyFlashcards(user.id, flashcardIds);
+  }
+
   @Get(':id')
-  @Can.Anyone()
-  findOne(@Param('id') id: string) {
-    return this.flashcardsService.findOneFlashcard(id);
+  @Can(FlashcardsPolicy, 'read')
+  findOne(@CurrentUser() user: AuthenticatedUser, @Param('id') id: string) {
+    return this.flashcardsService.findOneFlashcard(user.id, id);
   }
 
   @Post()
-  @Can.Anyone()
-  create(@Body() flashcard: CreateFlashcardDto) {
-    return this.flashcardsService.createFlashcard(flashcard);
+  @Can(FlashcardsPolicy, 'save')
+  create(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() flashcard: CreateFlashcardDto,
+  ) {
+    return this.flashcardsService.createFlashcard(user.id, flashcard);
   }
 
   @Patch(':id')
-  @Can.Anyone()
-  update(@Param('id') id: string, @Body() flashcard: UpdateFlashcardDto) {
-    return this.flashcardsService.updateFlashcard(id, flashcard);
+  @Can(FlashcardsPolicy, 'update')
+  update(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+    @Body() flashcard: UpdateFlashcardDto,
+  ) {
+    return this.flashcardsService.updateFlashcard(user.id, id, flashcard);
   }
 
   @Delete(':id')
-  @Can.Anyone()
-  delete(@Param('id') id: string) {
-    return this.flashcardsService.deleteFlashcard(id);
+  @Can(FlashcardsPolicy, 'delete')
+  delete(@CurrentUser() user: AuthenticatedUser, @Param('id') id: string) {
+    return this.flashcardsService.deleteFlashcard(user.id, id);
   }
 }

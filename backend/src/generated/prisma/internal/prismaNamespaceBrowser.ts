@@ -108,6 +108,8 @@ export const FlashcardScalarFieldEnum = {
   pitchAccent: 'pitchAccent',
   example: 'example',
   cloze: 'cloze',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
   ownerId: 'ownerId'
 } as const
 

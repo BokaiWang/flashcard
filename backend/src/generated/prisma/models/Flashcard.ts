@@ -43,6 +43,8 @@ export type FlashcardMinAggregateOutputType = {
   pitchAccent: number | null
   example: string | null
   cloze: string | null
+  createdAt: Date | null
+  updatedAt: Date | null
   ownerId: string | null
 }
 
@@ -55,6 +57,8 @@ export type FlashcardMaxAggregateOutputType = {
   pitchAccent: number | null
   example: string | null
   cloze: string | null
+  createdAt: Date | null
+  updatedAt: Date | null
   ownerId: string | null
 }
 
@@ -67,6 +71,8 @@ export type FlashcardCountAggregateOutputType = {
   pitchAccent: number
   example: number
   cloze: number
+  createdAt: number
+  updatedAt: number
   ownerId: number
   _all: number
 }
@@ -89,6 +95,8 @@ export type FlashcardMinAggregateInputType = {
   pitchAccent?: true
   example?: true
   cloze?: true
+  createdAt?: true
+  updatedAt?: true
   ownerId?: true
 }
 
@@ -101,6 +109,8 @@ export type FlashcardMaxAggregateInputType = {
   pitchAccent?: true
   example?: true
   cloze?: true
+  createdAt?: true
+  updatedAt?: true
   ownerId?: true
 }
 
@@ -113,6 +123,8 @@ export type FlashcardCountAggregateInputType = {
   pitchAccent?: true
   example?: true
   cloze?: true
+  createdAt?: true
+  updatedAt?: true
   ownerId?: true
   _all?: true
 }
@@ -209,9 +221,11 @@ export type FlashcardGroupByOutputType = {
   pronunciation: string
   meaning: string
   wordType: string
-  pitchAccent: number | null
+  pitchAccent: number
   example: string
-  cloze: string | null
+  cloze: string
+  createdAt: Date
+  updatedAt: Date
   ownerId: string | null
   _count: FlashcardCountAggregateOutputType | null
   _avg: FlashcardAvgAggregateOutputType | null
@@ -244,9 +258,11 @@ export type FlashcardWhereInput = {
   pronunciation?: Prisma.StringFilter<"Flashcard"> | string
   meaning?: Prisma.StringFilter<"Flashcard"> | string
   wordType?: Prisma.StringFilter<"Flashcard"> | string
-  pitchAccent?: Prisma.IntNullableFilter<"Flashcard"> | number | null
+  pitchAccent?: Prisma.IntFilter<"Flashcard"> | number
   example?: Prisma.StringFilter<"Flashcard"> | string
-  cloze?: Prisma.StringNullableFilter<"Flashcard"> | string | null
+  cloze?: Prisma.StringFilter<"Flashcard"> | string
+  createdAt?: Prisma.DateTimeFilter<"Flashcard"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Flashcard"> | Date | string
   ownerId?: Prisma.StringNullableFilter<"Flashcard"> | string | null
   owner?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   decks?: Prisma.DeckFlashcardListRelationFilter
@@ -259,9 +275,11 @@ export type FlashcardOrderByWithRelationInput = {
   pronunciation?: Prisma.SortOrder
   meaning?: Prisma.SortOrder
   wordType?: Prisma.SortOrder
-  pitchAccent?: Prisma.SortOrderInput | Prisma.SortOrder
+  pitchAccent?: Prisma.SortOrder
   example?: Prisma.SortOrder
-  cloze?: Prisma.SortOrderInput | Prisma.SortOrder
+  cloze?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   ownerId?: Prisma.SortOrderInput | Prisma.SortOrder
   owner?: Prisma.UserOrderByWithRelationInput
   decks?: Prisma.DeckFlashcardOrderByRelationAggregateInput
@@ -277,9 +295,11 @@ export type FlashcardWhereUniqueInput = Prisma.AtLeast<{
   pronunciation?: Prisma.StringFilter<"Flashcard"> | string
   meaning?: Prisma.StringFilter<"Flashcard"> | string
   wordType?: Prisma.StringFilter<"Flashcard"> | string
-  pitchAccent?: Prisma.IntNullableFilter<"Flashcard"> | number | null
+  pitchAccent?: Prisma.IntFilter<"Flashcard"> | number
   example?: Prisma.StringFilter<"Flashcard"> | string
-  cloze?: Prisma.StringNullableFilter<"Flashcard"> | string | null
+  cloze?: Prisma.StringFilter<"Flashcard"> | string
+  createdAt?: Prisma.DateTimeFilter<"Flashcard"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Flashcard"> | Date | string
   ownerId?: Prisma.StringNullableFilter<"Flashcard"> | string | null
   owner?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   decks?: Prisma.DeckFlashcardListRelationFilter
@@ -292,9 +312,11 @@ export type FlashcardOrderByWithAggregationInput = {
   pronunciation?: Prisma.SortOrder
   meaning?: Prisma.SortOrder
   wordType?: Prisma.SortOrder
-  pitchAccent?: Prisma.SortOrderInput | Prisma.SortOrder
+  pitchAccent?: Prisma.SortOrder
   example?: Prisma.SortOrder
-  cloze?: Prisma.SortOrderInput | Prisma.SortOrder
+  cloze?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   ownerId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.FlashcardCountOrderByAggregateInput
   _avg?: Prisma.FlashcardAvgOrderByAggregateInput
@@ -312,9 +334,11 @@ export type FlashcardScalarWhereWithAggregatesInput = {
   pronunciation?: Prisma.StringWithAggregatesFilter<"Flashcard"> | string
   meaning?: Prisma.StringWithAggregatesFilter<"Flashcard"> | string
   wordType?: Prisma.StringWithAggregatesFilter<"Flashcard"> | string
-  pitchAccent?: Prisma.IntNullableWithAggregatesFilter<"Flashcard"> | number | null
+  pitchAccent?: Prisma.IntWithAggregatesFilter<"Flashcard"> | number
   example?: Prisma.StringWithAggregatesFilter<"Flashcard"> | string
-  cloze?: Prisma.StringNullableWithAggregatesFilter<"Flashcard"> | string | null
+  cloze?: Prisma.StringWithAggregatesFilter<"Flashcard"> | string
+  createdAt?: Prisma.DateTimeWithAggregatesFilter<"Flashcard"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Flashcard"> | Date | string
   ownerId?: Prisma.StringNullableWithAggregatesFilter<"Flashcard"> | string | null
 }
 
@@ -324,9 +348,11 @@ export type FlashcardCreateInput = {
   pronunciation: string
   meaning: string
   wordType: string
-  pitchAccent?: number | null
+  pitchAccent: number
   example: string
-  cloze?: string | null
+  cloze: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
   owner?: Prisma.UserCreateNestedOneWithoutFlashcardsInput
   decks?: Prisma.DeckFlashcardCreateNestedManyWithoutFlashcardInput
   flashcardProgresses?: Prisma.FlashcardProgressCreateNestedManyWithoutFlashcardInput
@@ -338,9 +364,11 @@ export type FlashcardUncheckedCreateInput = {
   pronunciation: string
   meaning: string
   wordType: string
-  pitchAccent?: number | null
+  pitchAccent: number
   example: string
-  cloze?: string | null
+  cloze: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
   ownerId?: string | null
   decks?: Prisma.DeckFlashcardUncheckedCreateNestedManyWithoutFlashcardInput
   flashcardProgresses?: Prisma.FlashcardProgressUncheckedCreateNestedManyWithoutFlashcardInput
@@ -352,9 +380,11 @@ export type FlashcardUpdateInput = {
   pronunciation?: Prisma.StringFieldUpdateOperationsInput | string
   meaning?: Prisma.StringFieldUpdateOperationsInput | string
   wordType?: Prisma.StringFieldUpdateOperationsInput | string
-  pitchAccent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pitchAccent?: Prisma.IntFieldUpdateOperationsInput | number
   example?: Prisma.StringFieldUpdateOperationsInput | string
-  cloze?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cloze?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneWithoutFlashcardsNestedInput
   decks?: Prisma.DeckFlashcardUpdateManyWithoutFlashcardNestedInput
   flashcardProgresses?: Prisma.FlashcardProgressUpdateManyWithoutFlashcardNestedInput
@@ -366,9 +396,11 @@ export type FlashcardUncheckedUpdateInput = {
   pronunciation?: Prisma.StringFieldUpdateOperationsInput | string
   meaning?: Prisma.StringFieldUpdateOperationsInput | string
   wordType?: Prisma.StringFieldUpdateOperationsInput | string
-  pitchAccent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pitchAccent?: Prisma.IntFieldUpdateOperationsInput | number
   example?: Prisma.StringFieldUpdateOperationsInput | string
-  cloze?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cloze?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   decks?: Prisma.DeckFlashcardUncheckedUpdateManyWithoutFlashcardNestedInput
   flashcardProgresses?: Prisma.FlashcardProgressUncheckedUpdateManyWithoutFlashcardNestedInput
@@ -380,9 +412,11 @@ export type FlashcardCreateManyInput = {
   pronunciation: string
   meaning: string
   wordType: string
-  pitchAccent?: number | null
+  pitchAccent: number
   example: string
-  cloze?: string | null
+  cloze: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
   ownerId?: string | null
 }
 
@@ -392,9 +426,11 @@ export type FlashcardUpdateManyMutationInput = {
   pronunciation?: Prisma.StringFieldUpdateOperationsInput | string
   meaning?: Prisma.StringFieldUpdateOperationsInput | string
   wordType?: Prisma.StringFieldUpdateOperationsInput | string
-  pitchAccent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pitchAccent?: Prisma.IntFieldUpdateOperationsInput | number
   example?: Prisma.StringFieldUpdateOperationsInput | string
-  cloze?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cloze?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type FlashcardUncheckedUpdateManyInput = {
@@ -403,9 +439,11 @@ export type FlashcardUncheckedUpdateManyInput = {
   pronunciation?: Prisma.StringFieldUpdateOperationsInput | string
   meaning?: Prisma.StringFieldUpdateOperationsInput | string
   wordType?: Prisma.StringFieldUpdateOperationsInput | string
-  pitchAccent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pitchAccent?: Prisma.IntFieldUpdateOperationsInput | number
   example?: Prisma.StringFieldUpdateOperationsInput | string
-  cloze?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cloze?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -428,6 +466,8 @@ export type FlashcardCountOrderByAggregateInput = {
   pitchAccent?: Prisma.SortOrder
   example?: Prisma.SortOrder
   cloze?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
 }
 
@@ -444,6 +484,8 @@ export type FlashcardMaxOrderByAggregateInput = {
   pitchAccent?: Prisma.SortOrder
   example?: Prisma.SortOrder
   cloze?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
 }
 
@@ -456,6 +498,8 @@ export type FlashcardMinOrderByAggregateInput = {
   pitchAccent?: Prisma.SortOrder
   example?: Prisma.SortOrder
   cloze?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
 }
 
@@ -510,8 +554,8 @@ export type FlashcardUncheckedUpdateManyWithoutOwnerNestedInput = {
   deleteMany?: Prisma.FlashcardScalarWhereInput | Prisma.FlashcardScalarWhereInput[]
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
+export type IntFieldUpdateOperationsInput = {
+  set?: number
   increment?: number
   decrement?: number
   multiply?: number
@@ -552,9 +596,11 @@ export type FlashcardCreateWithoutOwnerInput = {
   pronunciation: string
   meaning: string
   wordType: string
-  pitchAccent?: number | null
+  pitchAccent: number
   example: string
-  cloze?: string | null
+  cloze: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
   decks?: Prisma.DeckFlashcardCreateNestedManyWithoutFlashcardInput
   flashcardProgresses?: Prisma.FlashcardProgressCreateNestedManyWithoutFlashcardInput
 }
@@ -565,9 +611,11 @@ export type FlashcardUncheckedCreateWithoutOwnerInput = {
   pronunciation: string
   meaning: string
   wordType: string
-  pitchAccent?: number | null
+  pitchAccent: number
   example: string
-  cloze?: string | null
+  cloze: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
   decks?: Prisma.DeckFlashcardUncheckedCreateNestedManyWithoutFlashcardInput
   flashcardProgresses?: Prisma.FlashcardProgressUncheckedCreateNestedManyWithoutFlashcardInput
 }
@@ -607,9 +655,11 @@ export type FlashcardScalarWhereInput = {
   pronunciation?: Prisma.StringFilter<"Flashcard"> | string
   meaning?: Prisma.StringFilter<"Flashcard"> | string
   wordType?: Prisma.StringFilter<"Flashcard"> | string
-  pitchAccent?: Prisma.IntNullableFilter<"Flashcard"> | number | null
+  pitchAccent?: Prisma.IntFilter<"Flashcard"> | number
   example?: Prisma.StringFilter<"Flashcard"> | string
-  cloze?: Prisma.StringNullableFilter<"Flashcard"> | string | null
+  cloze?: Prisma.StringFilter<"Flashcard"> | string
+  createdAt?: Prisma.DateTimeFilter<"Flashcard"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Flashcard"> | Date | string
   ownerId?: Prisma.StringNullableFilter<"Flashcard"> | string | null
 }
 
@@ -619,9 +669,11 @@ export type FlashcardCreateWithoutDecksInput = {
   pronunciation: string
   meaning: string
   wordType: string
-  pitchAccent?: number | null
+  pitchAccent: number
   example: string
-  cloze?: string | null
+  cloze: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
   owner?: Prisma.UserCreateNestedOneWithoutFlashcardsInput
   flashcardProgresses?: Prisma.FlashcardProgressCreateNestedManyWithoutFlashcardInput
 }
@@ -632,9 +684,11 @@ export type FlashcardUncheckedCreateWithoutDecksInput = {
   pronunciation: string
   meaning: string
   wordType: string
-  pitchAccent?: number | null
+  pitchAccent: number
   example: string
-  cloze?: string | null
+  cloze: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
   ownerId?: string | null
   flashcardProgresses?: Prisma.FlashcardProgressUncheckedCreateNestedManyWithoutFlashcardInput
 }
@@ -661,9 +715,11 @@ export type FlashcardUpdateWithoutDecksInput = {
   pronunciation?: Prisma.StringFieldUpdateOperationsInput | string
   meaning?: Prisma.StringFieldUpdateOperationsInput | string
   wordType?: Prisma.StringFieldUpdateOperationsInput | string
-  pitchAccent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pitchAccent?: Prisma.IntFieldUpdateOperationsInput | number
   example?: Prisma.StringFieldUpdateOperationsInput | string
-  cloze?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cloze?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneWithoutFlashcardsNestedInput
   flashcardProgresses?: Prisma.FlashcardProgressUpdateManyWithoutFlashcardNestedInput
 }
@@ -674,9 +730,11 @@ export type FlashcardUncheckedUpdateWithoutDecksInput = {
   pronunciation?: Prisma.StringFieldUpdateOperationsInput | string
   meaning?: Prisma.StringFieldUpdateOperationsInput | string
   wordType?: Prisma.StringFieldUpdateOperationsInput | string
-  pitchAccent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pitchAccent?: Prisma.IntFieldUpdateOperationsInput | number
   example?: Prisma.StringFieldUpdateOperationsInput | string
-  cloze?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cloze?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   flashcardProgresses?: Prisma.FlashcardProgressUncheckedUpdateManyWithoutFlashcardNestedInput
 }
@@ -687,9 +745,11 @@ export type FlashcardCreateWithoutFlashcardProgressesInput = {
   pronunciation: string
   meaning: string
   wordType: string
-  pitchAccent?: number | null
+  pitchAccent: number
   example: string
-  cloze?: string | null
+  cloze: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
   owner?: Prisma.UserCreateNestedOneWithoutFlashcardsInput
   decks?: Prisma.DeckFlashcardCreateNestedManyWithoutFlashcardInput
 }
@@ -700,9 +760,11 @@ export type FlashcardUncheckedCreateWithoutFlashcardProgressesInput = {
   pronunciation: string
   meaning: string
   wordType: string
-  pitchAccent?: number | null
+  pitchAccent: number
   example: string
-  cloze?: string | null
+  cloze: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
   ownerId?: string | null
   decks?: Prisma.DeckFlashcardUncheckedCreateNestedManyWithoutFlashcardInput
 }
@@ -729,9 +791,11 @@ export type FlashcardUpdateWithoutFlashcardProgressesInput = {
   pronunciation?: Prisma.StringFieldUpdateOperationsInput | string
   meaning?: Prisma.StringFieldUpdateOperationsInput | string
   wordType?: Prisma.StringFieldUpdateOperationsInput | string
-  pitchAccent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pitchAccent?: Prisma.IntFieldUpdateOperationsInput | number
   example?: Prisma.StringFieldUpdateOperationsInput | string
-  cloze?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cloze?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneWithoutFlashcardsNestedInput
   decks?: Prisma.DeckFlashcardUpdateManyWithoutFlashcardNestedInput
 }
@@ -742,9 +806,11 @@ export type FlashcardUncheckedUpdateWithoutFlashcardProgressesInput = {
   pronunciation?: Prisma.StringFieldUpdateOperationsInput | string
   meaning?: Prisma.StringFieldUpdateOperationsInput | string
   wordType?: Prisma.StringFieldUpdateOperationsInput | string
-  pitchAccent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pitchAccent?: Prisma.IntFieldUpdateOperationsInput | number
   example?: Prisma.StringFieldUpdateOperationsInput | string
-  cloze?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cloze?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   decks?: Prisma.DeckFlashcardUncheckedUpdateManyWithoutFlashcardNestedInput
 }
@@ -755,9 +821,11 @@ export type FlashcardCreateManyOwnerInput = {
   pronunciation: string
   meaning: string
   wordType: string
-  pitchAccent?: number | null
+  pitchAccent: number
   example: string
-  cloze?: string | null
+  cloze: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type FlashcardUpdateWithoutOwnerInput = {
@@ -766,9 +834,11 @@ export type FlashcardUpdateWithoutOwnerInput = {
   pronunciation?: Prisma.StringFieldUpdateOperationsInput | string
   meaning?: Prisma.StringFieldUpdateOperationsInput | string
   wordType?: Prisma.StringFieldUpdateOperationsInput | string
-  pitchAccent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pitchAccent?: Prisma.IntFieldUpdateOperationsInput | number
   example?: Prisma.StringFieldUpdateOperationsInput | string
-  cloze?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cloze?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   decks?: Prisma.DeckFlashcardUpdateManyWithoutFlashcardNestedInput
   flashcardProgresses?: Prisma.FlashcardProgressUpdateManyWithoutFlashcardNestedInput
 }
@@ -779,9 +849,11 @@ export type FlashcardUncheckedUpdateWithoutOwnerInput = {
   pronunciation?: Prisma.StringFieldUpdateOperationsInput | string
   meaning?: Prisma.StringFieldUpdateOperationsInput | string
   wordType?: Prisma.StringFieldUpdateOperationsInput | string
-  pitchAccent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pitchAccent?: Prisma.IntFieldUpdateOperationsInput | number
   example?: Prisma.StringFieldUpdateOperationsInput | string
-  cloze?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cloze?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   decks?: Prisma.DeckFlashcardUncheckedUpdateManyWithoutFlashcardNestedInput
   flashcardProgresses?: Prisma.FlashcardProgressUncheckedUpdateManyWithoutFlashcardNestedInput
 }
@@ -792,9 +864,11 @@ export type FlashcardUncheckedUpdateManyWithoutOwnerInput = {
   pronunciation?: Prisma.StringFieldUpdateOperationsInput | string
   meaning?: Prisma.StringFieldUpdateOperationsInput | string
   wordType?: Prisma.StringFieldUpdateOperationsInput | string
-  pitchAccent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pitchAccent?: Prisma.IntFieldUpdateOperationsInput | number
   example?: Prisma.StringFieldUpdateOperationsInput | string
-  cloze?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cloze?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -846,6 +920,8 @@ export type FlashcardSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   pitchAccent?: boolean
   example?: boolean
   cloze?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
   ownerId?: boolean
   owner?: boolean | Prisma.Flashcard$ownerArgs<ExtArgs>
   decks?: boolean | Prisma.Flashcard$decksArgs<ExtArgs>
@@ -862,6 +938,8 @@ export type FlashcardSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   pitchAccent?: boolean
   example?: boolean
   cloze?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
   ownerId?: boolean
   owner?: boolean | Prisma.Flashcard$ownerArgs<ExtArgs>
 }, ExtArgs["result"]["flashcard"]>
@@ -875,6 +953,8 @@ export type FlashcardSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   pitchAccent?: boolean
   example?: boolean
   cloze?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
   ownerId?: boolean
   owner?: boolean | Prisma.Flashcard$ownerArgs<ExtArgs>
 }, ExtArgs["result"]["flashcard"]>
@@ -888,10 +968,12 @@ export type FlashcardSelectScalar = {
   pitchAccent?: boolean
   example?: boolean
   cloze?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
   ownerId?: boolean
 }
 
-export type FlashcardOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "word" | "pronunciation" | "meaning" | "wordType" | "pitchAccent" | "example" | "cloze" | "ownerId", ExtArgs["result"]["flashcard"]>
+export type FlashcardOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "word" | "pronunciation" | "meaning" | "wordType" | "pitchAccent" | "example" | "cloze" | "createdAt" | "updatedAt" | "ownerId", ExtArgs["result"]["flashcard"]>
 export type FlashcardInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.Flashcard$ownerArgs<ExtArgs>
   decks?: boolean | Prisma.Flashcard$decksArgs<ExtArgs>
@@ -918,9 +1000,11 @@ export type $FlashcardPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     pronunciation: string
     meaning: string
     wordType: string
-    pitchAccent: number | null
+    pitchAccent: number
     example: string
-    cloze: string | null
+    cloze: string
+    createdAt: Date
+    updatedAt: Date
     ownerId: string | null
   }, ExtArgs["result"]["flashcard"]>
   composites: {}
@@ -1356,6 +1440,8 @@ export interface FlashcardFieldRefs {
   readonly pitchAccent: Prisma.FieldRef<"Flashcard", 'Int'>
   readonly example: Prisma.FieldRef<"Flashcard", 'String'>
   readonly cloze: Prisma.FieldRef<"Flashcard", 'String'>
+  readonly createdAt: Prisma.FieldRef<"Flashcard", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"Flashcard", 'DateTime'>
   readonly ownerId: Prisma.FieldRef<"Flashcard", 'String'>
 }
     

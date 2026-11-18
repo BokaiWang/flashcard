@@ -1,16 +1,14 @@
 import { Injectable } from '@nestjs/common';
-import {
-  FlashcardCreateInput,
-  FlashcardUpdateInput,
-} from '../generated/prisma/models.js';
 import { DatabaseService } from '../database/database.service.js';
 import sampleSize from 'lodash/sampleSize.js';
 import { Mode } from '../types.js';
 import shuffle from 'lodash/shuffle.js';
+import { CreateFlashcardDto } from './dto/create-flashcard.dto.js';
+import { UpdateFlashcardDto } from './dto/update-flashcard.dto.js';
 @Injectable()
 export class FlashcardsService {
   constructor(private readonly databaseService: DatabaseService) {}
-  async findAllFlashcards({
+  async findStudyFlashcards({
     deckId,
     userId,
     cardCount,
@@ -108,26 +106,58 @@ export class FlashcardsService {
     }
   }
 
-  async findOneFlashcard(flashcardId: string) {
+  async findOneFlashcard(userId: string, flashcardId: string) {
     return this.databaseService.flashcard.findUnique({
-      where: { id: flashcardId },
+      where: { id: flashcardId, OR: [{ ownerId: null }, { ownerId: userId }] },
     });
   }
 
-  async createFlashcard(flashcard: FlashcardCreateInput) {
-    return this.databaseService.flashcard.create({ data: flashcard });
+  async createFlashcard(userId: string, flashcard: CreateFlashcardDto) {
+    return this.databaseService.flashcard.create({
+      data: { ownerId: userId, ...flashcard },
+    });
   }
 
-  async updateFlashcard(flashcardId: string, flashcard: FlashcardUpdateInput) {
+  async updateFlashcard(
+    userId: string,
+    flashcardId: string,
+    flashcard: UpdateFlashcardDto,
+  ) {
     return this.databaseService.flashcard.update({
-      where: { id: flashcardId },
+      where: { id: flashcardId, ownerId: userId },
       data: flashcard,
     });
   }
 
-  async deleteFlashcard(flashcardId: string) {
+  async deleteFlashcard(userId: string, flashcardId: string) {
     return this.databaseService.flashcard.delete({
-      where: { id: flashcardId },
+      where: { id: flashcardId, ownerId: userId },
+    });
+  }
+
+  async findAllFlashcards(userId: string) {
+    return this.databaseService.flashcard.findMany({
+      where: {
+        OR: [{ ownerId: null }, ...(userId ? [{ ownerId: userId }] : [])],
+      },
+      include: {
+        flashcardProgresses: {
+          where: { userId },
+          take: 1,
+        },
+      },
+      orderBy: {
+        updatedAt: 'desc',
+      },
+    });
+  }
+
+  async deleteManyFlashcards(userId: string, flashcardIds: string[]) {
+    return this.databaseService.flashcard.deleteMany({
+      where: {
+        id: { in: flashcardIds },
+        ownerId: userId,
+      },
     });
   }
 }
