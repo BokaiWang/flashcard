@@ -8,6 +8,7 @@ type WordType =
   | string;
 
 export enum LearningState {
+  NEW = "NEW",
   UNKNOWN = "UNKNOWN",
   FAMILIAR = "FAMILIAR",
   MASTERED = "MASTERED",
@@ -28,7 +29,9 @@ export type FlashcardType = {
   word: string; // 単語
   pronunciation: string; // たんご
   meaning: string; // "word"
-  ownerId?: string;
+  ownerId?: string | null;
+  createdAt?: string;
+  updatedAt?: string;
 
   // Japanese-specific
   wordType: WordType;
@@ -36,7 +39,7 @@ export type FlashcardType = {
   example?: string;
   cloze: string;
   choices?: string[];
-  flashcardProgress: Progress;
+  flashcardProgress?: Progress;
 
   // spaced repetition (future)
   lastReviewedAt?: Date;
@@ -110,4 +113,18 @@ export type StudyActivity = {
   flashcardsCount: number;
   userId: string;
   deckId: string;
+};
+
+export type CardSource = "System" | "My Card";
+
+export type CardListItem = {
+  id: string;
+  word: string;
+  pronunciation: string;
+  meaning: string;
+  example: string;
+  wordType: string;
+  learningState: LearningState;
+  source: CardSource;
+  updatedAt: string;
 };

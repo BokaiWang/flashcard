@@ -1,7 +1,7 @@
 import type { User } from "@/types";
 import axiosInstance from "./apiInstance";
 
-export const signUp = async (user: User) => {
+export const signUp = async (user: Omit<User, "id">) => {
   const response = await axiosInstance.post("/auth/sign-up", {
     ...user,
   });

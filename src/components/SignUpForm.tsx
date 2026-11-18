@@ -31,7 +31,7 @@ const SignUpForm = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { mutate: signUpUser } = useMutation({
-    mutationFn: (user: User) => {
+    mutationFn: (user: Omit<User, "id">) => {
       return signUp(user);
     },
     onSuccess: (user) => {

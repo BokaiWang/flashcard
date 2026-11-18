@@ -1,20 +1,7 @@
-import {
-  cardsPageItems,
-  type CardLearningState,
-  type CardListItem,
-} from "@/data/cardsPage.constants";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Pagination,
   PaginationContent,
@@ -40,100 +27,27 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { format } from "date-fns";
-import {
-  ArrowUpDown,
-  Check,
-  CheckCircle2,
-  ChevronRight,
-  Circle,
-  Layers3,
-  Minus,
-  Plus,
-  Search,
-  Trash2,
-  UserRound,
-} from "lucide-react";
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { ChevronRight, Plus, Search, Trash2 } from "lucide-react";
+import { useMemo, useState } from "react";
+import CardCheckbox from "./CardCheckbox";
+import CreateCardDialog from "./CreateCardDialog";
+import LearningStateBadge from "./LearningStateBadge";
+import SourceBadge from "./SourceBadge";
+import useFlashcards from "@/hooks/useFlashcards";
+import { toCardListItem } from "@/data/cardsPage.helpers";
 
-const CARDS_PER_PAGE = 5;
+const CARDS_PER_PAGE = 10;
 
 type SourceFilter = "all" | "mine" | "system";
 type SortOption = "updated-desc" | "updated-asc" | "word-asc";
 
-interface CardCheckboxProps {
-  checked: boolean;
-  label: string;
-  indeterminate?: boolean;
-  onChange: () => void;
-}
-
-const CardCheckbox = ({
-  checked,
-  label,
-  indeterminate = false,
-  onChange,
-}: CardCheckboxProps) => {
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (inputRef.current) inputRef.current.indeterminate = indeterminate;
-  }, [indeterminate]);
-
-  return (
-    <label className="relative flex size-5 shrink-0 cursor-pointer items-center justify-center">
-      <input
-        ref={inputRef}
-        type="checkbox"
-        checked={checked}
-        onChange={onChange}
-        aria-label={label}
-        className={`peer size-5 appearance-none rounded border-2 transition-colors checked:border-primary checked:bg-primary ${indeterminate ? "border-primary bg-primary" : "border-input bg-background"}`}
-      />
-      {indeterminate ? (
-        <Minus className="pointer-events-none absolute size-3.5 text-primary-foreground" />
-      ) : (
-        <Check className="pointer-events-none absolute size-3.5 text-primary-foreground opacity-0 peer-checked:opacity-100" />
-      )}
-    </label>
-  );
-};
-
-const LearningStateBadge = ({ state }: { state: CardLearningState }) => {
-  const styles = {
-    Mastered: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200",
-    Familiar: "bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-200",
-    New: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200",
-  }[state];
-  const Icon = state === "New" ? Circle : CheckCircle2;
-
-  return (
-    <Badge className={`gap-1 border-0 ${styles}`}>
-      <Icon className="size-3.5" />
-      {state}
-    </Badge>
-  );
-};
-
-const SourceBadge = ({ source }: Pick<CardListItem, "source">) => (
-  <Badge
-    variant="secondary"
-    className={
-      source === "My Card"
-        ? "gap-1 bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-200"
-        : "gap-1 bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200"
-    }
-  >
-    {source === "My Card" ? (
-      <UserRound className="size-3.5" />
-    ) : (
-      <Layers3 className="size-3.5" />
-    )}
-    {source}
-  </Badge>
-);
-
 const CardList = () => {
-  const [cards, setCards] = useState(cardsPageItems);
+  const { data: flashcards = [], isError, isPending } = useFlashcards();
+  const cardListItems = useMemo(
+    () => flashcards.map(toCardListItem),
+    [flashcards],
+  );
+
   const [search, setSearch] = useState("");
   const [sourceFilter, setSourceFilter] = useState<SourceFilter>("all");
   const [wordType, setWordType] = useState("all");
@@ -142,21 +56,16 @@ const CardList = () => {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [currentPage, setCurrentPage] = useState(1);
   const [isAddOpen, setIsAddOpen] = useState(false);
-  const [newCard, setNewCard] = useState({
-    word: "",
-    pronunciation: "",
-    meaning: "",
-    wordType: "名詞",
-  });
 
   const wordTypes = useMemo(
-    () => Array.from(new Set(cards.map((card) => card.wordType))).sort(),
-    [cards],
+    () =>
+      Array.from(new Set(cardListItems.map((card) => card.wordType))).sort(),
+    [cardListItems],
   );
 
   const filteredCards = useMemo(() => {
     const keyword = search.trim().toLocaleLowerCase();
-    const result = cards.filter((card) => {
+    const result = cardListItems.filter((card) => {
       const matchesSearch =
         !keyword ||
         [card.word, card.pronunciation, card.meaning, card.example].some(
@@ -177,7 +86,7 @@ const CardList = () => {
       const comparison = a.updatedAt.localeCompare(b.updatedAt);
       return sort === "updated-asc" ? comparison : -comparison;
     });
-  }, [cards, learningState, search, sort, sourceFilter, wordType]);
+  }, [cardListItems, learningState, search, sort, sourceFilter, wordType]);
 
   const totalPages = Math.max(
     1,
@@ -231,46 +140,22 @@ const CardList = () => {
   };
 
   const deleteSelected = () => {
-    setCards((current) =>
-      current.filter((card) => !selectedIds.has(card.id)),
-    );
     setSelectedIds(new Set());
   };
 
-  const submitNewCard = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!newCard.word.trim() || !newCard.meaning.trim()) return;
-
-    setCards((current) => [
-      {
-        id: `local-${Date.now()}`,
-        word: newCard.word.trim(),
-        pronunciation: newCard.pronunciation.trim(),
-        meaning: newCard.meaning.trim(),
-        example: "",
-        wordType: newCard.wordType,
-        learningState: "New",
-        source: "My Card",
-        updatedAt: "2026-11-18",
-      },
-      ...current,
-    ]);
-    setNewCard({ word: "", pronunciation: "", meaning: "", wordType: "名詞" });
+  const submitNewCard = () => {
     setSourceFilter("all");
     setSort("updated-desc");
     setCurrentPage(1);
-    setIsAddOpen(false);
   };
 
   const rangeStart =
     filteredCards.length === 0 ? 0 : (activePage - 1) * CARDS_PER_PAGE + 1;
-  const rangeEnd = Math.min(
-    activePage * CARDS_PER_PAGE,
-    filteredCards.length,
-  );
+  const rangeEnd = Math.min(activePage * CARDS_PER_PAGE, filteredCards.length);
 
   return (
     <div className="grid gap-4">
+      {/* Search and Add card control */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full sm:max-w-lg">
           <Search className="absolute top-1/2 left-3 size-5 -translate-y-1/2 text-muted-foreground" />
@@ -305,7 +190,8 @@ const CardList = () => {
               label="Select all visible cards"
             />
             <span>
-              {selectedIds.size} {selectedIds.size === 1 ? "card" : "cards"} selected
+              {selectedIds.size} {selectedIds.size === 1 ? "card" : "cards"}{" "}
+              selected
             </span>
           </div>
           <Button
@@ -318,6 +204,7 @@ const CardList = () => {
         </div>
       )}
 
+      {/* Filter section */}
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div
           className="grid grid-cols-3 rounded-xl border bg-card p-1 sm:flex sm:w-fit"
@@ -405,19 +292,23 @@ const CardList = () => {
         </div>
       </div>
 
-      <div className="flex items-center justify-between">
-        <p className="font-medium tabular-nums">
-          {rangeStart}–{rangeEnd} of {filteredCards.length} cards
-        </p>
-        <ArrowUpDown className="size-4 text-muted-foreground md:hidden" />
-      </div>
-
-      {filteredCards.length === 0 ? (
+      {isPending ? (
+        <div className="grid gap-2">
+          {Array.from({ length: CARDS_PER_PAGE }, (_, index) => (
+            <Skeleton key={index} className="h-16 w-full rounded-xl" />
+          ))}
+        </div>
+      ) : isError ? (
+        <div className="rounded-xl border bg-card p-12 text-center text-muted-foreground">
+          Flashcards could not be loaded.
+        </div>
+      ) : filteredCards.length === 0 ? (
         <div className="rounded-xl border bg-card p-12 text-center text-muted-foreground">
           No cards match your filters.
         </div>
       ) : (
         <>
+          {/* Desktop */}
           <div className="hidden overflow-hidden rounded-xl border bg-card md:block">
             <Table>
               <TableHeader>
@@ -481,10 +372,7 @@ const CardList = () => {
                         <SourceBadge source={card.source} />
                       </TableCell>
                       <TableCell className="whitespace-nowrap">
-                        {format(
-                          new Date(`${card.updatedAt}T12:00:00`),
-                          "MMM d, yyyy",
-                        )}
+                        {format(new Date(card.updatedAt), "MMM d, yyyy")}
                       </TableCell>
                     </TableRow>
                   );
@@ -493,6 +381,7 @@ const CardList = () => {
             </Table>
           </div>
 
+          {/* Mobile */}
           <div className="divide-y overflow-hidden rounded-xl border bg-card md:hidden">
             {visibleCards.map((card) => {
               const selected = selectedIds.has(card.id);
@@ -527,6 +416,7 @@ const CardList = () => {
             })}
           </div>
 
+          {/* Pagination Footer */}
           {totalPages > 1 && (
             <nav
               aria-label="Card pagination"
@@ -598,98 +488,11 @@ const CardList = () => {
         </>
       )}
 
-      <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
-        <DialogContent>
-          <form onSubmit={submitNewCard} className="grid gap-5">
-            <DialogHeader>
-              <DialogTitle>Add a card</DialogTitle>
-              <DialogDescription>
-                Add a personal flashcard. It will stay in this page until the
-                backend is connected.
-              </DialogDescription>
-            </DialogHeader>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="grid gap-2 font-medium">
-                Word
-                <Input
-                  value={newCard.word}
-                  onChange={(event) =>
-                    setNewCard((current) => ({
-                      ...current,
-                      word: event.target.value,
-                    }))
-                  }
-                  placeholder="食べる"
-                  autoFocus
-                />
-              </label>
-              <label className="grid gap-2 font-medium">
-                Pronunciation
-                <Input
-                  value={newCard.pronunciation}
-                  onChange={(event) =>
-                    setNewCard((current) => ({
-                      ...current,
-                      pronunciation: event.target.value,
-                    }))
-                  }
-                  placeholder="たべる"
-                />
-              </label>
-              <label className="grid gap-2 font-medium sm:col-span-2">
-                Meaning
-                <Input
-                  value={newCard.meaning}
-                  onChange={(event) =>
-                    setNewCard((current) => ({
-                      ...current,
-                      meaning: event.target.value,
-                    }))
-                  }
-                  placeholder="to eat"
-                />
-              </label>
-              <label className="grid gap-2 font-medium sm:col-span-2">
-                Word type
-                <Select
-                  value={newCard.wordType}
-                  onValueChange={(value) => {
-                    if (value) {
-                      setNewCard((current) => ({
-                        ...current,
-                        wordType: value,
-                      }));
-                    }
-                  }}
-                >
-                  <SelectTrigger className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="名詞">名詞</SelectItem>
-                    <SelectItem value="動詞（五段）">動詞（五段）</SelectItem>
-                    <SelectItem value="動詞（一段）">動詞（一段）</SelectItem>
-                    <SelectItem value="形容詞（い）">形容詞（い）</SelectItem>
-                    <SelectItem value="形容詞（な）">形容詞（な）</SelectItem>
-                    <SelectItem value="副詞">副詞</SelectItem>
-                  </SelectContent>
-                </Select>
-              </label>
-            </div>
-            <DialogFooter>
-              <DialogClose render={<Button type="button" variant="ghost" />}>
-                Cancel
-              </DialogClose>
-              <Button
-                type="submit"
-                disabled={!newCard.word.trim() || !newCard.meaning.trim()}
-              >
-                Add Card
-              </Button>
-            </DialogFooter>
-          </form>
-        </DialogContent>
-      </Dialog>
+      <CreateCardDialog
+        open={isAddOpen}
+        onOpenChange={setIsAddOpen}
+        onSubmit={submitNewCard}
+      />
     </div>
   );
 };

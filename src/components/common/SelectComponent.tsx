@@ -7,12 +7,17 @@ import {
   SelectItem,
 } from "../ui/select";
 import type { Option } from "@/types";
+import { FieldLabel } from "../ui/field";
+import { cn } from "cn";
 
 interface Props {
   onSelect: (value: string) => void;
   options: Option[];
   label: string;
   placeholder: string;
+  value?: string;
+  name?: string;
+  className?: string;
 }
 
 const SelectComponent: FC<PropsWithChildren<Props>> = ({
@@ -20,11 +25,22 @@ const SelectComponent: FC<PropsWithChildren<Props>> = ({
   options,
   label,
   placeholder,
+  value,
+  name,
+  className,
 }) => {
   return (
-    <Select onValueChange={onSelect}>
-      <p className="m-1">{label}</p>
-      <SelectTrigger className="w-full h-14! text-2xl">
+    <Select
+      value={value}
+      onValueChange={(nextValue) => {
+        if (nextValue !== null) onSelect(nextValue);
+      }}
+    >
+      <FieldLabel htmlFor={name}>{label}</FieldLabel>
+      <SelectTrigger
+        id={name}
+        className={cn("h-14! w-full text-2xl", className)}
+      >
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
       <SelectContent>

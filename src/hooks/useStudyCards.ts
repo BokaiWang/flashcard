@@ -1,4 +1,4 @@
-import { fetchFlashcards } from "@/apiServices/flashcard.apiServices";
+import { fetchStudyCards } from "@/apiServices/flashcard.apiServices";
 import type { FlashcardType, Mode } from "@/types";
 import { useQuery } from "@tanstack/react-query";
 
@@ -18,7 +18,7 @@ const useStudyCards = ({
   useQuery<FlashcardType[]>({
     queryKey: [deckId, "flashcards", cardCount, mode, ratio],
     queryFn: () =>
-      fetchFlashcards({
+      fetchStudyCards({
         deckId,
         cardCount,
         mode,
