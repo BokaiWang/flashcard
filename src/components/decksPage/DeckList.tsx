@@ -11,15 +11,9 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import {
-  Pagination,
-  PaginationContent,
-  PaginationEllipsis,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from "@/components/ui/pagination";
+import ListCheckbox from "@/components/common/ListCheckbox";
+import ListBulkActionBar from "@/components/common/ListBulkActionBar";
+import ListPagination from "@/components/common/ListPagination";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
@@ -34,49 +28,11 @@ import useDecks from "@/hooks/useDecks";
 import { routes } from "@/routes.constants";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
-import { Check, ChevronRight, Minus, Plus, Search, Trash2 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState, type SubmitEvent } from "react";
+import { ChevronRight, Plus, Search, Trash2 } from "lucide-react";
+import { useMemo, useState, type SubmitEvent } from "react";
 import { Link } from "react-router";
 
 const DECKS_PER_PAGE = 5;
-
-interface DeckCheckboxProps {
-  checked: boolean;
-  label: string;
-  indeterminate?: boolean;
-  onChange: () => void;
-}
-
-const DeckCheckbox = ({
-  checked,
-  label,
-  indeterminate = false,
-  onChange,
-}: DeckCheckboxProps) => {
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (inputRef.current) inputRef.current.indeterminate = indeterminate;
-  }, [indeterminate]);
-
-  return (
-    <label className="relative flex size-5 shrink-0 cursor-pointer items-center justify-center">
-      <input
-        ref={inputRef}
-        type="checkbox"
-        checked={checked}
-        onChange={onChange}
-        aria-label={label}
-        className={`peer size-5 appearance-none rounded border-2 transition-colors checked:border-primary checked:bg-primary ${indeterminate ? "border-primary bg-primary" : "border-input bg-background"}`}
-      />
-      {indeterminate ? (
-        <Minus className="pointer-events-none absolute size-3.5 text-primary-foreground" />
-      ) : (
-        <Check className="pointer-events-none absolute size-3.5 text-primary-foreground opacity-0 peer-checked:opacity-100" />
-      )}
-    </label>
-  );
-};
 
 const DeckList = () => {
   const queryClient = useQueryClient();
@@ -103,19 +59,6 @@ const DeckList = () => {
     const startIndex = (activePage - 1) * DECKS_PER_PAGE;
     return filteredDecks.slice(startIndex, startIndex + DECKS_PER_PAGE);
   }, [activePage, filteredDecks]);
-  const paginationItems = useMemo<
-    (number | "ellipsis-start" | "ellipsis-end")[]
-  >(() => {
-    if (totalPages <= 5) {
-      return Array.from({ length: totalPages }, (_, index) => index + 1);
-    }
-    if (activePage <= 3) return [1, 2, 3, "ellipsis-end", totalPages];
-    if (activePage >= totalPages - 2) {
-      return [1, "ellipsis-start", totalPages - 2, totalPages - 1, totalPages];
-    }
-    return [1, "ellipsis-start", activePage, "ellipsis-end", totalPages];
-  }, [activePage, totalPages]);
-
   const selectedDecks = decks.filter((deck) => selectedIds.has(deck.id));
   const deletableDecks = selectedDecks.filter(
     (deck) => deck.ownerId === user?.id,
@@ -215,23 +158,18 @@ const DeckList = () => {
         </Button>
       </div>
 
-      {selectedIds.size > 0 && (
-        <div className="flex flex-wrap items-center gap-3 rounded-xl bg-primary/5 p-3 sm:px-4">
-          <div className="mr-auto flex items-center gap-3 font-semibold">
-            <span>{selectedIds.size} selected</span>
-          </div>
-          <Button
-            variant="destructive"
-            className="min-w-28 border border-destructive/30"
-            disabled={deletableDecks.length === 0 || deleteMutation.isPending}
-            onClick={() =>
-              deleteMutation.mutate(deletableDecks.map((deck) => deck.id))
-            }
-          >
-            <Trash2 /> Delete
-          </Button>
-        </div>
-      )}
+      <ListBulkActionBar selectedCount={selectedIds.size} itemLabel="deck">
+        <Button
+          variant="destructive"
+          className="min-w-28 border border-destructive/30"
+          disabled={deletableDecks.length === 0 || deleteMutation.isPending}
+          onClick={() =>
+            deleteMutation.mutate(deletableDecks.map((deck) => deck.id))
+          }
+        >
+          <Trash2 /> Delete
+        </Button>
+      </ListBulkActionBar>
 
       {deleteMutation.isError && (
         <p className="text-sm text-destructive">
@@ -260,7 +198,7 @@ const DeckList = () => {
               <TableHeader>
                 <TableRow className="bg-muted/40 hover:bg-muted/40">
                   <TableHead className="w-14 pl-4">
-                    <DeckCheckbox
+                    <ListCheckbox
                       checked={allVisibleSelected}
                       indeterminate={someVisibleSelected && !allVisibleSelected}
                       onChange={toggleAllVisible}
@@ -283,7 +221,7 @@ const DeckList = () => {
                       className="h-16 data-[state=selected]:bg-primary/5"
                     >
                       <TableCell className="pl-4">
-                        <DeckCheckbox
+                        <ListCheckbox
                           checked={selected}
                           onChange={() => toggleDeck(deck.id)}
                           label={`Select ${deck.name}`}
@@ -325,7 +263,7 @@ const DeckList = () => {
           </div>
 
           <div className="flex items-center gap-3 rounded-xl border bg-card p-3 md:hidden">
-            <DeckCheckbox
+            <ListCheckbox
               checked={allDecksSelected}
               indeterminate={someDecksSelected && !allDecksSelected}
               onChange={toggleAllDecks}
@@ -345,7 +283,7 @@ const DeckList = () => {
                   key={deck.id}
                   className={`grid grid-cols-[auto_1fr_auto] items-center gap-3 p-3 ${selected ? "bg-primary/5" : ""}`}
                 >
-                  <DeckCheckbox
+                  <ListCheckbox
                     checked={selected}
                     onChange={() => toggleDeck(deck.id)}
                     label={`Select ${deck.name}`}
@@ -374,76 +312,18 @@ const DeckList = () => {
             })}
           </div>
 
-          {totalPages > 1 && (
-            <nav
-              aria-label="Deck pagination"
-              className="flex flex-col items-center justify-between gap-3 sm:flex-row"
-            >
-              <p className="text-sm text-muted-foreground">
-                Showing {(activePage - 1) * DECKS_PER_PAGE + 1}–
-                {Math.min(activePage * DECKS_PER_PAGE, filteredDecks.length)} of{" "}
-                {filteredDecks.length} decks
-              </p>
-              <Pagination className="mx-0 w-auto">
-                <PaginationContent>
-                  <PaginationItem>
-                    <PaginationPrevious
-                      href="#"
-                      aria-disabled={activePage === 1}
-                      tabIndex={activePage === 1 ? -1 : undefined}
-                      className={
-                        activePage === 1
-                          ? "pointer-events-none opacity-50"
-                          : undefined
-                      }
-                      onClick={(event) => {
-                        event.preventDefault();
-                        if (activePage > 1) setCurrentPage(activePage - 1);
-                      }}
-                    />
-                  </PaginationItem>
-                  {paginationItems.map((item) =>
-                    typeof item === "number" ? (
-                      <PaginationItem key={item}>
-                        <PaginationLink
-                          href="#"
-                          isActive={item === activePage}
-                          onClick={(event) => {
-                            event.preventDefault();
-                            setCurrentPage(item);
-                          }}
-                        >
-                          {item}
-                        </PaginationLink>
-                      </PaginationItem>
-                    ) : (
-                      <PaginationItem key={item}>
-                        <PaginationEllipsis />
-                      </PaginationItem>
-                    ),
-                  )}
-                  <PaginationItem>
-                    <PaginationNext
-                      href="#"
-                      aria-disabled={activePage === totalPages}
-                      tabIndex={activePage === totalPages ? -1 : undefined}
-                      className={
-                        activePage === totalPages
-                          ? "pointer-events-none opacity-50"
-                          : undefined
-                      }
-                      onClick={(event) => {
-                        event.preventDefault();
-                        if (activePage < totalPages) {
-                          setCurrentPage(activePage + 1);
-                        }
-                      }}
-                    />
-                  </PaginationItem>
-                </PaginationContent>
-              </Pagination>
-            </nav>
-          )}
+          <ListPagination
+            currentPage={activePage}
+            totalPages={totalPages}
+            rangeStart={(activePage - 1) * DECKS_PER_PAGE + 1}
+            rangeEnd={Math.min(
+              activePage * DECKS_PER_PAGE,
+              filteredDecks.length,
+            )}
+            totalItems={filteredDecks.length}
+            itemLabel="decks"
+            onPageChange={setCurrentPage}
+          />
         </>
       )}
 
