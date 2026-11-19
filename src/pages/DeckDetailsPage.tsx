@@ -1,20 +1,13 @@
 import PageHeader from "@/components/common/PageHeader";
 import DeckDetailsContent from "@/components/deckDetailsPage/DeckDetailsContent";
-import { Badge } from "@/components/ui/badge";
+import DeckDetailsHeaderActions from "@/components/deckDetailsPage/DeckDetailsHeaderActions";
+import DeckDetailsHeaderDescription from "@/components/deckDetailsPage/DeckDetailsHeaderDescription";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useDeck } from "@/hooks/useDeck";
 import { routes } from "@/routes.constants";
-import { format } from "date-fns";
-import {
-  ArrowLeft,
-  CalendarDays,
-  Copy,
-  Layers3,
-  Pencil,
-  Plus,
-} from "lucide-react";
+import { ArrowLeft, Pencil } from "lucide-react";
 import { Link, useParams } from "react-router";
 
 const DeckDetailsPage = () => {
@@ -69,54 +62,8 @@ const DeckDetailsPage = () => {
                 </Button>
               ) : undefined
             }
-            description={
-              <div className="grid gap-3">
-                <p className="text-sm text-foreground/75 sm:text-base">
-                  Practice, review, and track your progress through this deck.
-                </p>
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium">
-                  <span className="inline-flex items-center gap-2">
-                    <Layers3 className="size-4 text-primary" />
-                    {(
-                      deck.flashcards?.length ??
-                      deck.flashcardCount ??
-                      0
-                    ).toLocaleString()}{" "}
-                    cards
-                  </span>
-                  {deck.updatedAt && (
-                    <span className="inline-flex items-center gap-2">
-                      <CalendarDays className="size-4 text-primary" />
-                      Updated {format(new Date(deck.updatedAt), "MMM d, yyyy")}
-                    </span>
-                  )}
-                  <Badge className="bg-primary/10 text-primary">
-                    {deck.ownerId ? "My Deck" : "System Deck"}
-                  </Badge>
-                </div>
-              </div>
-            }
-            actions={
-              <>
-                <Button
-                  variant="outline"
-                  className="h-11 rounded-xl px-5"
-                  render={<Link to={routes.cardsPage} />}
-                >
-                  <Plus className="size-5" />
-                  Add Cards
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="h-11 rounded-xl px-5"
-                  title="Deck cloning is not supported by the current API"
-                >
-                  <Copy className="size-5" />
-                  Clone Deck
-                </Button>
-              </>
-            }
+            description={<DeckDetailsHeaderDescription deck={deck} />}
+            actions={<DeckDetailsHeaderActions />}
           />
           <div className="p-4 pb-24 sm:p-6 lg:p-10">
             <DeckDetailsContent deck={deck} />
