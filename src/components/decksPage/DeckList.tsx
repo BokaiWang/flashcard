@@ -135,7 +135,7 @@ const DeckList = () => {
     <div className="grid gap-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full sm:max-w-md">
-          <Search className="absolute top-1/2 left-3 size-5 -translate-y-1/2 text-muted-foreground" />
+          <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={search}
             onChange={(event) => {
@@ -144,16 +144,16 @@ const DeckList = () => {
             }}
             placeholder="Search decks..."
             aria-label="Search decks"
-            className="h-12 rounded-xl border-primary/20 bg-card pl-10 text-base"
+            className="h-10 rounded-xl border-primary/20 bg-card pl-10"
           />
         </div>
         <Button
           size="lg"
-          className="h-12 rounded-xl px-5"
+          className="h-10 rounded-xl px-5"
           onClick={() => setIsCreateOpen(true)}
           disabled={!user}
         >
-          <Plus className="size-5" />
+          <Plus className="size-4" />
           Create Deck
         </Button>
       </div>

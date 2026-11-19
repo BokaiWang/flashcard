@@ -1,4 +1,5 @@
 import { isEmpty } from "@/helpers";
+import { cn } from "cn";
 import type { LucideIcon } from "lucide-react";
 import { Button } from "../ui/button";
 
@@ -6,6 +7,10 @@ interface PageHeaderProps {
   title: string;
   japaneseTitle?: string;
   description?: React.ReactNode;
+  titleTrailing?: React.ReactNode;
+  actions?: React.ReactNode;
+  className?: string;
+  titleClassName?: string;
   rightAction?: {
     onClick: (params: unknown) => void;
     actionTitle: string;
@@ -17,24 +22,41 @@ const PageHeader = ({
   title,
   japaneseTitle,
   description,
+  titleTrailing,
+  actions,
+  className,
+  titleClassName,
   rightAction,
 }: PageHeaderProps) => {
   const { onClick, actionTitle, actionIcon: ActionIcon } = rightAction ?? {};
 
   return (
-    <div className="relative isolate overflow-hidden">
+    <div className={cn("relative isolate overflow-hidden", className)}>
       <div className="absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat bg-[url(/image/background.png)]" />
-      <div className="flex items-center justify-between">
-        <div className="p-5 flex flex-col gap-4">
-          <p className="flex gap-4">
-            <span className="font-semibold text-4xl">{title}</span>
-            {!isEmpty(japaneseTitle) && (
-              <span className="text-4xl">{japaneseTitle}</span>
-            )}
-          </p>
-          {!isEmpty(description) && description}
+      <div className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center">
+        <div className="flex min-w-0 items-start gap-4">
+          <div className="flex min-w-0 flex-col gap-4">
+            <div className="flex items-center gap-2">
+              <p className="flex min-w-0 gap-4">
+                <span
+                  className={cn(
+                    "truncate text-4xl font-semibold",
+                    titleClassName,
+                  )}
+                >
+                  {title}
+                </span>
+                {!isEmpty(japaneseTitle) && (
+                  <span className="text-4xl">{japaneseTitle}</span>
+                )}
+              </p>
+              {titleTrailing}
+            </div>
+            {!isEmpty(description) && description}
+          </div>
         </div>
-        <div className="mr-10">
+        <div className="flex shrink-0 flex-wrap items-center gap-3 sm:justify-end">
+          {actions}
           {rightAction && ActionIcon && (
             <Button variant={"outline"} size={"lg"} onClick={onClick}>
               <div className="p-1 flex items-center gap-2">
