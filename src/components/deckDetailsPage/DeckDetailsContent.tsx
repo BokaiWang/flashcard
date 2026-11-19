@@ -1,16 +1,12 @@
+import CardFilterSelects, {
+  type SortOption,
+} from "@/components/cardsPage/CardFilterSelects";
 import ListBulkActionBar from "@/components/common/ListBulkActionBar";
 import ListPagination from "@/components/common/ListPagination";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { toCardListItem } from "@/data/cardsPage.helpers";
-import { LearningState, type DeckType } from "@/types";
+import type { DeckType } from "@/types";
 import { Search, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import DeckCardTables from "./DeckCardTables";
@@ -29,6 +25,7 @@ const DeckDetailsContent = ({ deck }: DeckDetailsContentProps) => {
   const [search, setSearch] = useState("");
   const [wordType, setWordType] = useState("all");
   const [learningState, setLearningState] = useState("all");
+  const [sort, setSort] = useState<SortOption>("updated-desc");
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [hiddenIds, setHiddenIds] = useState<Set<string>>(new Set());
   const [currentPage, setCurrentPage] = useState(1);
@@ -40,7 +37,7 @@ const DeckDetailsContent = ({ deck }: DeckDetailsContentProps) => {
 
   const filteredCards = useMemo(() => {
     const keyword = search.trim().toLocaleLowerCase();
-    return cards.filter((card) => {
+    const result = cards.filter((card) => {
       if (hiddenIds.has(card.id)) return false;
       const matchesSearch =
         !keyword ||
@@ -52,7 +49,13 @@ const DeckDetailsContent = ({ deck }: DeckDetailsContentProps) => {
         learningState === "all" || card.learningState === learningState;
       return matchesSearch && matchesType && matchesLearningState;
     });
-  }, [cards, hiddenIds, learningState, search, wordType]);
+
+    return result.sort((a, b) => {
+      if (sort === "word-asc") return a.word.localeCompare(b.word, "ja");
+      const comparison = a.updatedAt.localeCompare(b.updatedAt);
+      return sort === "updated-asc" ? comparison : -comparison;
+    });
+  }, [cards, hiddenIds, learningState, search, sort, wordType]);
 
   const totalPages = Math.max(
     1,
@@ -118,50 +121,24 @@ const DeckDetailsContent = ({ deck }: DeckDetailsContentProps) => {
           />
         </label>
 
-        <div className="grid grid-cols-2 gap-3">
-          <Select
-            value={wordType}
-            onValueChange={(value) => {
-              if (value !== null) {
-                setWordType(value);
-                resetPage();
-              }
-            }}
-          >
-            <SelectTrigger className="h-10! w-full rounded-xl bg-card lg:w-48">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All Word Types</SelectItem>
-              {wordTypes.map((type) => (
-                <SelectItem key={type} value={type}>
-                  {type}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-
-          <Select
-            value={learningState}
-            onValueChange={(value) => {
-              if (value !== null) {
-                setLearningState(value);
-                resetPage();
-              }
-            }}
-          >
-            <SelectTrigger className="h-10! w-full rounded-xl bg-card lg:w-52">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All Learning States</SelectItem>
-              <SelectItem value={LearningState.NEW}>New</SelectItem>
-              <SelectItem value={LearningState.UNKNOWN}>Unknown</SelectItem>
-              <SelectItem value={LearningState.FAMILIAR}>Familiar</SelectItem>
-              <SelectItem value={LearningState.MASTERED}>Mastered</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
+        <CardFilterSelects
+          wordType={wordType}
+          learningState={learningState}
+          wordTypes={wordTypes}
+          sort={sort}
+          onWordTypeChange={(value) => {
+            setWordType(value);
+            resetPage();
+          }}
+          onLearningStateChange={(value) => {
+            setLearningState(value);
+            resetPage();
+          }}
+          onSortChange={(value) => {
+            setSort(value);
+            resetPage();
+          }}
+        />
       </div>
 
       <ListBulkActionBar selectedCount={selectedIds.size} itemLabel="card">

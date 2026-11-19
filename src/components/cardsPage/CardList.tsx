@@ -4,10 +4,9 @@ import ListPagination from "@/components/common/ListPagination";
 import ListBulkActionBar from "@/components/common/ListBulkActionBar";
 import { Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
-import CardListFilters, {
-  type SortOption,
-  type SourceFilter,
-} from "./CardListFilters";
+import CardListFilters from "./CardListFilters";
+import type { SortOption } from "./CardFilterSelects";
+import type { SourceFilter } from "./CardSourceFilter";
 import CardListToolbar from "./CardListToolbar";
 import CardTableDesktop from "./CardTableDesktop";
 import CardTableMobile from "./CardTableMobile";

@@ -13,8 +13,8 @@ import { cn } from "cn";
 interface Props {
   onSelect: (value: string) => void;
   options: Option[];
-  label: string;
-  placeholder: string;
+  label?: string;
+  placeholder?: string;
   value?: string;
   name?: string;
   className?: string;
@@ -36,7 +36,7 @@ const SelectComponent: FC<PropsWithChildren<Props>> = ({
         if (nextValue !== null) onSelect(nextValue);
       }}
     >
-      <FieldLabel htmlFor={name}>{label}</FieldLabel>
+      {label && <FieldLabel htmlFor={name}>{label}</FieldLabel>}
       <SelectTrigger
         id={name}
         className={cn("h-14! w-full text-2xl", className)}
