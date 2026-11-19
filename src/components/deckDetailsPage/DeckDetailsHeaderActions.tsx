@@ -1,18 +1,18 @@
+import AddCardsDialog from "@/components/addCardsDialog/AddCardsDialog";
 import { Button } from "@/components/ui/button";
-import { routes } from "@/routes.constants";
-import { Copy, Plus } from "lucide-react";
-import { Link } from "react-router";
+import type { DeckType } from "@/types";
+import { Copy } from "lucide-react";
 
-const DeckDetailsHeaderActions = () => (
+interface DeckDetailsHeaderActionsProps {
+  deck: DeckType;
+}
+
+const DeckDetailsHeaderActions = ({ deck }: DeckDetailsHeaderActionsProps) => (
   <>
-    <Button
-      variant="outline"
-      className="h-11 rounded-xl px-5"
-      render={<Link to={routes.cardsPage} />}
-    >
-      <Plus className="size-5" />
-      Add Cards
-    </Button>
+    <AddCardsDialog
+      deckName={deck.name}
+      existingCardIds={deck.flashcards?.map((card) => card.id)}
+    />
     <Button
       type="button"
       variant="outline"

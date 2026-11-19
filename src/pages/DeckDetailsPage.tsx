@@ -63,7 +63,7 @@ const DeckDetailsPage = () => {
               ) : undefined
             }
             description={<DeckDetailsHeaderDescription deck={deck} />}
-            actions={<DeckDetailsHeaderActions />}
+            actions={<DeckDetailsHeaderActions deck={deck} />}
           />
           <div className="p-4 pb-24 sm:p-6 lg:p-10">
             <DeckDetailsContent deck={deck} />
