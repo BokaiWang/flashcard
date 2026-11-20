@@ -16,10 +16,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toCardListItem } from "@/data/cardsPage.helpers";
 import useFlashcards from "@/hooks/useFlashcards";
+import type { FlashcardSchema } from "@/schemas/flashcard.schema";
 import type { CardSource, Option } from "@/types";
 import { Layers3, Plus, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import AddCardsList from "./AddCardsList";
+import CreateNewCardForm, { CREATE_CARD_FORM_ID } from "./CreateNewCardForm";
 
 const CARDS_PER_PAGE = 10;
 
@@ -127,6 +129,11 @@ const AddCardsDialog = ({
   };
   const addSelectedCards = () => {
     // TODO(BE): Attach selected flashcard IDs to this deck when that endpoint is available.
+    setBackendNotice(true);
+  };
+  const createAndAddCard = (flashcard: FlashcardSchema) => {
+    // TODO(BE): Create the flashcard and attach it to this deck when that endpoint is available.
+    void flashcard;
     setBackendNotice(true);
   };
 
@@ -251,18 +258,21 @@ const AddCardsDialog = ({
               )}
             </TabsContent>
 
-            <TabsContent value="create">
-              <div className="rounded-xl border bg-card p-10 text-center text-muted-foreground">
-                The Create New Card form is not included in the supplied mockup.
-              </div>
+            <TabsContent value="create" className="pt-1">
+              <CreateNewCardForm
+                onSubmit={createAndAddCard}
+                onChange={() => setBackendNotice(false)}
+              />
             </TabsContent>
           </Tabs>
         </div>
 
         <DialogFooter className="grid grid-cols-2 gap-3 border-t bg-background p-4 sm:flex sm:px-6">
-          {activeTab === "existing" && backendNotice && (
+          {backendNotice && (
             <p className="col-span-2 mr-auto self-center text-sm text-destructive">
-              Backend integration is required to add the selected cards.
+              {activeTab === "existing"
+                ? "Backend integration is required to add the selected cards."
+                : "Backend integration is required to create and add this card."}
             </p>
           )}
           <DialogClose
@@ -287,6 +297,16 @@ const AddCardsDialog = ({
               {selectedIds.size > 0
                 ? `Add ${selectedIds.size} Cards`
                 : "Add Cards"}
+            </Button>
+          )}
+          {activeTab === "create" && (
+            <Button
+              type="submit"
+              form={CREATE_CARD_FORM_ID}
+              className="h-11 min-w-40 rounded-xl"
+              title="Requires backend endpoints to create and attach the card"
+            >
+              Create & Add
             </Button>
           )}
         </DialogFooter>

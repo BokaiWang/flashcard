@@ -12,13 +12,16 @@ export const progressSchema = z.object({
 }) satisfies z.ZodType<Progress>;
 
 export const flashcardSchema = z.object({
-  word: z.string().min(1),
-  pronunciation: z.string().min(1),
-  meaning: z.string().min(1),
-  wordType: z.string().min(1),
-  pitchAccent: z.number().int().nonnegative(),
-  example: z.string().optional(),
-  cloze: z.string(),
+  word: z.string().trim().min(1, "Word is required"),
+  pronunciation: z.string().trim().min(1, "Pronunciation is required"),
+  meaning: z.string().trim().min(1, "Meaning is required"),
+  wordType: z.string().trim().min(1, "Word type is required"),
+  pitchAccent: z
+    .number({ error: "Pitch accent is required" })
+    .int("Pitch accent must be a whole number")
+    .nonnegative("Pitch accent cannot be negative"),
+  example: z.string().trim().min(1, "Example sentence is required"),
+  cloze: z.string().trim().min(1, "Cloze is required"),
 });
 
 export type FlashcardSchema = z.infer<typeof flashcardSchema>;

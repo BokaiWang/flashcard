@@ -10,7 +10,7 @@ import { FieldLabel } from "../ui/field";
 
 interface Props {
   ref?: Ref<HTMLInputElement> | undefined;
-  onChange: (e: ChangeEvent<HTMLInputElement, HTMLInputElement>) => void;
+  onChange: (e: ChangeEvent<HTMLInputElement>) => void;
   label?: string;
   placeholder?: string;
   name?: string;
@@ -19,6 +19,8 @@ interface Props {
   className?: string;
   value: string | number;
   min?: number;
+  required?: boolean;
+  ariaInvalid?: boolean;
 }
 
 const InputComponent: FC<PropsWithChildren<Props>> = ({
@@ -32,10 +34,17 @@ const InputComponent: FC<PropsWithChildren<Props>> = ({
   className,
   value,
   min,
+  required,
+  ariaInvalid,
 }) => {
   return (
-    <div>
-      <FieldLabel htmlFor={name}>{label}</FieldLabel>
+    <div className="grid gap-1.5">
+      {label && (
+        <FieldLabel htmlFor={name}>
+          {label}
+          {required && <span className="text-destructive">*</span>}
+        </FieldLabel>
+      )}
       <Input
         id={name}
         ref={ref}
@@ -47,6 +56,8 @@ const InputComponent: FC<PropsWithChildren<Props>> = ({
         value={value}
         type={type}
         min={min}
+        required={required}
+        aria-invalid={ariaInvalid}
       />
     </div>
   );

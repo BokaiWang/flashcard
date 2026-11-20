@@ -1,5 +1,4 @@
-import InputComponent from "@/components/common/InputComponent";
-import SelectComponent from "@/components/common/SelectComponent";
+import CreateNewCardForm from "@/components/addCardsDialog/CreateNewCardForm";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -10,22 +9,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Field, FieldError } from "@/components/ui/field";
-import {
-  flashcardSchema,
-  type FlashcardSchema,
-} from "@/schemas/flashcard.schema";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Controller, useForm, type SubmitHandler } from "react-hook-form";
+import type { FlashcardSchema } from "@/schemas/flashcard.schema";
 
-const WORD_TYPE_OPTIONS = [
-  { title: "名詞", value: "名詞" },
-  { title: "動詞（五段）", value: "動詞（五段）" },
-  { title: "動詞（一段）", value: "動詞（一段）" },
-  { title: "形容詞（い）", value: "形容詞（い）" },
-  { title: "形容詞（な）", value: "形容詞（な）" },
-  { title: "副詞", value: "副詞" },
-];
+const CREATE_CARD_DIALOG_FORM_ID = "create-card-dialog-form";
 
 interface CreateCardDialogProps {
   open: boolean;
@@ -38,132 +24,49 @@ const CreateCardDialog = ({
   onOpenChange,
   onSubmit,
 }: CreateCardDialogProps) => {
-  const {
-    control,
-    handleSubmit,
-    reset,
-    formState: { isValid },
-  } = useForm<FlashcardSchema>({
-    resolver: zodResolver(flashcardSchema),
-    mode: "onChange",
-    defaultValues: {
-      word: "",
-      pronunciation: "",
-      meaning: "",
-      wordType: "名詞",
-      pitchAccent: 0,
-      example: "",
-      cloze: "",
-    },
-  });
-
-  const handleOpenChange = (nextOpen: boolean) => {
-    onOpenChange(nextOpen);
-    if (!nextOpen) reset();
-  };
-
-  const submitCard: SubmitHandler<FlashcardSchema> = (flashcard) => {
+  const submitCard = (flashcard: FlashcardSchema) => {
     onSubmit(flashcard);
-    reset();
     onOpenChange(false);
   };
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent>
-        <form onSubmit={handleSubmit(submitCard)} className="grid gap-5">
-          <DialogHeader>
-            <DialogTitle>Add a card</DialogTitle>
-            <DialogDescription>
-              Add a personal flashcard. It will stay in this page until the
-              backend is connected.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Controller
-              control={control}
-              name="word"
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <InputComponent
-                    {...field}
-                    label="Word"
-                    placeholder="食べる"
-                  />
-                  {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
-                  )}
-                </Field>
-              )}
-            />
-            <Controller
-              control={control}
-              name="pronunciation"
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <InputComponent
-                    {...field}
-                    label="Pronunciation"
-                    placeholder="たべる"
-                  />
-                  {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
-                  )}
-                </Field>
-              )}
-            />
-            <Controller
-              control={control}
-              name="meaning"
-              render={({ field, fieldState }) => (
-                <Field
-                  data-invalid={fieldState.invalid}
-                  className="sm:col-span-2"
-                >
-                  <InputComponent
-                    {...field}
-                    label="Meaning"
-                    placeholder="to eat"
-                  />
-                  {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
-                  )}
-                </Field>
-              )}
-            />
-            <Controller
-              control={control}
-              name="wordType"
-              render={({ field, fieldState }) => (
-                <Field
-                  data-invalid={fieldState.invalid}
-                  className="sm:col-span-2"
-                >
-                  <SelectComponent
-                    name="card-word-type"
-                    label="Word type"
-                    placeholder="Select a word type"
-                    options={WORD_TYPE_OPTIONS}
-                    value={field.value}
-                    onSelect={field.onChange}
-                    className="h-9! text-sm"
-                  />
-                  {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
-                  )}
-                </Field>
-              )}
-            />
-          </div>
-          <DialogFooter>
-            <DialogClose render={<Button type="button" variant="ghost" />}>
-              Cancel
-            </DialogClose>
-            <Button type="submit" disabled={!isValid}>
-              Add Card
-            </Button>
-          </DialogFooter>
-        </form>
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-4xl grid-rows-[auto_minmax(0,1fr)_auto] gap-0 overflow-hidden rounded-2xl p-0 sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)]">
+        <DialogHeader className="border-b px-5 py-5 pr-14 sm:px-7">
+          <DialogTitle className="text-xl sm:text-2xl">Add a card</DialogTitle>
+          <DialogDescription>
+            Add a personal flashcard. It will stay on this page until the
+            backend is connected.
+          </DialogDescription>
+        </DialogHeader>
+
+        <div className="min-h-0 overflow-y-auto p-4 sm:p-6">
+          <CreateNewCardForm
+            formId={CREATE_CARD_DIALOG_FORM_ID}
+            onSubmit={submitCard}
+          />
+        </div>
+
+        <DialogFooter className="grid grid-cols-2 gap-3 border-t bg-background p-4 sm:flex sm:px-6">
+          <DialogClose
+            render={
+              <Button
+                type="button"
+                variant="outline"
+                className="h-11 min-w-36 rounded-xl"
+              />
+            }
+          >
+            Cancel
+          </DialogClose>
+          <Button
+            type="submit"
+            form={CREATE_CARD_DIALOG_FORM_ID}
+            className="h-11 min-w-40 rounded-xl"
+          >
+            Add Card
+          </Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );
