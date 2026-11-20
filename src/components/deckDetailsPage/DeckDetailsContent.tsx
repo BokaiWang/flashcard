@@ -93,6 +93,7 @@ const DeckDetailsContent = ({ deck }: DeckDetailsContentProps) => {
     });
   };
   const removeSelected = () => {
+    // TODO:(BE): Remove the selected flashcard IDs from this deck when that endpoint is available.
     setHiddenIds((current) => new Set([...current, ...selectedIds]));
     setSelectedIds(new Set());
   };

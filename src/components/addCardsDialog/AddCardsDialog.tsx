@@ -34,11 +34,13 @@ const sourceOptions: Option[] = [
 ];
 
 interface AddCardsDialogProps {
+  deckId: string;
   deckName: string;
   existingCardIds?: string[];
 }
 
 const AddCardsDialog = ({
+  deckId,
   deckName,
   existingCardIds = [],
 }: AddCardsDialogProps) => {
@@ -128,11 +130,14 @@ const AddCardsDialog = ({
     setBackendNotice(false);
   };
   const addSelectedCards = () => {
-    // TODO(BE): Attach selected flashcard IDs to this deck when that endpoint is available.
+    // TODO:(BE): Attach selected flashcard IDs to this deck when that endpoint is available.
+    void deckId;
+    void selectedIds;
     setBackendNotice(true);
   };
   const createAndAddCard = (flashcard: FlashcardSchema) => {
-    // TODO(BE): Create the flashcard and attach it to this deck when that endpoint is available.
+    // TODO:(BE): Create the flashcard and attach it to this deck when that endpoint is available.
+    void deckId;
     void flashcard;
     setBackendNotice(true);
   };

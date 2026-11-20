@@ -14,6 +14,11 @@ const DeckDetailsPage = () => {
   const { deckId = "" } = useParams();
   const { data: deck, isError, isPending } = useDeck(deckId);
 
+  const renameDeck = () => {
+    // TODO:(BE): Rename this deck when the update endpoint is available.
+    void deckId;
+  };
+
   return (
     <>
       <div className="flex items-center gap-3 px-4 py-3 md:px-6">
@@ -57,6 +62,7 @@ const DeckDetailsPage = () => {
                   size="icon-sm"
                   className="rounded-full bg-primary/10 text-primary hover:bg-primary/20"
                   aria-label="Rename deck"
+                  onClick={renameDeck}
                 >
                   <Pencil className="size-4" />
                 </Button>

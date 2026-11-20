@@ -106,24 +106,27 @@ const CardList = () => {
   };
 
   const deleteSelected = () => {
+    // TODO:(BE): Delete the selected flashcards when the bulk-delete endpoint is available.
     setSelectedIds(new Set());
   };
 
-  const submitNewCard = () => {
+  const submitNewCard = (flashcard: FlashcardSchema) => {
+    // TODO:(BE): Create this flashcard when the create endpoint is available.
+    void flashcard;
     setSourceFilter("all");
     setSort("updated-desc");
     setCurrentPage(1);
   };
 
   const saveCard = (cardId: string, flashcard: FlashcardSchema) => {
-    // TODO(BE): Update this flashcard when the update endpoint is available.
+    // TODO:(BE): Update this flashcard when the update endpoint is available.
     void cardId;
     void flashcard;
     setDetailCard(null);
   };
 
   const deleteCard = (cardId: string) => {
-    // TODO(BE): Delete this flashcard when the delete endpoint is available.
+    // TODO:(BE): Delete this flashcard when the delete endpoint is available.
     void cardId;
     setDetailCard(null);
   };
