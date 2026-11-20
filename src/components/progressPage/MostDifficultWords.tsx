@@ -33,13 +33,13 @@ const MostDifficultWords = () => {
   const words = dashboard?.mostDifficultWords ?? [];
 
   return (
-    <Card className="flex-1 [--card-spacing:--spacing(4)] sm:[--card-spacing:--spacing(6)]">
+    <Card className="flex-1 [--card-spacing:--spacing(4)] md:[--card-spacing:--spacing(6)]">
       <CardHeader className="flex flex-row items-center gap-3">
-        <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary sm:size-11 sm:rounded-xl">
-          <AlertTriangle className="size-5 sm:size-6" aria-hidden="true" />
+        <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary md:size-11 md:rounded-xl">
+          <AlertTriangle className="size-5 md:size-6" aria-hidden="true" />
         </div>
         <div className="grid gap-0.5">
-          <CardTitle className="text-base font-semibold sm:text-lg">
+          <CardTitle className="text-base font-semibold md:text-lg">
             Most difficult words
           </CardTitle>
           <CardDescription>Words you’re still struggling with</CardDescription>
@@ -76,15 +76,15 @@ const MostDifficultWords = () => {
                   return (
                     <div
                       key={flashcardId}
-                      className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,0.8fr)_minmax(0,1.2fr)_auto] items-center gap-2 py-3 first:pt-0 last:pb-0 sm:gap-4"
+                      className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,0.8fr)_minmax(0,1.2fr)_auto] items-center gap-2 py-3 first:pt-0 last:pb-0 md:gap-4"
                     >
-                      <span className="truncate text-sm font-semibold sm:text-base">
+                      <span className="truncate text-sm font-semibold md:text-base">
                         {word}
                       </span>
-                      <span className="truncate text-xs sm:text-sm">
+                      <span className="truncate text-xs md:text-sm">
                         {pronunciation}
                       </span>
-                      <span className="truncate text-xs sm:text-sm">
+                      <span className="truncate text-xs md:text-sm">
                         {meaning}
                       </span>
                       <Badge

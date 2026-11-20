@@ -77,7 +77,7 @@ const LearningActivity = () => {
       <CardHeader>
         <CardTitle>Learning activity</CardTitle>
         <CardDescription>Flashcards reviewed over time</CardDescription>
-        <CardAction className="col-span-2 col-start-1 row-start-3 mt-2 w-full justify-self-stretch sm:col-span-1 sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:mt-0 sm:w-auto sm:justify-self-end">
+        <CardAction className="col-span-2 col-start-1 row-start-3 mt-2 w-full justify-self-stretch md:col-span-1 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0 md:w-auto md:justify-self-end">
           <ToggleGroup
             aria-label="Learning activity date range"
             value={[String(rangeInDays)]}
@@ -88,14 +88,14 @@ const LearningActivity = () => {
               }
             }}
             spacing={1}
-            className="w-full rounded-xl border border-primary/20 bg-background p-0.5 sm:w-auto"
+            className="w-full rounded-xl border border-primary/20 bg-background p-0.5 md:w-auto"
           >
             {rangeOptions.map((days) => (
               <ToggleGroupItem
                 key={days}
                 value={String(days)}
                 aria-label={`Show the last ${days} ${days === 1 ? "day" : "days"}`}
-                className="h-9 flex-1 rounded-lg px-2 text-xs font-medium text-foreground hover:bg-primary/5 hover:text-primary aria-pressed:bg-primary/15 aria-pressed:text-primary sm:min-w-24 sm:px-4 sm:text-sm"
+                className="h-9 flex-1 rounded-lg px-2 text-xs font-medium text-foreground hover:bg-primary/5 hover:text-primary aria-pressed:bg-primary/15 aria-pressed:text-primary md:min-w-24 md:px-4 md:text-sm"
               >
                 {days} {days === 1 ? "day" : "days"}
               </ToggleGroupItem>
@@ -105,15 +105,15 @@ const LearningActivity = () => {
       </CardHeader>
       <CardContent>
         {isPending ? (
-          <Skeleton className="h-56 w-full sm:h-75" />
+          <Skeleton className="h-56 w-full md:h-75" />
         ) : isError ? (
-          <div className="flex h-56 items-center justify-center text-sm text-muted-foreground sm:h-75">
+          <div className="flex h-56 items-center justify-center text-sm text-muted-foreground md:h-75">
             Learning activity could not be loaded.
           </div>
         ) : (
           <ChartContainer
             config={chartConfig}
-            className={`h-56 w-full transition-opacity sm:h-75 ${isFetching ? "opacity-60" : ""}`}
+            className={`h-56 w-full transition-opacity md:h-75 ${isFetching ? "opacity-60" : ""}`}
           >
             <BarChart accessibilityLayer data={chartData}>
               <CartesianGrid vertical={false} />

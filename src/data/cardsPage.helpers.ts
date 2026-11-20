@@ -13,7 +13,9 @@ export const toCardListItem = (flashcard: FlashcardType): CardListItem => ({
   pronunciation: flashcard.pronunciation,
   meaning: flashcard.meaning,
   example: flashcard.example ?? "",
+  cloze: flashcard.cloze,
   wordType: flashcard.wordType,
+  pitchAccent: flashcard.pitchAccent,
   learningState: getLearningState(flashcard),
   source: flashcard.ownerId ? "My Card" : "System",
   updatedAt:

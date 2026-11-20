@@ -13,8 +13,8 @@ const CardListToolbar = ({
   onSearchChange,
   onAddCard,
 }: CardListToolbarProps) => (
-  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-    <div className="relative w-full sm:max-w-lg">
+  <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+    <div className="relative w-full md:max-w-lg">
       <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
       <Input
         value={search}

@@ -1,6 +1,7 @@
 import InputComponent from "@/components/common/InputComponent";
 import SelectComponent from "@/components/common/SelectComponent";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import { Textarea } from "@/components/ui/textarea";
 import { flashcardSchema, type FlashcardSchema } from "@/schemas/flashcard.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm, type SubmitHandler } from "react-hook-form";
@@ -52,7 +53,7 @@ const CreateNewCardForm = ({
       id={formId}
       onSubmit={handleSubmit(submitCard)}
       onChange={onChange}
-      className="grid gap-x-10 gap-y-4 sm:grid-cols-2"
+      className="grid gap-x-10 gap-y-4 md:grid-cols-2"
       noValidate
     >
       <Controller
@@ -99,7 +100,7 @@ const CreateNewCardForm = ({
         render={({ field, fieldState }) => (
           <Field
             data-invalid={fieldState.invalid}
-            className="gap-1.5 sm:col-span-2"
+            className="gap-1.5 md:col-span-2"
           >
             <InputComponent
               {...field}
@@ -171,12 +172,12 @@ const CreateNewCardForm = ({
         render={({ field, fieldState }) => (
           <Field
             data-invalid={fieldState.invalid}
-            className="gap-1.5 sm:col-span-2"
+            className="gap-1.5 md:col-span-2"
           >
             <FieldLabel htmlFor="new-card-example">
               Example Sentence <span className="text-destructive">*</span>
             </FieldLabel>
-            <textarea
+            <Textarea
               {...field}
               id="new-card-example"
               rows={3}
@@ -196,7 +197,7 @@ const CreateNewCardForm = ({
         render={({ field, fieldState }) => (
           <Field
             data-invalid={fieldState.invalid}
-            className="gap-1.5 sm:col-span-2"
+            className="gap-1.5 md:col-span-2"
           >
             <InputComponent
               {...field}

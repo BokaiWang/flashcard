@@ -21,6 +21,7 @@ interface CardTableDesktopProps {
   partiallySelected: boolean;
   onToggleCard: (cardId: string) => void;
   onToggleAll: () => void;
+  onCardClick: (card: CardListItem) => void;
 }
 
 const CardTableDesktop = ({
@@ -30,6 +31,7 @@ const CardTableDesktop = ({
   partiallySelected,
   onToggleCard,
   onToggleAll,
+  onCardClick,
 }: CardTableDesktopProps) => (
   <div className="hidden overflow-hidden rounded-xl border bg-card md:block">
     <Table>
@@ -70,6 +72,7 @@ const CardTableDesktop = ({
               <TableCell>
                 <button
                   type="button"
+                  onClick={() => onCardClick(card)}
                   className="group text-left focus-visible:outline-none"
                 >
                   <span className="flex items-center gap-1 font-semibold text-primary group-hover:underline">

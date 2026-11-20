@@ -16,7 +16,7 @@ const CardSourceFilter = ({
   onSourceChange,
 }: CardSourceFilterProps) => (
   <div
-    className="grid grid-cols-3 rounded-xl border bg-card p-1 sm:flex sm:w-fit"
+    className="grid grid-cols-3 rounded-xl border bg-card p-1 md:flex md:w-fit"
     aria-label="Filter cards by source"
   >
     {sourceOptions.map(([value, label]) => (

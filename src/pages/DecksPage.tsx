@@ -12,7 +12,7 @@ const DecksPage = () => {
           </p>
         }
       />
-      <div className="p-4 pb-24 sm:p-6 lg:p-10">
+      <div className="p-4 pb-24 md:p-6 lg:p-10">
         <DeckList />
       </div>
     </>

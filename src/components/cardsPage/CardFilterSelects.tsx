@@ -27,7 +27,7 @@ const sortOptions: Option[] = [
   { title: "Word A–Z", value: "word-asc" },
 ];
 
-const selectClassName = "h-10! rounded-xl bg-card text-sm sm:w-44";
+const selectClassName = "h-10! rounded-xl bg-card text-sm md:w-44";
 
 const CardFilterSelects = ({
   wordType,
@@ -44,7 +44,7 @@ const CardFilterSelects = ({
   ];
 
   return (
-    <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+    <div className="grid grid-cols-2 gap-2 md:flex md:flex-wrap">
       <SelectComponent
         value={wordType}
         placeholder="All Word Types"
@@ -64,7 +64,7 @@ const CardFilterSelects = ({
         placeholder="Sort cards"
         options={sortOptions}
         onSelect={(value) => onSortChange(value as SortOption)}
-        className="h-10! rounded-xl bg-card text-sm sm:w-40"
+        className="h-10! rounded-xl bg-card text-sm md:w-40"
       />
     </div>
   );

@@ -13,6 +13,9 @@ import CardTableMobile from "./CardTableMobile";
 import CreateCardDialog from "./CreateCardDialog";
 import useFlashcards from "@/hooks/useFlashcards";
 import { toCardListItem } from "@/data/cardsPage.helpers";
+import type { FlashcardSchema } from "@/schemas/flashcard.schema";
+import type { CardListItem } from "@/types";
+import CardDetails from "./CardDetails";
 
 const CARDS_PER_PAGE = 10;
 
@@ -31,6 +34,7 @@ const CardList = () => {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [currentPage, setCurrentPage] = useState(1);
   const [isAddOpen, setIsAddOpen] = useState(false);
+  const [detailCard, setDetailCard] = useState<CardListItem | null>(null);
 
   const wordTypes = useMemo(
     () =>
@@ -111,6 +115,19 @@ const CardList = () => {
     setCurrentPage(1);
   };
 
+  const saveCard = (cardId: string, flashcard: FlashcardSchema) => {
+    // TODO(BE): Update this flashcard when the update endpoint is available.
+    void cardId;
+    void flashcard;
+    setDetailCard(null);
+  };
+
+  const deleteCard = (cardId: string) => {
+    // TODO(BE): Delete this flashcard when the delete endpoint is available.
+    void cardId;
+    setDetailCard(null);
+  };
+
   const rangeStart =
     filteredCards.length === 0 ? 0 : (activePage - 1) * CARDS_PER_PAGE + 1;
   const rangeEnd = Math.min(activePage * CARDS_PER_PAGE, filteredCards.length);
@@ -183,11 +200,13 @@ const CardList = () => {
             partiallySelected={someVisibleSelected}
             onToggleCard={toggleCard}
             onToggleAll={toggleAllVisible}
+            onCardClick={setDetailCard}
           />
           <CardTableMobile
             cards={visibleCards}
             selectedIds={selectedIds}
             onToggleCard={toggleCard}
+            onCardClick={setDetailCard}
           />
           <ListPagination
             currentPage={activePage}
@@ -205,6 +224,17 @@ const CardList = () => {
         onOpenChange={setIsAddOpen}
         onSubmit={submitNewCard}
       />
+      {detailCard && (
+        <CardDetails
+          card={detailCard}
+          open
+          onOpenChange={(nextOpen) => {
+            if (!nextOpen) setDetailCard(null);
+          }}
+          onSave={saveCard}
+          onDelete={deleteCard}
+        />
+      )}
     </div>
   );
 };

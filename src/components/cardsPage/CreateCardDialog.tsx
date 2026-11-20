@@ -31,23 +31,23 @@ const CreateCardDialog = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-4xl grid-rows-[auto_minmax(0,1fr)_auto] gap-0 overflow-hidden rounded-2xl p-0 sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)]">
-        <DialogHeader className="border-b px-5 py-5 pr-14 sm:px-7">
-          <DialogTitle className="text-xl sm:text-2xl">Add a card</DialogTitle>
+      <DialogContent className="max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-4xl grid-rows-[auto_minmax(0,1fr)_auto] gap-0 overflow-hidden rounded-2xl p-0 md:max-h-[calc(100dvh-2rem)] md:w-[calc(100%-2rem)]">
+        <DialogHeader className="border-b px-5 py-5 pr-14 md:px-7">
+          <DialogTitle className="text-xl md:text-2xl">Add a card</DialogTitle>
           <DialogDescription>
             Add a personal flashcard. It will stay on this page until the
             backend is connected.
           </DialogDescription>
         </DialogHeader>
 
-        <div className="min-h-0 overflow-y-auto p-4 sm:p-6">
+        <div className="min-h-0 overflow-y-auto p-4 md:p-6">
           <CreateNewCardForm
             formId={CREATE_CARD_DIALOG_FORM_ID}
             onSubmit={submitCard}
           />
         </div>
 
-        <DialogFooter className="grid grid-cols-2 gap-3 border-t bg-background p-4 sm:flex sm:px-6">
+        <DialogFooter className="grid grid-cols-2 gap-3 border-t bg-background p-4 md:flex md:px-6">
           <DialogClose
             render={
               <Button

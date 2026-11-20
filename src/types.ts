@@ -123,7 +123,9 @@ export type CardListItem = {
   pronunciation: string;
   meaning: string;
   example: string;
+  cloze: string;
   wordType: string;
+  pitchAccent: number;
   learningState: LearningState;
   source: CardSource;
   updatedAt: string;

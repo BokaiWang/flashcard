@@ -11,7 +11,7 @@ const DeckDetailsHeaderDescription = ({
   deck,
 }: DeckDetailsHeaderDescriptionProps) => (
   <div className="grid gap-3">
-    <p className="text-sm text-foreground/75 sm:text-base">
+    <p className="text-sm text-foreground/75 md:text-base">
       Practice, review, and track your progress through this deck.
     </p>
     <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium">

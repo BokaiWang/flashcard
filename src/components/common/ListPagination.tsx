@@ -62,7 +62,7 @@ const ListPagination = ({
   return (
     <nav
       aria-label={`${itemLabel} pagination`}
-      className="flex flex-col items-center justify-between gap-3 sm:flex-row"
+      className="flex flex-col items-center justify-between gap-3 md:flex-row"
     >
       <p className="text-sm text-muted-foreground">
         Showing {rangeStart}–{rangeEnd} of {totalItems} {itemLabel}

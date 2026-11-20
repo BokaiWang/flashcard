@@ -8,12 +8,14 @@ interface CardTableMobileProps {
   cards: CardListItem[];
   selectedIds: ReadonlySet<string>;
   onToggleCard: (cardId: string) => void;
+  onCardClick: (card: CardListItem) => void;
 }
 
 const CardTableMobile = ({
   cards,
   selectedIds,
   onToggleCard,
+  onCardClick,
 }: CardTableMobileProps) => (
   <div className="divide-y overflow-hidden rounded-xl border bg-card md:hidden">
     {cards.map((card) => {
@@ -30,7 +32,11 @@ const CardTableMobile = ({
               label={`Select ${card.word}`}
             />
           </div>
-          <button type="button" className="min-w-0 text-left">
+          <button
+            type="button"
+            onClick={() => onCardClick(card)}
+            className="min-w-0 text-left"
+          >
             <span className="flex items-center gap-1 font-semibold text-primary">
               {card.word}
               <ChevronRight className="size-4" />

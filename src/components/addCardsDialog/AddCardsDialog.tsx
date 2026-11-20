@@ -145,20 +145,20 @@ const AddCardsDialog = ({
         <Plus className="size-5" />
         Add Cards
       </DialogTrigger>
-      <DialogContent className="max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-5xl grid-rows-[auto_minmax(0,1fr)_auto] gap-0 overflow-hidden rounded-2xl p-0 sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)]">
-        <DialogHeader className="border-b px-5 py-5 pr-14 sm:px-7">
-          <DialogTitle className="text-xl sm:text-2xl">
+      <DialogContent className="max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-5xl grid-rows-[auto_minmax(0,1fr)_auto] gap-0 overflow-hidden rounded-2xl p-0 md:max-h-[calc(100dvh-2rem)] md:w-[calc(100%-2rem)]">
+        <DialogHeader className="border-b px-5 py-5 pr-14 md:px-7">
+          <DialogTitle className="text-xl md:text-2xl">
             Add Cards to “{deckName}”
           </DialogTitle>
         </DialogHeader>
 
-        <div className="min-h-0 overflow-y-auto p-4 sm:p-6">
+        <div className="min-h-0 overflow-y-auto p-4 md:p-6">
           <Tabs
             value={activeTab}
             onValueChange={(value) => setActiveTab(String(value))}
             className="gap-4"
           >
-            <TabsList className="grid h-auto w-full grid-cols-2 overflow-hidden rounded-xl border bg-card p-0 shadow-sm sm:max-w-xl">
+            <TabsList className="grid h-auto w-full grid-cols-2 overflow-hidden rounded-xl border bg-card p-0 shadow-sm md:max-w-xl">
               <TabsTrigger
                 value="existing"
                 className="px-2 text-xs font-semibold text-muted-foreground shadow-none md:px-3 md:text-sm"
@@ -267,7 +267,7 @@ const AddCardsDialog = ({
           </Tabs>
         </div>
 
-        <DialogFooter className="grid grid-cols-2 gap-3 border-t bg-background p-4 sm:flex sm:px-6">
+        <DialogFooter className="grid grid-cols-2 gap-3 border-t bg-background p-4 md:flex md:px-6">
           {backendNotice && (
             <p className="col-span-2 mr-auto self-center text-sm text-destructive">
               {activeTab === "existing"

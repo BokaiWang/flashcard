@@ -31,13 +31,13 @@ const DeckDetailsPage = () => {
       </div>
 
       {isPending ? (
-        <div className="grid gap-5 p-4 pb-24 sm:p-6 lg:p-10">
+        <div className="grid gap-5 p-4 pb-24 md:p-6 lg:p-10">
           <Skeleton className="h-40 w-full rounded-2xl" />
           <Skeleton className="h-12 w-full rounded-xl" />
           <Skeleton className="h-96 w-full rounded-2xl" />
         </div>
       ) : isError || !deck ? (
-        <div className="p-4 pb-24 sm:p-6 lg:p-10">
+        <div className="p-4 pb-24 md:p-6 lg:p-10">
           <Card>
             <CardContent className="py-16 text-center text-muted-foreground">
               This deck could not be loaded.
@@ -48,7 +48,7 @@ const DeckDetailsPage = () => {
         <>
           <PageHeader
             title={deck.name}
-            titleClassName="text-xl sm:text-2xl"
+            titleClassName="text-xl md:text-2xl"
             titleTrailing={
               deck.ownerId ? (
                 <Button
@@ -65,7 +65,7 @@ const DeckDetailsPage = () => {
             description={<DeckDetailsHeaderDescription deck={deck} />}
             actions={<DeckDetailsHeaderActions deck={deck} />}
           />
-          <div className="p-4 pb-24 sm:p-6 lg:p-10">
+          <div className="p-4 pb-24 md:p-6 lg:p-10">
             <DeckDetailsContent deck={deck} />
           </div>
         </>

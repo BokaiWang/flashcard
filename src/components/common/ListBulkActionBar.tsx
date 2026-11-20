@@ -16,7 +16,7 @@ const ListBulkActionBar = ({
   if (selectedCount === 0) return null;
 
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-xl bg-primary/5 p-3 sm:px-4">
+    <div className="flex flex-wrap items-center gap-3 rounded-xl bg-primary/5 p-3 md:px-4">
       <p className="mr-auto font-semibold" aria-live="polite">
         {selectedCount}{" "}
         {selectedCount === 1 ? itemLabel : pluralItemLabel} selected
