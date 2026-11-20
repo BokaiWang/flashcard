@@ -5,7 +5,7 @@ import MostDifficultWords from "@/components/progressPage/MostDifficultWords";
 
 const ProgressPage = () => {
   return (
-    <>
+    <div className="min-w-0 max-w-full overflow-x-clip">
       <PageHeader
         title="Progress"
         description={
@@ -15,14 +15,14 @@ const ProgressPage = () => {
           </p>
         }
       />
-      <div className="p-4 md:p-6 lg:p-10">
+      <div className="min-w-0 max-w-full p-4 md:p-6 lg:p-10">
         <LearningActivity />
       </div>
-      <div className="flex flex-col gap-4 px-4 pb-24 md:gap-6 md:px-6 lg:flex-row lg:px-10 lg:pb-10">
+      <div className="flex min-w-0 max-w-full flex-col gap-4 px-4 pb-4 md:gap-6 md:px-6 md:pb-6 lg:flex-row lg:px-10 lg:pb-10">
         <LearningBreakdown />
         <MostDifficultWords />
       </div>
-    </>
+    </div>
   );
 };
 

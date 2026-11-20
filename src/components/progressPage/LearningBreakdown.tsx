@@ -54,7 +54,7 @@ const LearningBreakdown = () => {
   const total = chartData.reduce((sum, item) => sum + item.count, 0);
 
   return (
-    <Card className="flex-1 [--card-spacing:--spacing(4)] md:[--card-spacing:--spacing(6)]">
+    <Card className="min-w-0 w-full flex-1 [--card-spacing:--spacing(4)] md:[--card-spacing:--spacing(6)]">
       <CardHeader className="flex flex-row items-center gap-3">
         <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary md:size-11 md:rounded-xl">
           <RefreshCcw className="size-5 md:size-6" aria-hidden="true" />
@@ -63,7 +63,7 @@ const LearningBreakdown = () => {
           Learning breakdown
         </CardTitle>
       </CardHeader>
-      <CardContent>
+      <CardContent className="min-w-0 overflow-hidden">
         {isPending ? (
           <Skeleton className="h-56 w-full" />
         ) : isError ? (
@@ -71,7 +71,7 @@ const LearningBreakdown = () => {
             Learning breakdown could not be loaded.
           </div>
         ) : (
-          <div className="flex flex-row items-center justify-center gap-4 md:gap-8">
+          <div className="flex min-w-0 flex-col items-center justify-center gap-4 md:flex-row md:gap-8">
             <ChartContainer
               config={chartConfig}
               className="aspect-square h-32 w-32 shrink-0 md:h-52 md:w-52"
@@ -122,7 +122,7 @@ const LearningBreakdown = () => {
               </PieChart>
             </ChartContainer>
 
-            <div className="grid min-w-0 flex-1 gap-3 md:max-w-64 md:gap-5">
+            <div className="grid min-w-0 w-full max-w-xs flex-1 gap-3 md:max-w-64 md:gap-5">
               {chartData.map(({ state, count, fill }) => {
                 const percentage = total
                   ? Math.round((count / total) * 100)

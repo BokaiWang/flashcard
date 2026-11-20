@@ -33,7 +33,7 @@ const MostDifficultWords = () => {
   const words = dashboard?.mostDifficultWords ?? [];
 
   return (
-    <Card className="flex-1 [--card-spacing:--spacing(4)] md:[--card-spacing:--spacing(6)]">
+    <Card className="min-w-0 w-full flex-1 [--card-spacing:--spacing(4)] md:[--card-spacing:--spacing(6)]">
       <CardHeader className="flex flex-row items-center gap-3">
         <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary md:size-11 md:rounded-xl">
           <AlertTriangle className="size-5 md:size-6" aria-hidden="true" />
@@ -45,7 +45,7 @@ const MostDifficultWords = () => {
           <CardDescription>Words you’re still struggling with</CardDescription>
         </div>
       </CardHeader>
-      <CardContent>
+      <CardContent className="min-w-0 overflow-hidden">
         {isPending ? (
           <div className="grid gap-2">
             {Array.from({ length: 3 }, (_, index) => (
@@ -61,8 +61,8 @@ const MostDifficultWords = () => {
             No difficult words yet. Keep studying to build your progress.
           </div>
         ) : (
-          <div className="grid gap-4">
-            <div className="divide-y">
+          <div className="grid min-w-0 gap-4">
+            <div className="min-w-0 divide-y">
               {words.map(
                 ({
                   flashcardId,
@@ -76,7 +76,7 @@ const MostDifficultWords = () => {
                   return (
                     <div
                       key={flashcardId}
-                      className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,0.8fr)_minmax(0,1.2fr)_auto] items-center gap-2 py-3 first:pt-0 last:pb-0 md:gap-4"
+                      className="grid min-w-0 grid-cols-[minmax(0,0.8fr)_minmax(0,0.8fr)_minmax(0,1.2fr)_auto] items-center gap-2 py-3 first:pt-0 last:pb-0 md:gap-4"
                     >
                       <span className="truncate text-sm font-semibold md:text-base">
                         {word}

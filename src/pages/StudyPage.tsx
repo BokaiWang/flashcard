@@ -66,7 +66,7 @@ const StudyPage = () => {
         }
       />
       <form onSubmit={form.handleSubmit(submitHandler)}>
-        <div className="p-10 grid grid-cols-1 items-start gap-4 md:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
+        <div className="grid grid-cols-1 items-start gap-4 p-4 md:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)] md:p-6 lg:p-10">
           <div className="min-w-0 space-y-4">
             <SelectDeckSection form={form} />
             <StudyConfigSection form={form} />

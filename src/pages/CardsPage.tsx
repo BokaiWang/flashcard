@@ -12,7 +12,7 @@ const CardsPage = () => {
           </p>
         }
       />
-      <div className="p-4 pb-28 md:p-6 lg:p-10">
+      <div className="p-4 md:p-6 lg:p-10">
         <CardList />
       </div>
     </>

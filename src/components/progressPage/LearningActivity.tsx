@@ -73,11 +73,11 @@ const LearningActivity = () => {
   }, [learningActivity, rangeInDays, startDate]);
 
   return (
-    <Card>
-      <CardHeader>
+    <Card className="min-w-0 max-w-full [--card-spacing:--spacing(4)] md:[--card-spacing:--spacing(6)]">
+      <CardHeader className="min-w-0">
         <CardTitle>Learning activity</CardTitle>
         <CardDescription>Flashcards reviewed over time</CardDescription>
-        <CardAction className="col-span-2 col-start-1 row-start-3 mt-2 w-full justify-self-stretch md:col-span-1 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0 md:w-auto md:justify-self-end">
+        <CardAction className="col-span-2 col-start-1 row-start-3 mt-2 min-w-0 w-full max-w-full justify-self-stretch md:col-span-1 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0 md:w-auto md:justify-self-end">
           <ToggleGroup
             aria-label="Learning activity date range"
             value={[String(rangeInDays)]}
@@ -88,7 +88,7 @@ const LearningActivity = () => {
               }
             }}
             spacing={1}
-            className="w-full rounded-xl border border-primary/20 bg-background p-0.5 md:w-auto"
+            className="min-w-0 w-full max-w-full rounded-xl border border-primary/20 bg-background p-0.5 md:w-auto"
           >
             {rangeOptions.map((days) => (
               <ToggleGroupItem
@@ -103,7 +103,7 @@ const LearningActivity = () => {
           </ToggleGroup>
         </CardAction>
       </CardHeader>
-      <CardContent>
+      <CardContent className="min-w-0 overflow-hidden">
         {isPending ? (
           <Skeleton className="h-56 w-full md:h-75" />
         ) : isError ? (
@@ -113,7 +113,7 @@ const LearningActivity = () => {
         ) : (
           <ChartContainer
             config={chartConfig}
-            className={`h-56 w-full transition-opacity md:h-75 ${isFetching ? "opacity-60" : ""}`}
+            className={`h-56 min-w-0 w-full max-w-full overflow-hidden transition-opacity md:h-75 ${isFetching ? "opacity-60" : ""}`}
           >
             <BarChart accessibilityLayer data={chartData}>
               <CartesianGrid vertical={false} />
