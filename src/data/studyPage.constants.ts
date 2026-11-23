@@ -56,3 +56,6 @@ export const StudyModes = [
     value: Mode.TEST,
   },
 ];
+
+export const choiceLabels = ["A", "B", "C", "D"];
+export const choiceCount = choiceLabels.length;

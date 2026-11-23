@@ -1,31 +1,31 @@
 import PageHeader from "@/components/common/PageHeader";
-import { Button } from "@/components/ui/button";
-import {
-  Progress,
-  ProgressLabel,
-  ProgressValue,
-} from "@/components/ui/progress";
 import useStudyCards from "@/hooks/useStudyCards";
 import { LogOut } from "lucide-react";
 import { useEffect, useState } from "react";
 import useStudySettingsStore from "@/store/studySettingsStore";
-import StudyCard from "@/components/studySessionPage/StudyCard";
 import useStudySessionStore from "@/store/studySessionStore";
 import useDecks from "@/hooks/useDecks";
 import { ModeValueTitleMap } from "@/data/studyPage.constants";
-import CardControls from "@/components/studySessionPage/CardControls";
-import SessionCompleteCard from "@/components/studySessionPage/SessionCompleteCard";
 import { useNavigate } from "react-router";
 import { routes } from "@/routes.constants";
+import { Mode } from "@/types";
+import TestSession from "@/components/studySessionPage/TestSession";
+import LearningSession from "@/components/studySessionPage/LearningSession";
+import SessionFooter from "@/components/studySessionPage/SessionFooter";
+import SessionProgress from "@/components/studySessionPage/SessionProgress";
 
 const StudySessionPage = () => {
   const navigate = useNavigate();
   const studySettings = useStudySettingsStore((state) => state.studySettings);
   const cardIndex = useStudySessionStore((state) => state.studyCardIndex);
   const studyCards = useStudySessionStore((state) => state.studyCards);
+  const testAnswers = useStudySessionStore((state) => state.testAnswers);
   const isSessionOver = useStudySessionStore((state) => state.isSessionOver);
   const updateCardIndex = useStudySessionStore(
     (state) => state.updateStudyCardIndex,
+  );
+  const updateIsSessionOver = useStudySessionStore(
+    (state) => state.updateIsSessionOver,
   );
   const updateStudyCards = useStudySessionStore(
     (state) => state.updateStudyCards,
@@ -33,6 +33,7 @@ const StudySessionPage = () => {
   const resetStudySession = useStudySessionStore(
     (state) => state.resetStudySession,
   );
+  const [shouldReveal, setShouldReveal] = useState(false);
 
   const { data: userDecks } = useDecks();
   const selectedDeckDetails = userDecks?.find(
@@ -43,13 +44,6 @@ const StudySessionPage = () => {
     isFetching,
     isSuccess,
   } = useStudyCards({ ...studySettings, enabled: studyCards.length === 0 });
-  const card = studyCards?.[cardIndex] ?? {};
-  const [shouldReveal, setShouldReveal] = useState(false);
-
-  const onPreviousClick = () => {
-    updateCardIndex(cardIndex - 1);
-    setShouldReveal(true);
-  };
 
   const onExit = () => {
     resetStudySession();
@@ -63,9 +57,27 @@ const StudySessionPage = () => {
   }, [studyCards.length, fetchedCards, updateStudyCards, isSuccess]);
 
   const cardNumber = cardIndex + 1;
-  const progress = Math.floor((cardNumber / studyCards.length) * 100);
+  const isTestMode = studySettings.mode === Mode.TEST;
+  const sessionCardCount = studyCards.length || fetchedCards.length;
+  const card = studyCards[cardIndex];
+  const selectedTestAnswer = card ? testAnswers[card.id] : undefined;
+  const isLastCard = cardIndex + 1 === studyCards.length;
 
-  const isFirstCard = cardIndex === 0;
+  const onPreviousClick = () => {
+    updateCardIndex(cardIndex - 1);
+    if (!isTestMode) setShouldReveal(true);
+  };
+
+  const onNextClick = () => {
+    if (!selectedTestAnswer) return;
+
+    if (isLastCard) {
+      updateIsSessionOver(true);
+      return;
+    }
+
+    updateCardIndex(cardIndex + 1);
+  };
 
   return (
     <>
@@ -78,7 +90,9 @@ const StudySessionPage = () => {
             <span aria-hidden="true">•</span>
             <span>{ModeValueTitleMap.get(studySettings.mode)}</span>
             <span aria-hidden="true">•</span>
-            <span>{fetchedCards.length} cards</span>
+            <span>
+              {sessionCardCount} {isTestMode ? "Questions" : "cards"}
+            </span>
           </div>
         }
         rightAction={{
@@ -88,54 +102,29 @@ const StudySessionPage = () => {
         }}
       />
       <div className="p-6">
-        <div className="flex flex-col gap-3 border p-3 rounded-md bg-neutral-50">
-          <Progress className={"flex justify-between"} value={progress}>
-            <ProgressLabel className={"text-lg"}>
-              Card {cardIndex + 1} of {fetchedCards.length}
-            </ProgressLabel>
-            <div>
-              <ProgressValue />
-            </div>
-          </Progress>
-        </div>
-        <div className="flex flex-col gap-6 md:mx-30">
-          {isSessionOver ? (
-            <SessionCompleteCard />
-          ) : (
-            <>
-              <StudyCard
-                isFetching={isFetching}
-                shouldReveal={shouldReveal}
-                word={card.word}
-                pronunciation={card.pronunciation}
-                pitchAccent={card.pitchAccent}
-                wordType={card.wordType}
-                meaning={card.meaning}
-                example={card.example!}
-              />
-              <CardControls
-                cardId={card.id}
-                shouldReveal={shouldReveal}
-                setShouldReveal={setShouldReveal}
-              />
-            </>
-          )}
-        </div>
-        <div className="flex justify-between items-center mt-3">
-          <Button
-            disabled={isFirstCard}
-            variant={"outline"}
-            className={"text-lg h-12"}
-            onClick={onPreviousClick}
-          >
-            Previous
-          </Button>
-          {!isSessionOver && (
-            <p className={"text-sm text-muted-foreground"}>
-              Select one to continue
-            </p>
-          )}
-        </div>
+        <SessionProgress
+          current={cardNumber}
+          total={sessionCardCount}
+          itemLabel={isTestMode ? "Question" : "Card"}
+        />
+        {isTestMode ? (
+          <TestSession isFetching={isFetching} />
+        ) : (
+          <LearningSession
+            isFetching={isFetching}
+            shouldReveal={shouldReveal}
+            setShouldReveal={setShouldReveal}
+          />
+        )}
+        <SessionFooter
+          isTestMode={isTestMode}
+          isFirstCard={cardIndex === 0}
+          isLastCard={isLastCard}
+          isSessionOver={isSessionOver}
+          hasSelectedAnswer={Boolean(selectedTestAnswer)}
+          onPrevious={onPreviousClick}
+          onNext={onNextClick}
+        />
       </div>
     </>
   );

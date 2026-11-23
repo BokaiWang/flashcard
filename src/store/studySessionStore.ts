@@ -6,6 +6,8 @@ export type StudySessionState = {
   studyCards: FlashcardType[];
   studyCardIndex: number;
   studyCardLearningStates: Record<string, LearningState>;
+  testAnswers: Record<string, string>;
+  testCorrectAnswers: Record<string, string>;
   isSessionOver: boolean;
 };
 
@@ -16,6 +18,7 @@ export type StudySessionActions = {
     learningState: LearningState,
     cardId: string,
   ) => void;
+  updateTestAnswer: (cardId: string, answer: string) => void;
   updateIsSessionOver: (isOver: boolean) => void;
   resetStudySession: () => void;
 };
@@ -24,10 +27,21 @@ const useStudySessionStore = create<StudySessionState & StudySessionActions>()(
   devtools((set) => ({
     studyCards: [],
     studyCardLearningStates: {},
+    testAnswers: {},
+    testCorrectAnswers: {},
     studyCardIndex: 0,
     isSessionOver: false,
     updateStudyCards: (cards) =>
-      set(() => ({ studyCards: cards }), false, "updateStudyCards"),
+      set(
+        () => ({
+          studyCards: cards,
+          testCorrectAnswers: Object.fromEntries(
+            cards.map(({ id, word }) => [id, word]),
+          ),
+        }),
+        false,
+        "updateStudyCards",
+      ),
     updateStudyCardIndex: (cardIndex) =>
       set(() => ({ studyCardIndex: cardIndex }), false, "updateStudyCardIndex"),
     updateStudyCardLearningState: (
@@ -44,6 +58,14 @@ const useStudySessionStore = create<StudySessionState & StudySessionActions>()(
         false,
         "updateStudyCardLearningState",
       ),
+    updateTestAnswer: (cardId, answer) =>
+      set(
+        (prevState) => ({
+          testAnswers: { ...prevState.testAnswers, [cardId]: answer },
+        }),
+        false,
+        "updateTestAnswer",
+      ),
     updateIsSessionOver: (isOver) =>
       set(
         () => {
@@ -58,6 +80,8 @@ const useStudySessionStore = create<StudySessionState & StudySessionActions>()(
           return {
             studyCards: [],
             studyCardLearningStates: {},
+            testAnswers: {},
+            testCorrectAnswers: {},
             studyCardIndex: 0,
             isSessionOver: false,
           };

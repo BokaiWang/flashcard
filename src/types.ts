@@ -38,7 +38,6 @@ export type FlashcardType = {
   pitchAccent: number; // 0, 1, 2, 3...
   example?: string;
   cloze: string;
-  choices?: string[];
   flashcardProgress?: Progress;
 
   // spaced repetition (future)
