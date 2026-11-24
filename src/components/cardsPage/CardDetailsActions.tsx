@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Pencil, Trash2 } from "lucide-react";
+import { Fragment } from "react";
 
 interface CardDetailsActionsProps {
   cardId: string;
@@ -19,7 +20,7 @@ const CardDetailsActions = ({
   onEdit,
 }: CardDetailsActionsProps) =>
   isEditing ? (
-    <>
+    <Fragment key="editing">
       <Button
         type="button"
         variant="outline"
@@ -29,15 +30,16 @@ const CardDetailsActions = ({
         Cancel
       </Button>
       <Button
+        key="save"
         type="submit"
         form={formId}
         className="h-10 min-w-32 rounded-xl"
       >
         Save
       </Button>
-    </>
+    </Fragment>
   ) : (
-    <>
+    <Fragment key="viewing">
       <Button
         type="button"
         variant="destructive"
@@ -54,7 +56,7 @@ const CardDetailsActions = ({
       >
         <Pencil /> Edit
       </Button>
-    </>
+    </Fragment>
   );
 
 export default CardDetailsActions;

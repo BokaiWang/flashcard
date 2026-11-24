@@ -1,4 +1,4 @@
-import CreateNewCardForm from "@/components/addCardsDialog/CreateNewCardForm";
+import CardForm from "@/components/addCardsDialog/CardForm";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -24,6 +24,7 @@ const CreateCardDialog = ({
   onOpenChange,
   onSubmit,
 }: CreateCardDialogProps) => {
+  
   const submitCard = (flashcard: FlashcardSchema) => {
     onSubmit(flashcard);
     onOpenChange(false);
@@ -41,7 +42,7 @@ const CreateCardDialog = ({
         </DialogHeader>
 
         <div className="min-h-0 overflow-y-auto p-4 md:p-6">
-          <CreateNewCardForm
+          <CardForm
             formId={CREATE_CARD_DIALOG_FORM_ID}
             onSubmit={submitCard}
           />

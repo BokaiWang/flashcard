@@ -162,9 +162,7 @@ const CardList = () => {
   };
 
   const saveCard = (cardId: string, flashcard: FlashcardSchema) => {
-    // TODO:(BE): Update this flashcard when the update endpoint is available.
-    void cardId;
-    void flashcard;
+    updateCard({ cardId, flashcard });
     setDetailCard(null);
   };
 

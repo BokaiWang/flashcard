@@ -53,7 +53,7 @@ export const updateFlashcard = async ({
   flashcard: Omit<FlashcardType, "id">;
 }) => {
   const response = await axiosInstance.patch(`/flashcards/${cardId}`, {
-    data: flashcard,
+    ...flashcard,
   });
 
   return response.data;

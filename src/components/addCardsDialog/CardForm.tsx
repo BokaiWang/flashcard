@@ -20,21 +20,23 @@ const WORD_TYPE_OPTIONS = [
 const inputClassName =
   "h-11 rounded-xl border-primary/25 bg-card px-4 text-base shadow-sm placeholder:text-muted-foreground/80 focus-visible:border-primary/60 focus-visible:ring-primary/15";
 
-interface CreateNewCardFormProps {
+interface CardFormProps {
   formId?: string;
+  defaultValues?: FlashcardSchema;
   onSubmit: (flashcard: FlashcardSchema) => void;
   onChange?: () => void;
 }
 
-const CreateNewCardForm = ({
+const CardForm = ({
   formId = CREATE_CARD_FORM_ID,
+  defaultValues,
   onSubmit,
   onChange,
-}: CreateNewCardFormProps) => {
+}: CardFormProps) => {
   const { control, handleSubmit } = useForm<FlashcardSchema>({
     resolver: zodResolver(flashcardSchema),
     mode: "onSubmit",
-    defaultValues: {
+    defaultValues: defaultValues ?? {
       word: "",
       pronunciation: "",
       meaning: "",
@@ -44,6 +46,13 @@ const CreateNewCardForm = ({
       cloze: "",
     },
   });
+
+  const initialWordType = defaultValues?.wordType;
+  const wordTypeOptions =
+    initialWordType &&
+    !WORD_TYPE_OPTIONS.some(({ value }) => value === initialWordType)
+      ? [{ title: initialWordType, value: initialWordType }, ...WORD_TYPE_OPTIONS]
+      : WORD_TYPE_OPTIONS;
 
   const submitCard: SubmitHandler<FlashcardSchema> = (flashcard) =>
     onSubmit(flashcard);
@@ -63,7 +72,7 @@ const CreateNewCardForm = ({
           <Field data-invalid={fieldState.invalid} className="gap-1.5">
             <InputComponent
               {...field}
-              name="new-card-word"
+              name={`${formId}-word`}
               label="Word"
               placeholder="e.g., 食べる"
               className={inputClassName}
@@ -82,7 +91,7 @@ const CreateNewCardForm = ({
           <Field data-invalid={fieldState.invalid} className="gap-1.5">
             <InputComponent
               {...field}
-              name="new-card-pronunciation"
+              name={`${formId}-pronunciation`}
               label="Pronunciation"
               placeholder="e.g., たべる"
               className={inputClassName}
@@ -104,7 +113,7 @@ const CreateNewCardForm = ({
           >
             <InputComponent
               {...field}
-              name="new-card-meaning"
+              name={`${formId}-meaning`}
               label="Meaning"
               placeholder="e.g., 吃；進食 / to eat"
               className={inputClassName}
@@ -121,13 +130,13 @@ const CreateNewCardForm = ({
         name="wordType"
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid} className="gap-1.5">
-            <FieldLabel htmlFor="new-card-word-type">
+            <FieldLabel htmlFor={`${formId}-word-type`}>
               Word Type <span className="text-destructive">*</span>
             </FieldLabel>
             <SelectComponent
-              name="new-card-word-type"
+              name={`${formId}-word-type`}
               placeholder="Select word type"
-              options={WORD_TYPE_OPTIONS}
+              options={wordTypeOptions}
               value={field.value}
               onSelect={field.onChange}
               className={`${inputClassName} h-11! text-base`}
@@ -152,7 +161,7 @@ const CreateNewCardForm = ({
                     : event.target.valueAsNumber,
                 )
               }
-              name="new-card-pitch-accent"
+              name={`${formId}-pitch-accent`}
               label="Pitch Accent"
               type="number"
               min={0}
@@ -174,12 +183,12 @@ const CreateNewCardForm = ({
             data-invalid={fieldState.invalid}
             className="gap-1.5 md:col-span-2"
           >
-            <FieldLabel htmlFor="new-card-example">
+            <FieldLabel htmlFor={`${formId}-example`}>
               Example Sentence <span className="text-destructive">*</span>
             </FieldLabel>
             <Textarea
               {...field}
-              id="new-card-example"
+              id={`${formId}-example`}
               rows={3}
               required
               placeholder="e.g., ご飯を食べる。"
@@ -201,7 +210,7 @@ const CreateNewCardForm = ({
           >
             <InputComponent
               {...field}
-              name="new-card-cloze"
+              name={`${formId}-cloze`}
               label="Cloze"
               placeholder="e.g., ____ を食べる。"
               className={inputClassName}
@@ -216,4 +225,4 @@ const CreateNewCardForm = ({
   );
 };
 
-export default CreateNewCardForm;
+export default CardForm;

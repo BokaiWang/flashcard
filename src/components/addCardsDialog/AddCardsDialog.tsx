@@ -21,7 +21,7 @@ import type { CardSource, Option } from "@/types";
 import { Layers3, Plus, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import AddCardsList from "./AddCardsList";
-import CreateNewCardForm, { CREATE_CARD_FORM_ID } from "./CreateNewCardForm";
+import CardForm, { CREATE_CARD_FORM_ID } from "./CardForm";
 
 const CARDS_PER_PAGE = 10;
 
@@ -264,7 +264,7 @@ const AddCardsDialog = ({
             </TabsContent>
 
             <TabsContent value="create" className="pt-1">
-              <CreateNewCardForm
+              <CardForm
                 onSubmit={createAndAddCard}
                 onChange={() => setBackendNotice(false)}
               />
