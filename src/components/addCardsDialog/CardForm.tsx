@@ -2,7 +2,10 @@ import InputComponent from "@/components/common/InputComponent";
 import SelectComponent from "@/components/common/SelectComponent";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
-import { flashcardSchema, type FlashcardSchema } from "@/schemas/flashcard.schema";
+import {
+  flashcardSchema,
+  type FlashcardSchema,
+} from "@/schemas/flashcard.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm, type SubmitHandler } from "react-hook-form";
 
@@ -24,14 +27,12 @@ interface CardFormProps {
   formId?: string;
   defaultValues?: FlashcardSchema;
   onSubmit: (flashcard: FlashcardSchema) => void;
-  onChange?: () => void;
 }
 
 const CardForm = ({
   formId = CREATE_CARD_FORM_ID,
   defaultValues,
   onSubmit,
-  onChange,
 }: CardFormProps) => {
   const { control, handleSubmit } = useForm<FlashcardSchema>({
     resolver: zodResolver(flashcardSchema),
@@ -51,7 +52,10 @@ const CardForm = ({
   const wordTypeOptions =
     initialWordType &&
     !WORD_TYPE_OPTIONS.some(({ value }) => value === initialWordType)
-      ? [{ title: initialWordType, value: initialWordType }, ...WORD_TYPE_OPTIONS]
+      ? [
+          { title: initialWordType, value: initialWordType },
+          ...WORD_TYPE_OPTIONS,
+        ]
       : WORD_TYPE_OPTIONS;
 
   const submitCard: SubmitHandler<FlashcardSchema> = (flashcard) =>
@@ -61,7 +65,6 @@ const CardForm = ({
     <form
       id={formId}
       onSubmit={handleSubmit(submitCard)}
-      onChange={onChange}
       className="grid gap-x-10 gap-y-4 md:grid-cols-2"
       noValidate
     >

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Fragment } from "react";
 import { Button } from "../../ui/button";
 import useStudySessionStore from "@/store/studySessionStore";
 import { LearningState } from "@/types";
@@ -37,7 +37,7 @@ const CardControls = ({ shouldReveal, setShouldReveal, cardId }: Props) => {
   return (
     <div className="flex justify-between gap-2">
       {shouldReveal ? (
-        <>
+        <Fragment key="revealed">
           <Button
             className={"flex-1 h-14 text-lg"}
             variant={"destructive"}
@@ -58,14 +58,16 @@ const CardControls = ({ shouldReveal, setShouldReveal, cardId }: Props) => {
           >
             Mastered
           </Button>
-        </>
+        </Fragment>
       ) : (
-        <Button
-          onClick={() => setShouldReveal(true)}
-          className={"w-full text-xl h-14"}
-        >
-          Reveal answer
-        </Button>
+        <Fragment key="hidden">
+          <Button
+            onClick={() => setShouldReveal(true)}
+            className={"w-full text-xl h-14"}
+          >
+            Reveal answer
+          </Button>
+        </Fragment>
       )}
     </div>
   );

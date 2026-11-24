@@ -50,7 +50,6 @@ const AddCardsDialog = ({
   const [source, setSource] = useState<SourceFilter>("all");
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [currentPage, setCurrentPage] = useState(1);
-  const [backendNotice, setBackendNotice] = useState(false);
   const [activeTab, setActiveTab] = useState("existing");
 
   const existingIds = useMemo(
@@ -102,7 +101,6 @@ const AddCardsDialog = ({
     setSource("all");
     setCurrentPage(1);
     setSelectedIds(new Set());
-    setBackendNotice(false);
     setActiveTab("existing");
   };
   const handleOpenChange = (nextOpen: boolean) => {
@@ -116,7 +114,6 @@ const AddCardsDialog = ({
       else next.add(cardId);
       return next;
     });
-    setBackendNotice(false);
   };
   const toggleAllVisible = () => {
     setSelectedIds((current) => {
@@ -127,19 +124,16 @@ const AddCardsDialog = ({
       });
       return next;
     });
-    setBackendNotice(false);
   };
   const addSelectedCards = () => {
     // TODO:(BE): Attach selected flashcard IDs to this deck when that endpoint is available.
     void deckId;
     void selectedIds;
-    setBackendNotice(true);
   };
   const createAndAddCard = (flashcard: FlashcardSchema) => {
     // TODO:(BE): Create the flashcard and attach it to this deck when that endpoint is available.
     void deckId;
     void flashcard;
-    setBackendNotice(true);
   };
 
   return (
@@ -264,22 +258,12 @@ const AddCardsDialog = ({
             </TabsContent>
 
             <TabsContent value="create" className="pt-1">
-              <CardForm
-                onSubmit={createAndAddCard}
-                onChange={() => setBackendNotice(false)}
-              />
+              <CardForm onSubmit={createAndAddCard} />
             </TabsContent>
           </Tabs>
         </div>
 
         <DialogFooter className="grid grid-cols-2 gap-3 border-t bg-background p-4 md:flex md:px-6">
-          {backendNotice && (
-            <p className="col-span-2 mr-auto self-center text-sm text-destructive">
-              {activeTab === "existing"
-                ? "Backend integration is required to add the selected cards."
-                : "Backend integration is required to create and add this card."}
-            </p>
-          )}
           <DialogClose
             render={
               <Button
