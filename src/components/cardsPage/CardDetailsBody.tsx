@@ -46,7 +46,10 @@ const CardDetailsBody = ({
     if (WORD_TYPE_OPTIONS.some(({ value }) => value === card.wordType)) {
       return WORD_TYPE_OPTIONS;
     }
-    return [{ title: card.wordType, value: card.wordType }, ...WORD_TYPE_OPTIONS];
+    return [
+      { title: card.wordType, value: card.wordType },
+      ...WORD_TYPE_OPTIONS,
+    ];
   }, [card.wordType]);
 
   return (

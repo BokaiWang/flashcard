@@ -16,10 +16,18 @@ import { toCardListItem } from "@/data/cardsPage.helpers";
 import type { FlashcardSchema } from "@/schemas/flashcard.schema";
 import type { CardListItem } from "@/types";
 import CardDetails from "./CardDetails";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import {
+  createFlashcard,
+  deleteFlashcard,
+  deleteManyFlashcards,
+  updateFlashcard,
+} from "@/apiServices/flashcard.apiServices";
 
 const CARDS_PER_PAGE = 10;
 
 const CardList = () => {
+  const queryClient = useQueryClient();
   const { data: flashcards = [], isError, isPending } = useFlashcards();
   const cardListItems = useMemo(
     () => flashcards.map(toCardListItem),
@@ -35,6 +43,42 @@ const CardList = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [detailCard, setDetailCard] = useState<CardListItem | null>(null);
+
+  const { mutate: deleteCards } = useMutation({
+    mutationFn: deleteManyFlashcards,
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["flashcardsData"],
+      });
+    },
+  });
+
+  const { mutate: deleteSingleCard } = useMutation({
+    mutationFn: deleteFlashcard,
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["flashcardsData"],
+      });
+    },
+  });
+
+  const { mutate: createCard } = useMutation({
+    mutationFn: createFlashcard,
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["flashcardsData"],
+      });
+    },
+  });
+
+  const { mutate: updateCard } = useMutation({
+    mutationFn: updateFlashcard,
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["flashcardsData"],
+      });
+    },
+  });
 
   const wordTypes = useMemo(
     () =>
@@ -106,13 +150,12 @@ const CardList = () => {
   };
 
   const deleteSelected = () => {
-    // TODO:(BE): Delete the selected flashcards when the bulk-delete endpoint is available.
+    deleteCards([...selectedIds.values()]);
     setSelectedIds(new Set());
   };
 
   const submitNewCard = (flashcard: FlashcardSchema) => {
-    // TODO:(BE): Create this flashcard when the create endpoint is available.
-    void flashcard;
+    createCard(flashcard);
     setSourceFilter("all");
     setSort("updated-desc");
     setCurrentPage(1);
@@ -126,8 +169,7 @@ const CardList = () => {
   };
 
   const deleteCard = (cardId: string) => {
-    // TODO:(BE): Delete this flashcard when the delete endpoint is available.
-    void cardId;
+    deleteSingleCard(cardId);
     setDetailCard(null);
   };
 

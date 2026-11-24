@@ -40,7 +40,7 @@ export class FlashcardsController {
     return this.flashcardsService.findAllFlashcards(user.id);
   }
 
-  @Delete()
+  @Post('bulk-delete')
   @Can(FlashcardsPolicy, 'delete')
   deleteManyFlashcards(
     @CurrentUser() user: AuthenticatedUser,

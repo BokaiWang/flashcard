@@ -24,3 +24,37 @@ export const fetchFlashcards = async () => {
 
   return response.data;
 };
+
+export const deleteManyFlashcards = async (flashcardIds: string[]) => {
+  const response = await axiosInstance.post("/flashcards/bulk-delete", {
+    flashcardIds,
+  });
+
+  return response.data;
+};
+
+export const deleteFlashcard = async (flashcardId: string) => {
+  const response = await axiosInstance.delete(`/flashcards/${flashcardId}`);
+
+  return response.data;
+};
+
+export const createFlashcard = async (flashcard: Omit<FlashcardType, "id">) => {
+  const response = await axiosInstance.post("/flashcards", flashcard);
+
+  return response.data;
+};
+
+export const updateFlashcard = async ({
+  cardId,
+  flashcard,
+}: {
+  cardId: string;
+  flashcard: Omit<FlashcardType, "id">;
+}) => {
+  const response = await axiosInstance.patch(`/flashcards/${cardId}`, {
+    data: flashcard,
+  });
+
+  return response.data;
+};
