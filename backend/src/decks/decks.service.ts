@@ -163,4 +163,40 @@ export class DecksService {
       },
     });
   }
+
+  async addFlashcardsToDeck({
+    userId,
+    deckId,
+    flashcardIds,
+  }: {
+    userId: string;
+    deckId: string;
+    flashcardIds: string[];
+  }) {
+    const uniqueIds = [...new Set(flashcardIds)];
+
+    const accessibleCards = await this.databaseService.flashcard.findMany({
+      where: {
+        id: { in: uniqueIds },
+        OR: [{ ownerId: null }, { ownerId: userId }],
+      },
+      select: { id: true },
+    });
+
+    const accessibleIds = new Set(accessibleCards.map(({ id }) => id));
+    const unavailableFlashcardIds = uniqueIds.filter(
+      (id) => !accessibleIds.has(id),
+    );
+
+    if (accessibleCards.length === 0) {
+      return { count: 0, unavailableFlashcardIds };
+    }
+
+    const { count } = await this.databaseService.deckFlashcard.createMany({
+      data: accessibleCards.map(({ id }) => ({ flashcardId: id, deckId })),
+      skipDuplicates: true,
+    });
+
+    return { count, unavailableFlashcardIds };
+  }
 }
