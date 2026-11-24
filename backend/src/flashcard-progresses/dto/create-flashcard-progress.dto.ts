@@ -10,11 +10,11 @@ export class CreateFlashcardProgressDto {
 
   @IsInt()
   @IsOptional()
-  incorrect: number;
+  incorrectCount: number;
 
   @IsInt()
   @IsOptional()
-  correct: number;
+  correctCount: number;
 
   @IsInt()
   @IsOptional()

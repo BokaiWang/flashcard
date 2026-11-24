@@ -3,6 +3,7 @@ import { DatabaseService } from '../database/database.service.js';
 import { CreateFlashcardProgressDto } from './dto/create-flashcard-progress.dto.js';
 import { UpdateFlashcardProgressDto } from './dto/update-flashcard-progress.dto.js';
 import { calculateNextReview } from '../utils.js';
+import { UpdateTestResultDto } from './dto/update-test-results.dto.js';
 
 @Injectable()
 export class FlashcardProgressesService {
@@ -116,5 +117,40 @@ export class FlashcardProgressesService {
         },
       },
     });
+  }
+
+  async updateTestResultsService(params: {
+    userId: string;
+    testResults: UpdateTestResultDto[];
+  }) {
+    const { userId, testResults } = params;
+
+    const correctIds = testResults
+      .filter(({ isCorrect }) => isCorrect)
+      .map(({ flashcardId }) => flashcardId);
+    const incorrectIds = testResults
+      .filter(({ isCorrect }) => !isCorrect)
+      .map(({ flashcardId }) => flashcardId);
+
+    return this.databaseService.$transaction([
+      this.databaseService.flashcardProgress.updateMany({
+        where: {
+          userId,
+          flashcardId: { in: correctIds },
+        },
+        data: {
+          correctCount: { increment: 1 },
+        },
+      }),
+      this.databaseService.flashcardProgress.updateMany({
+        where: {
+          userId,
+          flashcardId: { in: incorrectIds },
+        },
+        data: {
+          incorrectCount: { increment: 1 },
+        },
+      }),
+    ]);
   }
 }

@@ -14,6 +14,7 @@ import { Can } from '@nestjs/authorization';
 import { CurrentUser } from '@nestjs/authentication';
 import { FlashcardProgressesPolicy } from './flashcard-progresses-policy.js';
 import { type AuthenticatedUser } from '../auth/types.js';
+import { UpdateTestResultDto } from './dto/update-test-results.dto.js';
 
 @Controller('flashcard-progresses')
 export class FlashcardProgressesController {
@@ -67,6 +68,19 @@ export class FlashcardProgressesController {
     return this.flashcardProgressesService.updateFlashcardProgress({
       ...updateFlashcardProgressDto,
       userId: user.id,
+    });
+  }
+
+  @Patch('test-results')
+  @Can(FlashcardProgressesPolicy, 'update')
+  updateTestResults(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body()
+    testResults: UpdateTestResultDto[],
+  ) {
+    return this.flashcardProgressesService.updateTestResultsService({
+      userId: user.id,
+      testResults,
     });
   }
 
