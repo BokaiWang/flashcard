@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 
 export interface TestSubmissionFooterProps {
   variant: "submission";
+  isSubmitting: boolean;
   onReviewQuestions: () => void;
   onSubmitAnswers: () => void;
 }
@@ -10,6 +11,7 @@ export interface TestSubmissionFooterProps {
 const TestSubmissionFooter = ({
   onReviewQuestions,
   onSubmitAnswers,
+  isSubmitting,
 }: TestSubmissionFooterProps) => (
   <div className="mt-3 flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
     <Button
@@ -22,12 +24,13 @@ const TestSubmissionFooter = ({
       Review Questions
     </Button>
     <Button
+      disabled={isSubmitting}
       type="button"
       className="h-12 px-6 text-lg"
       onClick={onSubmitAnswers}
     >
       <Check />
-      Submit Answers
+      {isSubmitting ? "Submitting…" : "Submit Answers"}
       <ArrowRight />
     </Button>
   </div>

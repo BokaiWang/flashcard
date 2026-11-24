@@ -5,6 +5,7 @@ import SideBar from "@/components/SideBar";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import BottomBar from "@/components/BottomBar";
 import { createPortal } from "react-dom";
+import { Toaster } from "@/components/ui/toast";
 
 const MainLayout = () => {
   const bottomNavigation =
@@ -30,6 +31,7 @@ const MainLayout = () => {
         <main className="h-fit min-w-0 w-full pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-0">
           <Outlet />
         </main>
+        <Toaster />
       </div>
       {bottomNavigation}
     </SidebarProvider>

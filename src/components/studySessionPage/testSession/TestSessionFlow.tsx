@@ -5,6 +5,9 @@ import useStudySessionStore from "@/store/studySessionStore";
 import TestResultsScreen from "./TestResultsScreen";
 import TestSessionScreen from "./TestSessionScreen";
 import TestSubmissionScreen from "./TestSubmissionScreen";
+import { useMutation } from "@tanstack/react-query";
+import { saveTestResults as saveTestResultsApi } from "../../../apiServices/progress.apiServices";
+import { toast } from "@/components/ui/toast";
 
 interface TestSessionFlowProps {
   isFetching: boolean;
@@ -34,6 +37,17 @@ const TestSessionFlow = ({
     (state) => state.updateTestResults,
   );
 
+  const { mutate: saveTestResults, isPending } = useMutation({
+    mutationFn: saveTestResultsApi,
+    onSuccess: () => updateTestPhase("results"),
+    onError: () =>
+      toast.add({
+        type: "error",
+        title: "Results not submitted",
+        description: "We couldn't submit your results. Please try again.",
+      }),
+  });
+
   const card = cards[cardIndex];
   const isLastCard = cardIndex + 1 === cards.length;
   const hasSelectedAnswer = Boolean(card && answers[card.id]);
@@ -50,8 +64,13 @@ const TestSessionFlow = ({
   };
 
   const onSubmitAnswers = () => {
-    updateTestResults(getTestResults(cards, answers, correctAnswers));
-    updateTestPhase("results");
+    const results = getTestResults(cards, answers, correctAnswers);
+    const payload = results.map(({ id, isCorrect }) => ({
+      flashcardId: id,
+      isCorrect,
+    }));
+    updateTestResults(results);
+    saveTestResults(payload);
   };
 
   if (testPhase === "results") {
@@ -64,6 +83,7 @@ const TestSessionFlow = ({
         <TestSubmissionScreen questionCount={questionCount} />
         <SessionFooter
           variant="submission"
+          isSubmitting={isPending}
           onReviewQuestions={() => updateTestPhase("questions")}
           onSubmitAnswers={onSubmitAnswers}
         />

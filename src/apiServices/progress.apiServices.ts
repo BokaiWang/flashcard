@@ -16,3 +16,14 @@ export const updateProgresses = async (progresses: Progress[]) => {
 
   return response.data;
 };
+
+export const saveTestResults = async (
+  testResults: { flashcardId: string; isCorrect: boolean }[],
+) => {
+  const response = await axiosInstance.patch(
+    "/flashcard-progresses/test-resultss",
+    testResults,
+  );
+
+  return response.data;
+};
