@@ -7,12 +7,11 @@ interface TestSessionProps {
   isFetching: boolean;
 }
 
-const TestSession = ({ isFetching }: TestSessionProps) => {
+const TestSessionScreen = ({ isFetching }: TestSessionProps) => {
   const cardIndex = useStudySessionStore((state) => state.studyCardIndex);
   const cards = useStudySessionStore((state) => state.studyCards);
   const answers = useStudySessionStore((state) => state.testAnswers);
   const testChoices = useStudySessionStore((state) => state.testChoices);
-  const isSessionOver = useStudySessionStore((state) => state.isSessionOver);
   const updateTestAnswer = useStudySessionStore(
     (state) => state.updateTestAnswer,
   );
@@ -53,7 +52,6 @@ const TestSession = ({ isFetching }: TestSessionProps) => {
                       type="button"
                       role="radio"
                       aria-checked={isSelected}
-                      disabled={isSessionOver}
                       className={cn(
                         "flex min-h-14 items-center gap-4 rounded-xl border bg-background px-4 py-3 text-left text-lg font-semibold transition-colors hover:border-violet-400 hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-violet-300 disabled:cursor-default dark:hover:bg-violet-950",
                         isSelected &&
@@ -82,4 +80,4 @@ const TestSession = ({ isFetching }: TestSessionProps) => {
   );
 };
 
-export default TestSession;
+export default TestSessionScreen;

@@ -1,4 +1,4 @@
-import type { FlashcardType } from "@/types";
+import type { FlashcardType, TestResult } from "@/types";
 import { sampleSize, shuffle } from "lodash";
 import { choiceCount } from "./studyPage.constants";
 
@@ -13,3 +13,21 @@ export const getChoices = (card: FlashcardType, cards: FlashcardType[]) => {
 
   return shuffle([card.word, ...distractors]);
 };
+
+export const getTestResults = (
+  cards: FlashcardType[],
+  answers: Record<string, string>,
+  correctAnswers: Record<string, string>,
+): TestResult[] =>
+  cards.map((card) => {
+    const userAnswer = answers[card.id] ?? "Not answered";
+    const correctAnswer = correctAnswers[card.id] ?? card.word;
+
+    return {
+      id: card.id,
+      question: card.cloze,
+      userAnswer,
+      correctAnswer,
+      isCorrect: userAnswer === correctAnswer,
+    };
+  });

@@ -7,16 +7,29 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useDeck } from "@/hooks/useDeck";
 import { routes } from "@/routes.constants";
+import { updateDeck } from "@/apiServices/deck.apiServices";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Pencil } from "lucide-react";
 import { Link, useParams } from "react-router";
 
 const DeckDetailsPage = () => {
   const { deckId = "" } = useParams();
   const { data: deck, isError, isPending } = useDeck(deckId);
+  const queryClient = useQueryClient();
+  const { mutate: rename } = useMutation({
+    mutationFn: (name: string) => updateDeck(deckId, name),
+    onSuccess: (updatedDeck) => {
+      queryClient.setQueryData(["deck", deckId], (current: typeof deck) => ({
+        ...current,
+        ...updatedDeck,
+      }));
+      void queryClient.invalidateQueries({ queryKey: ["deckData"] });
+    },
+  });
 
   const renameDeck = () => {
-    // TODO:(BE): Rename this deck when the update endpoint is available.
-    void deckId;
+    const name = window.prompt("Rename deck", deck?.name)?.trim();
+    if (name && name !== deck?.name) rename(name);
   };
 
   return (

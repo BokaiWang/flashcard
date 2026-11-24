@@ -1,6 +1,6 @@
-import { Card, CardContent, CardFooter } from "../ui/card";
+import { Card, CardContent, CardFooter } from "../../ui/card";
 import { Check } from "lucide-react";
-import { Button } from "../ui/button";
+import { Button } from "../../ui/button";
 import { useMutation } from "@tanstack/react-query";
 import { saveProgresses } from "@/apiServices/progress.apiServices";
 import { useNavigate } from "react-router";

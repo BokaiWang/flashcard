@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 export interface TestSubmissionFooterProps {
   variant: "submission";
   onReviewQuestions: () => void;
-  onSubmitAnswers?: () => void;
+  onSubmitAnswers: () => void;
 }
 
 const TestSubmissionFooter = ({

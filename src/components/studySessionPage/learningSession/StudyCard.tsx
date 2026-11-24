@@ -1,7 +1,7 @@
-import { Card, CardContent } from "../ui/card";
-import { Spinner } from "../ui/spinner";
-import PitchAccent from "../common/PitchAccent";
-import { Separator } from "../ui/separator";
+import { Card, CardContent } from "../../ui/card";
+import { Spinner } from "../../ui/spinner";
+import PitchAccent from "../../common/PitchAccent";
+import { Separator } from "../../ui/separator";
 
 interface Props {
   isFetching: boolean;

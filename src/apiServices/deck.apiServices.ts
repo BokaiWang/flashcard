@@ -16,6 +16,13 @@ export const createDeck = async (name: string) => {
   return response.data;
 };
 
+export const updateDeck = async (deckId: string, name: string) => {
+  const response = await axiosInstance.patch<DeckType>(`/decks/${deckId}`, {
+    name,
+  });
+  return response.data;
+};
+
 export const deleteDeck = async (deckId: string) => {
   const response = await axiosInstance.delete<DeckType>(`/decks/${deckId}`);
   return response.data;

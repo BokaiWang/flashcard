@@ -4,7 +4,7 @@ interface TestSubmissionProps {
   questionCount: number;
 }
 
-const TestSubmission = ({ questionCount }: TestSubmissionProps) => {
+const TestSubmissionScreen = ({ questionCount }: TestSubmissionProps) => {
   return (
     <div className="mx-auto mt-5 flex min-h-112 w-full max-w-3xl items-center justify-center rounded-2xl border bg-card p-6 text-center shadow-sm">
       <div className="flex flex-col items-center gap-5">
@@ -30,4 +30,4 @@ const TestSubmission = ({ questionCount }: TestSubmissionProps) => {
   );
 };
 
-export default TestSubmission;
+export default TestSubmissionScreen;

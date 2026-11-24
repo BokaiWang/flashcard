@@ -1,12 +1,12 @@
 import LearningSessionFooter, {
   type LearningSessionFooterProps,
-} from "./LearningSessionFooter";
+} from "./learningSession/LearningSessionFooter";
 import TestSessionFooter, {
   type TestSessionFooterProps,
-} from "./TestSessionFooter";
+} from "./testSession/TestSessionFooter";
 import TestSubmissionFooter, {
   type TestSubmissionFooterProps,
-} from "./TestSubmissionFooter";
+} from "./testSession/TestSubmissionFooter";
 
 type SessionFooterProps =
   | LearningSessionFooterProps

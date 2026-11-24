@@ -1,7 +1,9 @@
-import type { FlashcardType, LearningState } from "@/types";
+import type { FlashcardType, LearningState, TestResult } from "@/types";
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 import { getChoices } from "@/data/studyPage.helpers";
+
+export type TestPhase = "questions" | "submission" | "results";
 
 export type StudySessionState = {
   studyCards: FlashcardType[];
@@ -10,6 +12,8 @@ export type StudySessionState = {
   testAnswers: Record<string, string>;
   testCorrectAnswers: Record<string, string>;
   testChoices: Record<string, string[]>;
+  testResults: TestResult[];
+  testPhase: TestPhase;
   isSessionOver: boolean;
 };
 
@@ -22,6 +26,8 @@ export type StudySessionActions = {
     cardId: string,
   ) => void;
   updateTestAnswer: (cardId: string, answer: string) => void;
+  updateTestResults: (results: TestResult[]) => void;
+  updateTestPhase: (phase: TestPhase) => void;
   updateIsSessionOver: (isOver: boolean) => void;
   resetStudySession: () => void;
 };
@@ -33,6 +39,8 @@ const useStudySessionStore = create<StudySessionState & StudySessionActions>()(
     testAnswers: {},
     testCorrectAnswers: {},
     testChoices: {},
+    testResults: [],
+    testPhase: "questions",
     studyCardIndex: 0,
     isSessionOver: false,
     updateStudyCards: (cards) =>
@@ -47,6 +55,8 @@ const useStudySessionStore = create<StudySessionState & StudySessionActions>()(
           testChoices: Object.fromEntries(
             cards.map((card) => [card.id, getChoices(card, cards)]),
           ),
+          testResults: [],
+          testPhase: "questions",
         }),
         false,
         "initializeTestSession",
@@ -75,6 +85,10 @@ const useStudySessionStore = create<StudySessionState & StudySessionActions>()(
         false,
         "updateTestAnswer",
       ),
+    updateTestResults: (testResults) =>
+      set(() => ({ testResults }), false, "updateTestResults"),
+    updateTestPhase: (testPhase) =>
+      set(() => ({ testPhase }), false, "updateTestPhase"),
     updateIsSessionOver: (isOver) =>
       set(
         () => {
@@ -92,6 +106,8 @@ const useStudySessionStore = create<StudySessionState & StudySessionActions>()(
             testAnswers: {},
             testCorrectAnswers: {},
             testChoices: {},
+            testResults: [],
+            testPhase: "questions",
             studyCardIndex: 0,
             isSessionOver: false,
           };

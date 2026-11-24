@@ -129,3 +129,11 @@ export type CardListItem = {
   source: CardSource;
   updatedAt: string;
 };
+
+export type TestResult = {
+  id: string;
+  question: string;
+  userAnswer: string;
+  correctAnswer: string;
+  isCorrect: boolean;
+};

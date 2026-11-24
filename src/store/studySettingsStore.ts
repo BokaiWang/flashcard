@@ -2,7 +2,7 @@ import { Mode } from "@/types";
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 
-type StudySettings = {
+export type StudySettings = {
   deckId: string;
   cardCount: number;
   mode: Mode;
