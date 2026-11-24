@@ -1,9 +1,7 @@
 import useStudySessionStore from "@/store/studySessionStore";
 import { cn } from "cn";
 import { Spinner } from "@/components/ui/spinner";
-import { useMemo } from "react";
 import { choiceLabels } from "@/data/studyPage.constants";
-import { getChoices } from "@/data/studyPage.helpers";
 
 interface TestSessionProps {
   isFetching: boolean;
@@ -13,6 +11,7 @@ const TestSession = ({ isFetching }: TestSessionProps) => {
   const cardIndex = useStudySessionStore((state) => state.studyCardIndex);
   const cards = useStudySessionStore((state) => state.studyCards);
   const answers = useStudySessionStore((state) => state.testAnswers);
+  const testChoices = useStudySessionStore((state) => state.testChoices);
   const isSessionOver = useStudySessionStore((state) => state.isSessionOver);
   const updateTestAnswer = useStudySessionStore(
     (state) => state.updateTestAnswer,
@@ -20,17 +19,7 @@ const TestSession = ({ isFetching }: TestSessionProps) => {
 
   const card = cards[cardIndex];
   const selectedAnswer = card ? answers[card.id] : undefined;
-  const choicesByCard = useMemo(
-    () =>
-      Object.fromEntries(
-        cards.map((sessionCard) => [
-          sessionCard.id,
-          getChoices(sessionCard, cards),
-        ]),
-      ),
-    [cards],
-  );
-  const choices = card ? choicesByCard[card.id] : [];
+  const choices = card ? (testChoices[card.id] ?? []) : [];
 
   return (
     <div className="mx-auto mt-5 flex w-full max-w-5xl flex-col gap-5">

@@ -13,10 +13,12 @@ import TestSession from "@/components/studySessionPage/TestSession";
 import LearningSession from "@/components/studySessionPage/LearningSession";
 import SessionFooter from "@/components/studySessionPage/SessionFooter";
 import SessionProgress from "@/components/studySessionPage/SessionProgress";
+import TestSubmission from "@/components/studySessionPage/TestSubmission";
 
 const StudySessionPage = () => {
   const navigate = useNavigate();
   const studySettings = useStudySettingsStore((state) => state.studySettings);
+  const isTestMode = studySettings.mode === Mode.TEST;
   const cardIndex = useStudySessionStore((state) => state.studyCardIndex);
   const studyCards = useStudySessionStore((state) => state.studyCards);
   const testAnswers = useStudySessionStore((state) => state.testAnswers);
@@ -29,6 +31,9 @@ const StudySessionPage = () => {
   );
   const updateStudyCards = useStudySessionStore(
     (state) => state.updateStudyCards,
+  );
+  const initializeTestSession = useStudySessionStore(
+    (state) => state.initializeTestSession,
   );
   const resetStudySession = useStudySessionStore(
     (state) => state.resetStudySession,
@@ -52,12 +57,22 @@ const StudySessionPage = () => {
 
   useEffect(() => {
     if (studyCards.length === 0 && isSuccess && fetchedCards?.length) {
-      updateStudyCards(fetchedCards);
+      if (isTestMode) {
+        initializeTestSession(fetchedCards);
+      } else {
+        updateStudyCards(fetchedCards);
+      }
     }
-  }, [studyCards.length, fetchedCards, updateStudyCards, isSuccess]);
+  }, [
+    studyCards.length,
+    fetchedCards,
+    initializeTestSession,
+    isSuccess,
+    isTestMode,
+    updateStudyCards,
+  ]);
 
   const cardNumber = cardIndex + 1;
-  const isTestMode = studySettings.mode === Mode.TEST;
   const sessionCardCount = studyCards.length || fetchedCards.length;
   const card = studyCards[cardIndex];
   const selectedTestAnswer = card ? testAnswers[card.id] : undefined;
@@ -79,10 +94,14 @@ const StudySessionPage = () => {
     updateCardIndex(cardIndex + 1);
   };
 
+  const onReviewQuestions = () => {
+    updateIsSessionOver(false);
+  };
+
   return (
     <>
       <PageHeader
-        title="Study session"
+        title={isTestMode ? "Test session" : "Study session"}
         japaneseTitle="勉強しています!"
         description={
           <div className="flex items-center gap-2 text-muted-foreground">
@@ -102,29 +121,48 @@ const StudySessionPage = () => {
         }}
       />
       <div className="p-6">
-        <SessionProgress
-          current={cardNumber}
-          total={sessionCardCount}
-          itemLabel={isTestMode ? "Question" : "Card"}
-        />
-        {isTestMode ? (
-          <TestSession isFetching={isFetching} />
+        {isTestMode && isSessionOver ? (
+          <TestSubmission questionCount={sessionCardCount} />
         ) : (
-          <LearningSession
-            isFetching={isFetching}
-            shouldReveal={shouldReveal}
-            setShouldReveal={setShouldReveal}
+          <>
+            <SessionProgress
+              current={cardNumber}
+              total={sessionCardCount}
+              itemLabel={isTestMode ? "Question" : "Card"}
+            />
+            {isTestMode ? (
+              <TestSession isFetching={isFetching} />
+            ) : (
+              <LearningSession
+                isFetching={isFetching}
+                shouldReveal={shouldReveal}
+                setShouldReveal={setShouldReveal}
+              />
+            )}
+          </>
+        )}
+        {isTestMode && isSessionOver ? (
+          <SessionFooter
+            variant="submission"
+            onReviewQuestions={onReviewQuestions}
+          />
+        ) : isTestMode ? (
+          <SessionFooter
+            variant="test"
+            isFirstCard={cardIndex === 0}
+            isLastCard={isLastCard}
+            hasSelectedAnswer={Boolean(selectedTestAnswer)}
+            onPrevious={onPreviousClick}
+            onNext={onNextClick}
+          />
+        ) : (
+          <SessionFooter
+            variant="learning"
+            isFirstCard={cardIndex === 0}
+            isSessionOver={isSessionOver}
+            onPrevious={onPreviousClick}
           />
         )}
-        <SessionFooter
-          isTestMode={isTestMode}
-          isFirstCard={cardIndex === 0}
-          isLastCard={isLastCard}
-          isSessionOver={isSessionOver}
-          hasSelectedAnswer={Boolean(selectedTestAnswer)}
-          onPrevious={onPreviousClick}
-          onNext={onNextClick}
-        />
       </div>
     </>
   );
