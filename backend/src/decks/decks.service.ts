@@ -214,4 +214,19 @@ export class DecksService {
       data: { ownerId: userId, ...flashcard, decks: { create: { deckId } } },
     });
   }
+
+  async removeFlashcardsFromDeck({
+    deckId,
+    flashcardIds,
+  }: {
+    deckId: string;
+    flashcardIds: string[];
+  }) {
+    return this.databaseService.deckFlashcard.deleteMany({
+      where: {
+        deckId,
+        flashcardId: { in: flashcardIds },
+      },
+    });
+  }
 }

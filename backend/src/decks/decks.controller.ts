@@ -18,6 +18,7 @@ import { Authenticate, CurrentUser } from '@nestjs/authentication';
 import { type AuthenticatedUser } from '../auth/types.js';
 import { AddFlashcardsToDeckDto } from './dto/add-flashcards-to-deck.dto.js';
 import { CreateFlashcardDto } from '../flashcards/dto/create-flashcard.dto.js';
+import { DeleteDeckFlashcardsDto } from './dto/delete-deck-flashcards.dto.js';
 
 @Controller('decks')
 export class DecksController {
@@ -160,6 +161,30 @@ export class DecksController {
       userId: user.id,
       deckId: id,
       flashcard: createFlashcardDto,
+    });
+  }
+
+  @Post('/:id/flashcards/bulk-remove')
+  @Can.Anyone()
+  async removeFlashcardsFromDeck(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+    @Body() deleteDeckFlashcards: DeleteDeckFlashcardsDto,
+  ) {
+    const deck = await this.decksService.findOneDeck(id);
+    if (!deck) {
+      throw new NotFoundException('Deck not found');
+    }
+    await this.authorizationService.authorize(
+      DecksPolicy,
+      'update',
+      user,
+      deck,
+    );
+
+    return this.decksService.removeFlashcardsFromDeck({
+      deckId: id,
+      flashcardIds: deleteDeckFlashcards.flashcardIds,
     });
   }
 }
