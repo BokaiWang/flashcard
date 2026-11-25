@@ -1,5 +1,5 @@
 import axiosInstance from "./apiInstance";
-import type { DeckType } from "@/types";
+import type { DeckType, FlashcardType } from "@/types";
 
 export const fetchDecks = async () => {
   const response = await axiosInstance.get<DeckType[]>(`/decks`);
@@ -45,6 +45,21 @@ export const addFlashcardsToDeck = async ({
   const response = await axiosInstance.post(`/decks/${deckId}/flashcards`, {
     flashcardIds,
   });
+
+  return response.data;
+};
+
+export const createAndAddFlashcardToDeck = async ({
+  deckId,
+  flashcard,
+}: {
+  deckId: string;
+  flashcard: Omit<FlashcardType, "id">;
+}) => {
+  const response = await axiosInstance.post(
+    `/decks/${deckId}/flashcards/create-and-add`,
+    { ...flashcard },
+  );
 
   return response.data;
 };

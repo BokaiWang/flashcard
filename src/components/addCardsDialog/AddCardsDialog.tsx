@@ -23,7 +23,10 @@ import { useMemo, useState } from "react";
 import AddCardsList from "./AddCardsList";
 import CardForm, { CREATE_CARD_FORM_ID } from "./CardForm";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { addFlashcardsToDeck } from "@/apiServices/deck.apiServices";
+import {
+  addFlashcardsToDeck,
+  createAndAddFlashcardToDeck,
+} from "@/apiServices/deck.apiServices";
 
 const CARDS_PER_PAGE = 10;
 
@@ -62,6 +65,15 @@ const AddCardsDialog = ({
       setOpen(false);
     },
   });
+
+  const { mutate: createAndAddCardApi, isPending: isCreatingAndAdding } =
+    useMutation({
+      mutationFn: createAndAddFlashcardToDeck,
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ["deck"] });
+        setOpen(false);
+      },
+    });
 
   const existingIds = useMemo(
     () => new Set(existingCardIds),
@@ -137,13 +149,10 @@ const AddCardsDialog = ({
     });
   };
   const addSelectedCards = () => {
-    // TODO:(BE): Attach selected flashcard IDs to this deck when that endpoint is available.
     addCardsToDeck({ deckId, flashcardIds: [...selectedIds.values()] });
   };
   const createAndAddCard = (flashcard: FlashcardSchema) => {
-    // TODO:(BE): Create the flashcard and attach it to this deck when that endpoint is available.
-    void deckId;
-    void flashcard;
+    createAndAddCardApi({ deckId, flashcard });
   };
 
   return (
@@ -300,6 +309,7 @@ const AddCardsDialog = ({
           )}
           {activeTab === "create" && (
             <Button
+              disabled={isCreatingAndAdding}
               type="submit"
               form={CREATE_CARD_FORM_ID}
               className="h-11 min-w-40 rounded-xl"
