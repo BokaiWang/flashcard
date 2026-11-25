@@ -17,6 +17,7 @@ import { DecksPolicy } from './decks-policy.js';
 import { Authenticate, CurrentUser } from '@nestjs/authentication';
 import { type AuthenticatedUser } from '../auth/types.js';
 import { AddFlashcardsToDeckDto } from './dto/add-flashcards-to-deck.dto.js';
+import { CreateFlashcardDto } from '../flashcards/dto/create-flashcard.dto.js';
 
 @Controller('decks')
 export class DecksController {
@@ -134,6 +135,31 @@ export class DecksController {
       userId: user.id,
       deckId: id,
       flashcardIds: addFlashcardsToDeck.flashcardIds,
+    });
+  }
+
+  @Post('/:id/flashcards/create-and-add')
+  @Can.Anyone()
+  async createAndAddFlashcard(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+    @Body() createFlashcardDto: CreateFlashcardDto,
+  ) {
+    const deck = await this.decksService.findOneDeck(id);
+    if (!deck) {
+      throw new NotFoundException('Deck not found');
+    }
+    await this.authorizationService.authorize(
+      DecksPolicy,
+      'update',
+      user,
+      deck,
+    );
+
+    return this.decksService.createAndAddFlashcard({
+      userId: user.id,
+      deckId: id,
+      flashcard: createFlashcardDto,
     });
   }
 }

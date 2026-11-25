@@ -7,6 +7,7 @@ import { DatabaseService } from '../database/database.service.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { CreateDeckDto } from './dto/create-deck.dto.js';
 import { UpdateDeckDto } from './dto/update-deck.dto.js';
+import { CreateFlashcardDto } from '../flashcards/dto/create-flashcard.dto.js';
 
 @Injectable()
 export class DecksService {
@@ -198,5 +199,19 @@ export class DecksService {
     });
 
     return { count, unavailableFlashcardIds };
+  }
+
+  async createAndAddFlashcard({
+    userId,
+    deckId,
+    flashcard,
+  }: {
+    userId: string;
+    deckId: string;
+    flashcard: CreateFlashcardDto;
+  }) {
+    return this.databaseService.flashcard.create({
+      data: { ownerId: userId, ...flashcard, decks: { create: { deckId } } },
+    });
   }
 }
