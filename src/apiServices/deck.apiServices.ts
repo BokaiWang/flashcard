@@ -34,3 +34,17 @@ export const deleteDecks = async (deckIds: string[]) => {
   });
   return response.data;
 };
+
+export const addFlashcardsToDeck = async ({
+  deckId,
+  flashcardIds,
+}: {
+  deckId: string;
+  flashcardIds: string[];
+}) => {
+  const response = await axiosInstance.post(`/decks/${deckId}/flashcards`, {
+    flashcardIds,
+  });
+
+  return response.data;
+};

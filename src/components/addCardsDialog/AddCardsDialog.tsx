@@ -22,6 +22,8 @@ import { Layers3, Plus, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import AddCardsList from "./AddCardsList";
 import CardForm, { CREATE_CARD_FORM_ID } from "./CardForm";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { addFlashcardsToDeck } from "@/apiServices/deck.apiServices";
 
 const CARDS_PER_PAGE = 10;
 
@@ -44,6 +46,7 @@ const AddCardsDialog = ({
   deckName,
   existingCardIds = [],
 }: AddCardsDialogProps) => {
+  const queryClient = useQueryClient();
   const { data: flashcards = [], isError, isPending } = useFlashcards();
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
@@ -51,6 +54,14 @@ const AddCardsDialog = ({
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [currentPage, setCurrentPage] = useState(1);
   const [activeTab, setActiveTab] = useState("existing");
+
+  const { mutate: addCardsToDeck, isPending: isAddingCards } = useMutation({
+    mutationFn: addFlashcardsToDeck,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["deck"] });
+      setOpen(false);
+    },
+  });
 
   const existingIds = useMemo(
     () => new Set(existingCardIds),
@@ -127,8 +138,7 @@ const AddCardsDialog = ({
   };
   const addSelectedCards = () => {
     // TODO:(BE): Attach selected flashcard IDs to this deck when that endpoint is available.
-    void deckId;
-    void selectedIds;
+    addCardsToDeck({ deckId, flashcardIds: [...selectedIds.values()] });
   };
   const createAndAddCard = (flashcard: FlashcardSchema) => {
     // TODO:(BE): Create the flashcard and attach it to this deck when that endpoint is available.
@@ -279,7 +289,7 @@ const AddCardsDialog = ({
             <Button
               type="button"
               className="h-11 min-w-40 rounded-xl"
-              disabled={selectedIds.size === 0}
+              disabled={selectedIds.size === 0 || isAddingCards}
               onClick={addSelectedCards}
               title="Requires a backend endpoint to attach cards to a deck"
             >
