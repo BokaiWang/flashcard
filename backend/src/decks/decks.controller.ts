@@ -19,6 +19,7 @@ import { type AuthenticatedUser } from '../auth/types.js';
 import { AddFlashcardsToDeckDto } from './dto/add-flashcards-to-deck.dto.js';
 import { CreateFlashcardDto } from '../flashcards/dto/create-flashcard.dto.js';
 import { DeleteDeckFlashcardsDto } from './dto/delete-deck-flashcards.dto.js';
+import { CloneDecksDto } from './dto/clone-decks.dto.js';
 
 @Controller('decks')
 export class DecksController {
@@ -32,6 +33,18 @@ export class DecksController {
   @Can.Anyone()
   findAll(@CurrentUser() user?: AuthenticatedUser) {
     return this.decksService.findAllDecks(user?.id);
+  }
+
+  @Post('clone')
+  @Can(DecksPolicy, 'create')
+  cloneDecks(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() cloneDecksDto: CloneDecksDto,
+  ) {
+    return this.decksService.cloneDecks({
+      userId: user.id,
+      deckIds: cloneDecksDto.deckIds,
+    });
   }
 
   @Get(':id')
@@ -82,7 +95,11 @@ export class DecksController {
       user,
       deck,
     );
-    return this.decksService.updateDeck(id, updateDeckDto);
+    return this.decksService.updateDeck({
+      deckId: id,
+      userId: user.id,
+      updateDeckDto,
+    });
   }
 
   @Delete(':id')
@@ -139,7 +156,7 @@ export class DecksController {
     });
   }
 
-  @Post('/:id/flashcards/create-and-add')
+  @Post(':id/flashcards/create-and-add')
   @Can.Anyone()
   async createAndAddFlashcard(
     @CurrentUser() user: AuthenticatedUser,
@@ -164,7 +181,7 @@ export class DecksController {
     });
   }
 
-  @Post('/:id/flashcards/bulk-remove')
+  @Post(':id/flashcards/bulk-remove')
   @Can.Anyone()
   async removeFlashcardsFromDeck(
     @CurrentUser() user: AuthenticatedUser,

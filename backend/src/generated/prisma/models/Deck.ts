@@ -200,17 +200,18 @@ export type DeckOrderByWithRelationInput = {
 
 export type DeckWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  name?: string
+  ownerId_name?: Prisma.DeckOwnerIdNameCompoundUniqueInput
   AND?: Prisma.DeckWhereInput | Prisma.DeckWhereInput[]
   OR?: Prisma.DeckWhereInput[]
   NOT?: Prisma.DeckWhereInput | Prisma.DeckWhereInput[]
+  name?: Prisma.StringFilter<"Deck"> | string
   createdAt?: Prisma.DateTimeFilter<"Deck"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Deck"> | Date | string
   ownerId?: Prisma.StringNullableFilter<"Deck"> | string | null
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   flashcards?: Prisma.DeckFlashcardListRelationFilter
   studyActivities?: Prisma.StudyActivityListRelationFilter
-}, "id" | "name">
+}, "id" | "ownerId_name">
 
 export type DeckOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -305,6 +306,11 @@ export type DeckListRelationFilter = {
 
 export type DeckOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type DeckOwnerIdNameCompoundUniqueInput = {
+  ownerId: string
+  name: string
 }
 
 export type DeckCountOrderByAggregateInput = {

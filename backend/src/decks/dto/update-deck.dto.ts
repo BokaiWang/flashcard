@@ -1,4 +1,4 @@
 import { CreateDeckDto } from './create-deck.dto.js';
-import { PartialType } from '@nestjs/mapped-types';
+import { PickType } from '@nestjs/mapped-types';
 
-export class UpdateDeckDto extends PartialType(CreateDeckDto) {}
+export class UpdateDeckDto extends PickType(CreateDeckDto, ['name'] as const) {}
