@@ -63,3 +63,18 @@ export const createAndAddFlashcardToDeck = async ({
 
   return response.data;
 };
+
+export const removeFlashcardsFromDeck = async ({
+  deckId,
+  flashcardIds,
+}: {
+  deckId: string;
+  flashcardIds: string[];
+}) => {
+  const response = await axiosInstance.post(
+    `/decks/${deckId}/flashcards/bulk-remove`,
+    { flashcardIds },
+  );
+
+  return response.data;
+};

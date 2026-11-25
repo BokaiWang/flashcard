@@ -3,6 +3,7 @@ import CardFilterSelects, {
 } from "@/components/cardsPage/CardFilterSelects";
 import ListBulkActionBar from "@/components/common/ListBulkActionBar";
 import ListPagination from "@/components/common/ListPagination";
+import LoadingDialog from "@/components/common/LoadingDialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toCardListItem } from "@/data/cardsPage.helpers";
@@ -10,6 +11,9 @@ import type { DeckType } from "@/types";
 import { Search, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import DeckCardTables from "./DeckCardTables";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { removeFlashcardsFromDeck } from "@/apiServices/deck.apiServices";
+import { toast } from "../ui/toast";
 
 const CARDS_PER_PAGE = 10;
 
@@ -18,6 +22,8 @@ interface DeckDetailsContentProps {
 }
 
 const DeckDetailsContent = ({ deck }: DeckDetailsContentProps) => {
+  const queryClient = useQueryClient();
+
   const cards = useMemo(
     () => (deck.flashcards ?? []).map(toCardListItem),
     [deck.flashcards],
@@ -27,8 +33,22 @@ const DeckDetailsContent = ({ deck }: DeckDetailsContentProps) => {
   const [learningState, setLearningState] = useState("all");
   const [sort, setSort] = useState<SortOption>("updated-desc");
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
-  const [hiddenIds, setHiddenIds] = useState<Set<string>>(new Set());
   const [currentPage, setCurrentPage] = useState(1);
+
+  const { mutate: removeCardsFromDeck, isPending: isRemovingCards } =
+    useMutation({
+      mutationFn: removeFlashcardsFromDeck,
+      onSuccess: async (_, { deckId }) => {
+        await queryClient.invalidateQueries({ queryKey: ["deck", deckId] });
+        setSelectedIds(new Set());
+      },
+      onError: () =>
+        toast.add({
+          type: "error",
+          title: "Failed",
+          description: "Couldn't remove the selected cards. Please try again.",
+        }),
+    });
 
   const wordTypes = useMemo(
     () => Array.from(new Set(cards.map((card) => card.wordType))).sort(),
@@ -38,7 +58,6 @@ const DeckDetailsContent = ({ deck }: DeckDetailsContentProps) => {
   const filteredCards = useMemo(() => {
     const keyword = search.trim().toLocaleLowerCase();
     const result = cards.filter((card) => {
-      if (hiddenIds.has(card.id)) return false;
       const matchesSearch =
         !keyword ||
         [card.word, card.pronunciation, card.meaning].some((value) =>
@@ -55,7 +74,7 @@ const DeckDetailsContent = ({ deck }: DeckDetailsContentProps) => {
       const comparison = a.updatedAt.localeCompare(b.updatedAt);
       return sort === "updated-asc" ? comparison : -comparison;
     });
-  }, [cards, hiddenIds, learningState, search, sort, wordType]);
+  }, [cards, learningState, search, sort, wordType]);
 
   const totalPages = Math.max(
     1,
@@ -93,20 +112,20 @@ const DeckDetailsContent = ({ deck }: DeckDetailsContentProps) => {
     });
   };
   const removeSelected = () => {
-    // TODO:(BE): Remove the selected flashcard IDs from this deck when that endpoint is available.
-    setHiddenIds((current) => new Set([...current, ...selectedIds]));
-    setSelectedIds(new Set());
+    removeCardsFromDeck({
+      deckId: deck.id,
+      flashcardIds: [...selectedIds.values()],
+    });
   };
 
   const rangeStart =
     filteredCards.length === 0 ? 0 : (activePage - 1) * CARDS_PER_PAGE + 1;
-  const rangeEnd = Math.min(
-    activePage * CARDS_PER_PAGE,
-    filteredCards.length,
-  );
+  const rangeEnd = Math.min(activePage * CARDS_PER_PAGE, filteredCards.length);
 
   return (
     <section className="grid gap-4">
+      <LoadingDialog open={isRemovingCards} message="Removing cards…" />
+
       <div className="grid gap-3 lg:grid-cols-[minmax(260px,1fr)_auto]">
         <label className="relative block">
           <span className="sr-only">Search cards in this deck</span>
@@ -144,6 +163,7 @@ const DeckDetailsContent = ({ deck }: DeckDetailsContentProps) => {
 
       <ListBulkActionBar selectedCount={selectedIds.size} itemLabel="card">
         <Button
+          disabled={isRemovingCards}
           type="button"
           variant="destructive"
           className="h-10 rounded-xl border border-destructive/30 px-4"
