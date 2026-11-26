@@ -13,8 +13,8 @@ interface CardDetailsProps {
   card: CardListItem;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onSave: (cardId: string, flashcard: FlashcardSchema) => void;
-  onDelete: (cardId: string) => void;
+  onSave?: (cardId: string, flashcard: FlashcardSchema) => void;
+  onDelete?: (cardId: string) => void;
 }
 
 const CardDetails = ({
@@ -39,28 +39,28 @@ const CardDetails = ({
   };
 
   const submitChanges = (flashcard: FlashcardSchema) => {
-    console.log("submitted!");
-    onSave(card.id, flashcard);
+    onSave?.(card.id, flashcard);
     setIsEditing(false);
   };
+
+  const actions =
+    card.source === "My Card" && onSave && onDelete ? (
+      <CardDetailsActions
+        cardId={card.id}
+        formId={CARD_DETAILS_FORM_ID}
+        isEditing={isEditing}
+        onCancel={cancelEditing}
+        onDelete={onDelete}
+        onEdit={() => setIsEditing(true)}
+      />
+    ) : null;
 
   if (isMobile) {
     return (
       <CardDetailsMobile
         open={open}
         source={card.source}
-        actions={
-          card.source === "My Card" ? (
-            <CardDetailsActions
-              cardId={card.id}
-              formId={CARD_DETAILS_FORM_ID}
-              isEditing={isEditing}
-              onCancel={cancelEditing}
-              onDelete={onDelete}
-              onEdit={() => setIsEditing(true)}
-            />
-          ) : null
-        }
+        actions={actions}
         onOpenChange={handleOpenChange}
       >
         <CardDetailsBody
@@ -77,18 +77,7 @@ const CardDetails = ({
     <CardDetailsDesktop
       open={open}
       source={card.source}
-      actions={
-        card.source === "My Card" ? (
-          <CardDetailsActions
-            cardId={card.id}
-            formId={CARD_DETAILS_FORM_ID}
-            isEditing={isEditing}
-            onCancel={cancelEditing}
-            onDelete={onDelete}
-            onEdit={() => setIsEditing(true)}
-          />
-        ) : null
-      }
+      actions={actions}
       onOpenChange={handleOpenChange}
     >
       <CardDetailsBody

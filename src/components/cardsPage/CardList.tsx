@@ -11,24 +11,39 @@ import CardListToolbar from "./CardListToolbar";
 import CardTableDesktop from "./CardTableDesktop";
 import CardTableMobile from "./CardTableMobile";
 import CreateCardDialog from "./CreateCardDialog";
-import useFlashcards from "@/hooks/useFlashcards";
 import { toCardListItem } from "@/data/cardsPage.helpers";
 import type { FlashcardSchema } from "@/schemas/flashcard.schema";
-import type { CardListItem } from "@/types";
+import type { CardListItem, FlashcardType } from "@/types";
 import CardDetails from "./CardDetails";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import {
-  createFlashcard,
-  deleteFlashcard,
-  deleteManyFlashcards,
-  updateFlashcard,
-} from "@/apiServices/flashcard.apiServices";
 
 const CARDS_PER_PAGE = 10;
 
-const CardList = () => {
-  const queryClient = useQueryClient();
-  const { data: flashcards = [], isError, isPending } = useFlashcards();
+interface CardListProps {
+  flashcards: FlashcardType[];
+  bulkAction: {
+    label: string;
+    isPending?: boolean;
+    onAction: (cardIds: string[], clearSelection: () => void) => void;
+  };
+  context: "library" | "deck";
+  isError?: boolean;
+  isPending?: boolean;
+  onCreate?: (flashcard: FlashcardSchema) => void;
+  onSave?: (cardId: string, flashcard: FlashcardSchema) => void;
+  onDelete?: (cardId: string) => void;
+}
+
+const CardList = ({
+  flashcards,
+  bulkAction,
+  context,
+  isError,
+  isPending,
+  onCreate,
+  onSave,
+  onDelete,
+}: CardListProps) => {
+  const isDeck = context === "deck";
   const cardListItems = useMemo(
     () => flashcards.map(toCardListItem),
     [flashcards],
@@ -44,42 +59,6 @@ const CardList = () => {
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [detailCard, setDetailCard] = useState<CardListItem | null>(null);
 
-  const { mutate: deleteCards } = useMutation({
-    mutationFn: deleteManyFlashcards,
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ["flashcardsData"],
-      });
-    },
-  });
-
-  const { mutate: deleteSingleCard } = useMutation({
-    mutationFn: deleteFlashcard,
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ["flashcardsData"],
-      });
-    },
-  });
-
-  const { mutate: createCard } = useMutation({
-    mutationFn: createFlashcard,
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ["flashcardsData"],
-      });
-    },
-  });
-
-  const { mutate: updateCard } = useMutation({
-    mutationFn: updateFlashcard,
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ["flashcardsData"],
-      });
-    },
-  });
-
   const wordTypes = useMemo(
     () =>
       Array.from(new Set(cardListItems.map((card) => card.wordType))).sort(),
@@ -89,9 +68,11 @@ const CardList = () => {
   const filteredCards = useMemo(() => {
     const keyword = search.trim().toLocaleLowerCase();
     const result = cardListItems.filter((card) => {
+      const searchableFields = [card.word, card.pronunciation, card.meaning];
+      if (!isDeck) searchableFields.push(card.example);
       const matchesSearch =
         !keyword ||
-        [card.word, card.pronunciation, card.meaning, card.example].some(
+        searchableFields.some(
           (value) => value.toLocaleLowerCase().includes(keyword),
         );
       const matchesSource =
@@ -109,7 +90,7 @@ const CardList = () => {
       const comparison = a.updatedAt.localeCompare(b.updatedAt);
       return sort === "updated-asc" ? comparison : -comparison;
     });
-  }, [cardListItems, learningState, search, sort, sourceFilter, wordType]);
+  }, [cardListItems, isDeck, learningState, search, sort, sourceFilter, wordType]);
 
   const totalPages = Math.max(
     1,
@@ -149,25 +130,24 @@ const CardList = () => {
     });
   };
 
-  const deleteSelected = () => {
-    deleteCards([...selectedIds.values()]);
-    setSelectedIds(new Set());
+  const runBulkAction = () => {
+    bulkAction.onAction([...selectedIds], () => setSelectedIds(new Set()));
   };
 
   const submitNewCard = (flashcard: FlashcardSchema) => {
-    createCard(flashcard);
+    onCreate?.(flashcard);
     setSourceFilter("all");
     setSort("updated-desc");
     setCurrentPage(1);
   };
 
   const saveCard = (cardId: string, flashcard: FlashcardSchema) => {
-    updateCard({ cardId, flashcard });
+    onSave?.(cardId, flashcard);
     setDetailCard(null);
   };
 
   const deleteCard = (cardId: string) => {
-    deleteSingleCard(cardId);
+    onDelete?.(cardId);
     setDetailCard(null);
   };
 
@@ -183,21 +163,24 @@ const CardList = () => {
           setSearch(value);
           resetToFirstPage();
         }}
-        onAddCard={() => setIsAddOpen(true)}
+        inDeck={isDeck}
+        onAddCard={onCreate ? () => setIsAddOpen(true) : undefined}
       />
 
       <ListBulkActionBar selectedCount={selectedIds.size} itemLabel="card">
         <Button
+          type="button"
+          disabled={bulkAction.isPending}
           variant="destructive"
           className="min-w-28 border border-destructive/30"
-          onClick={deleteSelected}
+          onClick={runBulkAction}
         >
-          <Trash2 /> Delete
+          <Trash2 /> {bulkAction.label}
         </Button>
       </ListBulkActionBar>
 
       <CardListFilters
-        source={sourceFilter}
+        source={isDeck ? undefined : sourceFilter}
         wordType={wordType}
         learningState={learningState}
         sort={sort}
@@ -232,7 +215,11 @@ const CardList = () => {
         </div>
       ) : filteredCards.length === 0 ? (
         <div className="rounded-xl border bg-card p-12 text-center text-muted-foreground">
-          No cards match your filters.
+          {isDeck && cardListItems.length === 0
+            ? "This deck does not contain any cards yet."
+            : isDeck
+              ? "No cards match your search and filters."
+              : "No cards match your filters."}
         </div>
       ) : (
         <>
@@ -262,11 +249,13 @@ const CardList = () => {
           />
         </>
       )}
-      <CreateCardDialog
-        open={isAddOpen}
-        onOpenChange={setIsAddOpen}
-        onSubmit={submitNewCard}
-      />
+      {onCreate && (
+        <CreateCardDialog
+          open={isAddOpen}
+          onOpenChange={setIsAddOpen}
+          onSubmit={submitNewCard}
+        />
+      )}
       {detailCard && (
         <CardDetails
           card={detailCard}
@@ -274,8 +263,8 @@ const CardList = () => {
           onOpenChange={(nextOpen) => {
             if (!nextOpen) setDetailCard(null);
           }}
-          onSave={saveCard}
-          onDelete={deleteCard}
+          onSave={onSave ? saveCard : undefined}
+          onDelete={onDelete ? deleteCard : undefined}
         />
       )}
     </div>

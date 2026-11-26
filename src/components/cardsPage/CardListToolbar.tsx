@@ -5,13 +5,15 @@ import { Plus, Search } from "lucide-react";
 interface CardListToolbarProps {
   search: string;
   onSearchChange: (search: string) => void;
-  onAddCard: () => void;
+  onAddCard?: () => void;
+  inDeck: boolean;
 }
 
 const CardListToolbar = ({
   search,
   onSearchChange,
   onAddCard,
+  inDeck,
 }: CardListToolbarProps) => (
   <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
     <div className="relative w-full md:max-w-lg">
@@ -19,19 +21,21 @@ const CardListToolbar = ({
       <Input
         value={search}
         onChange={(event) => onSearchChange(event.target.value)}
-        placeholder="Search cards by word, meaning, or example..."
-        aria-label="Search cards"
+        placeholder={
+          inDeck
+            ? "Search cards in this deck..."
+            : "Search cards by word, meaning, or example..."
+        }
+        aria-label={inDeck ? "Search cards in this deck" : "Search cards"}
         className="h-10 rounded-xl border-primary/20 bg-card pl-10"
       />
     </div>
-    <Button
-      size="lg"
-      className="h-10 rounded-xl px-5"
-      onClick={onAddCard}
-    >
-      <Plus className="size-4" />
-      Add Card
-    </Button>
+    {onAddCard && (
+      <Button size="lg" className="h-10 rounded-xl px-5" onClick={onAddCard}>
+        <Plus className="size-4" />
+        Add Card
+      </Button>
+    )}
   </div>
 );
 
