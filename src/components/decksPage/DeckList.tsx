@@ -1,4 +1,8 @@
-import { createDeck, deleteDecks } from "@/apiServices/deck.apiServices";
+import {
+  cloneDecks,
+  createDeck,
+  deleteDecks,
+} from "@/apiServices/deck.apiServices";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -28,9 +32,10 @@ import useDecks from "@/hooks/useDecks";
 import { routes } from "@/routes.constants";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
-import { ChevronRight, Plus, Search, Trash2 } from "lucide-react";
+import { ChevronRight, Copy, Plus, Search, Trash2 } from "lucide-react";
 import { useMemo, useState, type SubmitEvent } from "react";
 import { Link } from "react-router";
+import { toast } from "../ui/toast";
 
 const DECKS_PER_PAGE = 5;
 
@@ -82,14 +87,32 @@ const DeckList = () => {
     },
   });
 
-  const deleteMutation = useMutation({
-    mutationFn: deleteDecks,
-    onSuccess: (_, deckIds) => {
+  const { mutate: deleteDecksMutate, isPending: isDeletingDecks } = useMutation(
+    {
+      mutationFn: deleteDecks,
+      onSuccess: (_, deckIds) => {
+        queryClient.invalidateQueries({ queryKey: ["deckData"] });
+        setSelectedIds((current) => {
+          const next = new Set(current);
+          deckIds.forEach((deckId) => next.delete(deckId));
+          return next;
+        });
+      },
+    },
+  );
+
+  const { mutate: cloneDecksMutate, isPending: isCloning } = useMutation({
+    mutationFn: cloneDecks,
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["deckData"] });
-      setSelectedIds((current) => {
-        const next = new Set(current);
-        deckIds.forEach((deckId) => next.delete(deckId));
-        return next;
+      toast.add({
+        description: "Decks cloned successfully",
+      });
+    },
+    onError: () => {
+      toast.add({
+        title: "Failed",
+        description: "Couldn't clone this deck. Please try again",
       });
     },
   });
@@ -162,20 +185,23 @@ const DeckList = () => {
         <Button
           variant="destructive"
           className="min-w-28 border border-destructive/30"
-          disabled={deletableDecks.length === 0 || deleteMutation.isPending}
+          disabled={isCloning}
+          onClick={() => cloneDecksMutate([...selectedIds.values()])}
+        >
+          <Copy className="size-5" />
+          Clone Decks
+        </Button>
+        <Button
+          variant="destructive"
+          className="min-w-28 border border-destructive/30"
+          disabled={deletableDecks.length === 0 || isDeletingDecks}
           onClick={() =>
-            deleteMutation.mutate(deletableDecks.map((deck) => deck.id))
+            deleteDecksMutate(deletableDecks.map((deck) => deck.id))
           }
         >
           <Trash2 /> Delete
         </Button>
       </ListBulkActionBar>
-
-      {deleteMutation.isError && (
-        <p className="text-sm text-destructive">
-          One or more decks could not be deleted.
-        </p>
-      )}
 
       {isPending ? (
         <div className="grid gap-2">

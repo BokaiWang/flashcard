@@ -161,6 +161,7 @@ const DeckDetailsContent = ({ deck }: DeckDetailsContentProps) => {
         />
       </div>
 
+      {/* TODO: Show "Remove from Deck" only when the current user owns the deck. */}
       <ListBulkActionBar selectedCount={selectedIds.size} itemLabel="card">
         <Button
           disabled={isRemovingCards}

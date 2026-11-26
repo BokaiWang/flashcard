@@ -78,3 +78,9 @@ export const removeFlashcardsFromDeck = async ({
 
   return response.data;
 };
+
+export const cloneDecks = async (deckIds: string[]) => {
+  const response = await axiosInstance.post("/decks/clone", { deckIds });
+
+  return response.data;
+};
