@@ -23,7 +23,7 @@ const DeckDetailsPage = () => {
         ...current,
         ...updatedDeck,
       }));
-      void queryClient.invalidateQueries({ queryKey: ["deckData"] });
+      void queryClient.invalidateQueries({ queryKey: ["decks"] });
     },
   });
 

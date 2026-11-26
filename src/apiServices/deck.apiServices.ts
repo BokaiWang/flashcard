@@ -29,9 +29,10 @@ export const deleteDeck = async (deckId: string) => {
 };
 
 export const deleteDecks = async (deckIds: string[]) => {
-  const response = await axiosInstance.delete<{ count: number }>(`/decks`, {
-    data: { deckIds },
-  });
+  const response = await axiosInstance.post<{ count: number }>(
+    `/decks/bulk-delete`,
+    { deckIds },
+  );
   return response.data;
 };
 

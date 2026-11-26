@@ -77,6 +77,15 @@ export class DecksController {
     return this.decksService.createDeck(user.id, createDeckDto);
   }
 
+  @Post('bulk-delete')
+  @Can(DecksPolicy, 'deleteMany')
+  deleteMany(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() { deckIds }: DeleteDecksDto,
+  ) {
+    return this.decksService.deleteDecks(user.id, deckIds);
+  }
+
   @Patch(':id')
   @Can.Anyone()
   async update(
@@ -120,15 +129,6 @@ export class DecksController {
       deck,
     );
     return this.decksService.deleteDeck(id);
-  }
-
-  @Delete()
-  @Can(DecksPolicy, 'deleteMany')
-  deleteMany(
-    @CurrentUser() user: AuthenticatedUser,
-    @Body() { deckIds }: DeleteDecksDto,
-  ) {
-    return this.decksService.deleteDecks(user.id, deckIds);
   }
 
   @Post(':id/flashcards')

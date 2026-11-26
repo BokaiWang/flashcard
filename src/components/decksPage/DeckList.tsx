@@ -81,7 +81,7 @@ const DeckList = () => {
   const createMutation = useMutation({
     mutationFn: createDeck,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["deckData"] });
+      queryClient.invalidateQueries({ queryKey: ["decks"] });
       setDeckName("");
       setIsCreateOpen(false);
     },
@@ -91,7 +91,7 @@ const DeckList = () => {
     {
       mutationFn: deleteDecks,
       onSuccess: (_, deckIds) => {
-        queryClient.invalidateQueries({ queryKey: ["deckData"] });
+        queryClient.invalidateQueries({ queryKey: ["decks"] });
         setSelectedIds((current) => {
           const next = new Set(current);
           deckIds.forEach((deckId) => next.delete(deckId));
@@ -104,7 +104,7 @@ const DeckList = () => {
   const { mutate: cloneDecksMutate, isPending: isCloning } = useMutation({
     mutationFn: cloneDecks,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["deckData"] });
+      queryClient.invalidateQueries({ queryKey: ["decks"] });
       toast.add({
         description: "Decks cloned successfully",
       });

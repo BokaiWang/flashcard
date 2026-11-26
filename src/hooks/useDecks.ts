@@ -7,7 +7,7 @@ const useDecks = () => {
   const { data: user } = useCurrentUser();
 
   return useQuery<DeckType[]>({
-    queryKey: ["deckData", user?.id ?? "guest"],
+    queryKey: ["decks", user?.id ?? "guest"],
     queryFn: () => fetchDecks(),
   });
 };
