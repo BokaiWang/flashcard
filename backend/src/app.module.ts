@@ -10,6 +10,7 @@ import { AuthModule } from './auth/auth.module.js';
 import { AuthenticationModule } from '@nestjs/authentication';
 import { AuthorizationModule } from '@nestjs/authorization';
 import { DashboardModule } from './dashboard/dashboard.module.js';
+import { frontendOrigins } from './config/frontend-origins.js';
 
 @Module({
   imports: [
@@ -17,7 +18,7 @@ import { DashboardModule } from './dashboard/dashboard.module.js';
       session: {
         absoluteTtl: '14d',
         idleTtl: '3d',
-        trustedOrigins: ['http://localhost:5173'],
+        trustedOrigins: frontendOrigins,
       },
     }),
     AuthorizationModule.forRoot(),

@@ -1,5 +1,13 @@
 # React + TypeScript + Vite
 
+## API and deployment settings
+
+- Frontend: set `VITE_API_BASE_URL` before building, including the `/api` prefix (for example, `https://api.example.com/api`). Without it, Vite dev uses `http://localhost:4000/api` and production builds use the same-origin path `/api`. If the frontend host does not proxy that path to the backend, set the full backend URL.
+- Backend: set `FRONTEND_ORIGINS` to the exact frontend origin, or a comma-separated list (for example, `https://app.example.com,https://staging.example.com`). This list controls both credentialed CORS and trusted session origins. It is required when `NODE_ENV=production` and defaults to `http://localhost:5173` otherwise.
+- Session cookies: use HTTPS in deployment and either serve both apps from one origin or use same-site domains such as `app.example.com` and `api.example.com`. CORS configuration alone does not make cookies work across unrelated sites.
+
+Copy `.env.example` and `backend/.env.example` to their respective `.env` files for local overrides. Keep backend secrets out of frontend variables. Rebuild the frontend when `VITE_API_BASE_URL` changes.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
