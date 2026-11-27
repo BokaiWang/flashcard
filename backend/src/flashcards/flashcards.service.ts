@@ -159,7 +159,7 @@ export class FlashcardsService {
   }
 
   async findAllFlashcards(userId: string) {
-    return this.databaseService.flashcard.findMany({
+    const flashcards = await this.databaseService.flashcard.findMany({
       where: {
         OR: [{ ownerId: null }, ...(userId ? [{ ownerId: userId }] : [])],
       },
@@ -173,6 +173,11 @@ export class FlashcardsService {
         updatedAt: 'desc',
       },
     });
+
+    return flashcards.map(({ flashcardProgresses, ...flashcard }) => ({
+      ...flashcard,
+      flashcardProgress: flashcardProgresses[0],
+    }));
   }
 
   async deleteManyFlashcards(userId: string, flashcardIds: string[]) {

@@ -1,7 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { NotFoundException } from '@nestjs/common';
 import { DatabaseService } from '../database/database.service.js';
-import { Mode } from '../types.js';
+import { LearningState, Mode } from '../types.js';
 import { FlashcardsService } from './flashcards.service.js';
 
 describe('FlashcardsService', () => {
@@ -137,6 +137,30 @@ describe('FlashcardsService', () => {
         flashcardProgresses: { none: { userId: 'user-1' } },
       },
     });
+  });
+
+  it('returns the signed-in user’s progress as a single optional object per card', async () => {
+    const progress = {
+      userId: 'user-1',
+      flashcardId: 'studied-card',
+      learningState: LearningState.MASTERED,
+    };
+    findMany.mockResolvedValue([
+      { id: 'studied-card', flashcardProgresses: [progress] },
+      { id: 'new-card', flashcardProgresses: [] },
+    ]);
+
+    await expect(service.findAllFlashcards('user-1')).resolves.toStrictEqual([
+      { id: 'studied-card', flashcardProgress: progress },
+      { id: 'new-card', flashcardProgress: undefined },
+    ]);
+    expect(findMany).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        include: {
+          flashcardProgresses: { where: { userId: 'user-1' }, take: 1 },
+        },
+      }),
+    );
   });
 
   it('copies accessible cards into the user library and reports unavailable IDs', async () => {
