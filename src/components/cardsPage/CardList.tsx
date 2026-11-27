@@ -1,8 +1,6 @@
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import ListPagination from "@/components/common/ListPagination";
 import ListBulkActionBar from "@/components/common/ListBulkActionBar";
-import { Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import CardListFilters from "./CardListFilters";
 import type { SortOption } from "./CardFilterSelects";
@@ -11,38 +9,36 @@ import CardListToolbar from "./CardListToolbar";
 import CardTableDesktop from "./CardTableDesktop";
 import CardTableMobile from "./CardTableMobile";
 import CreateCardDialog from "./CreateCardDialog";
-import { toCardListItem } from "@/data/cardsPage.helpers";
-import type { FlashcardSchema } from "@/schemas/flashcard.schema";
+import {
+  getCardListBulkActions,
+  toCardListItem,
+} from "@/data/cardsPage.helpers";
 import type { CardListItem, FlashcardType } from "@/types";
 import CardDetails from "./CardDetails";
+import LoadingDialog from "../common/LoadingDialog";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { deleteManyFlashcards } from "@/apiServices/flashcard.apiServices";
 
 const CARDS_PER_PAGE = 10;
 
-interface CardListProps {
+type CardListProps = {
   flashcards: FlashcardType[];
-  bulkAction: {
-    label: string;
-    isPending?: boolean;
-    onAction: (cardIds: string[], clearSelection: () => void) => void;
-  };
-  context: "library" | "deck";
   isError?: boolean;
   isPending?: boolean;
-  onCreate?: (flashcard: FlashcardSchema) => void;
-  onSave?: (cardId: string, flashcard: FlashcardSchema) => void;
-  onDelete?: (cardId: string) => void;
-}
+} & (
+  | { context: "library" }
+  | {
+      context: "deck";
+      bulkAction: {
+        label: string;
+        isPending?: boolean;
+        onAction: (cardIds: string[], clearSelection: () => void) => void;
+      };
+    }
+);
 
-const CardList = ({
-  flashcards,
-  bulkAction,
-  context,
-  isError,
-  isPending,
-  onCreate,
-  onSave,
-  onDelete,
-}: CardListProps) => {
+const CardList = (props: CardListProps) => {
+  const { flashcards, context, isError, isPending } = props;
   const isDeck = context === "deck";
   const cardListItems = useMemo(
     () => flashcards.map(toCardListItem),
@@ -72,8 +68,8 @@ const CardList = ({
       if (!isDeck) searchableFields.push(card.example);
       const matchesSearch =
         !keyword ||
-        searchableFields.some(
-          (value) => value.toLocaleLowerCase().includes(keyword),
+        searchableFields.some((value) =>
+          value.toLocaleLowerCase().includes(keyword),
         );
       const matchesSource =
         sourceFilter === "all" ||
@@ -90,7 +86,15 @@ const CardList = ({
       const comparison = a.updatedAt.localeCompare(b.updatedAt);
       return sort === "updated-asc" ? comparison : -comparison;
     });
-  }, [cardListItems, isDeck, learningState, search, sort, sourceFilter, wordType]);
+  }, [
+    cardListItems,
+    isDeck,
+    learningState,
+    search,
+    sort,
+    sourceFilter,
+    wordType,
+  ]);
 
   const totalPages = Math.max(
     1,
@@ -130,26 +134,30 @@ const CardList = ({
     });
   };
 
-  const runBulkAction = () => {
-    bulkAction.onAction([...selectedIds], () => setSelectedIds(new Set()));
-  };
+  const queryClient = useQueryClient();
+  const clearSelection = () => setSelectedIds(new Set());
+  const { mutate: deleteCards, isPending: isDeletingCards } = useMutation({
+    mutationFn: deleteManyFlashcards,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["flashcardsData"] });
+      clearSelection();
+    },
+  });
 
-  const submitNewCard = (flashcard: FlashcardSchema) => {
-    onCreate?.(flashcard);
+  const resetAfterCreate = () => {
     setSourceFilter("all");
     setSort("updated-desc");
     setCurrentPage(1);
   };
 
-  const saveCard = (cardId: string, flashcard: FlashcardSchema) => {
-    onSave?.(cardId, flashcard);
-    setDetailCard(null);
-  };
-
-  const deleteCard = (cardId: string) => {
-    onDelete?.(cardId);
-    setDetailCard(null);
-  };
+  const bulkActions = getCardListBulkActions({
+    cloneCards: () => {
+      // Placeholder until card cloning is implemented.
+    },
+    deleteCards: () => {
+      deleteCards([...selectedIds], { onSuccess: clearSelection });
+    },
+  });
 
   const rangeStart =
     filteredCards.length === 0 ? 0 : (activePage - 1) * CARDS_PER_PAGE + 1;
@@ -157,6 +165,7 @@ const CardList = ({
 
   return (
     <div className="grid gap-4">
+      <LoadingDialog open={isDeletingCards} />
       <CardListToolbar
         search={search}
         onSearchChange={(value) => {
@@ -164,20 +173,14 @@ const CardList = ({
           resetToFirstPage();
         }}
         inDeck={isDeck}
-        onAddCard={onCreate ? () => setIsAddOpen(true) : undefined}
+        onAddCard={isDeck ? undefined : () => setIsAddOpen(true)}
       />
 
-      <ListBulkActionBar selectedCount={selectedIds.size} itemLabel="card">
-        <Button
-          type="button"
-          disabled={bulkAction.isPending}
-          variant="destructive"
-          className="min-w-28 border border-destructive/30"
-          onClick={runBulkAction}
-        >
-          <Trash2 /> {bulkAction.label}
-        </Button>
-      </ListBulkActionBar>
+      <ListBulkActionBar
+        selectedCount={selectedIds.size}
+        itemLabel="card"
+        bulkActions={bulkActions}
+      />
 
       <CardListFilters
         source={isDeck ? undefined : sourceFilter}
@@ -249,11 +252,11 @@ const CardList = ({
           />
         </>
       )}
-      {onCreate && (
+      {!isDeck && (
         <CreateCardDialog
           open={isAddOpen}
           onOpenChange={setIsAddOpen}
-          onSubmit={submitNewCard}
+          onCreated={resetAfterCreate}
         />
       )}
       {detailCard && (
@@ -263,8 +266,7 @@ const CardList = ({
           onOpenChange={(nextOpen) => {
             if (!nextOpen) setDetailCard(null);
           }}
-          onSave={onSave ? saveCard : undefined}
-          onDelete={onDelete ? deleteCard : undefined}
+          readOnly={isDeck}
         />
       )}
     </div>

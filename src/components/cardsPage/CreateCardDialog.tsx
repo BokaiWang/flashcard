@@ -1,3 +1,4 @@
+import { createFlashcard } from "@/apiServices/flashcard.apiServices";
 import CardForm from "@/components/addCardsDialog/CardForm";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,29 +10,49 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { toast } from "@/components/ui/toast";
 import type { FlashcardSchema } from "@/schemas/flashcard.schema";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 const CREATE_CARD_DIALOG_FORM_ID = "create-card-dialog-form";
 
 interface CreateCardDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onSubmit: (flashcard: FlashcardSchema) => void;
+  onCreated: () => void;
 }
 
 const CreateCardDialog = ({
   open,
   onOpenChange,
-  onSubmit,
+  onCreated,
 }: CreateCardDialogProps) => {
-  
+  const queryClient = useQueryClient();
+  const { mutate: createCard, isPending } = useMutation({
+    mutationFn: createFlashcard,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["flashcardsData"] });
+      onCreated();
+      onOpenChange(false);
+    },
+    onError: () =>
+      toast.add({
+        type: "error",
+        description: "Couldn't create the card. Please try again.",
+      }),
+  });
+
   const submitCard = (flashcard: FlashcardSchema) => {
-    onSubmit(flashcard);
-    onOpenChange(false);
+    if (!isPending) createCard(flashcard);
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog
+      open={open}
+      onOpenChange={(nextOpen) => {
+        if (!isPending) onOpenChange(nextOpen);
+      }}
+    >
       <DialogContent className="max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-4xl grid-rows-[auto_minmax(0,1fr)_auto] gap-0 overflow-hidden rounded-2xl p-0 md:max-h-[calc(100dvh-2rem)] md:w-[calc(100%-2rem)]">
         <DialogHeader className="border-b px-5 py-5 pr-14 md:px-7">
           <DialogTitle className="text-xl md:text-2xl">Add a card</DialogTitle>
@@ -53,6 +74,7 @@ const CreateCardDialog = ({
             render={
               <Button
                 type="button"
+                disabled={isPending}
                 variant="outline"
                 className="h-11 min-w-36 rounded-xl"
               />
@@ -63,9 +85,10 @@ const CreateCardDialog = ({
           <Button
             type="submit"
             form={CREATE_CARD_DIALOG_FORM_ID}
+            disabled={isPending}
             className="h-11 min-w-40 rounded-xl"
           >
-            Add Card
+            {isPending ? "Adding…" : "Add Card"}
           </Button>
         </DialogFooter>
       </DialogContent>

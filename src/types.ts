@@ -1,3 +1,7 @@
+import type { LucideIcon } from "lucide-react";
+import type { buttonVariants } from "./components/ui/button";
+import type { VariantProps } from "class-variance-authority";
+
 type WordType =
   | "名詞"
   | "副詞"
@@ -136,4 +140,12 @@ export type TestResult = {
   userAnswer: string;
   correctAnswer: string;
   isCorrect: boolean;
+};
+
+export type BulkAction = {
+  key: string;
+  label: string;
+  variant?: VariantProps<typeof buttonVariants>["variant"];
+  icon: LucideIcon;
+  onClick: () => void;
 };

@@ -6,6 +6,7 @@ interface CardDetailsActionsProps {
   cardId: string;
   formId: string;
   isEditing: boolean;
+  isPending: boolean;
   onCancel: () => void;
   onDelete: (cardId: string) => void;
   onEdit: () => void;
@@ -15,6 +16,7 @@ const CardDetailsActions = ({
   cardId,
   formId,
   isEditing,
+  isPending,
   onCancel,
   onDelete,
   onEdit,
@@ -25,6 +27,7 @@ const CardDetailsActions = ({
         type="button"
         variant="outline"
         onClick={onCancel}
+        disabled={isPending}
         className="h-10 min-w-32 rounded-xl md:ml-auto"
       >
         Cancel
@@ -33,9 +36,10 @@ const CardDetailsActions = ({
         key="save"
         type="submit"
         form={formId}
+        disabled={isPending}
         className="h-10 min-w-32 rounded-xl"
       >
-        Save
+        {isPending ? "Saving…" : "Save"}
       </Button>
     </Fragment>
   ) : (
@@ -44,14 +48,16 @@ const CardDetailsActions = ({
         type="button"
         variant="destructive"
         onClick={() => onDelete(cardId)}
+        disabled={isPending}
         className="h-10 min-w-28 rounded-xl border border-destructive/30 md:mr-auto"
       >
-        <Trash2 /> Delete
+        <Trash2 /> {isPending ? "Deleting…" : "Delete"}
       </Button>
       <Button
         type="button"
         variant="outline"
         onClick={onEdit}
+        disabled={isPending}
         className="h-10 min-w-28 rounded-xl"
       >
         <Pencil /> Edit

@@ -32,10 +32,12 @@ import useDecks from "@/hooks/useDecks";
 import { routes } from "@/routes.constants";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
-import { ChevronRight, Copy, Plus, Search, Trash2 } from "lucide-react";
+import { ChevronRight, Plus, Search } from "lucide-react";
 import { useMemo, useState, type SubmitEvent } from "react";
 import { Link } from "react-router";
 import { toast } from "../ui/toast";
+import { getDeckListBulkActions } from "@/data/decksPage.helpers";
+import LoadingDialog from "../common/LoadingDialog";
 
 const DECKS_PER_PAGE = 5;
 
@@ -90,13 +92,9 @@ const DeckList = () => {
   const { mutate: deleteDecksMutate, isPending: isDeletingDecks } = useMutation(
     {
       mutationFn: deleteDecks,
-      onSuccess: (_, deckIds) => {
+      onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ["decks"] });
-        setSelectedIds((current) => {
-          const next = new Set(current);
-          deckIds.forEach((deckId) => next.delete(deckId));
-          return next;
-        });
+        setSelectedIds(new Set());
       },
     },
   );
@@ -105,6 +103,7 @@ const DeckList = () => {
     mutationFn: cloneDecks,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["decks"] });
+      setSelectedIds(new Set());
       toast.add({
         description: "Decks cloned successfully",
       });
@@ -154,8 +153,17 @@ const DeckList = () => {
     if (name) createMutation.mutate(name);
   };
 
+  const bulkActions = getDeckListBulkActions({
+    cloneDecks: () => cloneDecksMutate([...selectedIds.values()]),
+    deleteDecks: () => deleteDecksMutate(deletableDecks.map((deck) => deck.id)),
+  });
+
+  const shouldShowLoader = isCloning || isDeletingDecks;
+
   return (
     <div className="grid gap-4">
+      <LoadingDialog open={shouldShowLoader} />
+
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div className="relative w-full md:max-w-md">
           <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -181,27 +189,11 @@ const DeckList = () => {
         </Button>
       </div>
 
-      <ListBulkActionBar selectedCount={selectedIds.size} itemLabel="deck">
-        <Button
-          variant="destructive"
-          className="min-w-28 border border-destructive/30"
-          disabled={isCloning}
-          onClick={() => cloneDecksMutate([...selectedIds.values()])}
-        >
-          <Copy className="size-5" />
-          Clone Decks
-        </Button>
-        <Button
-          variant="destructive"
-          className="min-w-28 border border-destructive/30"
-          disabled={deletableDecks.length === 0 || isDeletingDecks}
-          onClick={() =>
-            deleteDecksMutate(deletableDecks.map((deck) => deck.id))
-          }
-        >
-          <Trash2 /> Delete
-        </Button>
-      </ListBulkActionBar>
+      <ListBulkActionBar
+        selectedCount={selectedIds.size}
+        itemLabel="deck"
+        bulkActions={bulkActions}
+      />
 
       {isPending ? (
         <div className="grid gap-2">
