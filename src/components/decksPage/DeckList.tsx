@@ -105,6 +105,7 @@ const DeckList = () => {
       queryClient.invalidateQueries({ queryKey: ["decks"] });
       setSelectedIds(new Set());
       toast.add({
+        type: "success",
         description: "Decks cloned successfully",
       });
     },

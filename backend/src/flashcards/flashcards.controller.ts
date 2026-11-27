@@ -17,6 +17,7 @@ import { FindFlashcardsDto } from './dto/find-flashcards.dto.js';
 import { type AuthenticatedUser } from '../auth/types.js';
 import { DeleteFlashcardsDto } from './dto/delete-flashcards.dto.js';
 import { FlashcardsPolicy } from './flashcards-policy.js';
+import { CloneFlashcardsDto } from './dto/clone-flashcards.dto.js';
 
 @Controller('flashcards')
 export class FlashcardsController {
@@ -47,6 +48,18 @@ export class FlashcardsController {
     @Body() { flashcardIds }: DeleteFlashcardsDto,
   ) {
     return this.flashcardsService.deleteManyFlashcards(user.id, flashcardIds);
+  }
+
+  @Post('clone')
+  @Can(FlashcardsPolicy, 'save')
+  cloneFlashcards(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() { flashcardIds }: CloneFlashcardsDto,
+  ) {
+    return this.flashcardsService.cloneFlashcards({
+      userId: user.id,
+      flashcardIds,
+    });
   }
 
   @Get(':id')

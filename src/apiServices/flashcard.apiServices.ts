@@ -33,6 +33,15 @@ export const deleteManyFlashcards = async (flashcardIds: string[]) => {
   return response.data;
 };
 
+export const cloneFlashcards = async (flashcardIds: string[]) => {
+  const response = await axiosInstance.post<{
+    clones: FlashcardType[];
+    unavailableFlashcardIds: string[];
+  }>("/flashcards/clone", { flashcardIds });
+
+  return response.data;
+};
+
 export const deleteFlashcard = async (flashcardId: string) => {
   const response = await axiosInstance.delete(`/flashcards/${flashcardId}`);
 

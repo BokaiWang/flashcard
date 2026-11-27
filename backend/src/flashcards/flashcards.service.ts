@@ -160,4 +160,47 @@ export class FlashcardsService {
       },
     });
   }
+
+  async cloneFlashcards({
+    userId,
+    flashcardIds,
+  }: {
+    userId: string;
+    flashcardIds: string[];
+  }) {
+    const sourceIds = [...new Set(flashcardIds)];
+    const accessibleCards = await this.databaseService.flashcard.findMany({
+      where: {
+        id: { in: sourceIds },
+        OR: [{ ownerId: null }, { ownerId: userId }],
+      },
+      select: {
+        id: true,
+        word: true,
+        pronunciation: true,
+        meaning: true,
+        wordType: true,
+        pitchAccent: true,
+        example: true,
+        cloze: true,
+      },
+    });
+
+    const accessibleIds = new Set(accessibleCards.map(({ id }) => id));
+    const unavailableFlashcardIds = sourceIds.filter(
+      (id) => !accessibleIds.has(id),
+    );
+    if (accessibleCards.length === 0) {
+      return { clones: [], unavailableFlashcardIds };
+    }
+
+    const clones = await this.databaseService.flashcard.createManyAndReturn({
+      data: accessibleCards.map(({ id: _id, ...content }) => ({
+        ...content,
+        ownerId: userId,
+      })),
+    });
+
+    return { clones, unavailableFlashcardIds };
+  }
 }

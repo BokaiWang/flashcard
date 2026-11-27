@@ -20,6 +20,7 @@ const DeckDetailsHeaderActions = ({ deck }: DeckDetailsHeaderActionsProps) => {
     onSuccess: (data) => {
       navigate(`/decks/${data.clones[0].id}`);
       toast.add({
+        type: "success",
         description: "Deck cloned successfully. You're viewing your copy",
       });
     },

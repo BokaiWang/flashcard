@@ -1,5 +1,8 @@
 import { removeFlashcardsFromDeck } from "@/apiServices/deck.apiServices";
-import { deleteManyFlashcards } from "@/apiServices/flashcard.apiServices";
+import {
+  cloneFlashcards,
+  deleteManyFlashcards,
+} from "@/apiServices/flashcard.apiServices";
 import { Skeleton } from "@/components/ui/skeleton";
 import ListPagination from "@/components/common/ListPagination";
 import ListBulkActionBar from "@/components/common/ListBulkActionBar";
@@ -146,6 +149,35 @@ const CardList = ({
       setSelectedIds(new Set());
     },
   });
+  const { mutate: cloneCards, isPending: isCloningCards } = useMutation({
+    mutationFn: cloneFlashcards,
+    onSuccess: async ({ clones, unavailableFlashcardIds }) => {
+      setSelectedIds(new Set());
+      const clonedCount = clones.length;
+      const unavailableCount = unavailableFlashcardIds.length;
+      if (clonedCount === 0) {
+        toast.add({
+          type: "error",
+          description: "None of the selected cards were available to clone.",
+        });
+        return;
+      }
+
+      await queryClient.invalidateQueries({ queryKey: ["flashcardsData"] });
+      toast.add({
+        type: "success",
+        description:
+          unavailableCount > 0
+            ? `Cloned ${clonedCount} of ${clonedCount + unavailableCount} selected cards. The remaining cards were unavailable.`
+            : `${clonedCount} ${clonedCount === 1 ? "card" : "cards"} cloned.`,
+      });
+    },
+    onError: () =>
+      toast.add({
+        type: "error",
+        description: "Couldn't clone the selected cards. Please try again.",
+      }),
+  });
   const { mutate: removeCardsFromDeck, isPending: isRemovingCards } =
     useMutation({
       mutationFn: removeFlashcardsFromDeck,
@@ -161,6 +193,7 @@ const CardList = ({
         }),
     });
 
+  const isLibraryActionPending = isCloningCards || isDeletingCards;
   const bulkActions = isDeck
     ? getDeckCardListBulkActions({
         remove: () => {
@@ -172,10 +205,10 @@ const CardList = ({
       })
     : getCardListBulkActions({
         cloneCards: () => {
-          // Placeholder until card cloning is implemented.
+          if (!isLibraryActionPending) cloneCards([...selectedIds]);
         },
         deleteCards: () => {
-          deleteCards([...selectedIds]);
+          if (!isLibraryActionPending) deleteCards([...selectedIds]);
         },
       });
 
@@ -185,7 +218,10 @@ const CardList = ({
 
   return (
     <div className="grid gap-4">
-      <LoadingDialog open={isDeck ? isRemovingCards : isDeletingCards} />
+      <LoadingDialog
+        open={isDeck ? isRemovingCards : isLibraryActionPending}
+        message={isCloningCards ? "Cloning cards…" : undefined}
+      />
       <CardListToolbar
         search={search}
         onSearchChange={(value) => {

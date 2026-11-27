@@ -31,7 +31,7 @@ const CreateCardDialog = ({
   const { mutate: createCard, isPending } = useMutation({
     mutationFn: createFlashcard,
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ["flashcardsData"] });
+      queryClient.invalidateQueries({ queryKey: ["flashcardsData"] });
       onCreated();
       onOpenChange(false);
     },
