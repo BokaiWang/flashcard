@@ -17,7 +17,6 @@ const CardsPage = () => {
       />
       <div className="p-4 md:p-6 lg:p-10">
         <CardList
-          context="library"
           flashcards={flashcards}
           isError={isError}
           isPending={isPending}

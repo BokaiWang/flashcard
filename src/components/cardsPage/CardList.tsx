@@ -1,6 +1,11 @@
+import { removeFlashcardsFromDeck } from "@/apiServices/deck.apiServices";
+import { deleteManyFlashcards } from "@/apiServices/flashcard.apiServices";
 import { Skeleton } from "@/components/ui/skeleton";
 import ListPagination from "@/components/common/ListPagination";
 import ListBulkActionBar from "@/components/common/ListBulkActionBar";
+import LoadingDialog from "@/components/common/LoadingDialog";
+import { toast } from "@/components/ui/toast";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import CardListFilters from "./CardListFilters";
 import type { SortOption } from "./CardFilterSelects";
@@ -13,33 +18,26 @@ import {
   getCardListBulkActions,
   toCardListItem,
 } from "@/data/cardsPage.helpers";
+import { getDeckCardListBulkActions } from "@/data/decksPage.helpers";
 import type { CardListItem, FlashcardType } from "@/types";
 import CardDetails from "./CardDetails";
-import LoadingDialog from "../common/LoadingDialog";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { deleteManyFlashcards } from "@/apiServices/flashcard.apiServices";
 
 const CARDS_PER_PAGE = 10;
 
 type CardListProps = {
   flashcards: FlashcardType[];
+  deckId?: string;
   isError?: boolean;
   isPending?: boolean;
-} & (
-  | { context: "library" }
-  | {
-      context: "deck";
-      bulkAction: {
-        label: string;
-        isPending?: boolean;
-        onAction: (cardIds: string[], clearSelection: () => void) => void;
-      };
-    }
-);
+};
 
-const CardList = (props: CardListProps) => {
-  const { flashcards, context, isError, isPending } = props;
-  const isDeck = context === "deck";
+const CardList = ({
+  flashcards,
+  deckId,
+  isError,
+  isPending,
+}: CardListProps) => {
+  const isDeck = deckId !== undefined;
   const cardListItems = useMemo(
     () => flashcards.map(toCardListItem),
     [flashcards],
@@ -134,30 +132,52 @@ const CardList = (props: CardListProps) => {
     });
   };
 
-  const queryClient = useQueryClient();
-  const clearSelection = () => setSelectedIds(new Set());
-  const { mutate: deleteCards, isPending: isDeletingCards } = useMutation({
-    mutationFn: deleteManyFlashcards,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["flashcardsData"] });
-      clearSelection();
-    },
-  });
-
   const resetAfterCreate = () => {
     setSourceFilter("all");
     setSort("updated-desc");
     setCurrentPage(1);
   };
 
-  const bulkActions = getCardListBulkActions({
-    cloneCards: () => {
-      // Placeholder until card cloning is implemented.
-    },
-    deleteCards: () => {
-      deleteCards([...selectedIds], { onSuccess: clearSelection });
+  const queryClient = useQueryClient();
+  const { mutate: deleteCards, isPending: isDeletingCards } = useMutation({
+    mutationFn: deleteManyFlashcards,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["flashcardsData"] });
+      setSelectedIds(new Set());
     },
   });
+  const { mutate: removeCardsFromDeck, isPending: isRemovingCards } =
+    useMutation({
+      mutationFn: removeFlashcardsFromDeck,
+      onSuccess: (_, { deckId }) => {
+        queryClient.invalidateQueries({ queryKey: ["deck", deckId] });
+        setSelectedIds(new Set());
+      },
+      onError: () =>
+        toast.add({
+          type: "error",
+          title: "Failed",
+          description: "Couldn't remove the selected cards. Please try again.",
+        }),
+    });
+
+  const bulkActions = isDeck
+    ? getDeckCardListBulkActions({
+        remove: () => {
+          removeCardsFromDeck({
+            deckId,
+            flashcardIds: [...selectedIds],
+          });
+        },
+      })
+    : getCardListBulkActions({
+        cloneCards: () => {
+          // Placeholder until card cloning is implemented.
+        },
+        deleteCards: () => {
+          deleteCards([...selectedIds]);
+        },
+      });
 
   const rangeStart =
     filteredCards.length === 0 ? 0 : (activePage - 1) * CARDS_PER_PAGE + 1;
@@ -165,7 +185,7 @@ const CardList = (props: CardListProps) => {
 
   return (
     <div className="grid gap-4">
-      <LoadingDialog open={isDeletingCards} />
+      <LoadingDialog open={isDeck ? isRemovingCards : isDeletingCards} />
       <CardListToolbar
         search={search}
         onSearchChange={(value) => {
