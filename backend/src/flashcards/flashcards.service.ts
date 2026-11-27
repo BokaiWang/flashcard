@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { DatabaseService } from '../database/database.service.js';
 import sampleSize from 'lodash/sampleSize.js';
 import { Mode } from '../types.js';
@@ -16,16 +16,38 @@ export class FlashcardsService {
     ratio,
   }: {
     deckId: string;
-    userId: string;
+    userId?: string;
     cardCount: number;
     mode: Mode;
     ratio?: number;
   }) {
+    const accessibleOwner = [
+      { ownerId: null },
+      ...(userId === undefined ? [] : [{ ownerId: userId }]),
+    ];
+    const deck = await this.databaseService.deck.findUnique({
+      where: { id: deckId, OR: accessibleOwner },
+      select: { id: true },
+    });
+    if (!deck) {
+      throw new NotFoundException('Deck not found');
+    }
+
     const deckFilter = {
+      OR: accessibleOwner,
       decks: {
         some: { deckId },
       },
     };
+
+    if (userId === undefined) {
+      if (mode !== Mode.NEW && mode !== Mode.MIXED) return [];
+
+      const flashcards = await this.databaseService.flashcard.findMany({
+        where: deckFilter,
+      });
+      return sampleSize(flashcards, cardCount);
+    }
 
     const newFilter = {
       ...deckFilter,

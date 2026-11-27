@@ -1,10 +1,13 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { NotFoundException } from '@nestjs/common';
 import { DatabaseService } from '../database/database.service.js';
+import { Mode } from '../types.js';
 import { FlashcardsService } from './flashcards.service.js';
 
 describe('FlashcardsService', () => {
   let service: FlashcardsService;
   const findMany = vi.fn();
+  const findDeck = vi.fn();
   const createManyAndReturn = vi.fn();
 
   beforeEach(async () => {
@@ -14,7 +17,10 @@ describe('FlashcardsService', () => {
         FlashcardsService,
         {
           provide: DatabaseService,
-          useValue: { flashcard: { findMany, createManyAndReturn } },
+          useValue: {
+            deck: { findUnique: findDeck },
+            flashcard: { findMany, createManyAndReturn },
+          },
         },
       ],
     }).compile();
@@ -24,6 +30,91 @@ describe('FlashcardsService', () => {
 
   it('should be defined', () => {
     expect(service).toBeDefined();
+  });
+
+  it.each([undefined, 'user-1'])(
+    'rejects unavailable decks before fetching study cards (user: %s)',
+    async (userId) => {
+      findDeck.mockResolvedValue(null);
+
+      await expect(
+        service.findStudyFlashcards({
+          deckId: 'deck-1',
+          userId,
+          cardCount: 1,
+          mode: Mode.NEW,
+        }),
+      ).rejects.toThrow(NotFoundException);
+      expect(findMany).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([Mode.NEW, Mode.MIXED])(
+    'lets guests start %s sessions with system cards and no saved progress',
+    async (mode) => {
+      findDeck.mockResolvedValue({ id: 'system-deck' });
+      findMany.mockResolvedValue([{ id: 'system-card' }]);
+
+      await expect(
+        service.findStudyFlashcards({
+          deckId: 'system-deck',
+          cardCount: 1,
+          mode,
+        }),
+      ).resolves.toEqual([{ id: 'system-card' }]);
+      expect(findDeck).toHaveBeenCalledWith({
+        where: { id: 'system-deck', OR: [{ ownerId: null }] },
+        select: { id: true },
+      });
+      expect(findMany).toHaveBeenCalledExactlyOnceWith({
+        where: {
+          OR: [{ ownerId: null }],
+          decks: { some: { deckId: 'system-deck' } },
+        },
+      });
+    },
+  );
+
+  it.each([Mode.REVIEW, Mode.TEST])(
+    'does not query saved progress for guest %s sessions',
+    async (mode) => {
+      findDeck.mockResolvedValue({ id: 'system-deck' });
+
+      await expect(
+        service.findStudyFlashcards({
+          deckId: 'system-deck',
+          cardCount: 1,
+          mode,
+        }),
+      ).resolves.toEqual([]);
+      expect(findMany).not.toHaveBeenCalled();
+    },
+  );
+
+  it('checks deck and card visibility when loading a study session', async () => {
+    findDeck.mockResolvedValue({ id: 'deck-1' });
+    findMany.mockResolvedValue([{ id: 'card-1' }]);
+
+    await expect(
+      service.findStudyFlashcards({
+        deckId: 'deck-1',
+        userId: 'user-1',
+        cardCount: 1,
+        mode: Mode.NEW,
+      }),
+    ).resolves.toEqual([{ id: 'card-1' }]);
+    const accessibleOwner = [{ ownerId: null }, { ownerId: 'user-1' }];
+    expect(findDeck).toHaveBeenCalledWith({
+      where: { id: 'deck-1', OR: accessibleOwner },
+      select: { id: true },
+    });
+    expect(findMany).toHaveBeenCalledWith({
+      where: {
+        OR: accessibleOwner,
+        decks: { some: { deckId: 'deck-1' } },
+        flashcardProgresses: { none: { userId: 'user-1' } },
+      },
+    });
   });
 
   it('copies accessible cards into the user library and reports unavailable IDs', async () => {

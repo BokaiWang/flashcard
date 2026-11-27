@@ -7,11 +7,10 @@ import { DatabaseService } from '../database/database.service.js';
 export class UsersService {
   constructor(private readonly databaseService: DatabaseService) {}
   async create(createUserDto: CreateUserDto) {
-    return this.databaseService.user.create({ data: createUserDto });
-  }
-
-  async findAll() {
-    return this.databaseService.user.findMany();
+    return this.databaseService.user.create({
+      data: createUserDto,
+      omit: { password: true },
+    });
   }
 
   async findOneById(id: string) {
@@ -31,10 +30,14 @@ export class UsersService {
     return this.databaseService.user.update({
       where: { id },
       data: updateUserDto,
+      omit: { password: true },
     });
   }
 
   async remove(id: string) {
-    return this.databaseService.user.delete({ where: { id } });
+    return this.databaseService.user.delete({
+      where: { id },
+      omit: { password: true },
+    });
   }
 }

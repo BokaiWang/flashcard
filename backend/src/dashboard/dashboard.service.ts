@@ -168,6 +168,7 @@ export class DashboardService {
       where: {
         userId,
         learningState: { not: LearningState.MASTERED },
+        flashcard: { OR: [{ ownerId: null }, { ownerId: userId }] },
       },
       orderBy: [{ incorrectCount: 'desc' }, { lastReviewedAt: 'desc' }],
       take: 3,

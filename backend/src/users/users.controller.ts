@@ -1,14 +1,13 @@
 import {
   Controller,
   Get,
-  Post,
   Body,
   Patch,
   Param,
   Delete,
+  ForbiddenException,
 } from '@nestjs/common';
 import { UsersService } from './users.service.js';
-import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { Can } from '@nestjs/authorization';
 import { CurrentUser } from '@nestjs/authentication';
@@ -18,18 +17,6 @@ import { type AuthenticatedUser } from '../auth/types.js';
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
-  @Post()
-  @Can.Anyone()
-  create(@Body() createUserDto: CreateUserDto) {
-    return this.usersService.create(createUserDto);
-  }
-
-  @Get()
-  @Can.Anyone()
-  findAll() {
-    return this.usersService.findAll();
-  }
-
   @Get('current-user')
   @Can.Anyone()
   findCurrentUser(@CurrentUser() user: AuthenticatedUser) {
@@ -38,19 +25,32 @@ export class UsersController {
 
   @Get(':id')
   @Can.Anyone()
-  findOne(@Param('id') id: string) {
+  findOne(@CurrentUser() user: AuthenticatedUser, @Param('id') id: string) {
+    this.assertOwnAccount(user, id);
     return this.usersService.findOneById(id);
   }
 
   @Patch(':id')
   @Can.Anyone()
-  update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
+  update(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+    @Body() updateUserDto: UpdateUserDto,
+  ) {
+    this.assertOwnAccount(user, id);
     return this.usersService.update(id, updateUserDto);
   }
 
   @Delete(':id')
   @Can.Anyone()
-  remove(@Param('id') id: string) {
+  remove(@CurrentUser() user: AuthenticatedUser, @Param('id') id: string) {
+    this.assertOwnAccount(user, id);
     return this.usersService.remove(id);
+  }
+
+  private assertOwnAccount(user: AuthenticatedUser, id: string) {
+    if (user.id !== id) {
+      throw new ForbiddenException('You can only access your own account.');
+    }
   }
 }

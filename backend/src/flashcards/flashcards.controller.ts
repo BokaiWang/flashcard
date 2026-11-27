@@ -12,7 +12,7 @@ import { CreateFlashcardDto } from './dto/create-flashcard.dto.js';
 import { UpdateFlashcardDto } from './dto/update-flashcard.dto.js';
 import { FlashcardsService } from './flashcards.service.js';
 import { Can } from '@nestjs/authorization';
-import { CurrentUser } from '@nestjs/authentication';
+import { Authenticate, CurrentUser } from '@nestjs/authentication';
 import { FindFlashcardsDto } from './dto/find-flashcards.dto.js';
 import { type AuthenticatedUser } from '../auth/types.js';
 import { DeleteFlashcardsDto } from './dto/delete-flashcards.dto.js';
@@ -24,14 +24,15 @@ export class FlashcardsController {
   constructor(private readonly flashcardsService: FlashcardsService) {}
 
   @Get()
+  @Authenticate({ optional: true })
   @Can.Anyone()
   findStudyFlashcards(
-    @CurrentUser() user: AuthenticatedUser,
+    @CurrentUser() user: AuthenticatedUser | null,
     @Query() query: FindFlashcardsDto,
   ) {
     return this.flashcardsService.findStudyFlashcards({
-      userId: user.id,
       ...query,
+      userId: user?.id,
     });
   }
 
