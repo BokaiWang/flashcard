@@ -61,7 +61,7 @@ export const n5Flashcards: FlashcardType[] = [
     word: '話す',
     pronunciation: 'はなす',
     meaning: '說話 / to speak',
-    wordType: '動詞(一類・自動詞)',
+    wordType: '動詞(一類・他動詞)',
     pitchAccent: 2,
     example: '日本語で話します。',
 
@@ -3713,7 +3713,7 @@ export const n5Flashcards: FlashcardType[] = [
     word: '練習する',
     pronunciation: 'れんしゅうする',
     meaning: '練習 / to practice',
-    wordType: '動詞(サ變・他動詞)',
+    wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '毎日日本語の会話を練習します。',
 
@@ -3724,7 +3724,7 @@ export const n5Flashcards: FlashcardType[] = [
     word: '質問する',
     pronunciation: 'しつもんする',
     meaning: '提問 / to ask a question',
-    wordType: '動詞(サ變・自動詞)',
+    wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '分からないときは先生に質問します。',
 
@@ -3735,7 +3735,7 @@ export const n5Flashcards: FlashcardType[] = [
     word: '料理する',
     pronunciation: 'りょうりする',
     meaning: '做菜 / to cook',
-    wordType: '動詞(サ變・自動詞)',
+    wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '日曜日は家で料理します。',
 
@@ -3746,7 +3746,7 @@ export const n5Flashcards: FlashcardType[] = [
     word: '掃除する',
     pronunciation: 'そうじする',
     meaning: '打掃 / to clean',
-    wordType: '動詞(サ變・自動詞)',
+    wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '朝、部屋を掃除しました。',
 
@@ -3757,7 +3757,7 @@ export const n5Flashcards: FlashcardType[] = [
     word: '洗濯する',
     pronunciation: 'せんたくする',
     meaning: '洗衣服 / to do laundry',
-    wordType: '動詞(サ變・自動詞)',
+    wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '土曜日に洗濯します。',
 
@@ -3768,7 +3768,7 @@ export const n5Flashcards: FlashcardType[] = [
     word: '買い物する',
     pronunciation: 'かいものする',
     meaning: '買東西 / to shop',
-    wordType: '動詞(サ變・自動詞)',
+    wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '母は午後スーパーで買い物します。',
 
@@ -3779,7 +3779,7 @@ export const n5Flashcards: FlashcardType[] = [
     word: '散歩する',
     pronunciation: 'さんぽする',
     meaning: '散步 / to take a walk',
-    wordType: '動詞(サ變・自動詞)',
+    wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '夕方、犬と散歩します。',
 
@@ -3790,7 +3790,7 @@ export const n5Flashcards: FlashcardType[] = [
     word: '旅行する',
     pronunciation: 'りょこうする',
     meaning: '旅行 / to travel',
-    wordType: '動詞(サ變・自動詞)',
+    wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '来月、家族と北海道へ旅行します。',
 
@@ -3801,7 +3801,7 @@ export const n5Flashcards: FlashcardType[] = [
     word: '運転する',
     pronunciation: 'うんてんする',
     meaning: '開車；駕駛 / to drive',
-    wordType: '動詞(サ變・他動詞)',
+    wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '父は毎日車を運転します。',
 
@@ -3812,7 +3812,7 @@ export const n5Flashcards: FlashcardType[] = [
     word: '結婚する',
     pronunciation: 'けっこんする',
     meaning: '結婚 / to marry',
-    wordType: '動詞(サ變・自動詞)',
+    wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '姉は来年結婚します。',
 
@@ -4296,7 +4296,7 @@ export const n5Flashcards: FlashcardType[] = [
     word: '乗り換える',
     pronunciation: 'のりかえる',
     meaning: '轉乘 / to transfer',
-    wordType: '動詞(二類・自動詞)',
+    wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '次の駅で電車を乗り換えます。',
 
@@ -5715,7 +5715,7 @@ export const n5Flashcards: FlashcardType[] = [
     word: '出発する',
     pronunciation: 'しゅっぱつする',
     meaning: '出發 / to depart',
-    wordType: '動詞(サ變・自動詞)',
+    wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '飛行機は朝七時に出発します。',
 
@@ -5737,7 +5737,7 @@ export const n5Flashcards: FlashcardType[] = [
     word: '予約する',
     pronunciation: 'よやくする',
     meaning: '預約 / to reserve',
-    wordType: '動詞(サ變・他動詞)',
+    wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: 'レストランを予約しました。',
 
@@ -5748,7 +5748,7 @@ export const n5Flashcards: FlashcardType[] = [
     word: '案内する',
     pronunciation: 'あんないする',
     meaning: '帶路；引導 / to guide',
-    wordType: '動詞(サ變・他動詞)',
+    wordType: '動詞(三類・他動詞)',
     pitchAccent: 3,
     example: '駅まで友だちを案内しました。',
 
@@ -5781,7 +5781,7 @@ export const n5Flashcards: FlashcardType[] = [
     word: '紹介する',
     pronunciation: 'しょうかいする',
     meaning: '介紹 / to introduce',
-    wordType: '動詞(サ變・他動詞)',
+    wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '友だちに先生を紹介しました。',
 
@@ -5792,7 +5792,7 @@ export const n5Flashcards: FlashcardType[] = [
     word: '利用する',
     pronunciation: 'りようする',
     meaning: '利用 / to use',
-    wordType: '動詞(サ變・他動詞)',
+    wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '私はよく図書館を利用します。',
 

@@ -1997,7 +1997,7 @@ export const n3Flashcards: FlashcardType[] = [
     word: '対応する',
     pronunciation: 'たいおうする',
     meaning: '對應 / to handle',
-    wordType: '動詞(三類・自動詞/他動詞)',
+    wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: '問題に対応する。',
 
@@ -2954,7 +2954,7 @@ export const n3Flashcards: FlashcardType[] = [
     word: '拡大する',
     pronunciation: 'かくだいする',
     meaning: '擴大 / to expand',
-    wordType: '動詞(三類・自動詞/他動詞)',
+    wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '市場を拡大する。',
 
@@ -2965,7 +2965,7 @@ export const n3Flashcards: FlashcardType[] = [
     word: '縮小する',
     pronunciation: 'しゅくしょうする',
     meaning: '縮小 / to reduce',
-    wordType: '動詞(三類・自動詞/他動詞)',
+    wordType: '動詞(三類・他動詞)',
     pitchAccent: 0,
     example: '規模を縮小する。',
 
@@ -3130,7 +3130,7 @@ export const n3Flashcards: FlashcardType[] = [
     word: '越える',
     pronunciation: 'こえる',
     meaning: '超越 / to exceed',
-    wordType: '動詞(二類・自動詞)',
+    wordType: '動詞(二類・他動詞)',
     pitchAccent: 0,
     example: '限界を越える。',
 
@@ -3438,7 +3438,7 @@ export const n3Flashcards: FlashcardType[] = [
     word: '乗り越える',
     pronunciation: 'のりこえる',
     meaning: '克服 / to overcome',
-    wordType: '動詞(二類・他動詞)',
+    wordType: '動詞(二類・自動詞)',
     pitchAccent: 4,
     example: '困難を乗り越える。',
 
@@ -3504,7 +3504,7 @@ export const n3Flashcards: FlashcardType[] = [
     word: '振り返る',
     pronunciation: 'ふりかえる',
     meaning: '回顧 / to look back',
-    wordType: '動詞(二類・他動詞)',
+    wordType: '動詞(一類・他動詞)',
     pitchAccent: 3,
     example: '過去を振り返る。',
 
@@ -4549,7 +4549,7 @@ export const n3Flashcards: FlashcardType[] = [
     word: '対処する',
     pronunciation: 'たいしょする',
     meaning: '處理 / to deal with',
-    wordType: '動詞(三類・他動詞)',
+    wordType: '動詞(三類・自動詞)',
     pitchAccent: 1,
     example: '状況に対処する。',
 
@@ -5627,7 +5627,7 @@ export const n3Flashcards: FlashcardType[] = [
     word: '申し込む',
     pronunciation: 'もうしこむ',
     meaning: '申請 / to apply',
-    wordType: '動詞(一類・自動詞)',
+    wordType: '動詞(一類・他動詞)',
     pitchAccent: 4,
     example: '講座に申し込む。',
 
@@ -5638,7 +5638,7 @@ export const n3Flashcards: FlashcardType[] = [
     word: '申し出る',
     pronunciation: 'もうしでる',
     meaning: '主動提出 / to offer',
-    wordType: '動詞(二類・自動詞)',
+    wordType: '動詞(二類・他動詞)',
     pitchAccent: 4,
     example: '協力を申し出る。',
 
@@ -7731,7 +7731,7 @@ export const n3Flashcards: FlashcardType[] = [
     word: '言及する',
     pronunciation: 'げんきゅうする',
     meaning: '提及 / to mention',
-    wordType: '動詞(三類・他動詞)',
+    wordType: '動詞(三類・自動詞)',
     pitchAccent: 0,
     example: 'その点に言及する。',
 
@@ -10574,7 +10574,7 @@ export const n3Flashcards: FlashcardType[] = [
     word: '持てる',
     pronunciation: 'もてる',
     meaning: '擁有 / to possess',
-    wordType: '動詞(二類・他動詞)',
+    wordType: '動詞(二類・自動詞)',
     pitchAccent: 2,
     example: '影響力を持てる。',
 
@@ -11094,7 +11094,7 @@ export const n3Flashcards: FlashcardType[] = [
     word: '受け持てる',
     pronunciation: 'うけもてる',
     meaning: '能負責 / to be able to take charge',
-    wordType: '動詞(二類・他動詞)',
+    wordType: '動詞(二類・自動詞)',
     pitchAccent: 5,
     example: 'この範囲を受け持てる。',
 
@@ -11105,7 +11105,7 @@ export const n3Flashcards: FlashcardType[] = [
     word: '切り替えられる',
     pronunciation: 'きりかえられる',
     meaning: '能切換 / can be switched',
-    wordType: '動詞(二類・他動詞)',
+    wordType: '動詞(二類・自動詞)',
     pitchAccent: 6,
     example: '表示を切り替えられる。',
 
@@ -11183,7 +11183,7 @@ export const n3Flashcards: FlashcardType[] = [
     word: '受け入れ難い',
     pronunciation: 'うけいれがたい',
     meaning: '難以接受 / hard to accept',
-    wordType: '動詞(一類・他動詞)',
+    wordType: 'い形容詞',
     pitchAccent: 6,
     example: '結果は受け入れ難い。',
 
@@ -11647,7 +11647,7 @@ export const n3Flashcards: FlashcardType[] = [
     word: '持ち堪える',
     pronunciation: 'もちこたえる',
     meaning: '撐住 / to hold out',
-    wordType: '動詞(二類・自動詞)',
+    wordType: '動詞(二類・他動詞)',
     pitchAccent: 5,
     example: '状況が持ち堪える。',
 

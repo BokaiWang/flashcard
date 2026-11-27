@@ -14,6 +14,10 @@ import { AlertTriangle, ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 
 const stateConfig = {
+  [LearningState.NEW]: {
+    label: "New",
+    className: "bg-muted text-muted-foreground",
+  },
   [LearningState.UNKNOWN]: {
     label: "Unknown",
     className: "bg-destructive/10 text-destructive",
@@ -26,7 +30,7 @@ const stateConfig = {
     label: "Mastered",
     className: "bg-primary/10 text-primary",
   },
-};
+} satisfies Record<LearningState, { label: string; className: string }>;
 
 const MostDifficultWords = () => {
   const { data: dashboard, isError, isPending } = useDashboard();

@@ -30,20 +30,28 @@ export const JapaneseDecks: { [key: string]: DeckType } = {
     id: "N5",
     name: "Japanese N5 Vocabulary",
     flashcards: n5Flashcards,
+    flashcardCount: n5Flashcards.length,
+    masteredCount: 0,
   },
   N4: {
     id: "N4",
     name: "Japanese N4 Vocabulary",
     flashcards: n4Flashcards,
+    flashcardCount: n4Flashcards.length,
+    masteredCount: 0,
   },
   N3: {
     id: "N3",
     name: "Japanese N3 Vocabulary",
     flashcards: n3Flashcards,
+    flashcardCount: n3Flashcards.length,
+    masteredCount: 0,
   },
   N2: {
     id: "N2",
     name: "Japanese N2 Vocabulary",
     flashcards: [],
+    flashcardCount: 0,
+    masteredCount: 0,
   },
 };

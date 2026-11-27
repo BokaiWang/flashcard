@@ -10,7 +10,7 @@ const LearningBreakdown = () => {
 
   const counts = Object.values(learningStates).reduce(
     (acc, state) => {
-      if (state !== null) {
+      if (state !== null && state !== LearningState.NEW) {
         acc[state] += 1;
       }
       return acc;

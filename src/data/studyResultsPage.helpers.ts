@@ -55,4 +55,4 @@ export const LearningStateConfig = [
     color: "bg-violet-500",
     dotColor: "bg-violet-500",
   },
-];
+] as const;

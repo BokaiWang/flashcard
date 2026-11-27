@@ -13,8 +13,12 @@ export const CREATE_CARD_FORM_ID = "create-and-add-card-form";
 
 const WORD_TYPE_OPTIONS = [
   { title: "名詞", value: "名詞" },
-  { title: "動詞（五段）", value: "動詞（五段）" },
-  { title: "動詞（一段）", value: "動詞（一段）" },
+  { title: "動詞(一類・自動詞)", value: "動詞(一類・自動詞)" },
+  { title: "動詞(一類・他動詞)", value: "動詞(一類・他動詞)" },
+  { title: "動詞(二類・自動詞)", value: "動詞(二類・自動詞)" },
+  { title: "動詞(二類・他動詞)", value: "動詞(二類・他動詞)" },
+  { title: "動詞(三類・自動詞)", value: "動詞(三類・自動詞)" },
+  { title: "動詞(三類・他動詞)", value: "動詞(三類・他動詞)" },
   { title: "形容詞（い）", value: "形容詞（い）" },
   { title: "形容詞（な）", value: "形容詞（な）" },
   { title: "副詞", value: "副詞" },

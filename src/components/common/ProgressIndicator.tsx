@@ -1,4 +1,3 @@
-import React from "react";
 import { Progress } from "@/components/ui/progress";
 import useStudySessionStore from "@/store/studySessionStore";
 import { isEmpty } from "@/helpers";
@@ -26,7 +25,7 @@ const ProgressIndicator = () => {
           <p>{percentage}%</p>
         </div>
         <Progress
-          indicatorClassName="bg-amber-200 dark:bg-primary"
+          className="[&_[data-slot=progress-indicator]]:bg-amber-200 dark:[&_[data-slot=progress-indicator]]:bg-primary"
           value={Number(percentage)}
         />
       </>
