@@ -2,7 +2,7 @@ import type { CardListItem } from "@/types";
 import { ChevronRight } from "lucide-react";
 import ListCheckbox from "@/components/common/ListCheckbox";
 import LearningStateBadge from "./LearningStateBadge";
-import SourceBadge from "./SourceBadge";
+import SourceBadge from "@/components/common/SourceBadge";
 
 interface CardTableMobileProps {
   cards: CardListItem[];

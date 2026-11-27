@@ -33,9 +33,9 @@ const CARDS_PER_PAGE = 10;
 type SourceFilter = "all" | CardSource;
 
 const sourceOptions: Option[] = [
-  { title: "All Sources", value: "all" },
-  { title: "System", value: "System" },
-  { title: "My Cards", value: "My Card" },
+  { label: "All Sources", value: "all" },
+  { label: "System", value: "System" },
+  { label: "My Cards", value: "My Card" },
 ];
 
 interface AddCardsDialogProps {

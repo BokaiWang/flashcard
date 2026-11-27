@@ -4,25 +4,25 @@ import { n4Flashcards } from "./n4_vocab";
 import { n3Flashcards } from "./n3_vocab";
 
 export const JapaneseDeckOptions: Option[] = [
-  { title: "N5", value: "N5" },
-  { title: "N4", value: "N4" },
-  { title: "N3", value: "N3" },
-  // { title: "N2", value: "N2" },
-  // { title: "N1", value: "N1" },
+  { label: "N5", value: "N5" },
+  { label: "N4", value: "N4" },
+  { label: "N3", value: "N3" },
+  // { label: "N2", value: "N2" },
+  // { label: "N1", value: "N1" },
 ];
 
 export const WordNumberOptions: Option[] = [
-  { title: "10", value: "10" },
-  { title: "20", value: "20" },
-  { title: "30", value: "30" },
-  { title: "Custom", value: "custom" },
+  { label: "10", value: "10" },
+  { label: "20", value: "20" },
+  { label: "30", value: "30" },
+  { label: "Custom", value: "custom" },
 ];
 
 export const ModeOptions: Option[] = [
-  { title: "Review", value: Mode.REVIEW },
-  { title: "New Cards", value: Mode.NEW },
-  { title: "Mixed", value: Mode.MIXED },
-  { title: "Test", value: Mode.TEST },
+  { label: "Review", value: Mode.REVIEW },
+  { label: "New Cards", value: Mode.NEW },
+  { label: "Mixed", value: Mode.MIXED },
+  { label: "Test", value: Mode.TEST },
 ];
 
 export const JapaneseDecks: { [key: string]: DeckType } = {

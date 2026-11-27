@@ -3,7 +3,7 @@ import {
   createDeck,
   deleteDecks,
 } from "@/apiServices/deck.apiServices";
-import { Badge } from "@/components/ui/badge";
+import SourceBadge from "@/components/common/SourceBadge";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -225,7 +225,7 @@ const DeckList = () => {
                     />
                   </TableHead>
                   <TableHead>Deck name</TableHead>
-                  <TableHead>Type</TableHead>
+                  <TableHead>Source</TableHead>
                   <TableHead className="text-center">Flashcards</TableHead>
                   <TableHead>Last updated</TableHead>
                 </TableRow>
@@ -259,12 +259,9 @@ const DeckList = () => {
                         </div>
                       </TableCell>
                       <TableCell>
-                        <Badge
-                          variant="secondary"
-                          className="bg-primary/10 text-primary"
-                        >
-                          {deck.ownerId ? "My Deck" : "System"}
-                        </Badge>
+                        <SourceBadge
+                          source={deck.ownerId ? "My Deck" : "System"}
+                        />
                       </TableCell>
                       <TableCell className="text-center font-medium tabular-nums">
                         {deck.flashcardCount.toLocaleString()}
@@ -314,10 +311,10 @@ const DeckList = () => {
                     <p className="truncate text-sm font-semibold">
                       {deck.name}
                     </p>
-                    <p className="truncate text-xs text-muted-foreground">
-                      {deck.ownerId ? "My Deck" : "System"} ·{" "}
-                      {deck.flashcardCount.toLocaleString()} cards
-                    </p>
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                      <SourceBadge source={deck.ownerId ? "My Deck" : "System"} />
+                      <span>{deck.flashcardCount.toLocaleString()} cards</span>
+                    </div>
                   </Link>
                   <Link
                     to={`${routes.decksPage}/${deck.id}`}

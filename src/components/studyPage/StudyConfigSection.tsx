@@ -73,9 +73,9 @@ const StudyConfigSection = ({ form }: Props) => {
                         onValueChange={onCardCountChange}
                         value={[watch("cardCount").toString()]}
                       >
-                        {WordOptions.map(({ key, title, value }) => (
+                        {WordOptions.map(({ key, label, value }) => (
                           <ToggleGroupItem key={key} value={value}>
-                            {title}
+                            {label}
                           </ToggleGroupItem>
                         ))}
                       </ToggleGroup>

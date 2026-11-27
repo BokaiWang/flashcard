@@ -57,8 +57,7 @@ const CreateCardDialog = ({
         <DialogHeader className="border-b px-5 py-5 pr-14 md:px-7">
           <DialogTitle className="text-xl md:text-2xl">Add a card</DialogTitle>
           <DialogDescription>
-            Add a personal flashcard. It will stay on this page until the
-            backend is connected.
+            Add a personal flashcard
           </DialogDescription>
         </DialogHeader>
 

@@ -68,7 +68,7 @@ export enum Mode {
 }
 
 export type Option = {
-  title: string;
+  label: string;
   value: string;
 };
 

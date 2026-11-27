@@ -3,22 +3,22 @@ import { Mode } from "@/types";
 export const WordOptions = [
   {
     key: "10",
-    title: "10",
+    label: "10",
     value: "10",
   },
   {
     key: "20",
-    title: "20",
+    label: "20",
     value: "20",
   },
   {
     key: "30",
-    title: "30",
+    label: "30",
     value: "30",
   },
   {
     key: "50",
-    title: "50",
+    label: "50",
     value: "50",
   },
 ];

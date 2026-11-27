@@ -1,4 +1,4 @@
-import SourceBadge from "@/components/cardsPage/SourceBadge";
+import SourceBadge from "@/components/common/SourceBadge";
 import ListCheckbox from "@/components/common/ListCheckbox";
 import {
   Table,

@@ -9,7 +9,7 @@ const LearningStateBadge = ({ state }: { state: LearningState }) => {
     [LearningState.FAMILIAR]:
       "bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-200",
     [LearningState.UNKNOWN]:
-      "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200",
+      "bg-destructive/10 text-destructive dark:bg-destructive/20",
     [LearningState.NEW]:
       "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200",
   }[state];

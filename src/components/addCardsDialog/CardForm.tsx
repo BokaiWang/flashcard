@@ -6,22 +6,23 @@ import {
   flashcardSchema,
   type FlashcardSchema,
 } from "@/schemas/flashcard.schema";
+import type { Option } from "@/types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm, type SubmitHandler } from "react-hook-form";
 
 export const CREATE_CARD_FORM_ID = "create-and-add-card-form";
 
-const WORD_TYPE_OPTIONS = [
-  { title: "名詞", value: "名詞" },
-  { title: "動詞(一類・自動詞)", value: "動詞(一類・自動詞)" },
-  { title: "動詞(一類・他動詞)", value: "動詞(一類・他動詞)" },
-  { title: "動詞(二類・自動詞)", value: "動詞(二類・自動詞)" },
-  { title: "動詞(二類・他動詞)", value: "動詞(二類・他動詞)" },
-  { title: "動詞(三類・自動詞)", value: "動詞(三類・自動詞)" },
-  { title: "動詞(三類・他動詞)", value: "動詞(三類・他動詞)" },
-  { title: "形容詞（い）", value: "形容詞（い）" },
-  { title: "形容詞（な）", value: "形容詞（な）" },
-  { title: "副詞", value: "副詞" },
+const WORD_TYPE_OPTIONS: Option[] = [
+  { label: "名詞", value: "名詞" },
+  { label: "動詞(一類・自動詞)", value: "動詞(一類・自動詞)" },
+  { label: "動詞(一類・他動詞)", value: "動詞(一類・他動詞)" },
+  { label: "動詞(二類・自動詞)", value: "動詞(二類・自動詞)" },
+  { label: "動詞(二類・他動詞)", value: "動詞(二類・他動詞)" },
+  { label: "動詞(三類・自動詞)", value: "動詞(三類・自動詞)" },
+  { label: "動詞(三類・他動詞)", value: "動詞(三類・他動詞)" },
+  { label: "い形容詞", value: "い形容詞" },
+  { label: "な形容詞", value: "な形容詞" },
+  { label: "副詞", value: "副詞" },
 ];
 
 const inputClassName =
@@ -57,7 +58,7 @@ const CardForm = ({
     initialWordType &&
     !WORD_TYPE_OPTIONS.some(({ value }) => value === initialWordType)
       ? [
-          { title: initialWordType, value: initialWordType },
+          { label: initialWordType, value: initialWordType },
           ...WORD_TYPE_OPTIONS,
         ]
       : WORD_TYPE_OPTIONS;

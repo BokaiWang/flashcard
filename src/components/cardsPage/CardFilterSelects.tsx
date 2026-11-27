@@ -14,17 +14,17 @@ interface CardFilterSelectsProps {
 }
 
 const learningStateOptions: Option[] = [
-  { title: "All Learning States", value: "all" },
-  { title: "New", value: LearningState.NEW },
-  { title: "Unknown", value: LearningState.UNKNOWN },
-  { title: "Familiar", value: LearningState.FAMILIAR },
-  { title: "Mastered", value: LearningState.MASTERED },
+  { label: "All Learning States", value: "all" },
+  { label: "New", value: LearningState.NEW },
+  { label: "Unknown", value: LearningState.UNKNOWN },
+  { label: "Familiar", value: LearningState.FAMILIAR },
+  { label: "Mastered", value: LearningState.MASTERED },
 ];
 
 const sortOptions: Option[] = [
-  { title: "Newest updated", value: "updated-desc" },
-  { title: "Oldest updated", value: "updated-asc" },
-  { title: "Word A–Z", value: "word-asc" },
+  { label: "Newest updated", value: "updated-desc" },
+  { label: "Oldest updated", value: "updated-asc" },
+  { label: "Word A–Z", value: "word-asc" },
 ];
 
 const selectClassName = "h-10! rounded-xl bg-card text-sm md:w-44";
@@ -39,8 +39,8 @@ const CardFilterSelects = ({
   onSortChange,
 }: CardFilterSelectsProps) => {
   const wordTypeOptions: Option[] = [
-    { title: "All Word Types", value: "all" },
-    ...wordTypes.map((type) => ({ title: type, value: type })),
+    { label: "All Word Types", value: "all" },
+    ...wordTypes.map((type) => ({ label: type, value: type })),
   ];
 
   return (

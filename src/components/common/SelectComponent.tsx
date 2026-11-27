@@ -31,6 +31,7 @@ const SelectComponent: FC<PropsWithChildren<Props>> = ({
 }) => {
   return (
     <Select
+      items={options}
       value={value}
       onValueChange={(nextValue) => {
         if (nextValue !== null) onSelect(nextValue);
@@ -44,9 +45,9 @@ const SelectComponent: FC<PropsWithChildren<Props>> = ({
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
       <SelectContent>
-        {options.map(({ value, title }) => (
+        {options.map(({ value, label }) => (
           <SelectItem key={value} value={value}>
-            {title}
+            {label}
           </SelectItem>
         ))}
       </SelectContent>

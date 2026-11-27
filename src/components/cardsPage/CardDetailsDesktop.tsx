@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/dialog";
 import type { CardSource } from "@/types";
 import type { ReactNode } from "react";
-import SourceBadge from "./SourceBadge";
+import SourceBadge from "@/components/common/SourceBadge";
 
 interface CardDetailsDesktopProps {
   open: boolean;
