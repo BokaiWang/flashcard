@@ -78,13 +78,14 @@ export class FlashcardsService {
         return sampleSize(flashcards, cardCount);
       }
       case Mode.MIXED: {
-        if (!ratio) {
+        if (ratio === undefined) {
           return [];
         }
 
         const newCards = await this.databaseService.flashcard.findMany({
           where: newFilter,
         });
+        if (ratio === 0) return sampleSize(newCards, cardCount);
 
         const reviewedCards = await this.databaseService.flashcard.findMany({
           where: reviewedFilter,

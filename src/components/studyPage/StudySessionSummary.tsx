@@ -13,7 +13,6 @@ import type { UseFormReturn } from "react-hook-form";
 import useDecks from "@/hooks/useDecks";
 import { ModeValueTitleMap } from "@/data/studyPage.constants";
 import { Mode } from "@/types";
-import { isEmpty } from "@/helpers";
 
 interface Props {
   form: UseFormReturn<FormValues>;
@@ -48,12 +47,12 @@ const StudySessionSummary = ({ form }: Props) => {
             <span>{ModeValueTitleMap.get(mode)}</span>
           </div>
           <Separator />
-          {mode === Mode.MIXED && !isEmpty(ratio) && (
+          {mode === Mode.MIXED && ratio !== undefined && (
             <>
               <div className="flex justify-between my-2">
                 <Label>New : Reviewed</Label>
                 <span>
-                  {100 - ratio!}% : {ratio}%
+                  {100 - ratio}% : {ratio}%
                 </span>
               </div>
               <Separator />

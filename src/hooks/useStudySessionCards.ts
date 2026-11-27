@@ -14,14 +14,21 @@ const useStudySessionCards = (studySettings: StudySettings) => {
     (state) => state.initializeTestSession,
   );
   const { data: userDecks } = useDecks();
+  const hasSessionCards = studyCards.length > 0;
   const {
-    data: fetchedCards = [],
+    data: fetchedCards,
+    isError,
     isFetching,
+    isPaused,
     isSuccess,
-  } = useStudyCards({ ...studySettings, enabled: studyCards.length === 0 });
+    refetch,
+  } = useStudyCards({
+    ...studySettings,
+    enabled: Boolean(studySettings.deckId) && !hasSessionCards,
+  });
 
   useEffect(() => {
-    if (studyCards.length > 0 || !isSuccess || fetchedCards.length === 0) {
+    if (hasSessionCards || !isSuccess || !fetchedCards?.length) {
       return;
     }
 
@@ -31,7 +38,7 @@ const useStudySessionCards = (studySettings: StudySettings) => {
       updateStudyCards(fetchedCards);
     }
   }, [
-    studyCards.length,
+    hasSessionCards,
     fetchedCards,
     initializeTestSession,
     isSuccess,
@@ -40,8 +47,12 @@ const useStudySessionCards = (studySettings: StudySettings) => {
   ]);
 
   return {
+    isLoadingSession:
+      !hasSessionCards && (isFetching || (isSuccess && !!fetchedCards?.length)),
+    isSessionLoadError: !hasSessionCards && !isFetching && (isError || isPaused),
     isFetching,
-    sessionCardCount: studyCards.length || fetchedCards.length,
+    retry: refetch,
+    sessionCardCount: studyCards.length || fetchedCards?.length || 0,
     selectedDeckName: userDecks?.find(
       ({ id }) => id === studySettings.deckId,
     )?.name,

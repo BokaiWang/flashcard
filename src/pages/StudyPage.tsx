@@ -12,8 +12,8 @@ import { routes } from "@/routes.constants";
 import useStudySessionStore from "@/store/studySessionStore";
 
 const studyConfigSchema = z.object({
-  selectedDeck: z.string("Please select a deck"),
-  cardCount: z.number(),
+  selectedDeck: z.string().trim().min(1, "Please select a deck."),
+  cardCount: z.number().int().min(1, "Choose at least one card."),
   mode: z.enum(Mode),
   ratio: z.number().optional(),
 });

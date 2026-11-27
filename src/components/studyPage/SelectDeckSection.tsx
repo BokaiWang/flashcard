@@ -39,7 +39,10 @@ const SelectDeckSection = ({ form }: Props) => {
     return userDecks?.filter((deck) => deck.name.includes(keyword), []);
   }, [userDecks, searchKey]);
 
-  const { control } = form;
+  const {
+    control,
+    formState: { errors },
+  } = form;
 
   return (
     <Card>
@@ -53,6 +56,7 @@ const SelectDeckSection = ({ form }: Props) => {
         <CardDescription>
           Choose a deck to customize your session
         </CardDescription>
+        {errors.selectedDeck && <FieldError errors={[errors.selectedDeck]} />}
       </CardHeader>
       <CardContent className="flex">
         {isFetchingUserDecks ? (
@@ -70,10 +74,11 @@ const SelectDeckSection = ({ form }: Props) => {
               <Controller
                 control={control}
                 name="selectedDeck"
-                render={({ field, fieldState }) => {
+                render={({ field }) => {
                   return (
                     <RadioGroup
                       name={field.name}
+                      value={field.value}
                       onValueChange={field.onChange}
                       className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(250px,1fr))]"
                     >
@@ -106,9 +111,6 @@ const SelectDeckSection = ({ form }: Props) => {
                                   </Progress>
                                 </FieldContent>
                               </Field>
-                              {fieldState.invalid && (
-                                <FieldError errors={[fieldState.error]} />
-                              )}
                             </FieldLabel>
                           );
                         },

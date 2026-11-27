@@ -117,6 +117,28 @@ describe('FlashcardsService', () => {
     });
   });
 
+  it('uses only new cards when mixed practice requests zero percent reviewed', async () => {
+    findDeck.mockResolvedValue({ id: 'deck-1' });
+    findMany.mockResolvedValue([{ id: 'new-card' }]);
+
+    await expect(
+      service.findStudyFlashcards({
+        deckId: 'deck-1',
+        userId: 'user-1',
+        cardCount: 2,
+        mode: Mode.MIXED,
+        ratio: 0,
+      }),
+    ).resolves.toEqual([{ id: 'new-card' }]);
+    expect(findMany).toHaveBeenCalledExactlyOnceWith({
+      where: {
+        OR: [{ ownerId: null }, { ownerId: 'user-1' }],
+        decks: { some: { deckId: 'deck-1' } },
+        flashcardProgresses: { none: { userId: 'user-1' } },
+      },
+    });
+  });
+
   it('copies accessible cards into the user library and reports unavailable IDs', async () => {
     const content = {
       word: '猫',
