@@ -1,0 +1,83 @@
+import PageHeader from "@/components/common/PageHeader";
+import SelectDeckSection from "@/components/studyPage/SelectDeckSection";
+import StudyConfigSection from "@/components/studyPage/StudyConfigSection";
+import StudySessionSummary from "@/components/studyPage/StudySessionSummary";
+import { Mode } from "@/types";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm, type SubmitHandler } from "react-hook-form";
+import z from "zod";
+import useStudySettingsStore from "../store/studySettingsStore";
+import { useNavigate } from "react-router";
+import { routes } from "@/routes.constants";
+import useStudySessionStore from "@/store/studySessionStore";
+
+const studyConfigSchema = z.object({
+  selectedDeck: z.string().trim().min(1, "Please select a deck."),
+  cardCount: z.number().int().min(1, "Choose at least one card."),
+  mode: z.enum(Mode),
+  ratio: z.number().optional(),
+});
+
+export type FormValues = z.infer<typeof studyConfigSchema>;
+
+const StudyPage = () => {
+  const navigate = useNavigate();
+  const updateStudySettings = useStudySettingsStore(
+    (state) => state.updateStudySettings,
+  );
+  const resetStudySession = useStudySessionStore(
+    (state) => state.resetStudySession,
+  );
+  const form = useForm<FormValues>({
+    resolver: zodResolver(studyConfigSchema),
+    defaultValues: {
+      selectedDeck: "",
+      cardCount: 10,
+      mode: Mode.NEW,
+      ratio: 70,
+    },
+  });
+
+  const submitHandler: SubmitHandler<FormValues> = ({
+    selectedDeck,
+    cardCount,
+    mode,
+    ratio,
+  }) => {
+    updateStudySettings({
+      deckId: selectedDeck,
+      cardCount,
+      mode,
+      ...(mode === Mode.MIXED ? { ratio } : {}),
+    });
+    resetStudySession();
+    navigate(routes.studySessionPage);
+  };
+
+  return (
+    <>
+      <PageHeader
+        title="Study"
+        japaneseTitle="勉強しましょう"
+        description={
+          <p className="text-muted-foreground">
+            Choose a deck to customize your study session
+          </p>
+        }
+      />
+      <form onSubmit={form.handleSubmit(submitHandler)}>
+        <div className="grid grid-cols-1 items-start gap-4 p-4 md:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)] md:p-6 lg:p-10">
+          <div className="min-w-0 space-y-4">
+            <SelectDeckSection form={form} />
+            <StudyConfigSection form={form} />
+          </div>
+          <div className="min-w-0 md:sticky md:top-20">
+            <StudySessionSummary form={form} />
+          </div>
+        </div>
+      </form>
+    </>
+  );
+};
+
+export default StudyPage;
