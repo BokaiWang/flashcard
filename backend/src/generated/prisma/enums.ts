@@ -9,6 +9,14 @@
 * 🟢 You can import this file directly.
 */
 
+export const AuthSessionMfa = {
+  pending: 'pending',
+  verified: 'verified'
+} as const
+
+export type AuthSessionMfa = (typeof AuthSessionMfa)[keyof typeof AuthSessionMfa]
+
+
 export const LearningState = {
   UNKNOWN: 'UNKNOWN',
   FAMILIAR: 'FAMILIAR',

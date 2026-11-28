@@ -202,6 +202,7 @@ export type UserWhereInput = {
   learningProgress?: Prisma.FlashcardProgressListRelationFilter
   flashcards?: Prisma.FlashcardListRelationFilter
   studyActivities?: Prisma.StudyActivityListRelationFilter
+  authSessions?: Prisma.AuthSessionListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -216,6 +217,7 @@ export type UserOrderByWithRelationInput = {
   learningProgress?: Prisma.FlashcardProgressOrderByRelationAggregateInput
   flashcards?: Prisma.FlashcardOrderByRelationAggregateInput
   studyActivities?: Prisma.StudyActivityOrderByRelationAggregateInput
+  authSessions?: Prisma.AuthSessionOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -233,6 +235,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   learningProgress?: Prisma.FlashcardProgressListRelationFilter
   flashcards?: Prisma.FlashcardListRelationFilter
   studyActivities?: Prisma.StudyActivityListRelationFilter
+  authSessions?: Prisma.AuthSessionListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -273,6 +276,7 @@ export type UserCreateInput = {
   learningProgress?: Prisma.FlashcardProgressCreateNestedManyWithoutUserInput
   flashcards?: Prisma.FlashcardCreateNestedManyWithoutOwnerInput
   studyActivities?: Prisma.StudyActivityCreateNestedManyWithoutUserInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -287,6 +291,7 @@ export type UserUncheckedCreateInput = {
   learningProgress?: Prisma.FlashcardProgressUncheckedCreateNestedManyWithoutUserInput
   flashcards?: Prisma.FlashcardUncheckedCreateNestedManyWithoutOwnerInput
   studyActivities?: Prisma.StudyActivityUncheckedCreateNestedManyWithoutUserInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -301,6 +306,7 @@ export type UserUpdateInput = {
   learningProgress?: Prisma.FlashcardProgressUpdateManyWithoutUserNestedInput
   flashcards?: Prisma.FlashcardUpdateManyWithoutOwnerNestedInput
   studyActivities?: Prisma.StudyActivityUpdateManyWithoutUserNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -315,6 +321,7 @@ export type UserUncheckedUpdateInput = {
   learningProgress?: Prisma.FlashcardProgressUncheckedUpdateManyWithoutUserNestedInput
   flashcards?: Prisma.FlashcardUncheckedUpdateManyWithoutOwnerNestedInput
   studyActivities?: Prisma.StudyActivityUncheckedUpdateManyWithoutUserNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -377,14 +384,14 @@ export type UserMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type UserNullableScalarRelationFilter = {
-  is?: Prisma.UserWhereInput | null
-  isNot?: Prisma.UserWhereInput | null
-}
-
 export type UserScalarRelationFilter = {
   is?: Prisma.UserWhereInput
   isNot?: Prisma.UserWhereInput
+}
+
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -397,6 +404,20 @@ export type NullableStringFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type UserCreateNestedOneWithoutAuthSessionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuthSessionsInput, Prisma.UserUncheckedCreateWithoutAuthSessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuthSessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAuthSessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuthSessionsInput, Prisma.UserUncheckedCreateWithoutAuthSessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuthSessionsInput
+  upsert?: Prisma.UserUpsertWithoutAuthSessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuthSessionsInput, Prisma.UserUpdateWithoutAuthSessionsInput>, Prisma.UserUncheckedUpdateWithoutAuthSessionsInput>
 }
 
 export type UserCreateNestedOneWithoutDecksInput = {
@@ -459,6 +480,78 @@ export type UserUpdateOneRequiredWithoutStudyActivitiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStudyActivitiesInput, Prisma.UserUpdateWithoutStudyActivitiesInput>, Prisma.UserUncheckedUpdateWithoutStudyActivitiesInput>
 }
 
+export type UserCreateWithoutAuthSessionsInput = {
+  id?: string
+  email: string
+  firstName: string
+  lastName: string
+  password?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  decks?: Prisma.DeckCreateNestedManyWithoutUserInput
+  learningProgress?: Prisma.FlashcardProgressCreateNestedManyWithoutUserInput
+  flashcards?: Prisma.FlashcardCreateNestedManyWithoutOwnerInput
+  studyActivities?: Prisma.StudyActivityCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAuthSessionsInput = {
+  id?: string
+  email: string
+  firstName: string
+  lastName: string
+  password?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  decks?: Prisma.DeckUncheckedCreateNestedManyWithoutUserInput
+  learningProgress?: Prisma.FlashcardProgressUncheckedCreateNestedManyWithoutUserInput
+  flashcards?: Prisma.FlashcardUncheckedCreateNestedManyWithoutOwnerInput
+  studyActivities?: Prisma.StudyActivityUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAuthSessionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuthSessionsInput, Prisma.UserUncheckedCreateWithoutAuthSessionsInput>
+}
+
+export type UserUpsertWithoutAuthSessionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAuthSessionsInput, Prisma.UserUncheckedUpdateWithoutAuthSessionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuthSessionsInput, Prisma.UserUncheckedCreateWithoutAuthSessionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAuthSessionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAuthSessionsInput, Prisma.UserUncheckedUpdateWithoutAuthSessionsInput>
+}
+
+export type UserUpdateWithoutAuthSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  decks?: Prisma.DeckUpdateManyWithoutUserNestedInput
+  learningProgress?: Prisma.FlashcardProgressUpdateManyWithoutUserNestedInput
+  flashcards?: Prisma.FlashcardUpdateManyWithoutOwnerNestedInput
+  studyActivities?: Prisma.StudyActivityUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAuthSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  decks?: Prisma.DeckUncheckedUpdateManyWithoutUserNestedInput
+  learningProgress?: Prisma.FlashcardProgressUncheckedUpdateManyWithoutUserNestedInput
+  flashcards?: Prisma.FlashcardUncheckedUpdateManyWithoutOwnerNestedInput
+  studyActivities?: Prisma.StudyActivityUncheckedUpdateManyWithoutUserNestedInput
+}
+
 export type UserCreateWithoutDecksInput = {
   id?: string
   email: string
@@ -470,6 +563,7 @@ export type UserCreateWithoutDecksInput = {
   learningProgress?: Prisma.FlashcardProgressCreateNestedManyWithoutUserInput
   flashcards?: Prisma.FlashcardCreateNestedManyWithoutOwnerInput
   studyActivities?: Prisma.StudyActivityCreateNestedManyWithoutUserInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutDecksInput = {
@@ -483,6 +577,7 @@ export type UserUncheckedCreateWithoutDecksInput = {
   learningProgress?: Prisma.FlashcardProgressUncheckedCreateNestedManyWithoutUserInput
   flashcards?: Prisma.FlashcardUncheckedCreateNestedManyWithoutOwnerInput
   studyActivities?: Prisma.StudyActivityUncheckedCreateNestedManyWithoutUserInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutDecksInput = {
@@ -512,6 +607,7 @@ export type UserUpdateWithoutDecksInput = {
   learningProgress?: Prisma.FlashcardProgressUpdateManyWithoutUserNestedInput
   flashcards?: Prisma.FlashcardUpdateManyWithoutOwnerNestedInput
   studyActivities?: Prisma.StudyActivityUpdateManyWithoutUserNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDecksInput = {
@@ -525,6 +621,7 @@ export type UserUncheckedUpdateWithoutDecksInput = {
   learningProgress?: Prisma.FlashcardProgressUncheckedUpdateManyWithoutUserNestedInput
   flashcards?: Prisma.FlashcardUncheckedUpdateManyWithoutOwnerNestedInput
   studyActivities?: Prisma.StudyActivityUncheckedUpdateManyWithoutUserNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutFlashcardsInput = {
@@ -538,6 +635,7 @@ export type UserCreateWithoutFlashcardsInput = {
   decks?: Prisma.DeckCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.FlashcardProgressCreateNestedManyWithoutUserInput
   studyActivities?: Prisma.StudyActivityCreateNestedManyWithoutUserInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutFlashcardsInput = {
@@ -551,6 +649,7 @@ export type UserUncheckedCreateWithoutFlashcardsInput = {
   decks?: Prisma.DeckUncheckedCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.FlashcardProgressUncheckedCreateNestedManyWithoutUserInput
   studyActivities?: Prisma.StudyActivityUncheckedCreateNestedManyWithoutUserInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutFlashcardsInput = {
@@ -580,6 +679,7 @@ export type UserUpdateWithoutFlashcardsInput = {
   decks?: Prisma.DeckUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.FlashcardProgressUpdateManyWithoutUserNestedInput
   studyActivities?: Prisma.StudyActivityUpdateManyWithoutUserNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFlashcardsInput = {
@@ -593,6 +693,7 @@ export type UserUncheckedUpdateWithoutFlashcardsInput = {
   decks?: Prisma.DeckUncheckedUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.FlashcardProgressUncheckedUpdateManyWithoutUserNestedInput
   studyActivities?: Prisma.StudyActivityUncheckedUpdateManyWithoutUserNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutLearningProgressInput = {
@@ -606,6 +707,7 @@ export type UserCreateWithoutLearningProgressInput = {
   decks?: Prisma.DeckCreateNestedManyWithoutUserInput
   flashcards?: Prisma.FlashcardCreateNestedManyWithoutOwnerInput
   studyActivities?: Prisma.StudyActivityCreateNestedManyWithoutUserInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutLearningProgressInput = {
@@ -619,6 +721,7 @@ export type UserUncheckedCreateWithoutLearningProgressInput = {
   decks?: Prisma.DeckUncheckedCreateNestedManyWithoutUserInput
   flashcards?: Prisma.FlashcardUncheckedCreateNestedManyWithoutOwnerInput
   studyActivities?: Prisma.StudyActivityUncheckedCreateNestedManyWithoutUserInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutLearningProgressInput = {
@@ -648,6 +751,7 @@ export type UserUpdateWithoutLearningProgressInput = {
   decks?: Prisma.DeckUpdateManyWithoutUserNestedInput
   flashcards?: Prisma.FlashcardUpdateManyWithoutOwnerNestedInput
   studyActivities?: Prisma.StudyActivityUpdateManyWithoutUserNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLearningProgressInput = {
@@ -661,6 +765,7 @@ export type UserUncheckedUpdateWithoutLearningProgressInput = {
   decks?: Prisma.DeckUncheckedUpdateManyWithoutUserNestedInput
   flashcards?: Prisma.FlashcardUncheckedUpdateManyWithoutOwnerNestedInput
   studyActivities?: Prisma.StudyActivityUncheckedUpdateManyWithoutUserNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutStudyActivitiesInput = {
@@ -674,6 +779,7 @@ export type UserCreateWithoutStudyActivitiesInput = {
   decks?: Prisma.DeckCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.FlashcardProgressCreateNestedManyWithoutUserInput
   flashcards?: Prisma.FlashcardCreateNestedManyWithoutOwnerInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutStudyActivitiesInput = {
@@ -687,6 +793,7 @@ export type UserUncheckedCreateWithoutStudyActivitiesInput = {
   decks?: Prisma.DeckUncheckedCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.FlashcardProgressUncheckedCreateNestedManyWithoutUserInput
   flashcards?: Prisma.FlashcardUncheckedCreateNestedManyWithoutOwnerInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutStudyActivitiesInput = {
@@ -716,6 +823,7 @@ export type UserUpdateWithoutStudyActivitiesInput = {
   decks?: Prisma.DeckUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.FlashcardProgressUpdateManyWithoutUserNestedInput
   flashcards?: Prisma.FlashcardUpdateManyWithoutOwnerNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStudyActivitiesInput = {
@@ -729,6 +837,7 @@ export type UserUncheckedUpdateWithoutStudyActivitiesInput = {
   decks?: Prisma.DeckUncheckedUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.FlashcardProgressUncheckedUpdateManyWithoutUserNestedInput
   flashcards?: Prisma.FlashcardUncheckedUpdateManyWithoutOwnerNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -741,6 +850,7 @@ export type UserCountOutputType = {
   learningProgress: number
   flashcards: number
   studyActivities: number
+  authSessions: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -748,6 +858,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   learningProgress?: boolean | UserCountOutputTypeCountLearningProgressArgs
   flashcards?: boolean | UserCountOutputTypeCountFlashcardsArgs
   studyActivities?: boolean | UserCountOutputTypeCountStudyActivitiesArgs
+  authSessions?: boolean | UserCountOutputTypeCountAuthSessionsArgs
 }
 
 /**
@@ -788,6 +899,13 @@ export type UserCountOutputTypeCountStudyActivitiesArgs<ExtArgs extends runtime.
   where?: Prisma.StudyActivityWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAuthSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AuthSessionWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -801,6 +919,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   learningProgress?: boolean | Prisma.User$learningProgressArgs<ExtArgs>
   flashcards?: boolean | Prisma.User$flashcardsArgs<ExtArgs>
   studyActivities?: boolean | Prisma.User$studyActivitiesArgs<ExtArgs>
+  authSessions?: boolean | Prisma.User$authSessionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -840,6 +959,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   learningProgress?: boolean | Prisma.User$learningProgressArgs<ExtArgs>
   flashcards?: boolean | Prisma.User$flashcardsArgs<ExtArgs>
   studyActivities?: boolean | Prisma.User$studyActivitiesArgs<ExtArgs>
+  authSessions?: boolean | Prisma.User$authSessionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -852,6 +972,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     learningProgress: Prisma.$FlashcardProgressPayload<ExtArgs>[]
     flashcards: Prisma.$FlashcardPayload<ExtArgs>[]
     studyActivities: Prisma.$StudyActivityPayload<ExtArgs>[]
+    authSessions: Prisma.$AuthSessionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1259,6 +1380,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   learningProgress<T extends Prisma.User$learningProgressArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$learningProgressArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FlashcardProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   flashcards<T extends Prisma.User$flashcardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$flashcardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FlashcardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   studyActivities<T extends Prisma.User$studyActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$studyActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudyActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  authSessions<T extends Prisma.User$authSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$authSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1781,6 +1903,30 @@ export type User$studyActivitiesArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.StudyActivityScalarFieldEnum | Prisma.StudyActivityScalarFieldEnum[]
+}
+
+/**
+ * User.authSessions
+ */
+export type User$authSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AuthSession
+   */
+  select?: Prisma.AuthSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AuthSession
+   */
+  omit?: Prisma.AuthSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AuthSessionInclude<ExtArgs> | null
+  where?: Prisma.AuthSessionWhereInput
+  orderBy?: Prisma.AuthSessionOrderByWithRelationInput | Prisma.AuthSessionOrderByWithRelationInput[]
+  cursor?: Prisma.AuthSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AuthSessionScalarFieldEnum | Prisma.AuthSessionScalarFieldEnum[]
 }
 
 /**

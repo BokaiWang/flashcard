@@ -25,6 +25,27 @@ model User {
   learningProgress FlashcardProgress[]
   flashcards       Flashcard[]
   studyActivities  StudyActivity[]
+  authSessions     AuthSession[]
+}
+
+model AuthSession {
+  id           String          @id
+  userId       String
+  createdAt    DateTime
+  expiresAt    DateTime
+  lastActiveAt DateTime
+  mfa          AuthSessionMfa?
+  metadata     Json?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+enum AuthSessionMfa {
+  pending
+  verified
 }
 
 model Deck {

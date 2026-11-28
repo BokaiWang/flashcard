@@ -8,6 +8,13 @@
 
 Copy `.env.example` and `backend/.env.example` to their respective `.env` files for local overrides. Keep backend secrets out of frontend variables. Rebuild the frontend when `VITE_API_BASE_URL` changes.
 
+The backend stores sign-in sessions in PostgreSQL. From `backend/`, generate the Prisma client and apply migrations before starting the backend. Use the target environment's `DATABASE_URL`.
+
+```sh
+bun --bun run prisma generate --config prisma7.config.ts
+bun --bun run prisma migrate deploy --config prisma7.config.ts
+```
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
