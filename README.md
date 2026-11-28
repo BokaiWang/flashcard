@@ -1,4 +1,18 @@
-# React + TypeScript + Vite
+# Flashcard
+
+The Vite app lives in `frontend/` and the NestJS API in `backend/`. Both are Bun workspaces and share the root `bun.lock`.
+
+## Local development
+
+Use Node.js 24 (24.15 or newer) and Bun 1.4.2. Run these commands from the repository root after configuring the local environment variables below.
+
+```sh
+bun install --frozen-lockfile
+bun run --cwd backend db:generate
+bun run dev:all
+```
+
+Use `bun run dev` for the frontend alone, `bun run dev:backend` for the API alone, and `bun run build:all` to build both apps. Run backend commands from the root with `bun run --cwd backend`, such as `bun run --cwd backend test`.
 
 ## API and deployment settings
 
@@ -6,83 +20,13 @@
 - Backend: set `FRONTEND_ORIGINS` to the exact frontend origin, or a comma-separated list (for example, `https://app.example.com,https://staging.example.com`). This list controls both credentialed CORS and trusted session origins. It is required when `NODE_ENV=production` and defaults to `http://localhost:5173` otherwise.
 - Session cookies: use HTTPS in deployment and either serve both apps from one origin or use same-site domains such as `app.example.com` and `api.example.com`. CORS configuration alone does not make cookies work across unrelated sites.
 
-Copy `.env.example` and `backend/.env.example` to their respective `.env` files for local overrides. Keep backend secrets out of frontend variables. Rebuild the frontend when `VITE_API_BASE_URL` changes.
+Copy `frontend/.env.example` to `frontend/.env` and `backend/.env.example` to `backend/.env` for local overrides. Keep backend secrets out of frontend variables. Rebuild the frontend when `VITE_API_BASE_URL` changes.
 
-The backend stores sign-in sessions in PostgreSQL. From `backend/`, generate the Prisma client and apply migrations before starting the backend. Use the target environment's `DATABASE_URL`.
+For separate Vercel projects, set the frontend project's Root Directory to `frontend` and the backend project's Root Directory to `backend`. Vercel detects Bun from the root `bun.lock`. Remove the Yarn-specific `ENABLE_EXPERIMENTAL_COREPACK` setting and any Yarn install or build command overrides. The frontend project uses `bun run build` and `dist`, both relative to `frontend/`. Its SPA routing is in `frontend/vercel.json`.
+
+The backend stores sign-in sessions in PostgreSQL. Generate the Prisma client and apply migrations before starting the backend. Set `DATABASE_URL` for the target environment before running migrations.
 
 ```sh
-bun --bun run prisma generate --config prisma7.config.ts
-bun --bun run prisma migrate deploy --config prisma7.config.ts
-```
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+bun run --cwd backend db:generate
+bun run --cwd backend db:migrate:deploy
 ```

@@ -27,34 +27,40 @@
 
 ## Project setup
 
+Install dependencies from the repository root. The backend uses the shared Bun workspace lockfile.
+
 ```bash
-$ bun install
+bun install --frozen-lockfile
+bun run --cwd backend db:generate
 ```
 
 ## Compile and run the project
 
+From `backend/`, run:
+
 ```bash
 # development
-$ bun run start
+bun run start
 
 # watch mode
-$ bun run start:dev
+bun run start:dev
 
 # production mode
-$ bun run start:prod
+bun run build
+bun run start:prod
 ```
 
 ## Run tests
 
 ```bash
 # unit tests
-$ bun run test
+bun run test
 
 # e2e tests
-$ bun run test:e2e
+bun run test:e2e
 
 # test coverage
-$ bun run test:cov
+bun run test:cov
 ```
 
 ## Deployment
@@ -88,7 +94,7 @@ In production applications, observability is essential for understanding how you
 To add it to this project:
 
 ```bash
-$ bun install @nestjs/observe
+$ bun add @nestjs/observe
 ```
 
 Then follow the [setup guide](https://docs.nestjs.com/observability/overview) - it takes a single import and an app key.
