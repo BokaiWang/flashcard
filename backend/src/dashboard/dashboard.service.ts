@@ -137,6 +137,7 @@ export class DashboardService {
                 flashcards: {
                   where: {
                     flashcard: {
+                      OR: [{ ownerId: null }, { ownerId: userId }],
                       flashcardProgresses: {
                         some: {
                           userId,

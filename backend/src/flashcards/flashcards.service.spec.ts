@@ -91,6 +91,59 @@ describe('FlashcardsService', () => {
     },
   );
 
+  it('selects due cards for the current user and deck up to the requested count', async () => {
+    findDeck.mockResolvedValue({ id: 'deck-1' });
+    findMany.mockResolvedValue([{ id: 'card-1' }, { id: 'card-2' }]);
+    const before = Date.now();
+
+    const cards = await service.findStudyFlashcards({
+      deckId: 'deck-1',
+      userId: 'user-1',
+      cardCount: 1,
+      mode: Mode.REVIEW,
+      dueOnly: true,
+    });
+
+    expect(cards).toHaveLength(1);
+    expect(findMany).toHaveBeenCalledExactlyOnceWith({
+      where: {
+        OR: [{ ownerId: null }, { ownerId: 'user-1' }],
+        decks: { some: { deckId: 'deck-1' } },
+        flashcardProgresses: {
+          some: { userId: 'user-1', nextReviewAt: { lte: expect.any(Date) } },
+        },
+      },
+    });
+    const cutoff =
+      findMany.mock.calls[0][0].where.flashcardProgresses.some.nextReviewAt.lte;
+    expect(cutoff.getTime()).toBeGreaterThanOrEqual(before);
+    expect(cutoff.getTime()).toBeLessThanOrEqual(Date.now());
+  });
+
+  it.each([undefined, false])(
+    'keeps all previously studied cards eligible for Review with dueOnly=%s',
+    async (dueOnly) => {
+      findDeck.mockResolvedValue({ id: 'deck-1' });
+      findMany.mockResolvedValue([{ id: 'card-1' }]);
+
+      await service.findStudyFlashcards({
+        deckId: 'deck-1',
+        userId: 'user-1',
+        cardCount: 1,
+        mode: Mode.REVIEW,
+        dueOnly,
+      });
+
+      expect(findMany).toHaveBeenCalledExactlyOnceWith({
+        where: {
+          OR: [{ ownerId: null }, { ownerId: 'user-1' }],
+          decks: { some: { deckId: 'deck-1' } },
+          flashcardProgresses: { some: { userId: 'user-1' } },
+        },
+      });
+    },
+  );
+
   it('checks deck and card visibility when loading a study session', async () => {
     findDeck.mockResolvedValue({ id: 'deck-1' });
     findMany.mockResolvedValue([{ id: 'card-1' }]);

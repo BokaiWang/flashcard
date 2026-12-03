@@ -14,12 +14,14 @@ export class FlashcardsService {
     cardCount,
     mode,
     ratio,
+    dueOnly,
   }: {
     deckId: string;
     userId?: string;
     cardCount: number;
     mode: Mode;
     ratio?: number;
+    dueOnly?: boolean;
   }) {
     const accessibleOwner = [
       { ownerId: null },
@@ -72,8 +74,17 @@ export class FlashcardsService {
       }
       case Mode.REVIEW:
       case Mode.TEST: {
+        const reviewFilter =
+          mode === Mode.REVIEW && dueOnly
+            ? {
+                ...deckFilter,
+                flashcardProgresses: {
+                  some: { userId, nextReviewAt: { lte: new Date() } },
+                },
+              }
+            : reviewedFilter;
         const flashcards = await this.databaseService.flashcard.findMany({
-          where: reviewedFilter,
+          where: reviewFilter,
         });
         return sampleSize(flashcards, cardCount);
       }

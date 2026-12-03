@@ -1,4 +1,5 @@
 import {
+  IsBoolean,
   IsEnum,
   IsInt,
   IsNotEmpty,
@@ -7,7 +8,7 @@ import {
   Max,
   Min,
 } from 'class-validator';
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import { Mode } from '../../types.js';
 
 export class FindFlashcardsDto {
@@ -22,6 +23,15 @@ export class FindFlashcardsDto {
 
   @IsEnum(Mode)
   mode: Mode;
+
+  @Transform(({ value }) => {
+    if (value === 'true') return true;
+    if (value === 'false') return false;
+    return value;
+  })
+  @IsOptional()
+  @IsBoolean()
+  dueOnly?: boolean;
 
   @Type(() => Number)
   @IsOptional()
