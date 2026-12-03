@@ -1,4 +1,5 @@
 import PageHeader from "@/components/common/PageHeader";
+import ContentContainer from "@/components/ContentContainer";
 import Dashboard from "@/components/homePage/Dashboard";
 
 const HomePage = () => {
@@ -13,7 +14,9 @@ const HomePage = () => {
           </p>
         }
       />
-      <Dashboard />
+      <ContentContainer className="flex flex-col-reverse gap-3 md:flex-row">
+        <Dashboard />
+      </ContentContainer>
     </>
   );
 };

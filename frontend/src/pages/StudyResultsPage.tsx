@@ -1,4 +1,5 @@
 import PageHeader from "@/components/common/PageHeader";
+import ContentContainer from "@/components/ContentContainer";
 import LearningBreakdown from "@/components/studyResultPage/LearningBreakdown";
 import SessionStats from "@/components/studyResultPage/SessionStats";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -41,27 +42,32 @@ const StudyResultsPage = () => {
           </div>
         }
       />
-      <div className="p-6">
-        <SessionStats />
-      </div>
-      <div className="p-6">
-        <LearningBreakdown />
-      </div>
-      <div className="px-10 md:px-40 flex justify-center gap-5">
-        <Button
-          onClick={onStudyAgain}
-          variant={"outline"}
-          className={"flex-1 h-12"}
-        >
-          Study again
-        </Button>
-        <Link
-          to={routes.studyPage}
-          className={cn(buttonVariants({ variant: "default" }), "flex-1 h-12")}
-        >
-          Back to Study Settings
-        </Link>
-      </div>
+      <ContentContainer>
+        <div className="p-6">
+          <SessionStats />
+        </div>
+        <div className="p-6">
+          <LearningBreakdown />
+        </div>
+        <div className="px-10 md:px-40 flex justify-center gap-5">
+          <Button
+            onClick={onStudyAgain}
+            variant={"outline"}
+            className={"flex-1 h-12"}
+          >
+            Study again
+          </Button>
+          <Link
+            to={routes.studyPage}
+            className={cn(
+              buttonVariants({ variant: "default" }),
+              "flex-1 h-12",
+            )}
+          >
+            Back to Study Settings
+          </Link>
+        </div>
+      </ContentContainer>
     </>
   );
 };

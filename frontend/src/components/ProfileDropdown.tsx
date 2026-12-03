@@ -66,10 +66,10 @@ const ProfileDropdown = () => {
           <DropdownMenuGroup>
             {user ? (
               <DropdownMenuItem
-                onClick={() => navigate("/")}
+                onClick={() => navigate(routes.accountSettingsPage)}
                 className={"justify-center"}
               >
-                My Profile
+                Account settings
               </DropdownMenuItem>
             ) : (
               <div className="flex flex-col items-center gap-3 p-3">

@@ -1,4 +1,5 @@
 import PageHeader from "@/components/common/PageHeader";
+import ContentContainer from "@/components/ContentContainer";
 import DeckList from "@/components/decksPage/DeckList";
 
 const DecksPage = () => {
@@ -12,9 +13,9 @@ const DecksPage = () => {
           </p>
         }
       />
-      <div className="p-4 md:p-6 lg:p-10">
+      <ContentContainer>
         <DeckList />
-      </div>
+      </ContentContainer>
     </>
   );
 };

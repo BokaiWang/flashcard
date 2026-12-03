@@ -9,7 +9,7 @@ const Dashboard = () => {
   const { data: dashboard, isFetching } = useDashboard();
 
   return (
-    <div className="flex flex-col-reverse gap-3 p-4 md:flex-row md:p-6 lg:p-10">
+    <>
       <div className="flex flex-col gap-3 flex-1">
         {isFetching ? (
           <Spinner />
@@ -28,7 +28,7 @@ const Dashboard = () => {
           <DeckCard recentDecks={dashboard?.recentDecks} />
         )}
       </div>
-    </div>
+    </>
   );
 };
 

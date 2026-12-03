@@ -17,6 +17,7 @@ import DeckDetailsPage from "./pages/DeckDetailsPage";
 import CardsPage from "./pages/CardsPage";
 import StudySessionPage from "./pages/StudySessionPage";
 import StudyResultsPage from "./pages/StudyResultsPage";
+import AccountSettingsPage from "./pages/AccountSettingsPage";
 
 const queryClient = new QueryClient();
 
@@ -85,6 +86,10 @@ function App() {
             <Route
               path={removeRoutePrefixForwardSlash(routes.cardsPage)}
               element={<CardsPage />}
+            />
+            <Route
+              path={routes.accountSettingsPage}
+              element={<AccountSettingsPage />}
             />
           </Route>
         </Routes>

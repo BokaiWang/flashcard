@@ -10,4 +10,5 @@ export const routes = {
   progressPage: "/progress",
   decksPage: "/decks",
   cardsPage: "/cards",
+  accountSettingsPage: "/settings",
 };

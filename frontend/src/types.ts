@@ -149,3 +149,8 @@ export type BulkAction = {
   icon: LucideIcon;
   onClick: () => void;
 };
+
+export type AccountProfile = Pick<
+  User,
+  "id" | "firstName" | "lastName" | "email"
+>;

@@ -11,6 +11,7 @@ import { updateDeck } from "@/apiServices/deck.apiServices";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Pencil } from "lucide-react";
 import { Link, useParams } from "react-router";
+import ContentContainer from "@/components/ContentContainer";
 
 const DeckDetailsPage = () => {
   const { deckId = "" } = useParams();
@@ -84,9 +85,9 @@ const DeckDetailsPage = () => {
             description={<DeckDetailsHeaderDescription deck={deck} />}
             actions={<DeckDetailsHeaderActions deck={deck} />}
           />
-          <div className="p-4 md:p-6 lg:p-10">
+          <ContentContainer>
             <DeckDetailsContent deck={deck} />
-          </div>
+          </ContentContainer>
         </>
       )}
     </>

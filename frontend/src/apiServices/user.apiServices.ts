@@ -1,4 +1,4 @@
-import type { User } from "@/types";
+import type { AccountProfile, User } from "@/types";
 import axiosInstance from "./apiInstance";
 
 export const signUp = async (user: Omit<User, "id">) => {
@@ -26,7 +26,21 @@ export const signOut = async () => {
 };
 
 export const getCurrentUser = async () => {
-  const response = await axiosInstance.get("/users/current-user");
+  const response = await axiosInstance.get<AccountProfile | null>(
+    "/users/current-user",
+  );
+
+  return response.data;
+};
+
+export const updateAccountProfile = async (
+  userId: string,
+  profile: Omit<AccountProfile, "id">,
+) => {
+  const response = await axiosInstance.patch<AccountProfile>(
+    `/users/${userId}`,
+    profile,
+  );
 
   return response.data;
 };

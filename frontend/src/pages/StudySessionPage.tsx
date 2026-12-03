@@ -18,6 +18,7 @@ import useStudySessionStore from "@/store/studySessionStore";
 import useStudySettingsStore from "@/store/studySettingsStore";
 import { Mode } from "@/types";
 import { useNavigate } from "react-router";
+import ContentContainer from "@/components/ContentContainer";
 
 const StudySessionPage = () => {
   const navigate = useNavigate();
@@ -81,7 +82,7 @@ const StudySessionPage = () => {
           onClick: leaveSession,
         }}
       />
-      <div className="p-6">
+      <ContentContainer>
         {sessionIssue ? (
           <Card className="mx-auto max-w-xl">
             <CardHeader role={canRetry ? "alert" : "status"}>
@@ -119,7 +120,7 @@ const StudySessionPage = () => {
             cardCount={sessionCardCount}
           />
         )}
-      </div>
+      </ContentContainer>
     </>
   );
 };

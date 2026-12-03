@@ -1,6 +1,7 @@
 import PageHeader from "@/components/common/PageHeader";
 import CardList from "@/components/cardsPage/CardList";
 import useFlashcards from "@/hooks/useFlashcards";
+import ContentContainer from "@/components/ContentContainer";
 
 const CardsPage = () => {
   const { data: flashcards = [], isError, isPending } = useFlashcards();
@@ -15,13 +16,13 @@ const CardsPage = () => {
           </p>
         }
       />
-      <div className="p-4 md:p-6 lg:p-10">
+      <ContentContainer>
         <CardList
           flashcards={flashcards}
           isError={isError}
           isPending={isPending}
         />
-      </div>
+      </ContentContainer>
     </>
   );
 };

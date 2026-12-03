@@ -10,6 +10,7 @@ import useStudySettingsStore from "../store/studySettingsStore";
 import { useNavigate } from "react-router";
 import { routes } from "@/routes.constants";
 import useStudySessionStore from "@/store/studySessionStore";
+import ContentContainer from "@/components/ContentContainer";
 
 const studyConfigSchema = z.object({
   selectedDeck: z.string().trim().min(1, "Please select a deck."),
@@ -66,7 +67,7 @@ const StudyPage = () => {
         }
       />
       <form onSubmit={form.handleSubmit(submitHandler)}>
-        <div className="grid grid-cols-1 items-start gap-4 p-4 md:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)] md:p-6 lg:p-10">
+        <ContentContainer className="grid grid-cols-1 items-start gap-4 md:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
           <div className="min-w-0 space-y-4">
             <SelectDeckSection form={form} />
             <StudyConfigSection form={form} />
@@ -74,7 +75,7 @@ const StudyPage = () => {
           <div className="min-w-0 md:sticky md:top-20">
             <StudySessionSummary form={form} />
           </div>
-        </div>
+        </ContentContainer>
       </form>
     </>
   );
