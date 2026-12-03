@@ -49,9 +49,9 @@ describe('FlashcardsService', () => {
     },
   );
 
-  it.each([Mode.NEW, Mode.MIXED])(
-    'lets guests start %s sessions with system cards and no saved progress',
-    async (mode) => {
+  it(
+    'lets guests start New sessions with system cards and no saved progress',
+    async () => {
       findDeck.mockResolvedValue({ id: 'system-deck' });
       findMany.mockResolvedValue([{ id: 'system-card' }]);
 
@@ -59,7 +59,7 @@ describe('FlashcardsService', () => {
         service.findStudyFlashcards({
           deckId: 'system-deck',
           cardCount: 1,
-          mode,
+          mode: Mode.NEW,
         }),
       ).resolves.toEqual([{ id: 'system-card' }]);
       expect(findDeck).toHaveBeenCalledWith({
@@ -75,7 +75,7 @@ describe('FlashcardsService', () => {
     },
   );
 
-  it.each([Mode.REVIEW, Mode.TEST])(
+  it.each([Mode.REVIEW, Mode.MIXED, Mode.TEST])(
     'does not query saved progress for guest %s sessions',
     async (mode) => {
       findDeck.mockResolvedValue({ id: 'system-deck' });

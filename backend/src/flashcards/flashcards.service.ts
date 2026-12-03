@@ -41,7 +41,7 @@ export class FlashcardsService {
     };
 
     if (userId === undefined) {
-      if (mode !== Mode.NEW && mode !== Mode.MIXED) return [];
+      if (mode !== Mode.NEW) return [];
 
       const flashcards = await this.databaseService.flashcard.findMany({
         where: deckFilter,
