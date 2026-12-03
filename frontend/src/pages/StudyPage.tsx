@@ -5,26 +5,20 @@ import StudySessionSummary from "@/components/studyPage/StudySessionSummary";
 import { Mode } from "@/types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type SubmitHandler } from "react-hook-form";
-import z from "zod";
 import useStudySettingsStore from "../store/studySettingsStore";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { routes } from "@/routes.constants";
 import useStudySessionStore from "@/store/studySessionStore";
 import ContentContainer from "@/components/ContentContainer";
 import { studyModeRequiresAccount } from "@/data/studyPage.helpers";
 import useCurrentUser from "@/hooks/useCurrentUser";
-
-const studyConfigSchema = z.object({
-  selectedDeck: z.string().trim().min(1, "Please select a deck."),
-  cardCount: z.number().int().min(1, "Choose at least one card."),
-  mode: z.enum(Mode),
-  ratio: z.number().optional(),
-});
-
-export type FormValues = z.infer<typeof studyConfigSchema>;
+import { studyConfigSchema, type FormValues } from "@/data/studyPage.constants";
 
 const StudyPage = () => {
   const navigate = useNavigate();
+  const { search } = useLocation();
+  const searchParams = new URLSearchParams(search);
+
   const { data: user, isPending: isCheckingAccount } = useCurrentUser();
   const hasAccount = Boolean(user);
   const updateStudySettings = useStudySettingsStore(
@@ -36,7 +30,7 @@ const StudyPage = () => {
   const form = useForm<FormValues>({
     resolver: zodResolver(studyConfigSchema),
     defaultValues: {
-      selectedDeck: "",
+      selectedDeck: searchParams.get("deck") ?? "",
       cardCount: 10,
       mode: Mode.NEW,
       ratio: 70,

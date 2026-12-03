@@ -58,7 +58,7 @@ const DeckCard = ({ recentDecks }: Props) => {
                   <Link
                     to={{
                       pathname: routes.studyPage,
-                      search: createSearchParams({ deck: "deckId" }).toString(),
+                      search: createSearchParams({ deck: deckId }).toString(),
                     }}
                     className={buttonVariants({ variant: "default" })}
                   >

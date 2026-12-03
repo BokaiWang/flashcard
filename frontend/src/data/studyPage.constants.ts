@@ -1,4 +1,5 @@
 import { Mode } from "@/types";
+import z from "zod";
 
 export const WordOptions = [
   {
@@ -59,3 +60,12 @@ export const StudyModes = [
 
 export const choiceLabels = ["A", "B", "C", "D"];
 export const choiceCount = choiceLabels.length;
+
+export const studyConfigSchema = z.object({
+  selectedDeck: z.string().trim().min(1, "Please select a deck."),
+  cardCount: z.number().int().min(1, "Choose at least one card."),
+  mode: z.enum(Mode),
+  ratio: z.number().optional(),
+});
+
+export type FormValues = z.infer<typeof studyConfigSchema>;
