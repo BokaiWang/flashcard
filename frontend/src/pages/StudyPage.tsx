@@ -11,6 +11,8 @@ import { useNavigate } from "react-router";
 import { routes } from "@/routes.constants";
 import useStudySessionStore from "@/store/studySessionStore";
 import ContentContainer from "@/components/ContentContainer";
+import { studyModeRequiresAccount } from "@/data/studyPage.helpers";
+import useCurrentUser from "@/hooks/useCurrentUser";
 
 const studyConfigSchema = z.object({
   selectedDeck: z.string().trim().min(1, "Please select a deck."),
@@ -23,6 +25,8 @@ export type FormValues = z.infer<typeof studyConfigSchema>;
 
 const StudyPage = () => {
   const navigate = useNavigate();
+  const { data: user, isPending: isCheckingAccount } = useCurrentUser();
+  const hasAccount = Boolean(user);
   const updateStudySettings = useStudySettingsStore(
     (state) => state.updateStudySettings,
   );
@@ -45,6 +49,15 @@ const StudyPage = () => {
     mode,
     ratio,
   }) => {
+    if (!hasAccount && studyModeRequiresAccount(mode)) {
+      form.setError("mode", {
+        message: isCheckingAccount
+          ? "Wait for the account check to finish and try again."
+          : "Sign in to use this study mode.",
+      });
+      return;
+    }
+
     updateStudySettings({
       deckId: selectedDeck,
       cardCount,
@@ -70,10 +83,14 @@ const StudyPage = () => {
         <ContentContainer className="grid grid-cols-1 items-start gap-4 md:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
           <div className="min-w-0 space-y-4">
             <SelectDeckSection form={form} />
-            <StudyConfigSection form={form} />
+            <StudyConfigSection
+              form={form}
+              hasAccount={hasAccount}
+              isCheckingAccount={isCheckingAccount}
+            />
           </div>
           <div className="min-w-0 md:sticky md:top-20">
-            <StudySessionSummary form={form} />
+            <StudySessionSummary form={form} hasAccount={hasAccount} />
           </div>
         </ContentContainer>
       </form>

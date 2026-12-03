@@ -16,9 +16,10 @@ import { Mode } from "@/types";
 
 interface Props {
   form: UseFormReturn<FormValues>;
+  hasAccount: boolean;
 }
 
-const StudySessionSummary = ({ form }: Props) => {
+const StudySessionSummary = ({ form, hasAccount }: Props) => {
   const { watch } = form;
   const { selectedDeck, cardCount, mode, ratio } = watch();
   const { data: userDecks } = useDecks();
@@ -47,7 +48,7 @@ const StudySessionSummary = ({ form }: Props) => {
             <span>{ModeValueTitleMap.get(mode)}</span>
           </div>
           <Separator />
-          {mode === Mode.MIXED && ratio !== undefined && (
+          {hasAccount && mode === Mode.MIXED && ratio !== undefined && (
             <>
               <div className="flex justify-between my-2">
                 <Label>New : Reviewed</Label>

@@ -1,6 +1,8 @@
-import type { FlashcardType, TestResult } from "@/types";
+import { Mode, type FlashcardType, type TestResult } from "@/types";
 import { sampleSize, shuffle } from "lodash";
 import { choiceCount } from "./studyPage.constants";
+
+export const studyModeRequiresAccount = (mode: Mode) => mode !== Mode.NEW;
 
 export const getChoices = (card: FlashcardType, cards: FlashcardType[]) => {
   const possibleDistractors = Array.from(

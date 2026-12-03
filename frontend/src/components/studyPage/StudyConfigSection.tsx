@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
   Field,
   FieldContent,
@@ -12,15 +13,20 @@ import {
 import InputComponent from "../common/InputComponent";
 import { Slider } from "../ui/slider";
 import { StudyModes, WordOptions } from "@/data/studyPage.constants";
+import { studyModeRequiresAccount } from "@/data/studyPage.helpers";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { Mode } from "@/types";
 import type { FormValues } from "@/pages/StudyPage";
+import { routes } from "@/routes.constants";
+import { Link } from "react-router";
 
 interface Props {
   form: UseFormReturn<FormValues>;
+  hasAccount: boolean;
+  isCheckingAccount: boolean;
 }
 
-const StudyConfigSection = ({ form }: Props) => {
+const StudyConfigSection = ({ form, hasAccount, isCheckingAccount }: Props) => {
   const { control, watch } = form;
   return (
     <Card>
@@ -91,44 +97,106 @@ const StudyConfigSection = ({ form }: Props) => {
         </section>
         <section className="flex flex-col gap-3 border rounded-md p-4">
           <div>
-            <header className="font-semibold">Study mode</header>
-            <p className="text-muted-foreground">
-              Select how you want to study
+            <header id="study-mode-label" className="font-semibold">
+              Study mode
+            </header>
+            <p id="study-mode-help" className="text-sm text-muted-foreground">
+              {hasAccount ? (
+                "Select how you want to study."
+              ) : isCheckingAccount ? (
+                "Checking account status…"
+              ) : (
+                <>
+                  <Link
+                    to={routes.signInPage}
+                    className="font-medium text-foreground underline underline-offset-4"
+                  >
+                    Sign in
+                  </Link>{" "}
+                  to unlock Review, Mixed practice, and Test.
+                </>
+              )}
             </p>
           </div>
           <div>
             <Controller
               control={control}
               name="mode"
-              render={({ field, fieldState }) => {
-                return (
+              render={({ field, fieldState }) => (
+                <>
                   <RadioGroup
+                    aria-labelledby="study-mode-label"
+                    aria-describedby="study-mode-help"
+                    aria-errormessage={fieldState.invalid ? "study-mode-error" : undefined}
+                    aria-invalid={fieldState.invalid}
                     onValueChange={field.onChange}
-                    defaultValue={Mode.NEW}
+                    value={field.value}
                   >
-                    {StudyModes.map(({ key, title, description, value }) => (
-                      <FieldLabel key={key} htmlFor={key}>
-                        <Field
-                          orientation="horizontal"
-                          className="items-center! justify-center"
+                    {StudyModes.map(({ key, title, description, value }) => {
+                      const disabled =
+                        !hasAccount && studyModeRequiresAccount(value);
+                      const option = (
+                        <FieldLabel
+                          key={key}
+                          htmlFor={key}
+                          className={
+                            disabled
+                              ? "pointer-events-none text-muted-foreground"
+                              : undefined
+                          }
                         >
-                          <RadioGroupItem value={value} id={key} />
-                          <FieldContent>
-                            <FieldTitle>{title}</FieldTitle>
+                          <Field
+                            orientation="horizontal"
+                            className="items-center! justify-center"
+                            data-disabled={disabled ? true : undefined}
+                          >
+                            <RadioGroupItem
+                              value={value}
+                              id={key}
+                              disabled={disabled}
+                            />
+                            <FieldContent>
+                              <FieldTitle>{title}</FieldTitle>
                             <FieldDescription>{description}</FieldDescription>
-                          </FieldContent>
-                        </Field>
-                        {fieldState.invalid && (
-                          <FieldError errors={[fieldState.error]} />
-                        )}
-                      </FieldLabel>
-                    ))}
+                            </FieldContent>
+                          </Field>
+                        </FieldLabel>
+                      );
+
+                      if (!disabled) return option;
+
+                      return (
+                        <Tooltip key={key}>
+                          <TooltipTrigger
+                            render={<div />}
+                            role="group"
+                            aria-label={`${title} unavailable`}
+                            tabIndex={0}
+                            delay={300}
+                            className="cursor-not-allowed rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                          >
+                            {option}
+                          </TooltipTrigger>
+                          <TooltipContent>
+                            {isCheckingAccount
+                              ? "Checking account status…"
+                              : "Sign in to use your saved study progress."}
+                          </TooltipContent>
+                        </Tooltip>
+                      );
+                    })}
                   </RadioGroup>
-                );
-              }}
+                  {fieldState.invalid && (
+                    <FieldError
+                      id="study-mode-error"
+                      errors={[fieldState.error]}
+                    />
+                  )}
+                </>
+              )}
             />
           </div>
-          {watch("mode") === Mode.MIXED && (
+          {hasAccount && watch("mode") === Mode.MIXED && (
             <div className="border rounded-lg p-3">
               <Controller
                 control={control}

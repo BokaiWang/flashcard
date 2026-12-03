@@ -34,7 +34,7 @@ export const Accordions = [
     hint: "Try the app immediately without creating an account",
     details: [
       "Study all public word decks",
-      "Try different study modes",
+      "Practice new vocabulary",
       "No sign-up required",
     ],
     buttonText: asGuest,
