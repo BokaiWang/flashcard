@@ -65,6 +65,7 @@ export const studyConfigSchema = z.object({
   selectedDeck: z.string().trim().min(1, "Please select a deck."),
   cardCount: z.number().int().min(1, "Choose at least one card."),
   mode: z.enum(Mode),
+  dueOnly: z.boolean(),
   ratio: z.number().optional(),
 });
 

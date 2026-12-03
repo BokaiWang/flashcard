@@ -8,10 +8,9 @@ import {
 import { Label } from "../ui/label";
 import { Button } from "../ui/button";
 import { Separator } from "../ui/separator";
-import type { FormValues } from "@/pages/StudyPage";
 import type { UseFormReturn } from "react-hook-form";
 import useDecks from "@/hooks/useDecks";
-import { ModeValueTitleMap } from "@/data/studyPage.constants";
+import { ModeValueTitleMap, type FormValues } from "@/data/studyPage.constants";
 import { Mode } from "@/types";
 
 interface Props {
@@ -21,7 +20,7 @@ interface Props {
 
 const StudySessionSummary = ({ form, hasAccount }: Props) => {
   const { watch } = form;
-  const { selectedDeck, cardCount, mode, ratio } = watch();
+  const { selectedDeck, cardCount, mode, ratio, dueOnly } = watch();
   const { data: userDecks } = useDecks();
 
   const selectedDeckDetails = userDecks?.find(({ id }) => id === selectedDeck);
@@ -48,6 +47,15 @@ const StudySessionSummary = ({ form, hasAccount }: Props) => {
             <span>{ModeValueTitleMap.get(mode)}</span>
           </div>
           <Separator />
+          {hasAccount && mode === Mode.REVIEW && dueOnly && (
+            <>
+              <div className="flex justify-between my-2">
+                <Label>Review scope</Label>
+                <span>Due cards only</span>
+              </div>
+              <Separator />
+            </>
+          )}
           {hasAccount && mode === Mode.MIXED && ratio !== undefined && (
             <>
               <div className="flex justify-between my-2">

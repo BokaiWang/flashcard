@@ -6,14 +6,16 @@ export const fetchStudyCards = async ({
   cardCount,
   mode,
   ratio,
+  dueOnly,
 }: {
   deckId: string;
   cardCount: number;
   mode: Mode;
   ratio?: number;
+  dueOnly?: boolean;
 }) => {
   const response = await axiosInstance.get<FlashcardType[]>(`/flashcards`, {
-    params: { deckId, cardCount, mode, ratio },
+    params: { deckId, cardCount, mode, ratio, dueOnly },
   });
 
   return response.data;

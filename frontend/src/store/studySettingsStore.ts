@@ -7,6 +7,7 @@ export type StudySettings = {
   cardCount: number;
   mode: Mode;
   ratio?: number;
+  dueOnly?: boolean;
 };
 
 export type StudySettingsState = {

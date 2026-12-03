@@ -35,6 +35,8 @@ const StudySessionPage = () => {
     selectedDeckName,
   } = useStudySessionCards(studySettings);
   const isTestMode = studySettings.mode === Mode.TEST;
+  const isDueReview =
+    studySettings.mode === Mode.REVIEW && studySettings.dueOnly;
   const hasDeck = Boolean(studySettings.deckId);
   const sessionIssue = !hasDeck
     ? {
@@ -48,9 +50,10 @@ const StudySessionPage = () => {
         }
       : !isLoadingSession && sessionCardCount === 0
         ? {
-            title: "No cards available",
-            description:
-              "This deck has no cards for the selected mode. Try another mode or deck.",
+            title: isDueReview ? "No cards due" : "No cards available",
+            description: isDueReview
+              ? "You're caught up on this deck. To keep studying, choose Review without the due-card filter."
+              : "This deck has no cards for the selected mode. Try another mode or deck.",
           }
         : null;
   const canRetry = hasDeck && isSessionLoadError;
@@ -69,7 +72,11 @@ const StudySessionPage = () => {
           <div className="flex items-center gap-2 text-muted-foreground">
             <span>{selectedDeckName}</span>
             <span aria-hidden="true">•</span>
-            <span>{ModeValueTitleMap.get(studySettings.mode)}</span>
+            <span>
+              {isDueReview
+                ? "Review due cards"
+                : ModeValueTitleMap.get(studySettings.mode)}
+            </span>
             <span aria-hidden="true">•</span>
             <span>
               {sessionCardCount} {isTestMode ? "Questions" : "cards"}

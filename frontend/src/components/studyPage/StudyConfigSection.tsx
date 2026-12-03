@@ -1,6 +1,8 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Switch } from "@/components/ui/switch";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Separator } from "@/components/ui/separator";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
   Field,
@@ -12,11 +14,14 @@ import {
 } from "@/components/ui/field";
 import InputComponent from "../common/InputComponent";
 import { Slider } from "../ui/slider";
-import { StudyModes, WordOptions } from "@/data/studyPage.constants";
+import {
+  StudyModes,
+  WordOptions,
+  type FormValues,
+} from "@/data/studyPage.constants";
 import { studyModeRequiresAccount } from "@/data/studyPage.helpers";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { Mode } from "@/types";
-import type { FormValues } from "@/pages/StudyPage";
 import { routes } from "@/routes.constants";
 import { Link } from "react-router";
 
@@ -28,6 +33,7 @@ interface Props {
 
 const StudyConfigSection = ({ form, hasAccount, isCheckingAccount }: Props) => {
   const { control, watch } = form;
+  const mode = watch("mode");
   return (
     <Card>
       <CardHeader>
@@ -113,7 +119,7 @@ const StudyConfigSection = ({ form, hasAccount, isCheckingAccount }: Props) => {
                   >
                     Sign in
                   </Link>{" "}
-                  to unlock Review, Mixed practice, and Test.
+                  to use study modes that rely on your saved progress.
                 </>
               )}
             </p>
@@ -196,49 +202,92 @@ const StudyConfigSection = ({ form, hasAccount, isCheckingAccount }: Props) => {
               )}
             />
           </div>
-          {hasAccount && watch("mode") === Mode.MIXED && (
-            <div className="border rounded-lg p-3">
-              <Controller
-                control={control}
-                name="ratio"
-                render={({ field, fieldState }) => {
-                  const percentageReviewed = watch("ratio") ?? 0;
-                  return (
-                    <Field>
-                      <FieldLabel>
-                        New vs. reviewed ratio (for mixed practice)
+          {hasAccount && (mode === Mode.REVIEW || mode === Mode.MIXED) && (
+            <>
+              <Separator className="my-1" />
+              <section
+                aria-labelledby="study-advanced-options"
+                className="grid gap-3"
+              >
+                <h3 id="study-advanced-options" className="font-semibold">
+                  Advanced options
+                </h3>
+                {mode === Mode.REVIEW ? (
+                  <Controller
+                    control={control}
+                    name="dueOnly"
+                    render={({ field }) => (
+                      <FieldLabel
+                        htmlFor="due-only"
+                        className="w-full cursor-pointer"
+                      >
+                        <Field
+                          orientation="horizontal"
+                          className="min-h-11 items-center"
+                        >
+                          <Switch
+                            id="due-only"
+                            name={field.name}
+                            checked={field.value}
+                            onCheckedChange={field.onChange}
+                            onBlur={field.onBlur}
+                            aria-labelledby="due-only-label"
+                            aria-describedby="due-only-description"
+                          />
+                          <FieldContent>
+                            <FieldTitle id="due-only-label">Due cards only</FieldTitle>
+                            <FieldDescription id="due-only-description">
+                              Include only cards whose scheduled review is due.
+                            </FieldDescription>
+                          </FieldContent>
+                        </Field>
                       </FieldLabel>
-                      <FieldDescription>
-                        Adjust the ratio of new and previously studied words
-                      </FieldDescription>
-                      <Slider
-                        onValueChange={field.onChange}
-                        value={field.value}
-                        max={100}
-                        step={5}
-                      />
-                      <div className="flex justify-between">
-                        <span className="text-sm">
-                          {100 - percentageReviewed}%
-                        </span>
-                        <span className="text-sm">{percentageReviewed}%</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-sm text-muted-foreground">
-                          New
-                        </span>
-                        <span className="text-sm text-muted-foreground">
-                          Reviewed
-                        </span>
-                      </div>
-                      {fieldState.invalid && (
-                        <FieldError errors={[fieldState.error]} />
-                      )}
-                    </Field>
-                  );
-                }}
-              />
-            </div>
+                    )}
+                  />
+                ) : (
+                  <div className="rounded-lg border p-3">
+                    <Controller
+                      control={control}
+                      name="ratio"
+                      render={({ field, fieldState }) => {
+                        const percentageReviewed = watch("ratio") ?? 0;
+                        return (
+                          <Field>
+                            <FieldLabel>New vs. reviewed ratio</FieldLabel>
+                            <FieldDescription>
+                              Adjust the ratio of new and previously studied words
+                            </FieldDescription>
+                            <Slider
+                              onValueChange={field.onChange}
+                              value={field.value}
+                              max={100}
+                              step={5}
+                            />
+                            <div className="flex justify-between">
+                              <span className="text-sm">
+                                {100 - percentageReviewed}%
+                              </span>
+                              <span className="text-sm">{percentageReviewed}%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-sm text-muted-foreground">
+                                New
+                              </span>
+                              <span className="text-sm text-muted-foreground">
+                                Reviewed
+                              </span>
+                            </div>
+                            {fieldState.invalid && (
+                              <FieldError errors={[fieldState.error]} />
+                            )}
+                          </Field>
+                        );
+                      }}
+                    />
+                  </div>
+                )}
+              </section>
+            </>
           )}
         </section>
       </CardContent>

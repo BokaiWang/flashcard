@@ -19,7 +19,7 @@ import {
   FieldTitle,
 } from "../ui/field";
 import { Controller, type UseFormReturn } from "react-hook-form";
-import type { FormValues } from "@/pages/StudyPage";
+import type { FormValues } from "@/data/studyPage.constants";
 import { useMemo, useState } from "react";
 import { isEmpty } from "@/helpers";
 

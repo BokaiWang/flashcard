@@ -8,12 +8,15 @@ import useDecks from "@/hooks/useDecks";
 import { routes } from "@/routes.constants";
 import useStudySessionStore from "@/store/studySessionStore";
 import useStudySettingsStore from "@/store/studySettingsStore";
+import { Mode } from "@/types";
 import { cn } from "cn";
 import { Link, useNavigate } from "react-router";
 
 const StudyResultsPage = () => {
   const navigate = useNavigate();
   const studySettings = useStudySettingsStore((state) => state.studySettings);
+  const isDueReview =
+    studySettings.mode === Mode.REVIEW && studySettings.dueOnly;
   const studyCards = useStudySessionStore((state) => state.studyCards);
   const resetStudySession = useStudySessionStore(
     (state) => state.resetStudySession,
@@ -36,7 +39,11 @@ const StudyResultsPage = () => {
           <div className="flex items-center gap-2 text-muted-foreground">
             <span>{selectedDeckDetails?.name}</span>
             <span aria-hidden="true">•</span>
-            <span>{ModeValueTitleMap.get(studySettings.mode)}</span>
+            <span>
+              {isDueReview
+                ? "Review due cards"
+                : ModeValueTitleMap.get(studySettings.mode)}
+            </span>
             <span aria-hidden="true">•</span>
             <span>{studyCards.length} cards</span>
           </div>

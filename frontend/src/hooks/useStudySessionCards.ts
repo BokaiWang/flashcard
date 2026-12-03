@@ -15,9 +15,12 @@ const useStudySessionCards = (studySettings: StudySettings) => {
   );
   const { data: userDecks } = useDecks();
   const hasSessionCards = studyCards.length > 0;
+  const isDueReview =
+    studySettings.mode === Mode.REVIEW && studySettings.dueOnly;
   const {
-    data: fetchedCards,
+    data,
     isError,
+    isFetchedAfterMount,
     isFetching,
     isPaused,
     isSuccess,
@@ -26,6 +29,10 @@ const useStudySessionCards = (studySettings: StudySettings) => {
     ...studySettings,
     enabled: Boolean(studySettings.deckId) && !hasSessionCards,
   });
+  const fetchedCards =
+    !isDueReview || (isFetchedAfterMount && !isFetching)
+      ? data
+      : undefined;
 
   useEffect(() => {
     if (hasSessionCards || !isSuccess || !fetchedCards?.length) {

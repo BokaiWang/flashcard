@@ -11,6 +11,7 @@ import { isUndefined } from "lodash";
 import { createSearchParams, Link } from "react-router";
 import { routes } from "@/routes.constants";
 import { Calendar, Clock } from "lucide-react";
+import { Mode } from "@/types";
 
 interface Props {
   recentDecks?: {
@@ -50,8 +51,25 @@ const DeckCard = ({ recentDecks }: Props) => {
                         <p>{lastStudiedText}</p>
                       </div>
                       <div className="flex gap-3">
-                        <Clock />
-                        <p>{dueForReviewCount} due for review</p>
+                        <Clock aria-hidden="true" />
+                        {dueForReviewCount > 0 ? (
+                          <Link
+                            to={{
+                              pathname: routes.studyPage,
+                              search: createSearchParams({
+                                deck: deckId,
+                                mode: Mode.REVIEW,
+                                dueOnly: "true",
+                              }).toString(),
+                            }}
+                            aria-label={`${dueForReviewCount} due for review in ${deckName}`}
+                            className="text-primary underline underline-offset-4"
+                          >
+                            {dueForReviewCount} due for review
+                          </Link>
+                        ) : (
+                          <p>0 due for review</p>
+                        )}
                       </div>
                     </div>
                   </div>

@@ -32,7 +32,8 @@ const StudyPage = () => {
     defaultValues: {
       selectedDeck: searchParams.get("deck") ?? "",
       cardCount: 10,
-      mode: Mode.NEW,
+      mode: searchParams.get("mode") === Mode.REVIEW ? Mode.REVIEW : Mode.NEW,
+      dueOnly: searchParams.get("dueOnly") === "true",
       ratio: 70,
     },
   });
@@ -42,6 +43,7 @@ const StudyPage = () => {
     cardCount,
     mode,
     ratio,
+    dueOnly,
   }) => {
     if (!hasAccount && studyModeRequiresAccount(mode)) {
       form.setError("mode", {
@@ -57,6 +59,7 @@ const StudyPage = () => {
       cardCount,
       mode,
       ...(mode === Mode.MIXED ? { ratio } : {}),
+      ...(mode === Mode.REVIEW && dueOnly ? { dueOnly } : {}),
     });
     resetStudySession();
     navigate(routes.studySessionPage);
