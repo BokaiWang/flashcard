@@ -5,6 +5,7 @@ import { useMutation } from "@tanstack/react-query";
 import { saveProgresses } from "@/apiServices/progress.apiServices";
 import { useNavigate } from "react-router";
 import useStudySessionStore from "@/store/studySessionStore";
+import useStudySettingsStore from "@/store/studySettingsStore";
 import { routes } from "@/routes.constants";
 
 const SessionCompleteCard = () => {
@@ -12,6 +13,7 @@ const SessionCompleteCard = () => {
     mutationFn: saveProgresses,
   });
   const navigate = useNavigate();
+  const deckId = useStudySettingsStore((state) => state.studySettings.deckId);
 
   const studyCardLearningStates = useStudySessionStore(
     (state) => state.studyCardLearningStates,
@@ -23,7 +25,7 @@ const SessionCompleteCard = () => {
     const progresses = Object.entries(studyCardLearningStates).map(
       ([cardId, learningState]) => ({ flashcardId: cardId, learningState }),
     );
-    saveCardProgresses(progresses);
+    saveCardProgresses({ deckId, progresses });
     navigate(`${routes.studyPage}/results`);
   };
 

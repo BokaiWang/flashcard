@@ -1,10 +1,11 @@
 import type { Progress } from "@/types";
 import axiosInstance from "./apiInstance";
 
-export const saveProgresses = async (progresses: Progress[]) => {
-  const response = await axiosInstance.post("/flashcard-progresses", {
-    progresses,
-  });
+export const saveProgresses = async (session: {
+  deckId: string;
+  progresses: Progress[];
+}) => {
+  const response = await axiosInstance.post("/flashcard-progresses", session);
 
   return response.data;
 };
