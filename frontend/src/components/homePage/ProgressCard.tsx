@@ -25,7 +25,7 @@ const ProgressCard = ({ progressByDeck }: Props) => {
         <CardTitle className="font-semibold">Progress by deck</CardTitle>
         <CardDescription>Vocabulary mastered in each deck</CardDescription>
       </CardHeader>
-      <ScrollArea className={"max-h-48"}>
+      <ScrollArea className={"h-48"}>
         <CardContent className="flex">
           {progressByDeck?.map(
             ({ deckId, deckName, totalCount, masteredCount }) => {
