@@ -22,7 +22,17 @@ export const toCardListItem = (flashcard: FlashcardType): CardListItem => ({
   source: flashcard.ownerId ? "My Card" : "System",
   updatedAt:
     flashcard.updatedAt ?? flashcard.createdAt ?? new Date(0).toISOString(),
+  incorrectCount: flashcard.flashcardProgress?.incorrectCount ?? 0,
+  lastReviewedAt: flashcard.flashcardProgress?.lastReviewedAt,
 });
+
+export const isDifficultCard = (card: CardListItem) =>
+  card.incorrectCount > 0 && card.learningState !== LearningState.MASTERED;
+
+export const compareDifficultCards = (a: CardListItem, b: CardListItem) =>
+  b.incorrectCount - a.incorrectCount ||
+  (b.lastReviewedAt ?? "").localeCompare(a.lastReviewedAt ?? "") ||
+  a.id.localeCompare(b.id);
 
 export const getCardListBulkActions = (
   params: Record<string, () => void>,

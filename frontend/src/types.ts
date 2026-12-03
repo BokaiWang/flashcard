@@ -132,6 +132,8 @@ export type CardListItem = {
   learningState: LearningState;
   source: CardSource;
   updatedAt: string;
+  incorrectCount: number;
+  lastReviewedAt?: string;
 };
 
 export type TestResult = {

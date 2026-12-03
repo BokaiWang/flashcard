@@ -16,6 +16,7 @@ import SourceBadge from "@/components/common/SourceBadge";
 
 interface CardTableDesktopProps {
   cards: CardListItem[];
+  showMisses?: boolean;
   selectedIds: ReadonlySet<string>;
   allSelected: boolean;
   partiallySelected: boolean;
@@ -26,6 +27,7 @@ interface CardTableDesktopProps {
 
 const CardTableDesktop = ({
   cards,
+  showMisses,
   selectedIds,
   allSelected,
   partiallySelected,
@@ -49,6 +51,7 @@ const CardTableDesktop = ({
           <TableHead>Meaning</TableHead>
           <TableHead>Type</TableHead>
           <TableHead>Learning State</TableHead>
+          {showMisses && <TableHead>Misses</TableHead>}
           <TableHead>Source</TableHead>
           <TableHead>Last Updated</TableHead>
         </TableRow>
@@ -93,6 +96,7 @@ const CardTableDesktop = ({
               <TableCell>
                 <LearningStateBadge state={card.learningState} />
               </TableCell>
+              {showMisses && <TableCell>{card.incorrectCount}</TableCell>}
               <TableCell>
                 <SourceBadge source={card.source} />
               </TableCell>

@@ -104,7 +104,7 @@ const MostDifficultWords = () => {
               )}
             </div>
             <Link
-              to={routes.cardsPage}
+              to={{ pathname: routes.cardsPage, search: "?view=difficult" }}
               className="inline-flex w-fit items-center gap-2 font-semibold text-primary transition-colors hover:text-primary/80 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               View all difficult words

@@ -18,7 +18,9 @@ import CardTableDesktop from "./CardTableDesktop";
 import CardTableMobile from "./CardTableMobile";
 import CreateCardDialog from "./CreateCardDialog";
 import {
+  compareDifficultCards,
   getCardListBulkActions,
+  isDifficultCard,
   toCardListItem,
 } from "@/data/cardsPage.helpers";
 import { getDeckCardListBulkActions } from "@/data/decksPage.helpers";
@@ -32,6 +34,7 @@ type CardListProps = {
   deckId?: string;
   isError?: boolean;
   isPending?: boolean;
+  difficultOnly?: boolean;
 };
 
 const CardList = ({
@@ -39,11 +42,15 @@ const CardList = ({
   deckId,
   isError,
   isPending,
+  difficultOnly = false,
 }: CardListProps) => {
   const isDeck = deckId !== undefined;
   const cardListItems = useMemo(
-    () => flashcards.map(toCardListItem),
-    [flashcards],
+    () => {
+      const cards = flashcards.map(toCardListItem);
+      return difficultOnly ? cards.filter(isDifficultCard) : cards;
+    },
+    [difficultOnly, flashcards],
   );
 
   const [search, setSearch] = useState("");
@@ -82,6 +89,8 @@ const CardList = ({
       return matchesSearch && matchesSource && matchesType && matchesState;
     });
 
+    if (difficultOnly) return result.sort(compareDifficultCards);
+
     return result.sort((a, b) => {
       if (sort === "word-asc") return a.word.localeCompare(b.word, "ja");
       const comparison = a.updatedAt.localeCompare(b.updatedAt);
@@ -89,6 +98,7 @@ const CardList = ({
     });
   }, [
     cardListItems,
+    difficultOnly,
     isDeck,
     learningState,
     search,
@@ -229,7 +239,7 @@ const CardList = ({
           resetToFirstPage();
         }}
         inDeck={isDeck}
-        onAddCard={isDeck ? undefined : () => setIsAddOpen(true)}
+        onAddCard={isDeck || difficultOnly ? undefined : () => setIsAddOpen(true)}
       />
 
       <ListBulkActionBar
@@ -256,10 +266,14 @@ const CardList = ({
           setLearningState(value);
           resetToFirstPage();
         }}
-        onSortChange={(value) => {
-          setSort(value);
-          resetToFirstPage();
-        }}
+        onSortChange={
+          difficultOnly
+            ? undefined
+            : (value) => {
+                setSort(value);
+                resetToFirstPage();
+              }
+        }
       />
 
       {isPending ? (
@@ -274,7 +288,9 @@ const CardList = ({
         </div>
       ) : filteredCards.length === 0 ? (
         <div className="rounded-xl border bg-card p-12 text-center text-muted-foreground">
-          {isDeck && cardListItems.length === 0
+          {difficultOnly && cardListItems.length === 0
+            ? "No difficult words yet. Missed words will appear here after a test."
+            : isDeck && cardListItems.length === 0
             ? "This deck does not contain any cards yet."
             : isDeck
               ? "No cards match your search and filters."
@@ -284,6 +300,7 @@ const CardList = ({
         <>
           <CardTableDesktop
             cards={visibleCards}
+            showMisses={difficultOnly}
             selectedIds={selectedIds}
             allSelected={allVisibleSelected}
             partiallySelected={someVisibleSelected}
@@ -293,6 +310,7 @@ const CardList = ({
           />
           <CardTableMobile
             cards={visibleCards}
+            showMisses={difficultOnly}
             selectedIds={selectedIds}
             onToggleCard={toggleCard}
             onCardClick={setDetailCard}
@@ -308,7 +326,7 @@ const CardList = ({
           />
         </>
       )}
-      {!isDeck && (
+      {!isDeck && !difficultOnly && (
         <CreateCardDialog
           open={isAddOpen}
           onOpenChange={setIsAddOpen}

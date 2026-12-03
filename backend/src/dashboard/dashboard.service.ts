@@ -168,10 +168,15 @@ export class DashboardService {
     const progresses = await this.databaseService.flashcardProgress.findMany({
       where: {
         userId,
+        incorrectCount: { gt: 0 },
         learningState: { not: LearningState.MASTERED },
         flashcard: { OR: [{ ownerId: null }, { ownerId: userId }] },
       },
-      orderBy: [{ incorrectCount: 'desc' }, { lastReviewedAt: 'desc' }],
+      orderBy: [
+        { incorrectCount: 'desc' },
+        { lastReviewedAt: { sort: 'desc', nulls: 'last' } },
+        { flashcardId: 'asc' },
+      ],
       take: 3,
       select: {
         flashcardId: true,

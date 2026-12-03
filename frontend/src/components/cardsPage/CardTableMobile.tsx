@@ -6,6 +6,7 @@ import SourceBadge from "@/components/common/SourceBadge";
 
 interface CardTableMobileProps {
   cards: CardListItem[];
+  showMisses?: boolean;
   selectedIds: ReadonlySet<string>;
   onToggleCard: (cardId: string) => void;
   onCardClick: (card: CardListItem) => void;
@@ -13,6 +14,7 @@ interface CardTableMobileProps {
 
 const CardTableMobile = ({
   cards,
+  showMisses,
   selectedIds,
   onToggleCard,
   onCardClick,
@@ -49,6 +51,11 @@ const CardTableMobile = ({
           <div className="flex flex-col items-end gap-2">
             <SourceBadge source={card.source} />
             <LearningStateBadge state={card.learningState} />
+            {showMisses && (
+              <span className="text-xs text-muted-foreground">
+                {card.incorrectCount} {card.incorrectCount === 1 ? "miss" : "misses"}
+              </span>
+            )}
           </div>
         </div>
       );

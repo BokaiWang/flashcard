@@ -10,7 +10,7 @@ interface CardListFiltersProps {
   onSourceChange?: (source: SourceFilter) => void;
   onWordTypeChange: (wordType: string) => void;
   onLearningStateChange: (learningState: string) => void;
-  onSortChange: (sort: SortOption) => void;
+  onSortChange?: (sort: SortOption) => void;
 }
 
 const CardListFilters = ({

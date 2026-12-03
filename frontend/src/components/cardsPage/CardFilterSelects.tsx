@@ -10,7 +10,7 @@ interface CardFilterSelectsProps {
   sort: SortOption;
   onWordTypeChange: (wordType: string) => void;
   onLearningStateChange: (learningState: string) => void;
-  onSortChange: (sort: SortOption) => void;
+  onSortChange?: (sort: SortOption) => void;
 }
 
 const learningStateOptions: Option[] = [
@@ -59,13 +59,15 @@ const CardFilterSelects = ({
         onSelect={onLearningStateChange}
         className={selectClassName}
       />
-      <SelectComponent
-        value={sort}
-        placeholder="Sort cards"
-        options={sortOptions}
-        onSelect={(value) => onSortChange(value as SortOption)}
-        className="h-10! rounded-xl bg-card text-sm md:w-40"
-      />
+      {onSortChange && (
+        <SelectComponent
+          value={sort}
+          placeholder="Sort cards"
+          options={sortOptions}
+          onSelect={(value) => onSortChange(value as SortOption)}
+          className="h-10! rounded-xl bg-card text-sm md:w-40"
+        />
+      )}
     </div>
   );
 };

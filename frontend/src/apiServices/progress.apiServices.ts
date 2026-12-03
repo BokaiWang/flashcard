@@ -22,7 +22,7 @@ export const saveTestResults = async (
   testResults: { flashcardId: string; isCorrect: boolean }[],
 ) => {
   const response = await axiosInstance.patch(
-    "/flashcard-progresses/test-resultss",
+    "/flashcard-progresses/test-results",
     testResults,
   );
 

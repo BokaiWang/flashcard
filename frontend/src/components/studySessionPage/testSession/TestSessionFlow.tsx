@@ -5,7 +5,7 @@ import useStudySessionStore from "@/store/studySessionStore";
 import TestResultsScreen from "./TestResultsScreen";
 import TestSessionScreen from "./TestSessionScreen";
 import TestSubmissionScreen from "./TestSubmissionScreen";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { saveTestResults as saveTestResultsApi } from "../../../apiServices/progress.apiServices";
 import { toast } from "@/components/ui/toast";
 
@@ -37,9 +37,14 @@ const TestSessionFlow = ({
     (state) => state.updateTestResults,
   );
 
+  const queryClient = useQueryClient();
   const { mutate: saveTestResults, isPending } = useMutation({
     mutationFn: saveTestResultsApi,
-    onSuccess: () => updateTestPhase("results"),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      void queryClient.invalidateQueries({ queryKey: ["flashcardsData"] });
+      updateTestPhase("results");
+    },
     onError: () =>
       toast.add({
         type: "error",
