@@ -6,6 +6,7 @@ import { Link } from "react-router";
 import { Button, buttonVariants } from "./ui/button";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -19,12 +20,14 @@ type EmailVerificationDialogProps = {
   email: string | null;
   onClose: () => void;
   onResend?: () => Promise<void>;
+  onSignInPage?: boolean;
 };
 
 const EmailVerificationDialog = ({
   email,
   onClose,
   onResend,
+  onSignInPage = false,
 }: EmailVerificationDialogProps) => {
   const [nextResendAt, setNextResendAt] = useState(0);
   const [now, setNow] = useState(Date.now);
@@ -122,13 +125,19 @@ const EmailVerificationDialog = ({
               </span>
             )}
           </div>
-          <Link
-            to={routes.signInPage}
-            className={buttonVariants({ className: "min-h-11" })}
-            replace
-          >
-            Go to sign in
-          </Link>
+          {onSignInPage ? (
+            <DialogClose render={<Button className="min-h-11" />}>
+              Back to sign in
+            </DialogClose>
+          ) : (
+            <Link
+              to={routes.signInPage}
+              className={buttonVariants({ className: "min-h-11" })}
+              replace
+            >
+              Go to sign in
+            </Link>
+          )}
         </DialogFooter>
       </DialogContent>
     </Dialog>

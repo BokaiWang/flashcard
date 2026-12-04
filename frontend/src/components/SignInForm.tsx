@@ -15,7 +15,9 @@ import { Link, useNavigate } from "react-router";
 import { routes } from "@/routes.constants";
 import { cn } from "cn";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { signIn } from "@/apiServices/user.apiServices";
+import { resendVerificationEmail, signIn } from "@/apiServices/user.apiServices";
+import { isAxiosError } from "axios";
+import EmailVerificationDialog from "./EmailVerificationDialog";
 
 const formSchema = z.object({
   email: z.email(),
@@ -27,15 +29,27 @@ type FormValues = z.infer<typeof formSchema>;
 const SignInForm = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const { mutate: signInUser } = useMutation({
-    mutationFn: (credentials: { email: string; password: string }) => {
-      return signIn(credentials);
-    },
+  const {
+    mutate: signInUser,
+    error,
+    isPending,
+    variables: credentials,
+    reset: clearSignIn,
+  } = useMutation({
+    mutationFn: signIn,
+    gcTime: 0,
     onSuccess: (user) => {
       queryClient.setQueryData(["currentUser"], user);
       navigate(routes.homePage, { replace: true });
     },
   });
+
+  const verificationCredentials =
+    isAxiosError<{ error?: string }>(error) &&
+    error.response?.status === 403 &&
+    error.response.data?.error === "email_unverified"
+      ? credentials
+      : undefined;
 
   const { control, handleSubmit } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -109,8 +123,8 @@ const SignInForm = () => {
       </CardContent>
       <CardFooter>
         <Field>
-          <Button type="submit" form="signInForm">
-            Sign in
+          <Button type="submit" form="signInForm" disabled={isPending}>
+            {isPending ? "Signing in…" : "Sign in"}
           </Button>
           <Link
             to={routes.signUpPage}
@@ -140,6 +154,16 @@ const SignInForm = () => {
           </div>
         </Field>
       </CardFooter>
+      <EmailVerificationDialog
+        email={verificationCredentials?.email ?? null}
+        onClose={clearSignIn}
+        onResend={
+          verificationCredentials
+            ? () => resendVerificationEmail(verificationCredentials)
+            : undefined
+        }
+        onSignInPage
+      />
     </Card>
   );
 };
