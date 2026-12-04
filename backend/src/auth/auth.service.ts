@@ -28,7 +28,7 @@ export class AuthService {
     });
   }
 
-  async signIn(signInDto: SignInDto) {
+  async validateCredentials(signInDto: SignInDto) {
     const { email, password } = signInDto;
 
     const user = await this.usersService.findOneByEmail(email);

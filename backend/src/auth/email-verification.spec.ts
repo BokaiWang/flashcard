@@ -1,3 +1,4 @@
+import { PasswordHasher } from '@nestjs/authentication';
 import { InMemoryMailTransport, MailTransport } from '@nestjs/mail';
 import { Test, type TestingModule } from '@nestjs/testing';
 import { createHash } from 'node:crypto';
@@ -8,6 +9,7 @@ import { EmailVerificationController } from './email-verification.controller.js'
 describe('Email verification', () => {
   const now = new Date('2026-12-03T10:00:00Z');
   const user = { id: 'user-1', email: 'jamie@example.test' };
+  const password = 'example-password';
   const mailbox = new InMemoryMailTransport();
   const database = {
     user: { findUnique: vi.fn(), updateMany: vi.fn() },
@@ -77,6 +79,37 @@ describe('Email verification', () => {
     });
     expect(mailbox.mails).toHaveLength(0);
     expect(database.emailVerification.create).not.toHaveBeenCalled();
+  });
+
+  it('resends a link before sign-in when the password is correct', async () => {
+    database.user.findUnique.mockResolvedValueOnce({
+      ...user,
+      emailVerifiedAt: null,
+      password: await module.get(PasswordHasher).hash(password),
+    });
+
+    await controller.resendWithPassword({ email: user.email, password });
+
+    expect(
+      mailbox.assertSent({ to: user.email }).link('/api/auth/verify-email'),
+    ).toBeInstanceOf(URL);
+  });
+
+  it('does not resend when the password is incorrect', async () => {
+    database.user.findUnique.mockResolvedValueOnce({
+      ...user,
+      emailVerifiedAt: null,
+      password: await module.get(PasswordHasher).hash(password),
+    });
+
+    await expect(
+      controller.resendWithPassword({
+        email: user.email,
+        password: 'incorrect',
+      }),
+    ).rejects.toMatchObject({ status: 404 });
+    expect(mailbox.mails).toHaveLength(0);
+    expect(database.user.updateMany).not.toHaveBeenCalled();
   });
 
   it('renders the confirmation without consuming the link and verifies it once on POST', async () => {

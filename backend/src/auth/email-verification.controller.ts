@@ -16,7 +16,9 @@ import {
 } from '@nestjs/authentication';
 import { Can } from '@nestjs/authorization';
 import { readFile } from 'node:fs/promises';
+import { AuthService } from './auth.service.js';
 import { EmailVerificationTokenDto } from './dto/email-verification-token.dto.js';
+import { SignInDto } from './dto/sign-in.dto.js';
 import { EmailVerificationRequests } from './email-verification-requests.service.js';
 import type { AuthenticatedUser } from './types.js';
 
@@ -25,6 +27,7 @@ export class EmailVerificationController {
   constructor(
     private readonly verification: EmailVerificationService,
     private readonly requests: EmailVerificationRequests,
+    private readonly authService: AuthService,
   ) {}
 
   @Public()
@@ -71,6 +74,14 @@ export class EmailVerificationController {
   @Can.Anyone()
   @HttpCode(204)
   async resend(@CurrentUser() user: AuthenticatedUser) {
+    await this.requests.send(user.id);
+  }
+
+  @Public()
+  @Post('resend-verification-with-password')
+  @HttpCode(204)
+  async resendWithPassword(@Body() credentials: SignInDto) {
+    const user = await this.authService.validateCredentials(credentials);
     await this.requests.send(user.id);
   }
 }

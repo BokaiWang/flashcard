@@ -2,6 +2,7 @@ import {
   Controller,
   Post,
   Body,
+  ForbiddenException,
   HttpCode,
   Logger,
   UnauthorizedException,
@@ -26,7 +27,6 @@ export class AuthController {
   @Post('sign-up')
   async signUp(@Body() createAuthDto: CreateAuthDto) {
     const user = await this.authService.signUp(createAuthDto);
-    await this.signInService.signIn(user.id, { method: 'password' });
     try {
       await this.verificationRequests.send(user.id);
     } catch {
@@ -55,7 +55,13 @@ export class AuthController {
   @Post('sign-in')
   @HttpCode(200)
   async signIn(@Body() signInDto: SignInDto) {
-    const user = await this.authService.signIn(signInDto);
+    const user = await this.authService.validateCredentials(signInDto);
+    if (!user.emailVerifiedAt) {
+      throw new ForbiddenException({
+        error: 'email_unverified',
+        message: 'Verify your email address before signing in.',
+      });
+    }
     await this.signInService.signIn(user.id, {
       method: 'password',
     });
