@@ -13,19 +13,37 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  firstName String
-  lastName  String
-  password  String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id                      String    @id @default(cuid())
+  email                   String    @unique
+  firstName               String
+  lastName                String
+  password                String?
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+  emailVerifiedAt         DateTime?
+  emailVerificationSentAt DateTime?
 
-  decks            Deck[]
-  learningProgress FlashcardProgress[]
-  flashcards       Flashcard[]
-  studyActivities  StudyActivity[]
-  authSessions     AuthSession[]
+  decks              Deck[]
+  learningProgress   FlashcardProgress[]
+  flashcards         Flashcard[]
+  studyActivities    StudyActivity[]
+  authSessions       AuthSession[]
+  emailVerifications EmailVerification[]
+}
+
+model EmailVerification {
+  userId      String
+  email       String
+  tokenHash   String   @id
+  purpose     String
+  fingerprint String?
+  sentAt      DateTime
+  expiresAt   DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose])
+  @@index([expiresAt])
 }
 
 model AuthSession {

@@ -32,6 +32,8 @@ export type UserMinAggregateOutputType = {
   password: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  emailVerifiedAt: Date | null
+  emailVerificationSentAt: Date | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -42,6 +44,8 @@ export type UserMaxAggregateOutputType = {
   password: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  emailVerifiedAt: Date | null
+  emailVerificationSentAt: Date | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -52,6 +56,8 @@ export type UserCountAggregateOutputType = {
   password: number
   createdAt: number
   updatedAt: number
+  emailVerifiedAt: number
+  emailVerificationSentAt: number
   _all: number
 }
 
@@ -64,6 +70,8 @@ export type UserMinAggregateInputType = {
   password?: true
   createdAt?: true
   updatedAt?: true
+  emailVerifiedAt?: true
+  emailVerificationSentAt?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -74,6 +82,8 @@ export type UserMaxAggregateInputType = {
   password?: true
   createdAt?: true
   updatedAt?: true
+  emailVerifiedAt?: true
+  emailVerificationSentAt?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -84,6 +94,8 @@ export type UserCountAggregateInputType = {
   password?: true
   createdAt?: true
   updatedAt?: true
+  emailVerifiedAt?: true
+  emailVerificationSentAt?: true
   _all?: true
 }
 
@@ -167,6 +179,8 @@ export type UserGroupByOutputType = {
   password: string | null
   createdAt: Date
   updatedAt: Date
+  emailVerifiedAt: Date | null
+  emailVerificationSentAt: Date | null
   _count: UserCountAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
@@ -198,11 +212,14 @@ export type UserWhereInput = {
   password?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  emailVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  emailVerificationSentAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   decks?: Prisma.DeckListRelationFilter
   learningProgress?: Prisma.FlashcardProgressListRelationFilter
   flashcards?: Prisma.FlashcardListRelationFilter
   studyActivities?: Prisma.StudyActivityListRelationFilter
   authSessions?: Prisma.AuthSessionListRelationFilter
+  emailVerifications?: Prisma.EmailVerificationListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -213,11 +230,14 @@ export type UserOrderByWithRelationInput = {
   password?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  emailVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  emailVerificationSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
   decks?: Prisma.DeckOrderByRelationAggregateInput
   learningProgress?: Prisma.FlashcardProgressOrderByRelationAggregateInput
   flashcards?: Prisma.FlashcardOrderByRelationAggregateInput
   studyActivities?: Prisma.StudyActivityOrderByRelationAggregateInput
   authSessions?: Prisma.AuthSessionOrderByRelationAggregateInput
+  emailVerifications?: Prisma.EmailVerificationOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -231,11 +251,14 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   password?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  emailVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  emailVerificationSentAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   decks?: Prisma.DeckListRelationFilter
   learningProgress?: Prisma.FlashcardProgressListRelationFilter
   flashcards?: Prisma.FlashcardListRelationFilter
   studyActivities?: Prisma.StudyActivityListRelationFilter
   authSessions?: Prisma.AuthSessionListRelationFilter
+  emailVerifications?: Prisma.EmailVerificationListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -246,6 +269,8 @@ export type UserOrderByWithAggregationInput = {
   password?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  emailVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  emailVerificationSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
@@ -262,6 +287,8 @@ export type UserScalarWhereWithAggregatesInput = {
   password?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
+  emailVerifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  emailVerificationSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
 }
 
 export type UserCreateInput = {
@@ -272,11 +299,14 @@ export type UserCreateInput = {
   password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  emailVerifiedAt?: Date | string | null
+  emailVerificationSentAt?: Date | string | null
   decks?: Prisma.DeckCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.FlashcardProgressCreateNestedManyWithoutUserInput
   flashcards?: Prisma.FlashcardCreateNestedManyWithoutOwnerInput
   studyActivities?: Prisma.StudyActivityCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -287,11 +317,14 @@ export type UserUncheckedCreateInput = {
   password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  emailVerifiedAt?: Date | string | null
+  emailVerificationSentAt?: Date | string | null
   decks?: Prisma.DeckUncheckedCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.FlashcardProgressUncheckedCreateNestedManyWithoutUserInput
   flashcards?: Prisma.FlashcardUncheckedCreateNestedManyWithoutOwnerInput
   studyActivities?: Prisma.StudyActivityUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -302,11 +335,14 @@ export type UserUpdateInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   decks?: Prisma.DeckUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.FlashcardProgressUpdateManyWithoutUserNestedInput
   flashcards?: Prisma.FlashcardUpdateManyWithoutOwnerNestedInput
   studyActivities?: Prisma.StudyActivityUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -317,11 +353,14 @@ export type UserUncheckedUpdateInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   decks?: Prisma.DeckUncheckedUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.FlashcardProgressUncheckedUpdateManyWithoutUserNestedInput
   flashcards?: Prisma.FlashcardUncheckedUpdateManyWithoutOwnerNestedInput
   studyActivities?: Prisma.StudyActivityUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -332,6 +371,8 @@ export type UserCreateManyInput = {
   password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  emailVerifiedAt?: Date | string | null
+  emailVerificationSentAt?: Date | string | null
 }
 
 export type UserUpdateManyMutationInput = {
@@ -342,6 +383,8 @@ export type UserUpdateManyMutationInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type UserUncheckedUpdateManyInput = {
@@ -352,6 +395,8 @@ export type UserUncheckedUpdateManyInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -362,6 +407,8 @@ export type UserCountOrderByAggregateInput = {
   password?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  emailVerifiedAt?: Prisma.SortOrder
+  emailVerificationSentAt?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -372,6 +419,8 @@ export type UserMaxOrderByAggregateInput = {
   password?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  emailVerifiedAt?: Prisma.SortOrder
+  emailVerificationSentAt?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
@@ -382,6 +431,8 @@ export type UserMinOrderByAggregateInput = {
   password?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  emailVerifiedAt?: Prisma.SortOrder
+  emailVerificationSentAt?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
@@ -404,6 +455,24 @@ export type NullableStringFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
+export type UserCreateNestedOneWithoutEmailVerificationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutEmailVerificationsInput, Prisma.UserUncheckedCreateWithoutEmailVerificationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEmailVerificationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutEmailVerificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutEmailVerificationsInput, Prisma.UserUncheckedCreateWithoutEmailVerificationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEmailVerificationsInput
+  upsert?: Prisma.UserUpsertWithoutEmailVerificationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutEmailVerificationsInput, Prisma.UserUpdateWithoutEmailVerificationsInput>, Prisma.UserUncheckedUpdateWithoutEmailVerificationsInput>
 }
 
 export type UserCreateNestedOneWithoutAuthSessionsInput = {
@@ -480,6 +549,90 @@ export type UserUpdateOneRequiredWithoutStudyActivitiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStudyActivitiesInput, Prisma.UserUpdateWithoutStudyActivitiesInput>, Prisma.UserUncheckedUpdateWithoutStudyActivitiesInput>
 }
 
+export type UserCreateWithoutEmailVerificationsInput = {
+  id?: string
+  email: string
+  firstName: string
+  lastName: string
+  password?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  emailVerifiedAt?: Date | string | null
+  emailVerificationSentAt?: Date | string | null
+  decks?: Prisma.DeckCreateNestedManyWithoutUserInput
+  learningProgress?: Prisma.FlashcardProgressCreateNestedManyWithoutUserInput
+  flashcards?: Prisma.FlashcardCreateNestedManyWithoutOwnerInput
+  studyActivities?: Prisma.StudyActivityCreateNestedManyWithoutUserInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutEmailVerificationsInput = {
+  id?: string
+  email: string
+  firstName: string
+  lastName: string
+  password?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  emailVerifiedAt?: Date | string | null
+  emailVerificationSentAt?: Date | string | null
+  decks?: Prisma.DeckUncheckedCreateNestedManyWithoutUserInput
+  learningProgress?: Prisma.FlashcardProgressUncheckedCreateNestedManyWithoutUserInput
+  flashcards?: Prisma.FlashcardUncheckedCreateNestedManyWithoutOwnerInput
+  studyActivities?: Prisma.StudyActivityUncheckedCreateNestedManyWithoutUserInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutEmailVerificationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutEmailVerificationsInput, Prisma.UserUncheckedCreateWithoutEmailVerificationsInput>
+}
+
+export type UserUpsertWithoutEmailVerificationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutEmailVerificationsInput, Prisma.UserUncheckedUpdateWithoutEmailVerificationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutEmailVerificationsInput, Prisma.UserUncheckedCreateWithoutEmailVerificationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutEmailVerificationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutEmailVerificationsInput, Prisma.UserUncheckedUpdateWithoutEmailVerificationsInput>
+}
+
+export type UserUpdateWithoutEmailVerificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decks?: Prisma.DeckUpdateManyWithoutUserNestedInput
+  learningProgress?: Prisma.FlashcardProgressUpdateManyWithoutUserNestedInput
+  flashcards?: Prisma.FlashcardUpdateManyWithoutOwnerNestedInput
+  studyActivities?: Prisma.StudyActivityUpdateManyWithoutUserNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutEmailVerificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  decks?: Prisma.DeckUncheckedUpdateManyWithoutUserNestedInput
+  learningProgress?: Prisma.FlashcardProgressUncheckedUpdateManyWithoutUserNestedInput
+  flashcards?: Prisma.FlashcardUncheckedUpdateManyWithoutOwnerNestedInput
+  studyActivities?: Prisma.StudyActivityUncheckedUpdateManyWithoutUserNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+}
+
 export type UserCreateWithoutAuthSessionsInput = {
   id?: string
   email: string
@@ -488,10 +641,13 @@ export type UserCreateWithoutAuthSessionsInput = {
   password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  emailVerifiedAt?: Date | string | null
+  emailVerificationSentAt?: Date | string | null
   decks?: Prisma.DeckCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.FlashcardProgressCreateNestedManyWithoutUserInput
   flashcards?: Prisma.FlashcardCreateNestedManyWithoutOwnerInput
   studyActivities?: Prisma.StudyActivityCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAuthSessionsInput = {
@@ -502,10 +658,13 @@ export type UserUncheckedCreateWithoutAuthSessionsInput = {
   password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  emailVerifiedAt?: Date | string | null
+  emailVerificationSentAt?: Date | string | null
   decks?: Prisma.DeckUncheckedCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.FlashcardProgressUncheckedCreateNestedManyWithoutUserInput
   flashcards?: Prisma.FlashcardUncheckedCreateNestedManyWithoutOwnerInput
   studyActivities?: Prisma.StudyActivityUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAuthSessionsInput = {
@@ -532,10 +691,13 @@ export type UserUpdateWithoutAuthSessionsInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   decks?: Prisma.DeckUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.FlashcardProgressUpdateManyWithoutUserNestedInput
   flashcards?: Prisma.FlashcardUpdateManyWithoutOwnerNestedInput
   studyActivities?: Prisma.StudyActivityUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuthSessionsInput = {
@@ -546,10 +708,13 @@ export type UserUncheckedUpdateWithoutAuthSessionsInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   decks?: Prisma.DeckUncheckedUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.FlashcardProgressUncheckedUpdateManyWithoutUserNestedInput
   flashcards?: Prisma.FlashcardUncheckedUpdateManyWithoutOwnerNestedInput
   studyActivities?: Prisma.StudyActivityUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutDecksInput = {
@@ -560,10 +725,13 @@ export type UserCreateWithoutDecksInput = {
   password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  emailVerifiedAt?: Date | string | null
+  emailVerificationSentAt?: Date | string | null
   learningProgress?: Prisma.FlashcardProgressCreateNestedManyWithoutUserInput
   flashcards?: Prisma.FlashcardCreateNestedManyWithoutOwnerInput
   studyActivities?: Prisma.StudyActivityCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutDecksInput = {
@@ -574,10 +742,13 @@ export type UserUncheckedCreateWithoutDecksInput = {
   password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  emailVerifiedAt?: Date | string | null
+  emailVerificationSentAt?: Date | string | null
   learningProgress?: Prisma.FlashcardProgressUncheckedCreateNestedManyWithoutUserInput
   flashcards?: Prisma.FlashcardUncheckedCreateNestedManyWithoutOwnerInput
   studyActivities?: Prisma.StudyActivityUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutDecksInput = {
@@ -604,10 +775,13 @@ export type UserUpdateWithoutDecksInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   learningProgress?: Prisma.FlashcardProgressUpdateManyWithoutUserNestedInput
   flashcards?: Prisma.FlashcardUpdateManyWithoutOwnerNestedInput
   studyActivities?: Prisma.StudyActivityUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDecksInput = {
@@ -618,10 +792,13 @@ export type UserUncheckedUpdateWithoutDecksInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   learningProgress?: Prisma.FlashcardProgressUncheckedUpdateManyWithoutUserNestedInput
   flashcards?: Prisma.FlashcardUncheckedUpdateManyWithoutOwnerNestedInput
   studyActivities?: Prisma.StudyActivityUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutFlashcardsInput = {
@@ -632,10 +809,13 @@ export type UserCreateWithoutFlashcardsInput = {
   password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  emailVerifiedAt?: Date | string | null
+  emailVerificationSentAt?: Date | string | null
   decks?: Prisma.DeckCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.FlashcardProgressCreateNestedManyWithoutUserInput
   studyActivities?: Prisma.StudyActivityCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutFlashcardsInput = {
@@ -646,10 +826,13 @@ export type UserUncheckedCreateWithoutFlashcardsInput = {
   password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  emailVerifiedAt?: Date | string | null
+  emailVerificationSentAt?: Date | string | null
   decks?: Prisma.DeckUncheckedCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.FlashcardProgressUncheckedCreateNestedManyWithoutUserInput
   studyActivities?: Prisma.StudyActivityUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutFlashcardsInput = {
@@ -676,10 +859,13 @@ export type UserUpdateWithoutFlashcardsInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   decks?: Prisma.DeckUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.FlashcardProgressUpdateManyWithoutUserNestedInput
   studyActivities?: Prisma.StudyActivityUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFlashcardsInput = {
@@ -690,10 +876,13 @@ export type UserUncheckedUpdateWithoutFlashcardsInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   decks?: Prisma.DeckUncheckedUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.FlashcardProgressUncheckedUpdateManyWithoutUserNestedInput
   studyActivities?: Prisma.StudyActivityUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutLearningProgressInput = {
@@ -704,10 +893,13 @@ export type UserCreateWithoutLearningProgressInput = {
   password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  emailVerifiedAt?: Date | string | null
+  emailVerificationSentAt?: Date | string | null
   decks?: Prisma.DeckCreateNestedManyWithoutUserInput
   flashcards?: Prisma.FlashcardCreateNestedManyWithoutOwnerInput
   studyActivities?: Prisma.StudyActivityCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutLearningProgressInput = {
@@ -718,10 +910,13 @@ export type UserUncheckedCreateWithoutLearningProgressInput = {
   password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  emailVerifiedAt?: Date | string | null
+  emailVerificationSentAt?: Date | string | null
   decks?: Prisma.DeckUncheckedCreateNestedManyWithoutUserInput
   flashcards?: Prisma.FlashcardUncheckedCreateNestedManyWithoutOwnerInput
   studyActivities?: Prisma.StudyActivityUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutLearningProgressInput = {
@@ -748,10 +943,13 @@ export type UserUpdateWithoutLearningProgressInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   decks?: Prisma.DeckUpdateManyWithoutUserNestedInput
   flashcards?: Prisma.FlashcardUpdateManyWithoutOwnerNestedInput
   studyActivities?: Prisma.StudyActivityUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLearningProgressInput = {
@@ -762,10 +960,13 @@ export type UserUncheckedUpdateWithoutLearningProgressInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   decks?: Prisma.DeckUncheckedUpdateManyWithoutUserNestedInput
   flashcards?: Prisma.FlashcardUncheckedUpdateManyWithoutOwnerNestedInput
   studyActivities?: Prisma.StudyActivityUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutStudyActivitiesInput = {
@@ -776,10 +977,13 @@ export type UserCreateWithoutStudyActivitiesInput = {
   password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  emailVerifiedAt?: Date | string | null
+  emailVerificationSentAt?: Date | string | null
   decks?: Prisma.DeckCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.FlashcardProgressCreateNestedManyWithoutUserInput
   flashcards?: Prisma.FlashcardCreateNestedManyWithoutOwnerInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutStudyActivitiesInput = {
@@ -790,10 +994,13 @@ export type UserUncheckedCreateWithoutStudyActivitiesInput = {
   password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  emailVerifiedAt?: Date | string | null
+  emailVerificationSentAt?: Date | string | null
   decks?: Prisma.DeckUncheckedCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.FlashcardProgressUncheckedCreateNestedManyWithoutUserInput
   flashcards?: Prisma.FlashcardUncheckedCreateNestedManyWithoutOwnerInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutStudyActivitiesInput = {
@@ -820,10 +1027,13 @@ export type UserUpdateWithoutStudyActivitiesInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   decks?: Prisma.DeckUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.FlashcardProgressUpdateManyWithoutUserNestedInput
   flashcards?: Prisma.FlashcardUpdateManyWithoutOwnerNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStudyActivitiesInput = {
@@ -834,10 +1044,13 @@ export type UserUncheckedUpdateWithoutStudyActivitiesInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerificationSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   decks?: Prisma.DeckUncheckedUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.FlashcardProgressUncheckedUpdateManyWithoutUserNestedInput
   flashcards?: Prisma.FlashcardUncheckedUpdateManyWithoutOwnerNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -851,6 +1064,7 @@ export type UserCountOutputType = {
   flashcards: number
   studyActivities: number
   authSessions: number
+  emailVerifications: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -859,6 +1073,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   flashcards?: boolean | UserCountOutputTypeCountFlashcardsArgs
   studyActivities?: boolean | UserCountOutputTypeCountStudyActivitiesArgs
   authSessions?: boolean | UserCountOutputTypeCountAuthSessionsArgs
+  emailVerifications?: boolean | UserCountOutputTypeCountEmailVerificationsArgs
 }
 
 /**
@@ -906,6 +1121,13 @@ export type UserCountOutputTypeCountAuthSessionsArgs<ExtArgs extends runtime.Typ
   where?: Prisma.AuthSessionWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountEmailVerificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EmailVerificationWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -915,11 +1137,14 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   password?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  emailVerifiedAt?: boolean
+  emailVerificationSentAt?: boolean
   decks?: boolean | Prisma.User$decksArgs<ExtArgs>
   learningProgress?: boolean | Prisma.User$learningProgressArgs<ExtArgs>
   flashcards?: boolean | Prisma.User$flashcardsArgs<ExtArgs>
   studyActivities?: boolean | Prisma.User$studyActivitiesArgs<ExtArgs>
   authSessions?: boolean | Prisma.User$authSessionsArgs<ExtArgs>
+  emailVerifications?: boolean | Prisma.User$emailVerificationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -931,6 +1156,8 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   password?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  emailVerifiedAt?: boolean
+  emailVerificationSentAt?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -941,6 +1168,8 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   password?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  emailVerifiedAt?: boolean
+  emailVerificationSentAt?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -951,15 +1180,18 @@ export type UserSelectScalar = {
   password?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  emailVerifiedAt?: boolean
+  emailVerificationSentAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "firstName" | "lastName" | "password" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "firstName" | "lastName" | "password" | "createdAt" | "updatedAt" | "emailVerifiedAt" | "emailVerificationSentAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   decks?: boolean | Prisma.User$decksArgs<ExtArgs>
   learningProgress?: boolean | Prisma.User$learningProgressArgs<ExtArgs>
   flashcards?: boolean | Prisma.User$flashcardsArgs<ExtArgs>
   studyActivities?: boolean | Prisma.User$studyActivitiesArgs<ExtArgs>
   authSessions?: boolean | Prisma.User$authSessionsArgs<ExtArgs>
+  emailVerifications?: boolean | Prisma.User$emailVerificationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -973,6 +1205,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     flashcards: Prisma.$FlashcardPayload<ExtArgs>[]
     studyActivities: Prisma.$StudyActivityPayload<ExtArgs>[]
     authSessions: Prisma.$AuthSessionPayload<ExtArgs>[]
+    emailVerifications: Prisma.$EmailVerificationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -982,6 +1215,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     password: string | null
     createdAt: Date
     updatedAt: Date
+    emailVerifiedAt: Date | null
+    emailVerificationSentAt: Date | null
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -1381,6 +1616,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   flashcards<T extends Prisma.User$flashcardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$flashcardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FlashcardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   studyActivities<T extends Prisma.User$studyActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$studyActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudyActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   authSessions<T extends Prisma.User$authSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$authSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  emailVerifications<T extends Prisma.User$emailVerificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$emailVerificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EmailVerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1417,6 +1653,8 @@ export interface UserFieldRefs {
   readonly password: Prisma.FieldRef<"User", 'String'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly emailVerifiedAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly emailVerificationSentAt: Prisma.FieldRef<"User", 'DateTime'>
 }
     
 
@@ -1927,6 +2165,30 @@ export type User$authSessionsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.AuthSessionScalarFieldEnum | Prisma.AuthSessionScalarFieldEnum[]
+}
+
+/**
+ * User.emailVerifications
+ */
+export type User$emailVerificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EmailVerification
+   */
+  select?: Prisma.EmailVerificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EmailVerification
+   */
+  omit?: Prisma.EmailVerificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EmailVerificationInclude<ExtArgs> | null
+  where?: Prisma.EmailVerificationWhereInput
+  orderBy?: Prisma.EmailVerificationOrderByWithRelationInput | Prisma.EmailVerificationOrderByWithRelationInput[]
+  cursor?: Prisma.EmailVerificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EmailVerificationScalarFieldEnum | Prisma.EmailVerificationScalarFieldEnum[]
 }
 
 /**

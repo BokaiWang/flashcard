@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  EmailVerification: 'EmailVerification',
   AuthSession: 'AuthSession',
   Deck: 'Deck',
   Flashcard: 'Flashcard',
@@ -83,10 +84,25 @@ export const UserScalarFieldEnum = {
   lastName: 'lastName',
   password: 'password',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  emailVerifiedAt: 'emailVerifiedAt',
+  emailVerificationSentAt: 'emailVerificationSentAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const EmailVerificationScalarFieldEnum = {
+  userId: 'userId',
+  email: 'email',
+  tokenHash: 'tokenHash',
+  purpose: 'purpose',
+  fingerprint: 'fingerprint',
+  sentAt: 'sentAt',
+  expiresAt: 'expiresAt'
+} as const
+
+export type EmailVerificationScalarFieldEnum = (typeof EmailVerificationScalarFieldEnum)[keyof typeof EmailVerificationScalarFieldEnum]
 
 
 export const AuthSessionScalarFieldEnum = {

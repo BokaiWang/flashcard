@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Verify your Flashcard email</title>
+  </head>
+  <body>
+    <h1>Verify your Flashcard email</h1>
+    <form method="post" action="./verify-email">
+      <input type="hidden" name="token" value="{{ token }}">
+      <button type="submit">Verify email</button>
+    </form>
+  </body>
+</html>

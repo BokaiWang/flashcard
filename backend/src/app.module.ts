@@ -1,4 +1,11 @@
 import { Module } from '@nestjs/common';
+import {
+  FileTemplateEngine,
+  LogMailTransport,
+  MailModule,
+  SmtpTransport,
+} from '@nestjs/mail';
+import { join } from 'node:path';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { DecksModule } from './decks/decks.module.js';
@@ -11,15 +18,31 @@ import { AuthenticationModule } from '@nestjs/authentication';
 import { AuthorizationModule } from '@nestjs/authorization';
 import { DashboardModule } from './dashboard/dashboard.module.js';
 import { frontendOrigins } from './config/frontend-origins.js';
+import { emailVerificationUrl } from './config/email-verification-url.js';
 
 @Module({
   imports: [
-    AuthenticationModule.forRoot({
-      session: {
-        absoluteTtl: '14d',
-        idleTtl: '3d',
-        trustedOrigins: frontendOrigins,
-      },
+    MailModule.forRootAsync({
+      useFactory: () => ({
+        transport: process.env.SMTP_URL
+          ? new SmtpTransport({ url: process.env.SMTP_URL })
+          : new LogMailTransport(),
+        templates: new FileTemplateEngine({
+          dir: join(import.meta.dirname, 'mail', 'templates'),
+        }),
+        from:
+          process.env.MAIL_FROM?.trim() || 'Flashcard <accounts@example.com>',
+      }),
+    }),
+    AuthenticationModule.forRootAsync({
+      useFactory: () => ({
+        session: {
+          absoluteTtl: '14d',
+          idleTtl: '3d',
+          trustedOrigins: frontendOrigins,
+        },
+        emailVerification: { url: emailVerificationUrl() },
+      }),
     }),
     AuthorizationModule.forRoot(),
     DecksModule,

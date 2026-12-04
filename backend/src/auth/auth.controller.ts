@@ -3,27 +3,53 @@ import {
   Post,
   Body,
   HttpCode,
+  Logger,
   UnauthorizedException,
 } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
 import { CreateAuthDto } from './dto/create-auth.dto.js';
 import { SignInDto } from './dto/sign-in.dto.js';
 import { Public, SignInService } from '@nestjs/authentication';
+import { EmailVerificationRequests } from './email-verification-requests.service.js';
 
 @Public()
 @Controller('auth')
 export class AuthController {
+  private readonly logger = new Logger(AuthController.name);
+
   constructor(
     private readonly authService: AuthService,
     private readonly signInService: SignInService,
+    private readonly verificationRequests: EmailVerificationRequests,
   ) {}
 
   @Post('sign-up')
   async signUp(@Body() createAuthDto: CreateAuthDto) {
     const user = await this.authService.signUp(createAuthDto);
     await this.signInService.signIn(user.id, { method: 'password' });
-    const { id, email, firstName, lastName, createdAt, updatedAt } = user;
-    return { id, email, firstName, lastName, createdAt, updatedAt };
+    try {
+      await this.verificationRequests.send(user.id);
+    } catch {
+      this.logger.warn('Could not send verification email after sign-up.');
+    }
+    const {
+      id,
+      email,
+      firstName,
+      lastName,
+      createdAt,
+      updatedAt,
+      emailVerifiedAt,
+    } = user;
+    return {
+      id,
+      email,
+      firstName,
+      lastName,
+      createdAt,
+      updatedAt,
+      emailVerifiedAt,
+    };
   }
 
   @Post('sign-in')
@@ -34,8 +60,24 @@ export class AuthController {
       method: 'password',
     });
 
-    const { id, email, firstName, lastName, createdAt, updatedAt } = user;
-    return { id, email, firstName, lastName, createdAt, updatedAt };
+    const {
+      id,
+      email,
+      firstName,
+      lastName,
+      createdAt,
+      updatedAt,
+      emailVerifiedAt,
+    } = user;
+    return {
+      id,
+      email,
+      firstName,
+      lastName,
+      createdAt,
+      updatedAt,
+      emailVerifiedAt,
+    };
   }
 
   @Post('sign-out')

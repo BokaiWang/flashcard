@@ -22,12 +22,10 @@ export class AuthService {
       throw new ConflictException('The email has been taken!');
     }
     const passwordHash = await this.passwordHasher.hash(password);
-    const user = await this.usersService.create({
+    return this.usersService.create({
       ...createAuthDto,
       password: passwordHash,
     });
-
-    return user;
   }
 
   async signIn(signInDto: SignInDto) {

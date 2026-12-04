@@ -3,4 +3,5 @@ export class User {
   email: string;
   firstName: string;
   lastName: string;
+  emailVerifiedAt: Date | null;
 }

@@ -30,6 +30,7 @@ export class SessionAuth extends SessionCookieProvider<User> {
       lastName: user.lastName,
       firstName: user.firstName,
       id: user.id,
+      emailVerifiedAt: user.emailVerifiedAt,
     };
   }
 }
