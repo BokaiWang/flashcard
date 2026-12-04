@@ -77,6 +77,12 @@ export type User = {
   firstName: string;
   lastName: string;
   email: string;
+  createdAt: string;
+  updatedAt: string;
+  emailVerifiedAt: string | null;
+};
+
+export type SignUpInput = Pick<User, "firstName" | "lastName" | "email"> & {
   password: string;
 };
 

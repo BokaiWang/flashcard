@@ -1,8 +1,8 @@
-import type { AccountProfile, User } from "@/types";
+import type { AccountProfile, SignUpInput, User } from "@/types";
 import axiosInstance from "./apiInstance";
 
-export const signUp = async (user: Omit<User, "id">) => {
-  const response = await axiosInstance.post("/auth/sign-up", {
+export const signUp = async (user: SignUpInput) => {
+  const response = await axiosInstance.post<User>("/auth/sign-up", {
     ...user,
   });
 
@@ -13,11 +13,20 @@ export const signIn = async (credentials: {
   email: string;
   password: string;
 }) => {
-  const response = await axiosInstance.post("/auth/sign-in", {
+  const response = await axiosInstance.post<User>("/auth/sign-in", {
     ...credentials,
   });
 
   return response.data;
+};
+
+export const resendVerificationEmail = async (
+  credentials: Pick<SignUpInput, "email" | "password">,
+) => {
+  await axiosInstance.post(
+    "/auth/resend-verification-with-password",
+    credentials,
+  );
 };
 
 export const signOut = async () => {
@@ -26,7 +35,7 @@ export const signOut = async () => {
 };
 
 export const getCurrentUser = async () => {
-  const response = await axiosInstance.get<AccountProfile | null>(
+  const response = await axiosInstance.get<User | null>(
     "/users/current-user",
   );
 
@@ -37,7 +46,7 @@ export const updateAccountProfile = async (
   userId: string,
   profile: Omit<AccountProfile, "id">,
 ) => {
-  const response = await axiosInstance.patch<AccountProfile>(
+  const response = await axiosInstance.patch<User>(
     `/users/${userId}`,
     profile,
   );

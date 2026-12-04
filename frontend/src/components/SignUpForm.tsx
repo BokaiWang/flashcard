@@ -11,12 +11,12 @@ import {
   CardTitle,
 } from "./ui/card";
 import { Button, buttonVariants } from "./ui/button";
+import EmailVerificationDialog from "./EmailVerificationDialog";
 import { cn } from "cn";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
 import { routes } from "@/routes.constants";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { User } from "@/types";
-import { signUp } from "@/apiServices/user.apiServices";
+import { useMutation } from "@tanstack/react-query";
+import { resendVerificationEmail, signUp } from "@/apiServices/user.apiServices";
 
 const formSchema = z.object({
   firstName: z.string().trim().min(1),
@@ -28,19 +28,7 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 const SignUpForm = () => {
-  const navigate = useNavigate();
-  const queryClient = useQueryClient();
-  const { mutate: signUpUser } = useMutation({
-    mutationFn: (user: Omit<User, "id">) => {
-      return signUp(user);
-    },
-    onSuccess: (user) => {
-      queryClient.setQueryData(["currentUser"], user);
-      navigate(routes.homePage, { replace: true });
-    },
-  });
-
-  const { control, handleSubmit } = useForm<FormValues>({
+  const { control, handleSubmit, reset } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       firstName: "",
@@ -48,6 +36,18 @@ const SignUpForm = () => {
       email: "",
       password: "",
     },
+  });
+
+  const {
+    mutate: signUpUser,
+    isPending,
+    data: registeredUser,
+    variables: signUpInput,
+    reset: clearSignUp,
+  } = useMutation({
+    mutationFn: signUp,
+    gcTime: 0,
+    onSuccess: () => reset(),
   });
 
   const submitHandler: SubmitHandler<FormValues> = (formValues) => {
@@ -158,8 +158,8 @@ const SignUpForm = () => {
       </CardContent>
       <CardFooter>
         <Field>
-          <Button type="submit" form="signUpForm">
-            Create account
+          <Button type="submit" form="signUpForm" disabled={isPending}>
+            {isPending ? "Creating account…" : "Create account"}
           </Button>
           <Link
             to={routes.signInPage}
@@ -189,6 +189,19 @@ const SignUpForm = () => {
           </div>
         </Field>
       </CardFooter>
+      <EmailVerificationDialog
+        email={registeredUser?.email ?? null}
+        onClose={clearSignUp}
+        onResend={
+          registeredUser && signUpInput
+            ? () =>
+                resendVerificationEmail({
+                  email: registeredUser.email,
+                  password: signUpInput.password,
+                })
+            : undefined
+        }
+      />
     </Card>
   );
 };

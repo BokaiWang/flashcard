@@ -48,7 +48,7 @@ describe('AuthController', () => {
   it('requests a verification email without signing in the new account', async () => {
     await controller.signUp(registration);
 
-    expect(send).toHaveBeenCalledExactlyOnceWith('user-1');
+    expect(send).toHaveBeenCalledExactlyOnceWith('user-1', { initial: true });
     expect(signIn).not.toHaveBeenCalled();
   });
 

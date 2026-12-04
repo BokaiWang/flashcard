@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { AppModule } from '../app.module.js';
 import { DatabaseService } from '../database/database.service.js';
 import { EmailVerificationController } from './email-verification.controller.js';
+import { EmailVerificationRequests } from './email-verification-requests.service.js';
 
 describe('Email verification', () => {
   const now = new Date('2026-12-03T10:00:00Z');
@@ -79,6 +80,18 @@ describe('Email verification', () => {
     });
     expect(mailbox.mails).toHaveLength(0);
     expect(database.emailVerification.create).not.toHaveBeenCalled();
+  });
+
+  it('allows the first resend immediately after the initial send', async () => {
+    await module
+      .get(EmailVerificationRequests)
+      .send(user.id, { initial: true });
+    expect(database.user.updateMany).not.toHaveBeenCalled();
+
+    await controller.resend(user);
+
+    expect(database.user.updateMany).toHaveBeenCalledTimes(1);
+    expect(mailbox.mails).toHaveLength(2);
   });
 
   it('resends a link before sign-in when the password is correct', async () => {

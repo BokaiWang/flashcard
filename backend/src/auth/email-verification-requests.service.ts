@@ -17,7 +17,7 @@ export class EmailVerificationRequests {
     private readonly verification: EmailVerificationService,
   ) {}
 
-  async send(userId: string) {
+  async send(userId: string, { initial = false } = {}) {
     const user = await this.database.user.findUnique({
       where: { id: userId },
       select: { id: true, email: true, emailVerifiedAt: true },
@@ -32,11 +32,16 @@ export class EmailVerificationRequests {
       throw new ServiceUnavailableException('Verification email is unavailable.');
     }
 
+    if (!initial) await this.reserveResend(user.id, user.email);
+    await this.verification.send(user);
+  }
+
+  private async reserveResend(userId: string, email: string) {
     const now = new Date();
     const reserved = await this.database.user.updateMany({
       where: {
-        id: user.id,
-        email: user.email,
+        id: userId,
+        email,
         emailVerifiedAt: null,
         OR: [
           { emailVerificationSentAt: null },
@@ -55,7 +60,5 @@ export class EmailVerificationRequests {
         HttpStatus.TOO_MANY_REQUESTS,
       );
     }
-
-    await this.verification.send(user);
   }
 }

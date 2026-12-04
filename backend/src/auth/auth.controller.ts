@@ -28,7 +28,7 @@ export class AuthController {
   async signUp(@Body() createAuthDto: CreateAuthDto) {
     const user = await this.authService.signUp(createAuthDto);
     try {
-      await this.verificationRequests.send(user.id);
+      await this.verificationRequests.send(user.id, { initial: true });
     } catch {
       this.logger.warn('Could not send verification email after sign-up.');
     }
