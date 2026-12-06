@@ -57,10 +57,30 @@ describe('UsersService', () => {
     }
   });
 
+  it('normalizes email when creating or looking up an account', async () => {
+    const email = ' Jamie@EXAMPLE.test ';
+    await service.create({
+      firstName: 'Jamie',
+      lastName: 'Taylor',
+      email,
+      password: 'stored-hash',
+    });
+    await service.findOneByEmail(email);
+
+    expect(user.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({ email: 'jamie@example.test' }),
+      }),
+    );
+    expect(user.findUnique).toHaveBeenCalledWith({
+      where: { email: 'jamie@example.test' },
+    });
+  });
+
   it('clears verification and expires outstanding links when the email changes', async () => {
     user.findUniqueOrThrow.mockResolvedValue({ email: 'old@example.test' });
 
-    await service.update('user-1', { email: 'new@example.test' });
+    await service.update('user-1', { email: 'New@EXAMPLE.test' });
 
     expect(user.update).toHaveBeenCalledWith({
       where: { id: 'user-1', email: 'old@example.test' },
@@ -77,7 +97,7 @@ describe('UsersService', () => {
     user.findUniqueOrThrow.mockResolvedValue({ email: 'same@example.test' });
 
     await service.update('user-1', {
-      email: 'same@example.test',
+      email: 'Same@EXAMPLE.test',
       firstName: 'Jamie',
     });
 

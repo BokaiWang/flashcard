@@ -86,7 +86,8 @@ export const UserScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   emailVerifiedAt: 'emailVerifiedAt',
-  emailVerificationSentAt: 'emailVerificationSentAt'
+  emailVerificationSentAt: 'emailVerificationSentAt',
+  passwordResetSentAt: 'passwordResetSentAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]

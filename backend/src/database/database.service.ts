@@ -13,7 +13,12 @@ export class DatabaseService
       connectionString: process.env.DATABASE_URL!,
     });
 
-    super({ adapter, omit: { user: { emailVerificationSentAt: true } } });
+    super({
+      adapter,
+      omit: {
+        user: { emailVerificationSentAt: true, passwordResetSentAt: true },
+      },
+    });
   }
   async onModuleInit() {
     await this.$connect();

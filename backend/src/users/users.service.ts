@@ -3,12 +3,16 @@ import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { DatabaseService } from '../database/database.service.js';
 
+function normalizeEmail(email: string): string {
+  return email.trim().normalize('NFC').toLowerCase();
+}
+
 @Injectable()
 export class UsersService {
   constructor(private readonly databaseService: DatabaseService) {}
   async create(createUserDto: CreateUserDto) {
     return this.databaseService.user.create({
-      data: createUserDto,
+      data: { ...createUserDto, email: normalizeEmail(createUserDto.email) },
       omit: { password: true },
     });
   }
@@ -23,7 +27,9 @@ export class UsersService {
   }
 
   async findOneByEmail(email: string) {
-    return this.databaseService.user.findUnique({ where: { email } });
+    return this.databaseService.user.findUnique({
+      where: { email: normalizeEmail(email) },
+    });
   }
 
   async markEmailVerified(id: string, email: string) {
@@ -44,17 +50,20 @@ export class UsersService {
       });
     }
 
+    const normalizedEmail = normalizeEmail(email);
     return this.databaseService.$transaction(async (transaction) => {
       const current = await transaction.user.findUniqueOrThrow({
         where: { id },
         select: { email: true },
       });
-      const emailChanged = current.email !== email;
+      const emailChanged = current.email !== normalizedEmail;
       const updated = await transaction.user.update({
         where: { id, email: current.email },
         data: {
           ...profile,
-          ...(emailChanged ? { email, emailVerifiedAt: null } : {}),
+          ...(emailChanged
+            ? { email: normalizedEmail, emailVerifiedAt: null }
+            : {}),
         },
         omit: { password: true },
       });
@@ -65,6 +74,13 @@ export class UsersService {
         });
       }
       return updated;
+    });
+  }
+
+  async updatePassword(userId: string, passwordHash: string): Promise<void> {
+    await this.databaseService.user.update({
+      where: { id: userId },
+      data: { password: passwordHash },
     });
   }
 

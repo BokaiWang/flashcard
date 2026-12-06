@@ -18,7 +18,10 @@ import { AuthenticationModule } from '@nestjs/authentication';
 import { AuthorizationModule } from '@nestjs/authorization';
 import { DashboardModule } from './dashboard/dashboard.module.js';
 import { frontendOrigins } from './config/frontend-origins.js';
-import { emailVerificationUrl } from './config/email-verification-url.js';
+import {
+  emailVerificationUrl,
+  passwordResetUrl,
+} from './config/email-verification-url.js';
 
 @Module({
   imports: [
@@ -42,6 +45,7 @@ import { emailVerificationUrl } from './config/email-verification-url.js';
           trustedOrigins: frontendOrigins,
         },
         emailVerification: { url: emailVerificationUrl() },
+        passwordReset: { url: passwordResetUrl() },
       }),
     }),
     AuthorizationModule.forRoot(),

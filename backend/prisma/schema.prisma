@@ -22,6 +22,7 @@ model User {
   updatedAt               DateTime  @updatedAt
   emailVerifiedAt         DateTime?
   emailVerificationSentAt DateTime?
+  passwordResetSentAt      DateTime?
 
   decks              Deck[]
   learningProgress   FlashcardProgress[]
