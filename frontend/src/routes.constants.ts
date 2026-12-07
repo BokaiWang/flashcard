@@ -5,6 +5,7 @@ export const routes = {
   testResultPage: "/test-result",
   signInPage: "/sign-in",
   signUpPage: "/sign-up",
+  forgotPasswordPage: "/forgot-password",
   studyPage: "/study",
   studySessionPage: "/study/session",
   progressPage: "/progress",

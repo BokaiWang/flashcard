@@ -10,6 +10,7 @@ import LandingPage from "./pages/LandingPage";
 import AuthLayout from "./layouts/AuthLayout";
 import SignUpPage from "./pages/SignUpPage";
 import SignInPage from "./pages/SignInPage";
+import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import StudyPage from "./pages/StudyPage";
 import ProgressPage from "./pages/ProgressPage";
 import DecksPage from "./pages/DecksPage";
@@ -38,6 +39,10 @@ function App() {
           <Route element={<AuthLayout />}>
             <Route path={"/sign-up"} element={<SignUpPage />} />
             <Route path={"/sign-in"} element={<SignInPage />} />
+            <Route
+              path={routes.forgotPasswordPage}
+              element={<ForgotPasswordPage />}
+            />
           </Route>
           <Route element={<MainLayout />}>
             {/* <Route

@@ -152,6 +152,15 @@ const SignUpForm = () => {
                   );
                 }}
               />
+              <Link
+                to={routes.forgotPasswordPage}
+                className={buttonVariants({
+                  variant: "link",
+                  className: "min-h-11 self-end px-1 underline",
+                })}
+              >
+                Forgot password?
+              </Link>
             </Field>
           </FieldGroup>
         </form>

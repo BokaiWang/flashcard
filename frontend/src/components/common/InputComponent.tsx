@@ -21,6 +21,8 @@ interface Props {
   min?: number;
   required?: boolean;
   ariaInvalid?: boolean;
+  autoComplete?: string;
+  "aria-describedby"?: string;
 }
 
 const InputComponent: FC<PropsWithChildren<Props>> = ({
@@ -36,6 +38,8 @@ const InputComponent: FC<PropsWithChildren<Props>> = ({
   min,
   required,
   ariaInvalid,
+  autoComplete,
+  "aria-describedby": ariaDescribedBy,
 }) => {
   return (
     <div className="grid gap-1.5">
@@ -57,7 +61,9 @@ const InputComponent: FC<PropsWithChildren<Props>> = ({
         type={type}
         min={min}
         required={required}
+        autoComplete={autoComplete}
         aria-invalid={ariaInvalid}
+        aria-describedby={ariaDescribedBy}
       />
     </div>
   );

@@ -29,6 +29,10 @@ export const resendVerificationEmail = async (
   );
 };
 
+export const requestPasswordReset = async (email: string) => {
+  await axiosInstance.post("/auth/password/forgot", { email });
+};
+
 export const signOut = async () => {
   const response = await axiosInstance.post("/auth/sign-out");
   return response.data;
