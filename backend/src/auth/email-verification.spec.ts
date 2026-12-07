@@ -3,6 +3,7 @@ import { InMemoryMailTransport, MailTransport } from '@nestjs/mail';
 import { Test, type TestingModule } from '@nestjs/testing';
 import { createHash } from 'node:crypto';
 import { AppModule } from '../app.module.js';
+import { frontendOrigins } from '../config/frontend-origins.js';
 import { DatabaseService } from '../database/database.service.js';
 import { EmailVerificationController } from './email-verification.controller.js';
 import { EmailVerificationRequests } from './email-verification-requests.service.js';
@@ -28,7 +29,6 @@ describe('Email verification', () => {
     vi.clearAllMocks();
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(now);
-    vi.stubEnv('EMAIL_VERIFICATION_API_ORIGIN', 'https://api.example.test');
     mailbox.clear();
     database.user.findUnique.mockResolvedValue({
       ...user,
@@ -54,11 +54,10 @@ describe('Email verification', () => {
   it('sends a Nest-generated link and stores only its digest', async () => {
     await controller.resend(user);
 
-    const link = mailbox
-      .assertSent({ to: user.email })
-      .link('/api/auth/verify-email');
+    const link = mailbox.assertSent({ to: user.email }).link('/verify-email');
     const token = link.searchParams.get('token')!;
-    expect(link.origin).toBe('https://api.example.test');
+    expect(link.origin).toBe(frontendOrigins[0]);
+    expect(link.pathname).toBe('/verify-email');
     expect(token).toMatch(/^[A-Za-z0-9_-]{43}$/);
     expect(database.emailVerification.create).toHaveBeenCalledWith({
       data: {
@@ -104,7 +103,7 @@ describe('Email verification', () => {
     await controller.resendWithPassword({ email: user.email, password });
 
     expect(
-      mailbox.assertSent({ to: user.email }).link('/api/auth/verify-email'),
+      mailbox.assertSent({ to: user.email }).link('/verify-email'),
     ).toBeInstanceOf(URL);
   });
 
@@ -125,11 +124,11 @@ describe('Email verification', () => {
     expect(database.user.updateMany).not.toHaveBeenCalled();
   });
 
-  it('renders the confirmation without consuming the link and verifies it once on POST', async () => {
+  it('verifies the link once on POST', async () => {
     await controller.resend(user);
     const token = mailbox
       .assertSent({ to: user.email })
-      .link('/api/auth/verify-email')
+      .link('/verify-email')
       .searchParams.get('token')!;
     const { data } = database.emailVerification.create.mock.calls[0][0];
     database.$queryRaw
@@ -137,13 +136,9 @@ describe('Email verification', () => {
       .mockResolvedValueOnce([]);
     database.user.updateMany.mockClear();
 
-    const page = await controller.confirmation({ token });
-    expect(page).toContain(token);
-    expect(database.$queryRaw).not.toHaveBeenCalled();
-
-    await expect(controller.verify({ token })).resolves.toContain(
-      'Email verified',
-    );
+    await expect(controller.verify({ token })).resolves.toEqual({
+      verified: true,
+    });
     await expect(controller.verify({ token })).rejects.toMatchObject({
       status: 400,
     });
@@ -181,7 +176,7 @@ describe('Email verification', () => {
     await controller.resend(user);
     const token = mailbox
       .assertSent({ to: user.email })
-      .link('/api/auth/verify-email')
+      .link('/verify-email')
       .searchParams.get('token')!;
     const { data } = database.emailVerification.create.mock.calls[0][0];
     database.$queryRaw.mockResolvedValue([{ ...data, fingerprint: null }]);
@@ -193,8 +188,8 @@ describe('Email verification', () => {
     expect(database.emailVerification.create).toHaveBeenLastCalledWith({
       data,
     });
-    await expect(controller.verify({ token })).resolves.toContain(
-      'Email verified',
-    );
+    await expect(controller.verify({ token })).resolves.toEqual({
+      verified: true,
+    });
   });
 });

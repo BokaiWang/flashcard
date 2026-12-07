@@ -1,28 +1,19 @@
 import { frontendOrigins } from './frontend-origins.js';
 
-function publicAuthUrl(path: string) {
-  const production = process.env.NODE_ENV === 'production';
-  const origin =
-    process.env.EMAIL_VERIFICATION_API_ORIGIN?.trim() ||
-    (production
-      ? frontendOrigins[0]
-      : `http://localhost:${process.env.PORT ?? 4000}`);
-  const base = URL.parse(origin);
-  if (
-    !base ||
-    (base.protocol !== 'https:' && (production || base.protocol !== 'http:')) ||
-    base.username ||
-    base.password
-  ) {
-    throw new Error('Set EMAIL_VERIFICATION_API_ORIGIN to a valid API origin.');
+function publicAuthPageUrl(path: string) {
+  const url = new URL(path, frontendOrigins[0]);
+  if (process.env.NODE_ENV === 'production' && url.protocol !== 'https:') {
+    throw new Error(
+      'Use an HTTPS FRONTEND_ORIGINS entry for authentication links.',
+    );
   }
-  return new URL(path, base.origin).toString();
+  return url.href;
 }
 
 export function emailVerificationUrl() {
-  return publicAuthUrl('/api/auth/verify-email');
+  return publicAuthPageUrl('/verify-email');
 }
 
 export function passwordResetUrl() {
-  return publicAuthUrl('/api/auth/password/reset');
+  return publicAuthPageUrl('/reset-password');
 }

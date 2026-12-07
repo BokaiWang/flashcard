@@ -6,6 +6,7 @@ import { waitUntil } from '@vercel/functions';
 import { createHash } from 'node:crypto';
 import request from 'supertest';
 import { AppModule } from '../src/app.module.js';
+import { frontendOrigins } from '../src/config/frontend-origins.js';
 import { DatabaseService } from '../src/database/database.service.js';
 
 vi.mock('@vercel/functions', () => ({ waitUntil: vi.fn() }));
@@ -31,7 +32,6 @@ describe('Password reset', () => {
 
   beforeEach(async () => {
     vi.resetAllMocks();
-    vi.stubEnv('EMAIL_VERIFICATION_API_ORIGIN', 'https://api.example.test');
     mailbox.clear();
     database.user.findUnique.mockImplementation(
       async ({ where }: { where: { email: string } }) =>
@@ -53,10 +53,7 @@ describe('Password reset', () => {
     await app.init();
   });
 
-  afterEach(async () => {
-    await app?.close();
-    vi.unstubAllEnvs();
-  });
+  afterEach(() => app?.close());
 
   async function requestLink() {
     await request(app.getHttpServer())
@@ -66,7 +63,9 @@ describe('Password reset', () => {
     await vi.mocked(waitUntil).mock.lastCall?.[0];
 
     const path = '/api/auth/password/reset';
-    const link = mailbox.assertSent({ to: user.email }).link(path);
+    const link = mailbox.assertSent({ to: user.email }).link('/reset-password');
+    expect(link.origin).toBe(frontendOrigins[0]);
+    expect(link.pathname).toBe('/reset-password');
     const token = link.searchParams.get('token')!;
     const { data } = database.emailVerification.create.mock.calls[0][0];
     return { data, token, path };
@@ -85,7 +84,7 @@ describe('Password reset', () => {
     expect(database.emailVerification.create).not.toHaveBeenCalled();
   });
 
-  it('renders the form, changes the password once, and revokes sessions', async () => {
+  it('links to React, changes the password once, and revokes sessions', async () => {
     const { data, token, path } = await requestLink();
     expect(data).toMatchObject({
       purpose: 'password-reset',
@@ -93,12 +92,7 @@ describe('Password reset', () => {
       tokenHash: createHash('sha256').update(token).digest('base64url'),
     });
     expect(data.expiresAt.getTime() - data.sentAt.getTime()).toBe(3_600_000);
-    await request(app.getHttpServer())
-      .get(path)
-      .query({ token })
-      .expect('Content-Type', /html/)
-      .expect('Referrer-Policy', 'no-referrer')
-      .expect(200, /autocomplete="new-password"/);
+    await request(app.getHttpServer()).get(path).query({ token }).expect(404);
     expect(database.user.findUnique.mock.calls).toEqual([
       [{ where: { email: user.email } }],
       [{ where: { email: user.email } }],
@@ -115,10 +109,9 @@ describe('Password reset', () => {
     const password = 'a new password';
     const result = await request(app.getHttpServer())
       .post(path)
-      .type('form')
       .send({ token, password: ` ${password} ` })
-      .expect('Content-Type', /html/)
-      .expect(200, /Password reset/);
+      .expect('Content-Type', /json/)
+      .expect(200, { message: 'Password reset successfully.' });
     expect(result.headers['set-cookie']).toBeUndefined();
     const passwordUpdate = database.user.update.mock.calls[0][0];
     expect(passwordUpdate.where).toEqual({ id: user.id });
