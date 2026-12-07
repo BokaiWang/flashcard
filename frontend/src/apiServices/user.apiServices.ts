@@ -29,8 +29,25 @@ export const resendVerificationEmail = async (
   );
 };
 
+export const verifyEmail = async (token: string) => {
+  const response = await axiosInstance.post("/auth/verify-email", { token });
+  return response.data;
+};
+
 export const requestPasswordReset = async (email: string) => {
-  await axiosInstance.post("/auth/password/forgot", { email });
+  const response = await axiosInstance.post("/auth/password/forgot", { email });
+  return response.data;
+};
+
+export const resetPassword = async (credentials: {
+  token: string;
+  password: string;
+}) => {
+  const response = await axiosInstance.post(
+    "/auth/password/reset",
+    credentials,
+  );
+  return response.data;
 };
 
 export const signOut = async () => {
@@ -39,9 +56,7 @@ export const signOut = async () => {
 };
 
 export const getCurrentUser = async () => {
-  const response = await axiosInstance.get<User | null>(
-    "/users/current-user",
-  );
+  const response = await axiosInstance.get<User | null>("/users/current-user");
 
   return response.data;
 };
@@ -50,10 +65,7 @@ export const updateAccountProfile = async (
   userId: string,
   profile: Omit<AccountProfile, "id">,
 ) => {
-  const response = await axiosInstance.patch<User>(
-    `/users/${userId}`,
-    profile,
-  );
+  const response = await axiosInstance.patch<User>(`/users/${userId}`, profile);
 
   return response.data;
 };

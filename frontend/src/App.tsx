@@ -11,6 +11,8 @@ import AuthLayout from "./layouts/AuthLayout";
 import SignUpPage from "./pages/SignUpPage";
 import SignInPage from "./pages/SignInPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
+import VerifyEmailPage from "./pages/VerifyEmailPage";
+import ResetPasswordPage from "./pages/ResetPasswordPage";
 import StudyPage from "./pages/StudyPage";
 import ProgressPage from "./pages/ProgressPage";
 import DecksPage from "./pages/DecksPage";
@@ -42,6 +44,11 @@ function App() {
             <Route
               path={routes.forgotPasswordPage}
               element={<ForgotPasswordPage />}
+            />
+            <Route path={routes.verifyEmailPage} element={<VerifyEmailPage />} />
+            <Route
+              path={routes.resetPasswordPage}
+              element={<ResetPasswordPage />}
             />
           </Route>
           <Route element={<MainLayout />}>
