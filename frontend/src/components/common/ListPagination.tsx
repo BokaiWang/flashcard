@@ -10,7 +10,7 @@ import {
 
 type PaginationEntry = number | "ellipsis-start" | "ellipsis-end";
 
-interface ListPaginationProps {
+export interface ListPaginationProps {
   currentPage: number;
   totalPages: number;
   rangeStart: number;

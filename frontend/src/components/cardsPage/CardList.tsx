@@ -3,22 +3,26 @@ import {
   cloneFlashcards,
   deleteManyFlashcards,
 } from "@/apiServices/flashcard.apiServices";
+import DataTable from "@/components/common/DataTable";
+import SourceBadge from "@/components/common/SourceBadge";
 import { Skeleton } from "@/components/ui/skeleton";
-import ListPagination from "@/components/common/ListPagination";
 import ListBulkActionBar from "@/components/common/ListBulkActionBar";
 import LoadingDialog from "@/components/common/LoadingDialog";
 import { toast } from "@/components/ui/toast";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { useTable } from "@tanstack/react-table";
+import { ChevronRight } from "lucide-react";
+import { useCallback, useMemo, useState } from "react";
 import CardListFilters from "./CardListFilters";
 import type { SortOption } from "./CardFilterSelects";
 import type { SourceFilter } from "./CardSourceFilter";
 import CardListToolbar from "./CardListToolbar";
-import CardTableDesktop from "./CardTableDesktop";
-import CardTableMobile from "./CardTableMobile";
+import LearningStateBadge from "./LearningStateBadge";
 import CreateCardDialog from "./CreateCardDialog";
+import { features } from "@/data/cardsPage.contants";
 import {
   compareDifficultCards,
+  createCardColumns,
   getCardListBulkActions,
   isDifficultCard,
   toCardListItem,
@@ -125,16 +129,16 @@ const CardList = ({
 
   const resetToFirstPage = () => setCurrentPage(1);
 
-  const toggleCard = (cardId: string) => {
+  const toggleCard = useCallback((cardId: string) => {
     setSelectedIds((current) => {
       const next = new Set(current);
       if (next.has(cardId)) next.delete(cardId);
       else next.add(cardId);
       return next;
     });
-  };
+  }, []);
 
-  const toggleAllVisible = () => {
+  const toggleAllVisible = useCallback(() => {
     setSelectedIds((current) => {
       const next = new Set(current);
       visibleCards.forEach((card) => {
@@ -143,7 +147,7 @@ const CardList = ({
       });
       return next;
     });
-  };
+  }, [allVisibleSelected, visibleCards]);
 
   const resetAfterCreate = () => {
     setSourceFilter("all");
@@ -222,9 +226,40 @@ const CardList = ({
         },
       });
 
-  const rangeStart =
-    filteredCards.length === 0 ? 0 : (activePage - 1) * CARDS_PER_PAGE + 1;
-  const rangeEnd = Math.min(activePage * CARDS_PER_PAGE, filteredCards.length);
+  const columns = useMemo(
+    () =>
+      createCardColumns({
+        allSelected: allVisibleSelected,
+        onCardClick: setDetailCard,
+        onToggleAll: toggleAllVisible,
+        onToggleCard: toggleCard,
+        partiallySelected: someVisibleSelected,
+        selectedIds,
+      }),
+    [
+      allVisibleSelected,
+      toggleAllVisible,
+      toggleCard,
+      someVisibleSelected,
+      selectedIds,
+    ],
+  );
+  const table = useTable({
+    features,
+    columns,
+    data: visibleCards,
+    getRowId: (card) => card.id,
+  });
+
+  const pagination = {
+    currentPage: activePage,
+    totalPages,
+    rangeStart: (activePage - 1) * CARDS_PER_PAGE + 1,
+    rangeEnd: Math.min(activePage * CARDS_PER_PAGE, filteredCards.length),
+    totalItems: filteredCards.length,
+    itemLabel: "cards",
+    onPageChange: setCurrentPage,
+  };
 
   return (
     <div className="grid gap-4">
@@ -297,34 +332,50 @@ const CardList = ({
               : "No cards match your filters."}
         </div>
       ) : (
-        <>
-          <CardTableDesktop
-            cards={visibleCards}
-            showMisses={difficultOnly}
-            selectedIds={selectedIds}
-            allSelected={allVisibleSelected}
-            partiallySelected={someVisibleSelected}
-            onToggleCard={toggleCard}
-            onToggleAll={toggleAllVisible}
-            onCardClick={setDetailCard}
-          />
-          <CardTableMobile
-            cards={visibleCards}
-            showMisses={difficultOnly}
-            selectedIds={selectedIds}
-            onToggleCard={toggleCard}
-            onCardClick={setDetailCard}
-          />
-          <ListPagination
-            currentPage={activePage}
-            totalPages={totalPages}
-            rangeStart={rangeStart}
-            rangeEnd={rangeEnd}
-            totalItems={filteredCards.length}
-            itemLabel="cards"
-            onPageChange={setCurrentPage}
-          />
-        </>
+        <DataTable
+          desktop={{
+            table,
+            isRowSelected: (row) => selectedIds.has(row.id),
+          }}
+          mobile={{
+            rows: visibleCards,
+            getRowId: (card) => card.id,
+            rowSelection: {
+              isSelected: (card) => selectedIds.has(card.id),
+              getLabel: (card) => `Select ${card.word}`,
+              onToggle: (card) => toggleCard(card.id),
+              checkboxClassName: "pt-2",
+            },
+            rowClassName: "items-start",
+            renderRow: (card) => (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setDetailCard(card)}
+                  className="min-w-0 text-left"
+                >
+                  <span className="flex items-center gap-1 font-semibold text-primary">
+                    {card.word}
+                    <ChevronRight className="size-4" />
+                  </span>
+                  <span className="block text-xs text-muted-foreground">
+                    {card.pronunciation}
+                  </span>
+                  <span className="mt-1 block text-sm">{card.meaning}</span>
+                </button>
+                <div className="flex flex-col items-end gap-2">
+                  <SourceBadge source={card.source} />
+                  <LearningStateBadge state={card.learningState} />
+                  <span className="text-xs text-muted-foreground">
+                    {card.incorrectCount}{" "}
+                    {card.incorrectCount === 1 ? "miss" : "misses"}
+                  </span>
+                </div>
+              </>
+            ),
+          }}
+          pagination={pagination}
+        />
       )}
       {!isDeck && !difficultOnly && (
         <CreateCardDialog

@@ -3,6 +3,8 @@ import {
   createDeck,
   deleteDecks,
 } from "@/apiServices/deck.apiServices";
+import DataTable from "@/components/common/DataTable";
+import type { ListPaginationProps } from "@/components/common/ListPagination";
 import SourceBadge from "@/components/common/SourceBadge";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,70 +17,55 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import ListCheckbox from "@/components/common/ListCheckbox";
 import ListBulkActionBar from "@/components/common/ListBulkActionBar";
-import ListPagination from "@/components/common/ListPagination";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import useCurrentUser from "@/hooks/useCurrentUser";
 import useDecks from "@/hooks/useDecks";
 import { routes } from "@/routes.constants";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { format } from "date-fns";
+import { useTable } from "@tanstack/react-table";
 import { ChevronRight, Plus, Search } from "lucide-react";
-import { useMemo, useState, type SubmitEvent } from "react";
+import { useEffect, useState, type SubmitEvent } from "react";
 import { Link } from "react-router";
 import { toast } from "../ui/toast";
 import { getDeckListBulkActions } from "@/data/decksPage.helpers";
 import LoadingDialog from "../common/LoadingDialog";
-
-const DECKS_PER_PAGE = 5;
+import {
+  columns,
+  DECKS_PER_PAGE,
+  emptyDecks,
+  features,
+} from "@/data/decksPage.constants";
 
 const DeckList = () => {
   const queryClient = useQueryClient();
   const { data: user } = useCurrentUser();
-  const { data: decks = [], isError, isPending } = useDecks();
-  const [search, setSearch] = useState("");
-  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const { data: decks = emptyDecks, isError, isPending } = useDecks();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [deckName, setDeckName] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
-
-  const filteredDecks = useMemo(() => {
-    const keyword = search.trim().toLowerCase();
-    return keyword
-      ? decks.filter((deck) => deck.name.toLowerCase().includes(keyword))
-      : decks;
-  }, [decks, search]);
-  const totalPages = Math.max(
-    1,
-    Math.ceil(filteredDecks.length / DECKS_PER_PAGE),
-  );
-  const activePage = Math.min(currentPage, totalPages);
-  const visibleDecks = useMemo(() => {
-    const startIndex = (activePage - 1) * DECKS_PER_PAGE;
-    return filteredDecks.slice(startIndex, startIndex + DECKS_PER_PAGE);
-  }, [activePage, filteredDecks]);
-  const selectedDecks = decks.filter((deck) => selectedIds.has(deck.id));
-  const deletableDecks = selectedDecks.filter(
-    (deck) => deck.ownerId === user?.id,
-  );
-  const allVisibleSelected =
-    visibleDecks.length > 0 &&
-    visibleDecks.every((deck) => selectedIds.has(deck.id));
-  const someVisibleSelected = visibleDecks.some((deck) =>
-    selectedIds.has(deck.id),
-  );
+  const table = useTable({
+    features,
+    columns,
+    data: decks,
+    getRowId: (deck) => deck.id,
+    autoResetPageIndex: false,
+    initialState: { pagination: { pageIndex: 0, pageSize: DECKS_PER_PAGE } },
+  });
+  const nameColumn = table.getColumn("name");
+  const visibleRows = table.getRowModel().rows;
+  const totalItems = table.getFilteredRowModel().rows.length;
+  const totalPages = Math.max(1, table.getPageCount());
+  const { pageIndex, pageSize } = table.state.pagination;
+  const selectedRows = table.getSelectedRowModel().flatRows;
+  const deletableRows = user
+    ? selectedRows.filter(({ original }) => original.ownerId === user.id)
+    : [];
   const allDecksSelected =
-    decks.length > 0 && decks.every((deck) => selectedIds.has(deck.id));
-  const someDecksSelected = decks.some((deck) => selectedIds.has(deck.id));
+    decks.length > 0 && selectedRows.length === decks.length;
+
+  useEffect(() => {
+    if (pageIndex >= totalPages) table.setPageIndex(totalPages - 1);
+  }, [pageIndex, table, totalPages]);
 
   const createMutation = useMutation({
     mutationFn: createDeck,
@@ -94,7 +81,7 @@ const DeckList = () => {
       mutationFn: deleteDecks,
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ["decks"] });
-        setSelectedIds(new Set());
+        table.resetRowSelection();
       },
     },
   );
@@ -103,7 +90,7 @@ const DeckList = () => {
     mutationFn: cloneDecks,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["decks"] });
-      setSelectedIds(new Set());
+      table.resetRowSelection();
       toast.add({
         type: "success",
         description: "Decks cloned successfully",
@@ -117,35 +104,12 @@ const DeckList = () => {
     },
   });
 
-  const toggleDeck = (deckId: string) => {
-    setSelectedIds((current) => {
-      const next = new Set(current);
-      if (next.has(deckId)) next.delete(deckId);
-      else next.add(deckId);
-      return next;
-    });
-  };
-
-  const toggleAllVisible = () => {
-    setSelectedIds((current) => {
-      const next = new Set(current);
-      visibleDecks.forEach((deck) => {
-        if (allVisibleSelected) next.delete(deck.id);
-        else next.add(deck.id);
-      });
-      return next;
-    });
-  };
-
   const toggleAllDecks = () => {
-    setSelectedIds((current) => {
-      const next = new Set(current);
-      decks.forEach((deck) => {
-        if (allDecksSelected) next.delete(deck.id);
-        else next.add(deck.id);
-      });
-      return next;
-    });
+    table.setRowSelection(
+      allDecksSelected
+        ? {}
+        : Object.fromEntries(decks.map(({ id }) => [id, true])),
+    );
   };
 
   const submitNewDeck = (event: SubmitEvent<HTMLFormElement>) => {
@@ -155,11 +119,20 @@ const DeckList = () => {
   };
 
   const bulkActions = getDeckListBulkActions({
-    cloneDecks: () => cloneDecksMutate([...selectedIds.values()]),
-    deleteDecks: () => deleteDecksMutate(deletableDecks.map((deck) => deck.id)),
+    cloneDecks: () => cloneDecksMutate(selectedRows.map((row) => row.id)),
+    deleteDecks: () => deleteDecksMutate(deletableRows.map((row) => row.id)),
   });
 
   const shouldShowLoader = isCloning || isDeletingDecks;
+  const pagination: ListPaginationProps = {
+    currentPage: pageIndex + 1,
+    totalPages,
+    rangeStart: pageIndex * pageSize + 1,
+    rangeEnd: pageIndex * pageSize + visibleRows.length,
+    totalItems,
+    itemLabel: "decks",
+    onPageChange: (page) => table.setPageIndex(page - 1),
+  };
 
   return (
     <div className="grid gap-4">
@@ -169,10 +142,10 @@ const DeckList = () => {
         <div className="relative w-full md:max-w-md">
           <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
-            value={search}
+            value={(nameColumn?.getFilterValue() as string | undefined) ?? ""}
             onChange={(event) => {
-              setSearch(event.target.value);
-              setCurrentPage(1);
+              nameColumn?.setFilterValue(event.target.value);
+              table.setPageIndex(0);
             }}
             placeholder="Search decks..."
             aria-label="Search decks"
@@ -191,7 +164,7 @@ const DeckList = () => {
       </div>
 
       <ListBulkActionBar
-        selectedCount={selectedIds.size}
+        selectedCount={selectedRows.length}
         itemLabel="deck"
         bulkActions={bulkActions}
       />
@@ -206,104 +179,35 @@ const DeckList = () => {
         <div className="rounded-xl border bg-card p-12 text-center text-muted-foreground">
           Decks could not be loaded.
         </div>
-      ) : filteredDecks.length === 0 ? (
+      ) : totalItems === 0 ? (
         <div className="rounded-xl border bg-card p-12 text-center text-muted-foreground">
           No decks match your search.
         </div>
       ) : (
-        <>
-          <div className="hidden overflow-hidden rounded-xl border bg-card md:block">
-            <Table>
-              <TableHeader>
-                <TableRow className="bg-muted/40 hover:bg-muted/40">
-                  <TableHead className="w-14 pl-4">
-                    <ListCheckbox
-                      checked={allVisibleSelected}
-                      indeterminate={someVisibleSelected && !allVisibleSelected}
-                      onChange={toggleAllVisible}
-                      label="Select all visible decks"
-                    />
-                  </TableHead>
-                  <TableHead>Deck name</TableHead>
-                  <TableHead>Source</TableHead>
-                  <TableHead className="text-center">Flashcards</TableHead>
-                  <TableHead>Last updated</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {visibleDecks.map((deck) => {
-                  const selected = selectedIds.has(deck.id);
-                  return (
-                    <TableRow
-                      key={deck.id}
-                      data-state={selected ? "selected" : undefined}
-                      className="h-16 data-[state=selected]:bg-primary/5"
-                    >
-                      <TableCell className="pl-4">
-                        <ListCheckbox
-                          checked={selected}
-                          onChange={() => toggleDeck(deck.id)}
-                          label={`Select ${deck.name}`}
-                        />
-                      </TableCell>
-                      <TableCell>
-                        <div className="flex items-center gap-3">
-                          <div className="min-w-0">
-                            <Link
-                              to={`${routes.decksPage}/${deck.id}`}
-                              className="font-semibold text-primary underline-offset-4 hover:underline"
-                            >
-                              {deck.name}
-                            </Link>
-                          </div>
-                        </div>
-                      </TableCell>
-                      <TableCell>
-                        <SourceBadge
-                          source={deck.ownerId ? "My Deck" : "System"}
-                        />
-                      </TableCell>
-                      <TableCell className="text-center font-medium tabular-nums">
-                        {deck.flashcardCount.toLocaleString()}
-                      </TableCell>
-                      <TableCell>
-                        {deck.ownerId && deck.updatedAt
-                          ? format(new Date(deck.updatedAt), "MMM d, yyyy")
-                          : "—"}
-                      </TableCell>
-                    </TableRow>
-                  );
-                })}
-              </TableBody>
-            </Table>
-          </div>
-
-          <div className="flex items-center gap-3 rounded-xl border bg-card p-3 md:hidden">
-            <ListCheckbox
-              checked={allDecksSelected}
-              indeterminate={someDecksSelected && !allDecksSelected}
-              onChange={toggleAllDecks}
-              label="Select all decks"
-            />
-            <span className="font-medium">Select all decks</span>
-            <span className="ml-auto text-sm text-muted-foreground">
-              {decks.length}
-            </span>
-          </div>
-
-          <div className="divide-y overflow-hidden rounded-xl border bg-card md:hidden">
-            {visibleDecks.map((deck) => {
-              const selected = selectedIds.has(deck.id);
+        <DataTable
+          desktop={{
+            table,
+            isRowSelected: (row) => row.getIsSelected(),
+          }}
+          mobile={{
+            rows: visibleRows,
+            getRowId: (row) => row.id,
+            rowSelection: {
+              isSelected: (row) => row.getIsSelected(),
+              getLabel: (row) => `Select ${row.original.name}`,
+              onToggle: (row) => row.toggleSelected(),
+            },
+            selectAll: {
+              checked: allDecksSelected,
+              indeterminate: selectedRows.length > 0 && !allDecksSelected,
+              onChange: toggleAllDecks,
+              label: "Select all decks",
+              totalItems: decks.length,
+            },
+            renderRow: (row) => {
+              const deck = row.original;
               return (
-                <div
-                  key={deck.id}
-                  className={`grid grid-cols-[auto_1fr_auto] items-center gap-3 p-3 ${selected ? "bg-primary/5" : ""}`}
-                >
-                  <ListCheckbox
-                    checked={selected}
-                    onChange={() => toggleDeck(deck.id)}
-                    label={`Select ${deck.name}`}
-                  />
+                <>
                   <Link
                     to={`${routes.decksPage}/${deck.id}`}
                     className="min-w-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -312,7 +216,9 @@ const DeckList = () => {
                       {deck.name}
                     </p>
                     <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                      <SourceBadge source={deck.ownerId ? "My Deck" : "System"} />
+                      <SourceBadge
+                        source={deck.ownerId ? "My Deck" : "System"}
+                      />
                       <span>{deck.flashcardCount.toLocaleString()} cards</span>
                     </div>
                   </Link>
@@ -323,24 +229,12 @@ const DeckList = () => {
                   >
                     <ChevronRight className="size-5" />
                   </Link>
-                </div>
+                </>
               );
-            })}
-          </div>
-
-          <ListPagination
-            currentPage={activePage}
-            totalPages={totalPages}
-            rangeStart={(activePage - 1) * DECKS_PER_PAGE + 1}
-            rangeEnd={Math.min(
-              activePage * DECKS_PER_PAGE,
-              filteredDecks.length,
-            )}
-            totalItems={filteredDecks.length}
-            itemLabel="decks"
-            onPageChange={setCurrentPage}
-          />
-        </>
+            },
+          }}
+          pagination={pagination}
+        />
       )}
 
       <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
