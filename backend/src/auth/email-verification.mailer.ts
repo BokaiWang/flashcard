@@ -12,6 +12,7 @@ import {
   Mailer,
   MailError,
   MailSmtpError,
+  MailTemplateError,
   MailTimeoutError,
   type Mailable,
 } from '@nestjs/mail';
@@ -52,6 +53,10 @@ export class EmailVerificationMailer extends EmailVerificationHandler {
       } else if (error instanceof MailTimeoutError) {
         this.logger.error(
           `Verification email delivery timed out during ${error.phase}.`,
+        );
+      } else if (error instanceof MailTemplateError) {
+        this.logger.error(
+          `Verification email template could not render: ${error.message}`,
         );
       } else {
         const errorName = error instanceof MailError ? error.name : 'unknown';
