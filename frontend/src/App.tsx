@@ -23,8 +23,17 @@ import StudyResultsPage from "./pages/StudyResultsPage";
 import AccountSettingsPage from "./pages/AccountSettingsPage";
 import InstallAppToast from "./components/common/InstallAppToast";
 import useInstallPrompt from "./hooks/useInstallPrompt";
+import { isMissingCredentials } from "./apiServices/apiInstance";
+import SignInRequiredDialog from "./components/common/SignInRequiredDialog";
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: (failureCount, error) =>
+        failureCount < 3 && !isMissingCredentials(error),
+    },
+  },
+});
 
 function App() {
   const theme = useThemeMode((state) => state.theme);
@@ -39,6 +48,7 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
+        <SignInRequiredDialog />
         <Routes>
           <Route index element={<LandingPage />} />
           <Route element={<AuthLayout />}>

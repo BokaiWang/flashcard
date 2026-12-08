@@ -1,4 +1,5 @@
 import type { AccountProfile, SignUpInput, User } from "@/types";
+import { isAxiosError } from "axios";
 import axiosInstance from "./apiInstance";
 
 export const signUp = async (user: SignUpInput) => {
@@ -56,9 +57,13 @@ export const signOut = async () => {
 };
 
 export const getCurrentUser = async () => {
-  const response = await axiosInstance.get<User | null>("/users/current-user");
-
-  return response.data;
+  try {
+    const response = await axiosInstance.get<User | null>("/users/current-user");
+    return response.data;
+  } catch (error) {
+    if (isAxiosError(error) && error.response?.status === 401) return null;
+    throw error;
+  }
 };
 
 export const updateAccountProfile = async (

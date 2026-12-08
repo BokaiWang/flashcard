@@ -19,7 +19,6 @@ import { routes } from "@/routes.constants";
 import type { AccountProfile } from "@/types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { isAxiosError } from "axios";
 import { ArrowLeft, UserRound } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { Link } from "react-router";
@@ -147,10 +146,7 @@ function ProfileForm({ profile }: { profile: AccountProfile }) {
 
 const AccountSettingsPage = () => {
   usePageTitle("Account settings");
-  const { data: profile, error, isPending, refetch } = useCurrentUser();
-  const isGuest =
-    !profile &&
-    (!error || (isAxiosError(error) && error.response?.status === 401));
+  const { data: profile, isPending, isError, refetch } = useCurrentUser();
 
   return (
     <>
@@ -201,31 +197,20 @@ const AccountSettingsPage = () => {
             </Card>
             <ProfileForm key={profile.id} profile={profile} />
           </div>
-        ) : (
+        ) : isError ? (
           <Card>
             <CardContent className="items-start">
-              {isGuest ? (
-                <>
-                  <p>Sign in to manage your account settings.</p>
-                  <Link to={routes.signInPage} className={buttonVariants()}>
-                    Sign in
-                  </Link>
-                </>
-              ) : (
-                <>
-                  <p role="alert">Couldn't load your account settings.</p>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => void refetch()}
-                  >
-                    Try again
-                  </Button>
-                </>
-              )}
+              <p role="alert">Couldn't load your account settings.</p>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => void refetch()}
+              >
+                Try again
+              </Button>
             </CardContent>
           </Card>
-        )}
+        ) : null}
       </ContentContainer>
     </>
   );
