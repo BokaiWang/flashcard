@@ -12,10 +12,10 @@ import {
   Mailer,
   MailError,
   MailSmtpError,
-  MailTemplateError,
   MailTimeoutError,
   type Mailable,
 } from '@nestjs/mail';
+import { verifyEmailMessage } from '../mail/templates/verify-email-message.js';
 import { UsersService } from '../users/users.service.js';
 
 @Injectable()
@@ -23,8 +23,7 @@ class VerifyEmailMail implements Mailable<EmailVerificationLink> {
   render({ url }: EmailVerificationLink) {
     return {
       subject: 'Verify your Flashcard email address',
-      template: 'verify-email-message',
-      context: { url },
+      html: verifyEmailMessage(url),
     };
   }
 }
@@ -53,10 +52,6 @@ export class EmailVerificationMailer extends EmailVerificationHandler {
       } else if (error instanceof MailTimeoutError) {
         this.logger.error(
           `Verification email delivery timed out during ${error.phase}.`,
-        );
-      } else if (error instanceof MailTemplateError) {
-        this.logger.error(
-          `Verification email template could not render: ${error.message}`,
         );
       } else {
         const errorName = error instanceof MailError ? error.name : 'unknown';

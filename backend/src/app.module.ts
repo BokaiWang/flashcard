@@ -1,11 +1,5 @@
 import { Module } from '@nestjs/common';
-import {
-  FileTemplateEngine,
-  LogMailTransport,
-  MailModule,
-  SmtpTransport,
-} from '@nestjs/mail';
-import { join } from 'node:path';
+import { LogMailTransport, MailModule, SmtpTransport } from '@nestjs/mail';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { DecksModule } from './decks/decks.module.js';
@@ -30,9 +24,6 @@ import {
         transport: process.env.SMTP_URL
           ? new SmtpTransport({ url: process.env.SMTP_URL })
           : new LogMailTransport(),
-        templates: new FileTemplateEngine({
-          dir: join(import.meta.dirname, 'mail', 'templates'),
-        }),
         from:
           process.env.MAIL_FROM?.trim() || 'Flashcard <accounts@example.com>',
       }),

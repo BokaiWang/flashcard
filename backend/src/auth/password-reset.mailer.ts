@@ -6,6 +6,7 @@ import {
 import { Injectable, Logger } from '@nestjs/common';
 import { Mailer, type Mailable } from '@nestjs/mail';
 import { DatabaseService } from '../database/database.service.js';
+import { passwordResetMessage } from '../mail/templates/password-reset.js';
 import { UsersService } from '../users/users.service.js';
 
 const RESET_INTERVAL_MS = 60_000;
@@ -17,8 +18,7 @@ class PasswordResetMail implements Mailable<PasswordResetLink> {
   render({ url }: PasswordResetLink) {
     return {
       subject: 'Reset your Flashcard password',
-      template: 'password-reset',
-      context: { url },
+      html: passwordResetMessage(url),
     };
   }
 }
