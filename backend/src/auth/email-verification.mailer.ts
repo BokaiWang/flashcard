@@ -15,7 +15,6 @@ import {
   MailTimeoutError,
   type Mailable,
 } from '@nestjs/mail';
-import { verifyEmailMessage } from '../mail/templates/verify-email-message.js';
 import { UsersService } from '../users/users.service.js';
 
 @Injectable()
@@ -23,7 +22,8 @@ class VerifyEmailMail implements Mailable<EmailVerificationLink> {
   render({ url }: EmailVerificationLink) {
     return {
       subject: 'Verify your Flashcard email address',
-      html: verifyEmailMessage(url),
+      template: 'verify-email-message',
+      context: { url },
     };
   }
 }
@@ -54,7 +54,12 @@ export class EmailVerificationMailer extends EmailVerificationHandler {
           `Verification email delivery timed out during ${error.phase}.`,
         );
       } else {
-        const errorName = error instanceof MailError ? error.name : 'unknown';
+        const errorName =
+          error instanceof MailError
+            ? error.name
+            : error instanceof Error && 'code' in error
+              ? String(error.code)
+              : 'unknown';
         this.logger.error(`Verification email delivery failed (${errorName}).`);
       }
       throw new ServiceUnavailableException(
