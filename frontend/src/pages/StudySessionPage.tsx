@@ -1,3 +1,4 @@
+import usePageTitle from "@/hooks/usePageTitle";
 import PageHeader from "@/components/common/PageHeader";
 import LearningSessionFlow from "@/components/studySessionPage/learningSession/LearningSessionFlow";
 import TestSessionFlow from "@/components/studySessionPage/testSession/TestSessionFlow";
@@ -35,6 +36,8 @@ const StudySessionPage = () => {
     selectedDeckName,
   } = useStudySessionCards(studySettings);
   const isTestMode = studySettings.mode === Mode.TEST;
+  const title = isTestMode ? "Test session" : "Study session";
+  usePageTitle(title);
   const isDueReview =
     studySettings.mode === Mode.REVIEW && studySettings.dueOnly;
   const hasDeck = Boolean(studySettings.deckId);
@@ -66,7 +69,7 @@ const StudySessionPage = () => {
   return (
     <>
       <PageHeader
-        title={isTestMode ? "Test session" : "Study session"}
+        title={title}
         japaneseTitle="勉強しています!"
         description={
           <div className="flex items-center gap-2 text-muted-foreground">

@@ -1,8 +1,10 @@
+import usePageTitle from "@/hooks/usePageTitle";
 import PageHeader from "@/components/common/PageHeader";
 import ContentContainer from "@/components/ContentContainer";
 import DeckList from "@/components/decksPage/DeckList";
 
 const DecksPage = () => {
+  usePageTitle("Decks");
   return (
     <>
       <PageHeader

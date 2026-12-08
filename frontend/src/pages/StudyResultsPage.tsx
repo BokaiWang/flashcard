@@ -1,3 +1,4 @@
+import usePageTitle from "@/hooks/usePageTitle";
 import PageHeader from "@/components/common/PageHeader";
 import ContentContainer from "@/components/ContentContainer";
 import LearningBreakdown from "@/components/studyResultPage/LearningBreakdown";
@@ -13,6 +14,7 @@ import { cn } from "cn";
 import { Link, useNavigate } from "react-router";
 
 const StudyResultsPage = () => {
+  usePageTitle("Session Complete");
   const navigate = useNavigate();
   const studySettings = useStudySettingsStore((state) => state.studySettings);
   const isDueReview =

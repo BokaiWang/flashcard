@@ -1,3 +1,4 @@
+import usePageTitle from "@/hooks/usePageTitle";
 import {
   updateAccountProfile,
 } from "@/apiServices/user.apiServices";
@@ -145,6 +146,7 @@ function ProfileForm({ profile }: { profile: AccountProfile }) {
 }
 
 const AccountSettingsPage = () => {
+  usePageTitle("Account settings");
   const { data: profile, error, isPending, refetch } = useCurrentUser();
   const isGuest =
     !profile &&

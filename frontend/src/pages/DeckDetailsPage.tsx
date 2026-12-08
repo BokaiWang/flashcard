@@ -1,3 +1,4 @@
+import usePageTitle from "@/hooks/usePageTitle";
 import PageHeader from "@/components/common/PageHeader";
 import DeckDetailsContent from "@/components/deckDetailsPage/DeckDetailsContent";
 import DeckDetailsHeaderActions from "@/components/deckDetailsPage/DeckDetailsHeaderActions";
@@ -16,6 +17,7 @@ import ContentContainer from "@/components/ContentContainer";
 const DeckDetailsPage = () => {
   const { deckId = "" } = useParams();
   const { data: deck, isError, isPending } = useDeck(deckId);
+  usePageTitle(deck?.name ?? "Deck");
   const queryClient = useQueryClient();
   const { mutate: rename } = useMutation({
     mutationFn: (name: string) => updateDeck(deckId, name),

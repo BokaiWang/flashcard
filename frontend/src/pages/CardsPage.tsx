@@ -1,3 +1,4 @@
+import usePageTitle from "@/hooks/usePageTitle";
 import PageHeader from "@/components/common/PageHeader";
 import CardList from "@/components/cardsPage/CardList";
 import useFlashcards from "@/hooks/useFlashcards";
@@ -10,11 +11,13 @@ const CardsPage = () => {
   const { data: flashcards = [], isError, isPending } = useFlashcards();
   const [searchParams] = useSearchParams();
   const difficultOnly = searchParams.get("view") === "difficult";
+  const title = difficultOnly ? "Difficult words" : "Cards";
+  usePageTitle(title);
 
   return (
     <>
       <PageHeader
-        title={difficultOnly ? "Difficult words" : "Cards"}
+        title={title}
         description={
           <p className="text-muted-foreground">
             {difficultOnly

@@ -1,3 +1,4 @@
+import usePageTitle from "@/hooks/usePageTitle";
 import PageHeader from "@/components/common/PageHeader";
 import SelectDeckSection from "@/components/studyPage/SelectDeckSection";
 import StudyConfigSection from "@/components/studyPage/StudyConfigSection";
@@ -15,6 +16,7 @@ import useCurrentUser from "@/hooks/useCurrentUser";
 import { studyConfigSchema, type FormValues } from "@/data/studyPage.constants";
 
 const StudyPage = () => {
+  usePageTitle("Study");
   const navigate = useNavigate();
   const { search } = useLocation();
   const searchParams = new URLSearchParams(search);

@@ -1,3 +1,4 @@
+import usePageTitle from "@/hooks/usePageTitle";
 import PageHeader from "@/components/common/PageHeader";
 import ContentContainer from "@/components/ContentContainer";
 import LearningActivity from "@/components/progressPage/LearningActivity";
@@ -5,6 +6,7 @@ import LearningBreakdown from "@/components/progressPage/LearningBreakdown";
 import MostDifficultWords from "@/components/progressPage/MostDifficultWords";
 
 const ProgressPage = () => {
+  usePageTitle("Progress");
   return (
     <div className="min-w-0 max-w-full overflow-x-clip">
       <PageHeader

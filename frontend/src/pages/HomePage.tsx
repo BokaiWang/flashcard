@@ -1,8 +1,10 @@
+import usePageTitle from "@/hooks/usePageTitle";
 import PageHeader from "@/components/common/PageHeader";
 import ContentContainer from "@/components/ContentContainer";
 import Dashboard from "@/components/homePage/Dashboard";
 
 const HomePage = () => {
+  usePageTitle("Home");
   return (
     <>
       <PageHeader
