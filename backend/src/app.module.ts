@@ -5,7 +5,7 @@ import {
   MailModule,
   SmtpTransport,
 } from '@nestjs/mail';
-import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { DecksModule } from './decks/decks.module.js';
@@ -31,7 +31,8 @@ import {
           ? new SmtpTransport({ url: process.env.SMTP_URL })
           : new LogMailTransport(),
         templates: new FileTemplateEngine({
-          dir: join(import.meta.dirname, 'mail', 'templates'),
+          // Resolve the directory as a file URL so Vercel traces its assets.
+          dir: fileURLToPath(new URL('./mail/templates/', import.meta.url)),
         }),
         from:
           process.env.MAIL_FROM?.trim() || 'Flashcard <accounts@example.com>',
