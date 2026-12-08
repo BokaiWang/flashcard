@@ -158,7 +158,7 @@ const SignInForm = () => {
                 "text-xs text-muted-foreground",
               )}
             >
-              Back to home
+              Back to landing page
             </Link>
           </div>
         </Field>

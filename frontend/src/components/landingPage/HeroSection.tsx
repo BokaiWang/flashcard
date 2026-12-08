@@ -16,12 +16,11 @@ const HeroSection = () => {
             Learn・Practice・Remember
           </Badge>
           <h1 className="text-5xl font-bold">
-            Learn Japanese, <span className="text-primary">one card</span> at a
-            time
+            Learn Japanese with <span className="text-primary">flashcards</span>
           </h1>
           <p className="text-muted-foreground">
-            Study JLPT N5-N1 vocabulary with beautiful flashcards. Track your
-            progress, review smarter, and build real Japanese skills.
+            Study JLPT N5–N1 vocabulary, build your own decks, and track your
+            progress as you review.
           </p>
           <div className="flex flex-col md:flex-row gap-3">
             {ButtonActions.map(
