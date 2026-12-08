@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 type InstallPromptEvent = Event & {
   prompt: () => Promise<unknown>;
 };
 
-export default function useInstallPrompt() {
+const useInstallPrompt = () => {
   const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(
     null,
   );
@@ -29,7 +29,7 @@ export default function useInstallPrompt() {
     };
   }, []);
 
-  const install = async () => {
+  const install = useCallback(async () => {
     if (!installPrompt) return;
 
     setInstallPrompt(null);
@@ -38,7 +38,9 @@ export default function useInstallPrompt() {
     } catch {
       setPromptFailed(true);
     }
-  };
+  }, [installPrompt]);
 
   return { canInstall: installPrompt !== null, install, promptFailed };
-}
+};
+
+export default useInstallPrompt;

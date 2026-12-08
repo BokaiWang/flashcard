@@ -21,7 +21,7 @@ import CardsPage from "./pages/CardsPage";
 import StudySessionPage from "./pages/StudySessionPage";
 import StudyResultsPage from "./pages/StudyResultsPage";
 import AccountSettingsPage from "./pages/AccountSettingsPage";
-import InstallAppButton from "./components/common/InstallAppButton";
+import InstallAppToast from "./components/common/InstallAppToast";
 import useInstallPrompt from "./hooks/useInstallPrompt";
 
 const queryClient = new QueryClient();
@@ -48,7 +48,10 @@ function App() {
               path={routes.forgotPasswordPage}
               element={<ForgotPasswordPage />}
             />
-            <Route path={routes.verifyEmailPage} element={<VerifyEmailPage />} />
+            <Route
+              path={routes.verifyEmailPage}
+              element={<VerifyEmailPage />}
+            />
             <Route
               path={routes.resetPasswordPage}
               element={<ResetPasswordPage />}
@@ -56,18 +59,9 @@ function App() {
           </Route>
           <Route
             element={
-              <MainLayout installButton={<InstallAppButton {...installApp} />} />
+              <MainLayout installToast={<InstallAppToast {...installApp} />} />
             }
           >
-            {/* <Route
-              index
-              element={
-                <Navigate
-                  to={removeRoutePrefixForwardSlash(Router.homePage)}
-                  replace
-                />
-              }
-            /> */}
             <Route
               path={removeRoutePrefixForwardSlash(routes.homePage)}
               element={<HomePage />}

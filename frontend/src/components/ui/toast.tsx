@@ -178,17 +178,36 @@ function ToastIcon({ type }: { type: string | undefined }) {
 }
 
 function ToastList() {
-  const { toasts } = ToastPrimitive.useToastManager()
+  const { toasts } = ToastPrimitive.useToastManager<{
+    actionOnMessage?: boolean
+  }>()
 
   return toasts.map((toastItem) => (
     <Toast key={toastItem.id} toast={toastItem}>
-      <ToastContent>
-        <ToastIcon type={toastItem.type} />
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <ToastTitle />
-          <ToastDescription />
-        </div>
-        <ToastAction />
+      <ToastContent
+        className={toastItem.data?.actionOnMessage ? "gap-0 py-0 pr-3 pl-0" : undefined}
+      >
+        {toastItem.data?.actionOnMessage ? (
+          <ToastAction
+            render={<Button variant="ghost" />}
+            className="h-auto min-h-14 min-w-0 flex-1 justify-start gap-3 rounded-xl px-4 py-3 text-left whitespace-normal"
+          >
+            <ToastIcon type={toastItem.type} />
+            <span className="flex min-w-0 flex-col gap-1">
+              <ToastTitle render={<span />} />
+              <ToastDescription render={<span />} />
+            </span>
+          </ToastAction>
+        ) : (
+          <>
+            <ToastIcon type={toastItem.type} />
+            <div className="flex min-w-0 flex-1 flex-col gap-1">
+              <ToastTitle />
+              <ToastDescription />
+            </div>
+            <ToastAction />
+          </>
+        )}
         <ToastClose />
       </ToastContent>
     </Toast>
@@ -198,13 +217,14 @@ function ToastList() {
 function Toaster({
   children,
   toastManager = toast,
+  viewportClassName,
   ...props
-}: ToastPrimitive.Provider.Props) {
+}: ToastPrimitive.Provider.Props & { viewportClassName?: string }) {
   return (
     <ToastProvider toastManager={toastManager} {...props}>
       {children}
       <ToastPortal>
-        <ToastViewport>
+        <ToastViewport className={viewportClassName}>
           <ToastList />
         </ToastViewport>
       </ToastPortal>

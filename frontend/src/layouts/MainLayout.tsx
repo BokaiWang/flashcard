@@ -8,7 +8,7 @@ import { createPortal } from "react-dom";
 import type { ReactNode } from "react";
 import { Toaster } from "@/components/ui/toast";
 
-const MainLayout = ({ installButton }: { installButton: ReactNode }) => {
+const MainLayout = ({ installToast }: { installToast: ReactNode }) => {
   const bottomNavigation =
     typeof document === "undefined"
       ? null
@@ -26,14 +26,15 @@ const MainLayout = ({ installButton }: { installButton: ReactNode }) => {
       <SideBar />
       <div className="min-w-0 flex-1 bg-violet-50 dark:bg-violet-900">
         <div className="sticky top-0 z-50 bg-violet-100 dark:bg-violet-950 flex justify-end items-center gap-3 p-3">
-          {installButton}
           <ProfileDropdown />
         </div>
         <Separator />
         <main className="h-fit min-w-0 w-full pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-0">
           <Outlet />
         </main>
-        <Toaster />
+        <Toaster viewportClassName="bottom-[calc(5.5rem+env(safe-area-inset-bottom))] md:bottom-4">
+          {installToast}
+        </Toaster>
       </div>
       {bottomNavigation}
     </SidebarProvider>
