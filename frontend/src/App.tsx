@@ -21,11 +21,14 @@ import CardsPage from "./pages/CardsPage";
 import StudySessionPage from "./pages/StudySessionPage";
 import StudyResultsPage from "./pages/StudyResultsPage";
 import AccountSettingsPage from "./pages/AccountSettingsPage";
+import InstallAppButton from "./components/common/InstallAppButton";
+import useInstallPrompt from "./hooks/useInstallPrompt";
 
 const queryClient = new QueryClient();
 
 function App() {
   const theme = useThemeMode((state) => state.theme);
+  const installApp = useInstallPrompt();
   useEffect(() => {
     if (theme === "DARK") {
       document.documentElement.classList.add("dark");
@@ -51,7 +54,11 @@ function App() {
               element={<ResetPasswordPage />}
             />
           </Route>
-          <Route element={<MainLayout />}>
+          <Route
+            element={
+              <MainLayout installButton={<InstallAppButton {...installApp} />} />
+            }
+          >
             {/* <Route
               index
               element={

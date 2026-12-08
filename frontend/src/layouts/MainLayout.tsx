@@ -5,9 +5,10 @@ import SideBar from "@/components/SideBar";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import BottomBar from "@/components/BottomBar";
 import { createPortal } from "react-dom";
+import type { ReactNode } from "react";
 import { Toaster } from "@/components/ui/toast";
 
-const MainLayout = () => {
+const MainLayout = ({ installButton }: { installButton: ReactNode }) => {
   const bottomNavigation =
     typeof document === "undefined"
       ? null
@@ -25,6 +26,7 @@ const MainLayout = () => {
       <SideBar />
       <div className="min-w-0 flex-1 bg-violet-50 dark:bg-violet-900">
         <div className="sticky top-0 z-50 bg-violet-100 dark:bg-violet-950 flex justify-end items-center gap-3 p-3">
+          {installButton}
           <ProfileDropdown />
         </div>
         <Separator />
