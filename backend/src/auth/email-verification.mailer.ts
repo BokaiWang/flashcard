@@ -3,8 +3,18 @@ import {
   EmailVerificationHandler,
   type EmailVerificationLink,
 } from '@nestjs/authentication';
-import { Injectable, ServiceUnavailableException } from '@nestjs/common';
-import { Mailer, type Mailable } from '@nestjs/mail';
+import {
+  Injectable,
+  Logger,
+  ServiceUnavailableException,
+} from '@nestjs/common';
+import {
+  Mailer,
+  MailError,
+  MailSmtpError,
+  MailTimeoutError,
+  type Mailable,
+} from '@nestjs/mail';
 import { UsersService } from '../users/users.service.js';
 
 @Injectable()
@@ -20,6 +30,8 @@ class VerifyEmailMail implements Mailable<EmailVerificationLink> {
 
 @Injectable()
 export class EmailVerificationMailer extends EmailVerificationHandler {
+  private readonly logger = new Logger(EmailVerificationMailer.name);
+
   constructor(
     private readonly users: UsersService,
     private readonly mailer: Mailer,
@@ -32,7 +44,19 @@ export class EmailVerificationMailer extends EmailVerificationHandler {
   async send(link: EmailVerificationLink) {
     try {
       await this.mailer.send(VerifyEmailMail, { to: link.email, data: link });
-    } catch {
+    } catch (error) {
+      if (error instanceof MailSmtpError) {
+        this.logger.error(
+          `Verification email delivery failed at SMTP ${error.command} (${error.code}).`,
+        );
+      } else if (error instanceof MailTimeoutError) {
+        this.logger.error(
+          `Verification email delivery timed out during ${error.phase}.`,
+        );
+      } else {
+        const errorName = error instanceof MailError ? error.name : 'unknown';
+        this.logger.error(`Verification email delivery failed (${errorName}).`);
+      }
       throw new ServiceUnavailableException(
         'Could not send the verification email. Please try again later.',
       );
