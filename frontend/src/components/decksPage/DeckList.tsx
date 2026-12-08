@@ -4,7 +4,6 @@ import {
   deleteDecks,
 } from "@/apiServices/deck.apiServices";
 import DataTable from "@/components/common/DataTable";
-import type { ListPaginationProps } from "@/components/common/ListPagination";
 import SourceBadge from "@/components/common/SourceBadge";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,11 +20,12 @@ import ListBulkActionBar from "@/components/common/ListBulkActionBar";
 import { Skeleton } from "@/components/ui/skeleton";
 import useCurrentUser from "@/hooks/useCurrentUser";
 import useDecks from "@/hooks/useDecks";
+import useTablePagination from "@/hooks/useTablePagination";
 import { routes } from "@/routes.constants";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTable } from "@tanstack/react-table";
 import { ChevronRight, Plus, Search } from "lucide-react";
-import { useEffect, useState, type SubmitEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 import { Link } from "react-router";
 import { toast } from "../ui/toast";
 import { getDeckListBulkActions } from "@/data/decksPage.helpers";
@@ -52,20 +52,16 @@ const DeckList = () => {
     initialState: { pagination: { pageIndex: 0, pageSize: DECKS_PER_PAGE } },
   });
   const nameColumn = table.getColumn("name");
-  const visibleRows = table.getRowModel().rows;
-  const totalItems = table.getFilteredRowModel().rows.length;
-  const totalPages = Math.max(1, table.getPageCount());
-  const { pageIndex, pageSize } = table.state.pagination;
+  const { visibleRows, pagination, resetToFirstPage } = useTablePagination(
+    table,
+    "decks",
+  );
   const selectedRows = table.getSelectedRowModel().flatRows;
   const deletableRows = user
     ? selectedRows.filter(({ original }) => original.ownerId === user.id)
     : [];
   const allDecksSelected =
     decks.length > 0 && selectedRows.length === decks.length;
-
-  useEffect(() => {
-    if (pageIndex >= totalPages) table.setPageIndex(totalPages - 1);
-  }, [pageIndex, table, totalPages]);
 
   const createMutation = useMutation({
     mutationFn: createDeck,
@@ -124,15 +120,6 @@ const DeckList = () => {
   });
 
   const shouldShowLoader = isCloning || isDeletingDecks;
-  const pagination: ListPaginationProps = {
-    currentPage: pageIndex + 1,
-    totalPages,
-    rangeStart: pageIndex * pageSize + 1,
-    rangeEnd: pageIndex * pageSize + visibleRows.length,
-    totalItems,
-    itemLabel: "decks",
-    onPageChange: (page) => table.setPageIndex(page - 1),
-  };
 
   return (
     <div className="grid gap-4">
@@ -145,7 +132,7 @@ const DeckList = () => {
             value={(nameColumn?.getFilterValue() as string | undefined) ?? ""}
             onChange={(event) => {
               nameColumn?.setFilterValue(event.target.value);
-              table.setPageIndex(0);
+              resetToFirstPage();
             }}
             placeholder="Search decks..."
             aria-label="Search decks"
@@ -179,7 +166,7 @@ const DeckList = () => {
         <div className="rounded-xl border bg-card p-12 text-center text-muted-foreground">
           Decks could not be loaded.
         </div>
-      ) : totalItems === 0 ? (
+      ) : pagination.totalItems === 0 ? (
         <div className="rounded-xl border bg-card p-12 text-center text-muted-foreground">
           No decks match your search.
         </div>

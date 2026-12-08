@@ -24,23 +24,29 @@ const getPaginationItems = (
   currentPage: number,
   totalPages: number,
 ): PaginationEntry[] => {
-  if (totalPages <= 5) {
+  if (totalPages <= 7) {
     return Array.from({ length: totalPages }, (_, index) => index + 1);
   }
-  if (currentPage <= 3) return [1, 2, 3, "ellipsis-end", totalPages];
-  if (currentPage >= totalPages - 2) {
+
+  if (currentPage <= 4) return [1, 2, 3, 4, 5, "ellipsis-end", totalPages];
+  if (currentPage >= totalPages - 3) {
     return [
       1,
       "ellipsis-start",
+      totalPages - 4,
+      totalPages - 3,
       totalPages - 2,
       totalPages - 1,
       totalPages,
     ];
   }
+
   return [
     1,
     "ellipsis-start",
+    currentPage - 1,
     currentPage,
+    currentPage + 1,
     "ellipsis-end",
     totalPages,
   ];
@@ -68,7 +74,7 @@ const ListPagination = ({
         Showing {rangeStart}–{rangeEnd} of {totalItems} {itemLabel}
       </p>
       <Pagination className="mx-0 w-auto">
-        <PaginationContent>
+        <PaginationContent className="max-sm:[&_[data-slot=pagination-link]]:size-7 max-sm:[&_[data-slot=pagination-link]]:px-0 max-sm:[&_[data-slot=pagination-ellipsis]]:size-7">
           <PaginationItem>
             <PaginationPrevious
               href="#"

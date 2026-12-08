@@ -1,3 +1,5 @@
+import type { SortOption } from "@/components/cardsPage/CardFilterSelects";
+import type { SourceFilter } from "@/components/cardsPage/CardSourceFilter";
 import LearningStateBadge from "@/components/cardsPage/LearningStateBadge";
 import ListCheckbox from "@/components/common/ListCheckbox";
 import SourceBadge from "@/components/common/SourceBadge";
@@ -12,7 +14,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 import { format } from "date-fns";
 import { isUndefined } from "lodash";
 import { ChevronRight, Copy, Trash2 } from "lucide-react";
-import { type features } from "./cardsPage.contants";
+import type { addCardsTableFeatures, features } from "./cardsPage.contants";
 
 const getLearningState = (flashcard: FlashcardType): LearningState => {
   const state = flashcard.flashcardProgress?.learningState;
@@ -45,6 +47,56 @@ export const compareDifficultCards = (a: CardListItem, b: CardListItem) =>
   (b.lastReviewedAt ?? "").localeCompare(a.lastReviewedAt ?? "") ||
   a.id.localeCompare(b.id);
 
+type CardFilters = {
+  difficultOnly: boolean;
+  isDeck: boolean;
+  learningState: string;
+  search: string;
+  sort: SortOption;
+  sourceFilter: SourceFilter;
+  wordType: string;
+};
+
+export const filterAndSortCards = (
+  cardListItems: readonly CardListItem[],
+  {
+    difficultOnly,
+    isDeck,
+    learningState,
+    search,
+    sort,
+    sourceFilter,
+    wordType,
+  }: CardFilters,
+): CardListItem[] => {
+  const keyword = search.trim().toLocaleLowerCase();
+  const result = cardListItems.filter((card) => {
+    const searchableFields = [card.word, card.pronunciation, card.meaning];
+    if (!isDeck) searchableFields.push(card.example);
+    const matchesSearch =
+      !keyword ||
+      searchableFields.some((value) =>
+        value.toLocaleLowerCase().includes(keyword),
+      );
+    const matchesSource =
+      sourceFilter === "all" ||
+      (sourceFilter === "mine" && card.source === "My Card") ||
+      (sourceFilter === "system" && card.source === "System");
+    const matchesType = wordType === "all" || card.wordType === wordType;
+    const matchesState =
+      learningState === "all" || card.learningState === learningState;
+    return matchesSearch && matchesSource && matchesType && matchesState;
+  });
+
+  if (difficultOnly) return result.sort(compareDifficultCards);
+
+  return result.sort((a, b) => {
+    if (sort === "word-asc") return a.word.localeCompare(b.word, "ja");
+    const comparison = a.updatedAt.localeCompare(b.updatedAt);
+    return sort === "updated-asc" ? comparison : -comparison;
+  });
+};
+
 export const getCardListBulkActions = (
   params: Record<string, () => void>,
 ): BulkAction[] => {
@@ -67,31 +119,35 @@ export const getCardListBulkActions = (
 
 type CardColumnOptions = {
   selectedIds: ReadonlySet<string>;
-  allSelected: boolean;
-  partiallySelected: boolean;
   onToggleCard: (cardId: string) => void;
-  onToggleAll: () => void;
+  onToggleAll: (cardIds: readonly string[]) => void;
   onCardClick: (card: CardListItem) => void;
 };
 
 export const createCardColumns = ({
-  allSelected,
   onCardClick,
   onToggleAll,
   onToggleCard,
-  partiallySelected,
   selectedIds,
 }: CardColumnOptions): ColumnDef<typeof features, CardListItem>[] => [
   {
     id: "select",
-    header: () => (
-      <ListCheckbox
-        checked={allSelected}
-        indeterminate={partiallySelected && !allSelected}
-        onChange={onToggleAll}
-        label="Select all visible cards"
-      />
-    ),
+    header: ({ table }) => {
+      const pageRows = table.getRowModel().rows;
+      const allSelected =
+        pageRows.length > 0 && pageRows.every((row) => selectedIds.has(row.id));
+
+      return (
+        <ListCheckbox
+          checked={allSelected}
+          indeterminate={
+            !allSelected && pageRows.some((row) => selectedIds.has(row.id))
+          }
+          onChange={() => onToggleAll(pageRows.map((row) => row.id))}
+          label="Select all visible cards"
+        />
+      );
+    },
     cell: ({ row }) => (
       <ListCheckbox
         checked={selectedIds.has(row.id)}
@@ -153,5 +209,66 @@ export const createCardColumns = ({
     accessorKey: "updatedAt",
     header: "Last Updated",
     cell: ({ row }) => format(new Date(row.original.updatedAt), "MMM d, yyyy"),
+  },
+];
+
+export type AddCardsColumnOptions = {
+  selectedIds: ReadonlySet<string>;
+  allSelected: boolean;
+  partiallySelected: boolean;
+  onToggleCard: (cardId: string) => void;
+  onToggleAll: () => void;
+};
+
+export const createAddCardsColumns = ({
+  allSelected,
+  partiallySelected,
+  onToggleAll,
+  onToggleCard,
+  selectedIds,
+}: AddCardsColumnOptions): ColumnDef<typeof addCardsTableFeatures, CardListItem>[] => [
+  {
+    id: "select",
+    header: () => (
+      <ListCheckbox
+        checked={allSelected}
+        indeterminate={partiallySelected && !allSelected}
+        onChange={onToggleAll}
+        label="Select all visible cards"
+      />
+    ),
+    cell: ({ row }) => (
+      <ListCheckbox
+        checked={selectedIds.has(row.id)}
+        onChange={() => onToggleCard(row.id)}
+        label={`Select ${row.original.word}`}
+      />
+    ),
+  },
+  {
+    accessorKey: "word",
+    header: "Word",
+    cell: ({ row: { original: card } }) => (
+      <>
+        <span className="block font-bold text-primary">{card.word}</span>
+        <span className="block text-xs text-muted-foreground">
+          {card.pronunciation}
+        </span>
+      </>
+    ),
+  },
+  {
+    accessorKey: "meaning",
+    header: "Meaning",
+    cell: ({ row }) => (
+      <div className="max-w-96 whitespace-normal">
+        {row.original.meaning}
+      </div>
+    ),
+  },
+  {
+    accessorKey: "source",
+    header: "Source",
+    cell: ({ row }) => <SourceBadge source={row.original.source} />,
   },
 ];
