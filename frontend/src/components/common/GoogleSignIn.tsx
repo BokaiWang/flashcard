@@ -19,8 +19,6 @@ const GoogleSignIn = () => {
       ? messages[error as keyof typeof messages]
       : undefined;
 
-  if (import.meta.env.VITE_GOOGLE_SIGN_IN_ENABLED !== "true") return null;
-
   return (
     <>
       {message && (
