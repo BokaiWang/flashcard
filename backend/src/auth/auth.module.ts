@@ -11,6 +11,9 @@ import { EmailVerificationMailer } from './email-verification.mailer.js';
 import { PrismaEmailTokenStore } from './prisma-email-token.store.js';
 import { PasswordResetController } from './password-reset.controller.js';
 import { PasswordResetMailer } from './password-reset.mailer.js';
+import { GoogleAuthController } from './google-auth.controller.js';
+import { GoogleAccountResolver } from './google-account.resolver.js';
+import { PrismaOidcStateStore } from './prisma-oidc-state.store.js';
 
 @Module({
   imports: [DatabaseModule, UsersModule],
@@ -18,6 +21,7 @@ import { PasswordResetMailer } from './password-reset.mailer.js';
     AuthController,
     EmailVerificationController,
     PasswordResetController,
+    GoogleAuthController,
   ],
   providers: [
     AuthService,
@@ -27,6 +31,8 @@ import { PasswordResetMailer } from './password-reset.mailer.js';
     EmailVerificationMailer,
     EmailVerificationRequests,
     PasswordResetMailer,
+    GoogleAccountResolver,
+    PrismaOidcStateStore,
   ],
 })
 export class AuthModule {}

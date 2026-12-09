@@ -30,3 +30,12 @@ The backend stores sign-in sessions in PostgreSQL. Generate the Prisma client an
 bun run --cwd backend db:generate
 bun run --cwd backend db:migrate:deploy
 ```
+
+## Google sign-in
+
+1. Use a **Web application** OAuth client in Google Auth Platform. Add `http://localhost:4000/api/auth/oidc/google/callback` under **Authorized redirect URIs** for local development. If your Google app is in Testing, add the account you’ll sign in with under **Audience → Test users**.
+2. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `backend/.env`. The API defaults to the local callback above. Keep the downloaded client JSON and the client secret out of Git and the frontend.
+3. Apply the Prisma migrations to your development database. Set `VITE_GOOGLE_SIGN_IN_ENABLED=true` in `frontend/.env.local`, restart both apps, then select **Continue with Google** on the sign-in or sign-up page.
+4. For Vercel with the existing `/api` rewrite, register `https://<frontend-host>/api/auth/oidc/google/callback` with Google and set `GOOGLE_CALLBACK_URL` to that exact URL in the backend Vercel project, alongside the Google credentials. In the frontend Vercel project, leave `VITE_API_BASE_URL` unset to use the same-origin rewrite, and set `VITE_GOOGLE_SIGN_IN_ENABLED=true` before rebuilding. Keep the first `FRONTEND_ORIGINS` entry set to the public frontend origin. The login route and Google callback must use the same host so the browser retains the sign-in cookie.
+
+Google sign-in uses the existing Kotoba Deck session. For a first sign-in, Google must verify and host the email through Gmail or Google Workspace. An existing Kotoba Deck account is linked only if its matching email is already verified. Subsequent sign-ins use the Google account’s stable identifier.

@@ -398,6 +398,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   User: 'User',
+  OAuthIdentity: 'OAuthIdentity',
+  OidcState: 'OidcState',
   EmailVerification: 'EmailVerification',
   AuthSession: 'AuthSession',
   Deck: 'Deck',
@@ -420,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "emailVerification" | "authSession" | "deck" | "flashcard" | "deckFlashcard" | "flashcardProgress" | "studyActivity"
+    modelProps: "user" | "oAuthIdentity" | "oidcState" | "emailVerification" | "authSession" | "deck" | "flashcard" | "deckFlashcard" | "flashcardProgress" | "studyActivity"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -495,6 +497,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UserCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UserCountAggregateOutputType> | number
+        }
+      }
+    }
+    OAuthIdentity: {
+      payload: Prisma.$OAuthIdentityPayload<ExtArgs>
+      fields: Prisma.OAuthIdentityFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OAuthIdentityFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthIdentityPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OAuthIdentityFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthIdentityPayload>
+        }
+        findFirst: {
+          args: Prisma.OAuthIdentityFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthIdentityPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OAuthIdentityFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthIdentityPayload>
+        }
+        findMany: {
+          args: Prisma.OAuthIdentityFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthIdentityPayload>[]
+        }
+        create: {
+          args: Prisma.OAuthIdentityCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthIdentityPayload>
+        }
+        createMany: {
+          args: Prisma.OAuthIdentityCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OAuthIdentityCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthIdentityPayload>[]
+        }
+        delete: {
+          args: Prisma.OAuthIdentityDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthIdentityPayload>
+        }
+        update: {
+          args: Prisma.OAuthIdentityUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthIdentityPayload>
+        }
+        deleteMany: {
+          args: Prisma.OAuthIdentityDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OAuthIdentityUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OAuthIdentityUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthIdentityPayload>[]
+        }
+        upsert: {
+          args: Prisma.OAuthIdentityUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthIdentityPayload>
+        }
+        aggregate: {
+          args: Prisma.OAuthIdentityAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOAuthIdentity>
+        }
+        groupBy: {
+          args: Prisma.OAuthIdentityGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OAuthIdentityGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OAuthIdentityCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OAuthIdentityCountAggregateOutputType> | number
+        }
+      }
+    }
+    OidcState: {
+      payload: Prisma.$OidcStatePayload<ExtArgs>
+      fields: Prisma.OidcStateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OidcStateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OidcStatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OidcStateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OidcStatePayload>
+        }
+        findFirst: {
+          args: Prisma.OidcStateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OidcStatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OidcStateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OidcStatePayload>
+        }
+        findMany: {
+          args: Prisma.OidcStateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OidcStatePayload>[]
+        }
+        create: {
+          args: Prisma.OidcStateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OidcStatePayload>
+        }
+        createMany: {
+          args: Prisma.OidcStateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OidcStateCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OidcStatePayload>[]
+        }
+        delete: {
+          args: Prisma.OidcStateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OidcStatePayload>
+        }
+        update: {
+          args: Prisma.OidcStateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OidcStatePayload>
+        }
+        deleteMany: {
+          args: Prisma.OidcStateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OidcStateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OidcStateUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OidcStatePayload>[]
+        }
+        upsert: {
+          args: Prisma.OidcStateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OidcStatePayload>
+        }
+        aggregate: {
+          args: Prisma.OidcStateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOidcState>
+        }
+        groupBy: {
+          args: Prisma.OidcStateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OidcStateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OidcStateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OidcStateCountAggregateOutputType> | number
         }
       }
     }
@@ -1071,6 +1221,28 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
+export const OAuthIdentityScalarFieldEnum = {
+  provider: 'provider',
+  subject: 'subject',
+  userId: 'userId'
+} as const
+
+export type OAuthIdentityScalarFieldEnum = (typeof OAuthIdentityScalarFieldEnum)[keyof typeof OAuthIdentityScalarFieldEnum]
+
+
+export const OidcStateScalarFieldEnum = {
+  state: 'state',
+  provider: 'provider',
+  nonce: 'nonce',
+  codeVerifier: 'codeVerifier',
+  redirectTo: 'redirectTo',
+  createdAt: 'createdAt',
+  expiresAt: 'expiresAt'
+} as const
+
+export type OidcStateScalarFieldEnum = (typeof OidcStateScalarFieldEnum)[keyof typeof OidcStateScalarFieldEnum]
+
+
 export const EmailVerificationScalarFieldEnum = {
   userId: 'userId',
   email: 'email',
@@ -1456,6 +1628,8 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
+  oAuthIdentity?: Prisma.OAuthIdentityOmit
+  oidcState?: Prisma.OidcStateOmit
   emailVerification?: Prisma.EmailVerificationOmit
   authSession?: Prisma.AuthSessionOmit
   deck?: Prisma.DeckOmit

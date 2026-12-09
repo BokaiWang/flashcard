@@ -2,8 +2,14 @@ import { Injectable } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { DatabaseService } from '../database/database.service.js';
+import { Prisma } from '../generated/prisma/client.js';
 
-function normalizeEmail(email: string): string {
+type VerifiedIdentityProfile = Pick<
+  CreateUserDto,
+  'email' | 'firstName' | 'lastName'
+>;
+
+export function normalizeEmail(email: string): string {
   return email.trim().normalize('NFC').toLowerCase();
 }
 
@@ -30,6 +36,74 @@ export class UsersService {
     return this.databaseService.user.findUnique({
       where: { email: normalizeEmail(email) },
     });
+  }
+
+  async findByIdentity(
+    provider: string,
+    subject: string,
+  ): Promise<{ id: string } | null> {
+    const identity = await this.databaseService.oAuthIdentity.findUnique({
+      where: { provider_subject: { provider, subject } },
+      select: { userId: true },
+    });
+    return identity ? { id: identity.userId } : null;
+  }
+
+  async linkIdentity(
+    provider: string,
+    subject: string,
+    verifiedProfile: VerifiedIdentityProfile,
+  ): Promise<{ id: string } | null> {
+    const email = normalizeEmail(verifiedProfile.email);
+    const link = () =>
+      this.databaseService.$transaction(async (transaction) => {
+        // Lock the email and verification status while linking the account.
+        const [existing] = await transaction.$queryRaw<
+          { id: string; emailVerifiedAt: Date | null }[]
+        >`SELECT "id", "emailVerifiedAt" FROM "User" WHERE "email" = ${email} FOR UPDATE`;
+
+        // brand-new account
+        if (!existing) {
+          return transaction.user.create({
+            data: {
+              ...verifiedProfile,
+              email,
+              emailVerifiedAt: new Date(),
+              oauthIdentities: { create: { provider, subject } },
+            },
+            select: { id: true },
+          });
+        }
+
+        // not verified yet
+        if (!existing.emailVerifiedAt) return null;
+
+        // Already signed up and verified
+        const userId = existing.id;
+        const linked = await transaction.oAuthIdentity.findUnique({
+          where: { userId_provider: { userId, provider } },
+          select: { subject: true },
+        });
+        if (linked) return linked.subject === subject ? { id: userId } : null;
+
+        await transaction.oAuthIdentity.create({
+          data: { provider, subject, userId },
+        });
+        return { id: userId };
+      });
+
+    try {
+      return await link();
+    } catch (error) {
+      // A simultaneous first sign-in or password sign-up can win the insert.
+      if (
+        !(error instanceof Prisma.PrismaClientKnownRequestError) ||
+        error.code !== 'P2002'
+      ) {
+        throw error;
+      }
+      return (await this.findByIdentity(provider, subject)) ?? link();
+    }
   }
 
   async markEmailVerified(id: string, email: string) {

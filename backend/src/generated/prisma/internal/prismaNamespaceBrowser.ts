@@ -52,6 +52,8 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  OAuthIdentity: 'OAuthIdentity',
+  OidcState: 'OidcState',
   EmailVerification: 'EmailVerification',
   AuthSession: 'AuthSession',
   Deck: 'Deck',
@@ -91,6 +93,28 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const OAuthIdentityScalarFieldEnum = {
+  provider: 'provider',
+  subject: 'subject',
+  userId: 'userId'
+} as const
+
+export type OAuthIdentityScalarFieldEnum = (typeof OAuthIdentityScalarFieldEnum)[keyof typeof OAuthIdentityScalarFieldEnum]
+
+
+export const OidcStateScalarFieldEnum = {
+  state: 'state',
+  provider: 'provider',
+  nonce: 'nonce',
+  codeVerifier: 'codeVerifier',
+  redirectTo: 'redirectTo',
+  createdAt: 'createdAt',
+  expiresAt: 'expiresAt'
+} as const
+
+export type OidcStateScalarFieldEnum = (typeof OidcStateScalarFieldEnum)[keyof typeof OidcStateScalarFieldEnum]
 
 
 export const EmailVerificationScalarFieldEnum = {

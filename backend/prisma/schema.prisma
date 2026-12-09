@@ -30,6 +30,29 @@ model User {
   studyActivities    StudyActivity[]
   authSessions       AuthSession[]
   emailVerifications EmailVerification[]
+  oauthIdentities    OAuthIdentity[]
+}
+
+model OAuthIdentity {
+  provider String
+  subject  String
+  userId   String
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([provider, subject])
+  @@unique([userId, provider])
+}
+
+model OidcState {
+  state        String   @id
+  provider     String
+  nonce        String?
+  codeVerifier String
+  redirectTo   String?
+  createdAt    DateTime
+  expiresAt    DateTime
+
+  @@index([expiresAt])
 }
 
 model EmailVerification {

@@ -12,6 +12,7 @@ import {
 } from "./ui/card";
 import { Button, buttonVariants } from "./ui/button";
 import EmailVerificationDialog from "./EmailVerificationDialog";
+import GoogleSignIn from "./common/GoogleSignIn";
 import { cn } from "cn";
 import { Link } from "react-router";
 import { routes } from "@/routes.constants";
@@ -167,12 +168,21 @@ const SignUpForm = () => {
       </CardContent>
       <CardFooter>
         <Field>
-          <Button type="submit" form="signUpForm" disabled={isPending}>
+          <Button
+            type="submit"
+            form="signUpForm"
+            disabled={isPending}
+            className="min-h-11"
+          >
             {isPending ? "Creating account…" : "Create account"}
           </Button>
+          <GoogleSignIn />
           <Link
             to={routes.signInPage}
-            className={cn(buttonVariants({ variant: "outline" }))}
+            className={buttonVariants({
+              variant: "outline",
+              className: "min-h-11",
+            })}
           >
             Already have an account? Sign in
           </Link>

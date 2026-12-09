@@ -18,6 +18,7 @@ import { AuthenticationModule } from '@nestjs/authentication';
 import { AuthorizationModule } from '@nestjs/authorization';
 import { DashboardModule } from './dashboard/dashboard.module.js';
 import { frontendOrigins } from './config/frontend-origins.js';
+import { googleOidcOptions } from './config/google-oidc.js';
 import {
   emailVerificationUrl,
   passwordResetUrl,
@@ -47,6 +48,7 @@ import {
         },
         emailVerification: { url: emailVerificationUrl() },
         passwordReset: { url: passwordResetUrl() },
+        oidc: googleOidcOptions,
       }),
     }),
     AuthorizationModule.forRoot(),

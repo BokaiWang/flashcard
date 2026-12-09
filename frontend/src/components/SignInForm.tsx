@@ -18,6 +18,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { resendVerificationEmail, signIn } from "@/apiServices/user.apiServices";
 import { isAxiosError } from "axios";
 import EmailVerificationDialog from "./EmailVerificationDialog";
+import GoogleSignIn from "./common/GoogleSignIn";
 
 const formSchema = z.object({
   email: z.email(),
@@ -132,12 +133,21 @@ const SignInForm = () => {
       </CardContent>
       <CardFooter>
         <Field>
-          <Button type="submit" form="signInForm" disabled={isPending}>
+          <Button
+            type="submit"
+            form="signInForm"
+            disabled={isPending}
+            className="min-h-11"
+          >
             {isPending ? "Signing in…" : "Sign in"}
           </Button>
+          <GoogleSignIn />
           <Link
             to={routes.signUpPage}
-            className={cn(buttonVariants({ variant: "outline" }))}
+            className={buttonVariants({
+              variant: "outline",
+              className: "min-h-11",
+            })}
           >
             New here? Create an account
           </Link>
